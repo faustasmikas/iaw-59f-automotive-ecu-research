@@ -1,5 +1,7 @@
 # Identification, backup and programming
 
+If you just received a spare ECU or a KKL cable, start with the [first connection checklist](first-connection.md).
+
 **Current limit.** There is no demonstrated flash or EEPROM transfer on the project 59F.M3 HW303 1808-0MZ using a generic 409.1 KKL cable. This guide separates the available ID trial, analysis of existing files and the steps that require a programmer with confirmed support. A simulated download or installer image cannot recover the contents of an individual ECU.
 
 ## Which operation do you need?
