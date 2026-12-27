@@ -1,5 +1,11 @@
 # IAW 59F automotive ECU research
 
+> [!WARNING]
+> **AI-generated software and research — use at your own risk.**
+> A large language model (LLM) generated the software developed for this project and much of the analysis behind its conclusions. The code, wiring information and calibration definitions may contain errors that could damage your ECU, engine or vehicle.
+>
+> Before connecting hardware or making changes, independently verify the wiring and compatibility with your exact ECU and software version. Keep verified backups of the original data. **You are solely responsible for any damage or data loss resulting from your use of this project.**
+
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
 **The project ECU is HW303 / 1808-0MZ.** The closest M3 image in this repository is **HW303 / 1812-0MZ**. It came from an installer collection. The 1808 donor has no verified read here. Keep the 1812 image for offline study. The other 1808 file in the collection is an M1 HW304 with a different software suffix.
