@@ -11,6 +11,8 @@ Download the HTML page you want and open it locally. The pages contain their ref
 
 The [engine guide](../docs/engine-control.md) explains the pressure and load distinction. Use the [current evidence](../calibration/HW303_1812/Evidence) when an early matching result conflicts with a traced lookup.
 
+Run `python3 analysis/load-model/fuel_check.py` from the repository root to verify the 288 fuel grid points and reproduce the [5,600 RPM interpolation example](../docs/engine-control.md#main-fuel-map-at-low-load-and-high-rpm). It uses the existing 1812 instruction model with a temporary table in memory. It never writes a BIN or contacts an ECU.
+
 ## Reproduce the load page
 
 From the repository root run `python3 analysis/load-model/make.py` to rebuild the HTML from the included reference. Run `python3 analysis/load-model/replay.py` with Node.js available to compare the JavaScript calculation with the selected 1812 instruction model. This covers 288 grid points and 3,000 deterministic additional cases. The scope is the modeled load and lookup coordinates. Transients, all alternative signal paths and actual ECU outputs were not measured.

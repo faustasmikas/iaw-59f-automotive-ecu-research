@@ -36,6 +36,34 @@ Open the [1812 load calculator](../analysis/59F_HW303_Load.html) locally. Set in
 
 At 75 kPa the speed is exactly on a breakpoint. Only two load cells contribute. Between two speed breakpoints, the table can use four neighbouring cells. The model's estimated PID 04 for this example is 37.65%. Substituting 37.65% of the axis maximum would pick entirely different cells. The example predicts which cells are involved in this model, without measuring actual timing or exhaust mixture.
 
+## Main fuel map at low load and high RPM
+
+In the HW303 **1812-0MZ** [explorer](../calibration/HW303_1812/Explorer.html#46BA0), click **Fuel divisor** or search for `46BA0` in **11 Fuel calculation**. The full title is **Main fuel divisor by calculated load and RPM**. The offset and behavior have not been verified on the project's **1808-0MZ**.
+
+The first three columns are calculated load **1,000, 1,500 and 2,000**. All 72 cells in those columns contain **1,000** across the 24 RPM rows, including 5,000, 5,100, 5,300, 5,600, 5,900, 6,200 and 6,600 RPM. Their flat appearance can make this grid easy to overlook. The pressure multiplier at `497E2` affects the calculated load used for both spark and fuel. Changing it can move both lookups.
+
+**When this grid controls the divisor**, a smaller divisor increases the calculated pulse term. With all other terms fixed and no limiting, the idealized change is `100 × (old divisor / new divisor − 1)` percent. A cell of 1,000 has no established conversion to lambda, AFR or injector milliseconds.
+
+### Worked example at 5,600 RPM
+
+In the [load calculator](../analysis/59F_HW303_Load.html), select **Fuel divisor** and use 30 kPa selected manifold pressure, 20 °C intake air, 90 °C coolant and 101 kPa reference pressure. The [model](../analysis/59F_1812_load_grid.csv) gives **1,745 load counts** at 5,600 RPM. The 1,500 column contributes 131/256 and the 2,000 column contributes 125/256. At this exact RPM only one row contributes.
+
+| 1,500 cell | 2,000 cell | Replayed grid result | Idealized change in the inverse term |
+|---:|---:|---:|---:|
+| 1,000 | 1,000 | 1,000 | Baseline |
+| 1,000 | 950 | 975 | +2.56% |
+| 950 | 950 | 950 | +5.26% |
+
+These are [offline interpolation tests](../analysis/load-model/fuel_check.py) using a temporary table. Actual fuel delivery was not measured. An edit at 2,000 also affects interpolation toward 2,500. An edit at 5,600 RPM can affect both neighboring RPM intervals.
+
+### When a change may have no effect
+
+- **Oxygen feedback and fixed values.** The 1812 upstream feedback routine writes the state byte `D961` at `26E64` and `26EAC`, among other sites. At `3DCCC–3DCF8`, state 2 with `4708E` nonzero (reference 1) supplies 1,000 directly to `E0B6`. State 8 supplies `476CE` (also 1,000 here). Both paths skip the grid. The feedback checks at `26DD6–26DFA` include a load ceiling of 20,000 throughout `45DB2` and speed bounds of 600 and 7,000 RPM at `45DD2/45DD4`. High RPM alone cannot establish open-loop operation. Other conditions apply.
+- **Updates and corrections.** When `DFEF` is clear, the branch at `3DCFC–3DD00` reuses `E08C`. On an update, the [grid call](../calibration/HW303_1812/Evidence/Lookup_calls.csv) at `3DD16` uses load `DFC4`, saved speed coordinate `E086` and a 24-byte row stride. Corrections and a selector precede the denominator calculation at `3DE50–3DE94`. A separate trim term `D968` is checked at `3DEFC`.
+- **Closed-throttle overrun.** If deceleration fuel cut (DFCO) is active and injector pulses have stopped, a richer divisor alone cannot restore injection. Low load with the throttle slightly open can behave differently.
+
+For a real test, establish whether injection is active first. Log RPM, throttle, manifold pressure, injector pulse width, fuel-system status and trims if available. Compare with a wideband lambda measurement under stable conditions. A lean exhaust reading during fuel cut does not establish a lean mixture during combustion. Live state selection and the 1808 calibration remain unverified.
+
 ## Why names include State 32 or State 128
 
 The software uses numeric codes for operating modes. Several routines store powers of two in one variable. The numbers are decimal in these names. An equality test against 32 (`0x20`) is different from testing whether bit 5 is set in an arbitrary mask. The same number can occur in unrelated routines.

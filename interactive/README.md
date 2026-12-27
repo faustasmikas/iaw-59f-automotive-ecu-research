@@ -19,6 +19,8 @@ GitHub shows HTML source in its file viewer. To use just one tool, follow its li
 
 The offline menu also jumps straight to spark, fuel, load and RPM thresholds in either explorer. Use the browser's **Back** button to return to the menu.
 
+For the HW303 **main fuel map**, choose **Fuel** on the menu or **Fuel divisor** inside the explorer. Search for `46BA0` to find the same grid. The [low-load example](../docs/engine-control.md#main-fuel-map-at-low-load-and-high-rpm) explains the direction of change and when the ECU skips this lookup.
+
 > [!WARNING]
 > This AI-assisted research may contain errors. The HW303 explorer uses **1812-0MZ**. The project donor is **1808-0MZ** and has no verified read here. Check the [project warning](../README.md) before relying on any result.
 
