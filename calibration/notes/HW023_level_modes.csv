@@ -1,0 +1,25 @@
+3E0C2,3D3DC,Input case,Received byte,Invalid bit,Processed level,Level flag,Level status,P0460 failure path,U1601 failure path,Snapshot copied,Event 100 calls to state 2,Event 101 calls to state 2,Event 102 calls to state 2
+1,1,normal,25,0,250,1,0,0,0,1,1,3,3
+1,1,low,10,0,100,0,0,0,0,0,-,-,-
+1,1,missing fuel frame,0,1,0,0,4,1,0,1,-,10,10
+1,1,silent,0,0,0,0,4,0,1,1,-,10,10
+1,1,lost bus,25,0,0,0,4,0,1,1,-,10,10
+1,1,invalid,25,1,0,0,4,1,0,1,-,10,10
+0,1,normal,25,0,0,0,0,0,0,0,-,-,-
+0,1,low,10,0,0,0,0,0,0,0,-,-,-
+0,1,missing fuel frame,0,1,0,0,0,0,0,0,-,-,-
+0,1,silent,0,0,0,0,0,0,1,0,-,-,-
+0,1,lost bus,25,0,0,0,0,0,1,0,-,-,-
+0,1,invalid,25,1,0,0,0,0,0,0,-,-,-
+1,0,normal,25,0,250,1,0,0,0,1,1,3,3
+1,0,low,10,0,100,0,0,0,0,1,-,10,10
+1,0,missing fuel frame,0,1,0,0,0,0,0,1,-,10,10
+1,0,silent,0,0,0,0,0,0,1,1,-,10,10
+1,0,lost bus,25,0,250,1,0,0,1,1,1,3,3
+1,0,invalid,25,1,250,1,0,0,0,1,1,3,3
+0,0,normal,25,0,0,0,0,0,0,1,1,3,3
+0,0,low,10,0,0,0,0,0,0,1,1,3,3
+0,0,missing fuel frame,0,1,0,0,0,0,0,1,1,3,3
+0,0,silent,0,0,0,0,0,0,1,1,1,3,3
+0,0,lost bus,25,0,0,0,0,0,1,1,1,3,3
+0,0,invalid,25,1,0,0,0,0,0,1,1,3,3

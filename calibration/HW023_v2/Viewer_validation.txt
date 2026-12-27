@@ -1,0 +1,8 @@
+loaded 1,455 of 1,455 definitions []
+0x3888E · raw 110 · 0x006E · 11 deg
+HW023_38888_units.csv 288 cells exported ['0x38888', 'Calculated load (raw)', '1000', 'Engine RPM', '650', '120', '12', 'deg', '0x0078']
+PASS 288 load model grid points against CSV
+83 of 1,455 definitions are grids
+checking all cases
+[2910, 12508] renderings, stock cells
+errors []

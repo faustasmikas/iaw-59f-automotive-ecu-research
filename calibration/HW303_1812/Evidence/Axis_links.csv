@@ -1,0 +1,350 @@
+﻿table,parameter,dimension,axis,display,lookup_call,helper,coordinate_site,source
+4402A,Fuel adaptation class codes,X,440C8,Primary,1480A,Indexed,14F8C,MAP coordinate D052 rounded to an integer index at D02C
+4402A,Fuel adaptation class codes,Y,440B8,Primary,1480A,Indexed,14F7A,Speed coordinate D054 rounded to an integer index at D02E
+4430C,Timing in modes 1 and 2,X,4A732,Primary,1863C,3560C,18632,RAM DFDC
+4430C,Timing in modes 1 and 2,Y,442FC,Primary,1863C,3560C,18628,Locator result in R4
+4440C,Main spark advance by calculated load and RPM,X,4A5FA,Primary,18CDA,3560C,18CCE,RAM DFC4
+4440C,Main spark advance by calculated load and RPM,Y,4A622,Primary,18CDA,3560C,18CD2,RAM DFC8
+4440C,Main spark advance by calculated load and RPM,X,4A5FA,Primary,18D88,3560C,18D7C,RAM DFC4
+4440C,Main spark advance by calculated load and RPM,Y,4A622,Primary,18D88,3560C,18D80,RAM DFC8
+44656,Alternate spark advance by calculated load and RPM,X,4464C,Primary,18CC0,3560C,18CAC,Locator result in R4
+44656,Alternate spark advance by calculated load and RPM,Y,4A622,Primary,18CC0,3560C,18CBA,RAM DFC8
+44716,"Spark by derived speed, flag set",X,45912,Primary,18E16,3556E,18E0C,Two bases selected at 18DA4 and 18DAA
+44746,Pressure and coolant spark correction,X,4A6C2,Primary,18E2C,3560C,18E20,RAM DFD2
+44746,Pressure and coolant spark correction,Y,4A732,Primary,18E2C,3560C,18E24,RAM DFDC
+448C6,"Spark by derived speed, other modes",X,45912,Primary,18E16,3556E,18E0C,Two bases selected at 18DA4 and 18DAA
+448F6,Intake air spark correction,X,4A5FA,Primary,19256,3560C,1924A,RAM DFC4
+448F6,Intake air spark correction,Y,4A702,Primary,19256,3560C,1924E,RAM DFD8
+44A76,Coolant spark correction,X,4A5FA,Primary,1931A,3560C,1930E,RAM DFC4
+44A76,Coolant spark correction,Y,4A732,Primary,1931A,3560C,19312,RAM DFDC
+44BFC,Hot intake air spark correction,X,44BF6,Primary,192A4,3560C,19294,Locator result in R4
+44BFC,Hot intake air spark correction,Y,4A682,Primary,192A4,3560C,1929E,RAM DFCE
+44BFC,Hot intake air spark correction,X,44BF6,Primary,192DE,3560C,192CE,Locator result in R4
+44BFC,Hot intake air spark correction,Y,4A682,Primary,192DE,3560C,192D8,RAM DFCE
+44C6E,Spark ceiling in states 16 and 64,X,4A732,Primary,1A2F0,3556E,1A2EC,RAM DFDC
+44C8E,Spark ceiling after state change,X,4A732,Primary,1A300,3556E,1A2FC,RAM DFDC
+44CB2,State 512 spark target by RPM,X,4A622,Primary,19456,3556E,19452,RAM DFC8
+44CB2,State 512 spark target by RPM,X,4A622,Primary,19514,3556E,19472,DFC8 saved in R8
+44CE2,Coolant term for spark addition,X,4A732,Primary,1A310,3556E,1A30C,RAM DFDC
+44D06,"State 512 spark rate, flag set",X,4A622,Primary,19482,355C8,19472,RAM DFC8
+44D36,"Entry spark offset, flag set",X,4A622,Primary,194AE,3556E,19472,RAM DFC8
+44D66,"State 512 spark rate, flag clear",X,4A622,Primary,1948E,355C8,19472,RAM DFC8
+44D96,"Entry spark offset, flag clear",X,4A622,Primary,194BA,3556E,19472,RAM DFC8
+44DDA,"Spark lower offset, pair A",X,44E5A,Primary,18966,3556E,1895C,RAM locator on rebased signed points
+44DDA,"Spark lower offset, pair A",X,44E5A,Primary,1A572,3556E,1A568,RAM locator on rebased signed points
+44DFA,"Spark upper offset, pair A",X,44E5A,Primary,1894E,3556E,18944,RAM locator on rebased signed points
+44DFA,"Spark upper offset, pair A",X,44E5A,Primary,1A55A,3556E,1A550,RAM locator on rebased signed points
+44E1A,"Spark lower offset, pair B",X,44E5A,Primary,18998,3556E,1898E,RAM locator on rebased signed points
+44E1A,"Spark lower offset, pair B",X,44E5A,Primary,1A5A4,3556E,1A59A,RAM locator on rebased signed points
+44E3A,"Spark upper offset, pair B",X,44E5A,Primary,18980,3556E,18976,RAM locator on rebased signed points
+44E3A,"Spark upper offset, pair B",X,44E5A,Primary,1A58C,3556E,1A582,RAM locator on rebased signed points
+44E7A,Pressure ceiling for spark upper offset,X,4A6DA,Primary,189A6,355C8,189A2,RAM DFD4
+44E7A,Pressure ceiling for spark upper offset,X,4A6DA,Primary,1A5B2,355C8,1A5AE,RAM DFD4
+44E92,Coolant threshold for timing transition,X,4A732,Primary,18596,355C8,18592,RAM DFDC
+44EB2,"Timing hold count, state 2",X,4A622,Primary,197B0,355C8,197AC,RAM DFC8
+44EB2,"Timing hold count, state 2",Y,SEL6,Primary,197B0,355C8,1979E,Discrete class times row size. Class limited to five at 1A29C.
+44EB2,"Timing hold count, state 2",X,4A622,Primary,19892,355C8,1988E,RAM DFC8
+44EB2,"Timing hold count, state 2",Y,SEL6,Primary,19892,355C8,19880,Discrete class times row size. Class limited to five at 1A29C.
+44EB2,"Timing hold count, state 2",X,4A622,Primary,19A34,355C8,19A30,RAM DFC8
+44EB2,"Timing hold count, state 2",Y,SEL6,Primary,19A34,355C8,19A22,Discrete class times row size. Class limited to five at 1A29C.
+44FD2,"Timing fade count, state 2",X,4A672,Primary,197C8,355C8,197C4,RAM DFCC
+44FD2,"Timing fade count, state 2",Y,SEL6,Primary,197C8,355C8,197BC,Discrete class times row size. Class limited to five at 1A29C.
+44FD2,"Timing fade count, state 2",X,4A672,Primary,198AA,355C8,198A6,RAM DFCC
+44FD2,"Timing fade count, state 2",Y,SEL6,Primary,198AA,355C8,1989E,Discrete class times row size. Class limited to five at 1A29C.
+44FD2,"Timing fade count, state 2",X,4A672,Primary,19A4C,355C8,19A48,RAM DFCC
+44FD2,"Timing fade count, state 2",Y,SEL6,Primary,19A4C,355C8,19A40,Discrete class times row size. Class limited to five at 1A29C.
+45032,"Timing hold count, state 4",X,4A622,Primary,197FC,355C8,197F8,RAM DFC8
+45032,"Timing hold count, state 4",Y,SEL6,Primary,197FC,355C8,197EA,Discrete class times row size. Class limited to five at 1A29C.
+45032,"Timing hold count, state 4",X,4A622,Primary,19A78,355C8,19A74,RAM DFC8
+45032,"Timing hold count, state 4",Y,SEL6,Primary,19A78,355C8,19A66,Discrete class times row size. Class limited to five at 1A29C.
+45032,"Timing hold count, state 4",X,4A622,Primary,19AF2,355C8,19AEE,RAM DFC8
+45032,"Timing hold count, state 4",Y,SEL6,Primary,19AF2,355C8,19AE0,Discrete class times row size. Class limited to five at 1A29C.
+45152,"Timing fade count, state 4",X,4A672,Primary,19814,355C8,19810,RAM DFCC
+45152,"Timing fade count, state 4",Y,SEL6,Primary,19814,355C8,19808,Discrete class times row size. Class limited to five at 1A29C.
+45152,"Timing fade count, state 4",X,4A672,Primary,19A90,355C8,19A8C,RAM DFCC
+45152,"Timing fade count, state 4",Y,SEL6,Primary,19A90,355C8,19A84,Discrete class times row size. Class limited to five at 1A29C.
+45152,"Timing fade count, state 4",X,4A672,Primary,19B0A,355C8,19B06,RAM DFCC
+45152,"Timing fade count, state 4",Y,SEL6,Primary,19B0A,355C8,19AFE,Discrete class times row size. Class limited to five at 1A29C.
+451B2,"Timing hold count, states 16 and 128",X,4A622,Primary,1990E,355C8,1990A,RAM DFC8
+451B2,"Timing hold count, states 16 and 128",Y,SEL6,Primary,1990E,355C8,198FC,Discrete class times row size. Class limited to five at 1A29C.
+451B2,"Timing hold count, states 16 and 128",X,4A622,Primary,19990,355C8,1998C,RAM DFC8
+451B2,"Timing hold count, states 16 and 128",Y,SEL6,Primary,19990,355C8,1997E,Discrete class times row size. Class limited to five at 1A29C.
+451B2,"Timing hold count, states 16 and 128",X,4A622,Primary,19B6E,355C8,19B6A,RAM DFC8
+451B2,"Timing hold count, states 16 and 128",Y,SEL6,Primary,19B6E,355C8,19B5C,Discrete class times row size. Class limited to five at 1A29C.
+452D2,"Timing fade count, states 16 and 128",X,4A672,Primary,19926,355C8,19922,RAM DFCC
+452D2,"Timing fade count, states 16 and 128",Y,SEL6,Primary,19926,355C8,1991A,Discrete class times row size. Class limited to five at 1A29C.
+452D2,"Timing fade count, states 16 and 128",X,4A672,Primary,199A8,355C8,199A4,RAM DFCC
+452D2,"Timing fade count, states 16 and 128",Y,SEL6,Primary,199A8,355C8,1999C,Discrete class times row size. Class limited to five at 1A29C.
+452D2,"Timing fade count, states 16 and 128",X,4A672,Primary,19B86,355C8,19B82,RAM DFCC
+452D2,"Timing fade count, states 16 and 128",Y,SEL6,Primary,19B86,355C8,19B7A,Discrete class times row size. Class limited to five at 1A29C.
+4534A,State 2 spark correction,X,4A5FA,Primary,19C3E,3560C,19C32,RAM DFC4
+4534A,State 2 spark correction,Y,4A622,Primary,19C3E,3560C,19C36,RAM DFC8
+4558A,State 4 spark correction,X,4A622,Primary,19CA2,3556E,19C9E,RAM DFC8
+4558A,State 4 spark correction,Y,SEL6,Primary,19CA2,3556E,19C90,Discrete class times row size. Class limited to five at 1A29C.
+456AA,State 16 and 128 spark correction,X,4A622,Primary,19CC2,3556E,19CBE,RAM DFC8
+456AA,State 16 and 128 spark correction,Y,SEL6,Primary,19CC2,3556E,19CB0,Discrete class times row size. Class limited to five at 1A29C.
+457E4,Additional timing gain by class,X,457D0,Primary,19BFE,35720,19BEA,Locator result in R4
+457E4,Additional timing gain by class,Y,SEL6,Primary,19BFE,35720,19BF4,Class from D28C shifted by 8
+4585C,Throttle threshold for timing transition,X,4A652,Primary,19634,355C8,19630,RAM DFCA
+45886,Coolant gain for ratio timing,X,4A732,Primary,1A290,355C8,1A28C,RAM DFDC
+458C0,Throttle-weighted spark starting value,X,4A622,Primary,18FC4,3556E,18FC0,RAM DFC8
+45942,Reference pressure spark correction,X,4A6EA,Primary,18E48,3556E,18E44,RAM DFD6
+4596A,Spark ceiling by load and RPM,X,4A612,Primary,1A3AC,3560C,1A3A0,RAM DFC6
+4596A,Spark ceiling by load and RPM,Y,4A672,Primary,1A3AC,3560C,1A3A4,RAM DFCC
+4596A,Spark ceiling by load and RPM,X,4A612,Primary,1A410,3560C,1A404,RAM DFC6
+4596A,Spark ceiling by load and RPM,Y,4A672,Primary,1A410,3560C,1A408,RAM DFCC
+4596A,Spark ceiling by load and RPM,X,4A612,Primary,1A46A,3560C,1A45E,RAM DFC6
+4596A,Spark ceiling by load and RPM,Y,4A672,Primary,1A46A,3560C,1A462,RAM DFCC
+459F0,Spark blend rise by RPM,X,4A622,Primary,18D3E,3556E,18D3A,RAM DFC8
+45A20,Spark blend fall by RPM,X,4A622,Primary,18D4C,3556E,18D48,RAM DFC8
+45A74,State 512 spark delay by RPM,X,4A672,Primary,194DA,355C8,194D6,RAM DFCC
+45A86,"Spark lower offset, special branch",X,44E5A,Primary,18922,3556E,18918,RAM locator on rebased signed points
+45A86,"Spark lower offset, special branch",X,44E5A,Primary,1A52E,3556E,1A524,RAM locator on rebased signed points
+45AA6,"Spark upper offset, special branch",X,44E5A,Primary,1890A,3556E,18900,RAM locator on rebased signed points
+45AA6,"Spark upper offset, special branch",X,44E5A,Primary,1A516,3556E,1A50C,RAM locator on rebased signed points
+45AEE,Transition response by front oxygen voltage,X,45ADE,Primary,1BD6C,355C8,1BD62,Locator result in R4
+45B16,Extra feedback delay after transition,X,45AFE,Primary,1BEFC,35720,1BEEE,Locator result in R4
+45B16,Extra feedback delay after transition,Y,45B06,Primary,1BEFC,35720,1BEDC,Locator result in R4
+45B74,Relay upper throttle threshold,X,4A776,Primary,25838,35720,257A6,"DFE4 in stack slot +4, displaced by a push on second call"
+45B74,Relay upper throttle threshold,Y,45B64,Primary,25838,35720,25824,Locator result in R4
+45BC4,Relay lower throttle threshold,X,4A776,Primary,2584E,35720,257A6,"DFE4 in stack slot +4, displaced by a push on second call"
+45BC4,Relay lower throttle threshold,Y,45B64,Primary,2584E,35720,25824,Locator result in R4
+45C84,Temperature and counter factor,X,45C74,Primary,2629A,35720,26288,Locator result in R4
+45C84,Temperature and counter factor,Y,45C64,Primary,2629A,35720,26278,Locator result in R4
+45C84,Temperature and counter factor,X,45C74,Primary,26398,35720,26386,Locator result in R4
+45C84,Temperature and counter factor,Y,45C64,Primary,26398,35720,26376,Locator result in R4
+45D12,"Temperature blend gain, bank 0",X,45C74,Primary,26654,355C8,26640,Locator result in R4
+45D22,"Temperature blend gain, bank 1",X,45C74,Primary,26654,355C8,26640,Same input as bank 0. Byte offset is bank index times 16.
+45D32,"Temperature blend gain, bank 2",X,45C74,Primary,26654,355C8,26640,Same input as bank 0. Byte offset is bank index times 16.
+45D5C,Oxygen feedback startup count,X,4A732,Primary,26F6A,355C8,26F66,RAM DFDC
+45D7C,Oxygen feedback initial wait,X,4A732,Primary,26F7A,355C8,26F76,RAM DFDC
+45DB2,Feedback load ceiling by RPM,X,4A652,Primary,26DD6,355C8,26BC0,DFCA held in R7
+45DE6,Feedback step count,X,4A612,Primary,2728C,35720,270D6,DFC6 held in R7
+45DE6,Feedback step count,Y,461C2,Primary,2728C,35720,270CC,Speed locator result held in R6 on lookup branch
+45DE6,Feedback step count,X,4A612,Primary,27678,35720,270D6,DFC6 held in R7
+45DE6,Feedback step count,Y,461C2,Primary,27678,35720,270CC,Speed locator result held in R6 on lookup branch
+45E6A,Downward trim step,X,4A612,Primary,271F0,35720,270D6,DFC6 held in R7
+45E6A,Downward trim step,Y,461C2,Primary,271F0,35720,270CC,Speed locator result held in R6 on lookup branch
+45E6A,Downward trim step,X,4A612,Primary,27342,35720,270D6,DFC6 held in R7
+45E6A,Downward trim step,Y,461C2,Primary,27342,35720,270CC,Speed locator result held in R6 on lookup branch
+45EEA,Upward trim step,X,4A612,Primary,2725A,35720,270D6,DFC6 held in R7
+45EEA,Upward trim step,Y,461C2,Primary,2725A,35720,270CC,Speed locator result held in R6 on lookup branch
+45EEA,Upward trim step,X,4A612,Primary,2732C,35720,270D6,DFC6 held in R7
+45EEA,Upward trim step,Y,461C2,Primary,2732C,35720,270CC,Speed locator result held in R6 on lookup branch
+45F6E,"Switching adjustment, lower crossing",X,4A612,Primary,273CC,35720,270D6,DFC6 held in R7
+45F6E,"Switching adjustment, lower crossing",Y,461C2,Primary,273CC,35720,270CC,Speed locator result held in R6 on lookup branch
+45FEE,"Switching adjustment, upper crossing",X,4A612,Primary,273B6,35720,270D6,DFC6 held in R7
+45FEE,"Switching adjustment, upper crossing",Y,461C2,Primary,273B6,35720,270CC,Speed locator result held in R6 on lookup branch
+4607A,Downward switching delay,X,4A612,Primary,275D2,35720,270D6,DFC6 held in R7
+4607A,Downward switching delay,Y,461C2,Primary,275D2,35720,270CC,Speed locator result held in R6 on lookup branch
+460FA,Upward switching delay,X,4A612,Primary,27548,35720,270D6,DFC6 held in R7
+460FA,Upward switching delay,Y,461C2,Primary,27548,35720,270CC,Speed locator result held in R6 on lookup branch
+46192,Trim delay correction,X,461AA,Primary,27420,3556E,27416,Locator result in R4
+46192,Trim delay correction,X,461AA,Primary,27454,3556E,2744A,Locator result in R4
+461D2,Feedback counter limit by RPM band,X,4A652,Primary,26BEA,Indexed,26BC0,High byte of DFCA selects an RPM band
+4622A,Downstream reference offset,X,4621A,Primary,2818E,3556E,28182,Locator result in R4
+4625A,Downstream feedback scaling,X,4624A,Primary,27AE8,35720,27ADC,RAM D9C2
+4625A,Downstream feedback scaling,Y,4623A,Primary,27AE8,35720,27AE0,RAM D9C0
+462EA,Downstream response by sensor voltage,X,462DA,Primary,27B26,355C8,27B1C,Locator result in R4
+46310,Downstream feedback wait,X,4A752,Primary,27A1A,355C8,27A16,Record pointer 46308 plus 8. DFDE supplies the coordinate.
+46322,Purge command by load and RPM,X,4A612,Primary,282F6,35720,282EA,RAM DFC6
+46322,Purge command by load and RPM,Y,4A652,Primary,282F6,35720,282EE,RAM DFCA
+46436,Purge correction by pressure drop and duty,X,4654A,Primary,284B0,35720,2848E,Locator result in R4
+46436,Purge correction by pressure drop and duty,Y,46426,Primary,284B0,35720,2849E,Locator result in R4
+465BE,Initial idle RPM addition,X,4A732,Primary,38928,355C8,38924,RAM DF48 copied at 38908 38A66 3A688
+465BE,Initial idle RPM addition,X,4A732,Primary,38A86,355C8,38A82,RAM DF48 copied at 38908 38A66 3A688
+465DE,Base idle air request by coolant,X,4A732,Primary,38BC0,355C8,38BBC,RAM DF48 copied at 38908 38A66 3A688
+465FE,Normal idle RPM by coolant,X,4A732,Primary,38910,355C8,38904,RAM DFDC
+465FE,Normal idle RPM by coolant,X,4A732,Primary,38A6E,355C8,38A62,RAM DFDC
+465FE,Normal idle RPM by coolant,X,4A732,Primary,3A72C,355C8,3A728,RAM DF48 copied at 38908 38A66 3A688
+4661E,Idle feedback lower clamp,X,4A752,Primary,3A698,3556E,3A68C,RAM DFDE
+46630,Idle feedback upper clamp,X,4A752,Primary,3A6A8,3556E,3A6A4,RAM DF4A copied at 3A690
+46642,Idle transition gain by coolant,X,4A752,Primary,3A6F4,355C8,3A6F0,RAM DF4A copied at 3A690
+46654,Idle transition decay by coolant,X,4A752,Primary,3A704,355C8,3A700,RAM DF4A copied at 3A690
+46666,Idle decay gain by RPM excess,X,46596,Primary,3A712,355C8,3A70E,RAM DF4C
+4667E,Idle RPM addition decay,X,4A732,Primary,3A6C8,355C8,3A6C4,RAM DF48 copied at 38908 38A66 3A688
+4669E,Idle pressure reference by coolant,X,4A752,Primary,3A6E4,355C8,3A6E0,RAM DF4A copied at 3A690
+466B0,Coolant gain on idle additions,X,4A752,Primary,3A6B8,355C8,3A6B4,RAM DF4A copied at 3A690
+466C2,Idle pressure error gain,X,4A652,Primary,399FA,355C8,399F6,RAM DFCA
+466C2,Idle pressure error gain,X,4A652,Primary,39BA4,355C8,39BA0,RAM DFCA
+466E2,Normal transition upper bound,X,4A776,Primary,38EE8,35720,38ED8,RAM DFE4
+466E2,Normal transition upper bound,Y,46596,Primary,38EE8,35720,38EE2,RAM DF4C
+4675A,Normal transition threshold,X,46596,Primary,38EF6,355C8,38EF2,RAM DF4C
+46772,Normal transition lower bound,X,4A776,Primary,38F08,35720,38ED8,RAM DFE4
+46772,Normal transition lower bound,Y,46596,Primary,38F08,35720,38F02,RAM DF4C
+467EA,Throttle to idle transition gain,X,4A776,Primary,38F96,35720,38F86,RAM DFE4
+467EA,Throttle to idle transition gain,Y,46596,Primary,38F96,35720,38F90,RAM DF4C
+46862,"Idle feedback limit, nonnegative RPM error",X,465AE,Primary,39BFE,355C8,39BEC,Locator result in R4
+46872,"Idle feedback limit, negative RPM error",X,465AE,Primary,39C0E,355C8,39BEC,Absolute error locator before sign branch
+468AC,Timing-related idle air addition,X,4A732,Primary,38BFC,3556E,38BF8,RAM DF48 copied at 38908 38A66 3A688
+468CC,Auxiliary air addition by RPM excess,X,46596,Primary,39754,355C8,39750,RAM DF4C
+4693E,Idle RPM floor by voltage accumulator,X,4691E,Primary,39414,355C8,39408,Locator result in R4
+4695E,Idle air addition by voltage accumulator,X,4691E,Primary,39448,355C8,39408,Locator result in R4
+469C2,Idle RPM addition by state and coolant,X,4A776,Primary,3A196,3560C,3A17E,RAM DFE4
+469C2,Idle RPM addition by state and coolant,Y,4A752,Primary,3A196,3560C,3A190,RAM DF4A copied at 3A690
+46A54,"Idle coefficient gain, nonnegative RPM error",X,465AE,Primary,3A7C4,355C8,3A7AE,Locator result in R4
+46A64,"Idle coefficient gain, negative RPM error",X,465AE,Primary,3A7D6,355C8,3A7AE,Absolute error locator before sign branch
+46A80,Learned idle term gain,X,46596,Primary,38808,355C8,387FC,Locator result in R4
+46AAC,Intake temperature idle air gain,X,4A702,Primary,38BCE,355C8,38BCA,RAM DFD8
+46AD6,Minimum idle addition by state and coolant,X,4A776,Primary,39690,3560C,39680,RAM DFE4
+46AD6,Minimum idle addition by state and coolant,Y,4A752,Primary,39690,3560C,3968A,RAM DF4A copied at 3A690
+46B7A,Rolling idle pressure threshold,X,46B6A,Primary,3AD56,355C8,3AD4A,Locator result in R4
+46B8A,Road speed threshold by state,X,4A776,Primary,3ACEE,355C8,3ACEA,RAM DFE4
+46BA0,Main fuel divisor by calculated load and RPM,X,4A5FA,Primary,3DD16,35720,3DD04,RAM DFC4
+46BA0,Main fuel divisor by calculated load and RPM,Y,4A622,Primary,3DD16,35720,3DD0E,RAM E086 copied at 3D8EE
+46DE2,Coolant and load fuel multiplier,X,4A5FA,Primary,3D9C6,35720,3D9BA,RAM DFC4
+46DE2,Coolant and load fuel multiplier,Y,4A732,Primary,3D9C6,35720,3D9BE,RAM DFDC
+46F62,Initial fuel factor by coolant,X,4A732,Primary,3E798,355C8,3E780,RAM DFDC
+46F82,Initial fuel factor increment,X,4A732,Primary,3E7A6,355C8,3E780,RAM DFDC
+46FA2,Fuel factor recovery below breakpoint,X,4A732,Primary,3E7B4,355C8,3E780,RAM DFDC
+46FC4,Fuel factor recovery above breakpoint,X,4A732,Primary,3E7C2,355C8,3E780,RAM DFDC
+46FE6,Fuel factor recovery breakpoint,X,4A732,Primary,3E7D0,355C8,3E780,RAM DFDC
+47006,Fuel factor time limit target,X,4A732,Primary,3E7DE,355C8,3E780,RAM DFDC
+47026,Initial fuel event count,X,4A764,Primary,3D9F8,355C8,3D9EE,RAM DFE2
+47038,Throttle-blended divisor ceiling,X,4A622,Primary,3DBD6,355C8,3DBD2,RAM E086 copied at 3D8EE
+47068,Intake air fuel multiplier,X,4A702,Primary,3E7FA,355C8,3E784,RAM DFD8
+47090,Load threshold for fuel corrections,X,4A682,Primary,3DC1C,355C8,3DC18,RAM DFCE
+470B4,Pair A starting surface,X,4A6DA,Primary,3EA64,35720,3EA00,DFD4 saved on user stack
+470B4,Pair A starting surface,Y,4A652,Primary,3EA64,35720,3EA5C,RAM E088 copied at 3EA04
+471B4,Pair B starting surface,X,4A6DA,Primary,3EC16,35720,3EA00,DFD4 saved on user stack
+471B4,Pair B starting surface,Y,4A652,Primary,3EC16,35720,3EC0E,RAM E088 copied at 3EA04
+472B4,Pair A second surface,X,4A6DA,Primary,3EA7A,35720,3EA00,DFD4 saved on user stack
+472B4,Pair A second surface,Y,4A652,Primary,3EA7A,35720,3EA72,RAM E088 copied at 3EA04
+473B4,Pair B second surface,X,4A6DA,Primary,3EC2E,35720,3EA00,DFD4 saved on user stack
+473B4,Pair B second surface,Y,4A652,Primary,3EC2E,35720,3EC26,RAM E088 copied at 3EA04
+474B4,Pair A coolant weight,X,4A732,Primary,3E80E,355C8,3E780,RAM DFDC
+474D4,Pair B coolant weight,X,4A732,Primary,3E81C,355C8,3E780,RAM DFDC
+474FC,Pair A initial zero count,X,4A764,Primary,3EBC4,355C8,3EBC0,RAM DFE2
+47514,Pair A short-term RPM gain,X,4A652,Primary,3EB52,355C8,3EB4E,RAM E088 copied at 3EA04
+47534,Pair B short-term RPM gain,X,4A652,Primary,3ECF4,355C8,3ECF0,RAM E088 copied at 3EA04
+47564,"Channel delay, flag set",X,4A672,Primary,3E08C,355C8,3E088,RAM DFCC
+47574,"Shared delay, flag set",X,4A672,Primary,3E034,355C8,3E030,RAM DFCC
+47584,"Channel delay, flag clear",X,4A672,Primary,3E0AA,355C8,3E0A6,RAM DFCC
+47594,"Shared delay, flag clear",X,4A672,Primary,3E04E,355C8,3E04A,RAM DFCC
+475C4,Mode 1 pulse by coolant,X,4A732,Primary,3E8FA,355C8,3E8F6,RAM DFDC
+475E4,Mode 1 pulse pressure correction,X,4A6EA,Primary,3E908,355C8,3E904,RAM DFD6
+47618,Optional pulse-zero initial wait,X,4A732,Primary,3E8D8,355C8,3E8D4,RAM DFDC
+47638,Optional pulse-zero threshold by RPM,X,4A622,Primary,3F26C,355C8,3F268,RAM E086 copied at 3D8EE
+47668,Initial fuel blend weight,X,4A732,Primary,3E7EC,355C8,3E780,RAM DFDC
+476AC,Pulse denominator by pressure change,X,4768C,Primary,3DE28,355C8,3DE1C,Locator result in R4
+476AC,Pulse denominator by pressure change,X,4768C,Primary,3F2DA,355C8,3F2CE,Locator result in R4
+476E2,Fuel factor by mean channel correction,X,476D2,Primary,3F388,3556E,3F37C,Locator result in R4
+4806C,Idle actuator position curve,X,4804C,Primary,17F42,355C8,17F36,Locator result in R4
+4808C,Idle position check lower load,X,4A622,Primary,1817A,355C8,18176,RAM DFC8
+480BC,Idle position check upper load,X,4A622,Primary,1818C,355C8,18188,RAM DFC8
+480EC,Idle position check reference,X,4A5FA,Primary,1821E,35720,18212,RAM DFC4
+480EC,Idle position check reference,Y,4A622,Primary,1821E,35720,18216,RAM DFC8
+4834C,Idle position error lower threshold,X,4832C,Primary,1829E,3556E,18292,Locator result in R4
+4836C,Idle position error upper threshold,X,4832C,Primary,182AA,3556E,18292,Locator result in R4
+4839A,Ignition speed estimate gain by RPM difference,X,44E5A,Primary,1A664,355C8,1A660,RAM D1FA copied at 188E2
+483EE,Pulse gain by pressure difference,X,483D6,Primary,1AFB8,355C8,1AFAC,Locator result in R4
+48406,Pulse addition by battery voltage,X,4A6A2,Primary,1AFEC,355C8,1AFE8,RAM DFD0
+48426,Pulse offset by pressure difference,X,483D6,Primary,1AFC6,3556E,1AFAC,Locator result in R4
+48440,Mode 2 phase by coolant snapshot,X,4A764,Primary,1BC52,355C8,1BC4E,RAM DFE2
+48452,Injection phase by load and RPM,X,4A5FA,Primary,1B19A,35720,1B18E,RAM DFC4
+48452,Injection phase by load and RPM,Y,4A652,Primary,1B19A,35720,1B192,RAM DFCA
+485D2,Pulse gain by battery voltage,X,4A6A2,Primary,1AFDC,355C8,1AFD8,RAM DFD0
+4860A,Accumulated pulse threshold by coolant,X,4A732,Primary,1B220,355C8,1B21C,RAM DFDC
+4862A,Coolant snapshot gain for pulse threshold,X,4A752,Primary,1B1DA,355C8,1B1D6,RAM DFE0
+486DA,Upstream heater first time threshold,X,4A752,Primary,2091C,355C8,20918,RAM DFE0
+486EC,Upstream heater second time threshold,X,4A752,Primary,209DA,355C8,209D6,RAM DFE0
+486FE,Upstream heater third time threshold,X,4A752,Primary,20A62,355C8,20A5E,RAM DFE0
+48712,"Upstream heater command, state 9",X,4A752,Primary,209FE,355C8,209FA,RAM DFE0
+48724,"Upstream heater command, state 10",X,4A752,Primary,20A86,355C8,20A82,RAM DFE0
+48736,Upstream heater running command,X,4A612,Primary,20AF8,35720,20AEC,RAM DFC6
+48736,Upstream heater running command,Y,4A672,Primary,20AF8,35720,20AF0,RAM DFCC
+487BC,Downstream heater first time threshold,X,4A752,Primary,20B74,355C8,20B70,RAM DFE0
+487CE,Downstream heater second time threshold,X,4A752,Primary,20C32,355C8,20C2E,RAM DFE0
+487E0,Downstream heater third time threshold,X,4A752,Primary,20CBA,355C8,20CB6,RAM DFE0
+487F4,"Downstream heater command, state 9",X,4A752,Primary,20C56,355C8,20C52,RAM DFE0
+48806,"Downstream heater command, state 10",X,4A752,Primary,20CDE,355C8,20CDA,RAM DFE0
+48818,Downstream heater running command,X,4A612,Primary,20D50,35720,20D44,RAM DFC6
+48818,Downstream heater running command,Y,4A672,Primary,20D50,35720,20D48,RAM DFCC
+488EA,Catalyst monitor model by load and RPM,X,489CE,Primary,21568,35720,214E4,"Load result R7, separate state branches"
+488EA,Catalyst monitor model by load and RPM,Y,489DE,Primary,21568,35720,214F4,"Speed result R6, separate state branches"
+488EA,Catalyst monitor model by load and RPM,X,489CE,Primary,21612,35720,214E4,"Load result R7, separate state branches"
+488EA,Catalyst monitor model by load and RPM,Y,489DE,Primary,21612,35720,214F4,"Speed result R6, separate state branches"
+48A3A,Misfire state delay by coolant,X,4A752,Primary,23A64,355C8,23A60,RAM DFDE
+48A4E,Misfire state count limit,X,4A732,Primary,229E6,355C8,229E2,RAM DFDC
+48A6E,Misfire comparison term A,X,491EE,Primary,232AA,3560C,23294,Locator result in R4
+48A6E,Misfire comparison term A,Y,49206,Primary,232AA,3560C,23280,Saved locator in frame +12
+48BEE,Misfire comparison term B,X,491EE,Primary,232C2,3560C,23294,Saved locator in frame +24
+48BEE,Misfire comparison term B,Y,49206,Primary,232C2,3560C,23280,Saved locator in frame +12
+48D84,Misfire scaled load boundary,X,49206,Primary,2358C,35720,23280,Saved locator in frame +12
+48D84,Misfire scaled load boundary,Y,4A722,Primary,2358C,35720,23584,RAM DFDA
+48EA2,Misfire comparison coolant gain,X,49226,Primary,23322,35720,2330E,Locator result in R4
+48EA2,Misfire comparison coolant gain,Y,4A752,Primary,23322,35720,2331C,RAM DFDE
+48F18,Misfire signed comparison factor,X,491EE,Primary,2381E,35720,23294,Saved locator in frame +24
+48F18,Misfire signed comparison factor,Y,49206,Primary,2381E,35720,23280,Saved locator in frame +12
+4909E,Misfire count threshold by mean load and RPM,X,49108,Primary,23F70,35720,23F5E,Locator result in R4
+4909E,Misfire count threshold by mean load and RPM,Y,490FE,Primary,23F70,35720,23F4E,Locator result in R4
+490D8,Misfire initial countdown,X,4A732,Primary,227F0,355C8,227EC,RAM DFDC
+49116,Misfire comparison limit A,X,49226,Primary,23B82,35720,2330E,Saved locator in frame +16
+49116,Misfire comparison limit A,Y,4A752,Primary,23B82,35720,23B7C,RAM DFDE
+49182,Misfire comparison limit B,X,49226,Primary,23BAC,35720,2330E,Saved locator in frame +16
+49182,Misfire comparison limit B,Y,4A752,Primary,23BAC,35720,23BA6,RAM DFDE
+4931C,Base coil dwell by battery voltage,X,4A6A2,Primary,24BBA,355C8,24BB6,RAM DFD0
+4931C,Base coil dwell by battery voltage,X,4A6A2,Primary,24C52,355C8,24C4E,RAM DFD0
+49342,Dwell feedback gain by voltage,X,4A6A2,Primary,24CCE,355C8,24CCA,RAM DFD0
+49364,Knock correction load threshold,X,4A682,Primary,25D74,355C8,25D70,RAM DFCE
+49386,Second knock load threshold,X,4A682,Primary,25DA0,355C8,25D9C,RAM DFCE
+493D8,Knock channel conversion,X,493B8,Primary,25CE2,355C8,25CD8,Locator result in R4
+4954E,Substitute throttle by pressure and RPM,X,4A6DA,Primary,2E8AC,35720,2E8A0,RAM DFD4
+4954E,Substitute throttle by pressure and RPM,Y,4A652,Primary,2E8AC,35720,2E8A4,RAM DFCA
+4966E,Upper throttle threshold by RPM,X,4A622,Primary,2EA4C,355C8,2EA48,RAM DFC8
+4969E,Lower throttle threshold by RPM,X,4A622,Primary,2EA6C,355C8,2EA68,RAM DFC8
+4972E,Temperature conversion - shared output,X,496CE,Primary,2ECFE,355C8,2ECF2,Locator result in R4
+4972E,Temperature conversion - shared output,X,4970E,Alternate path,2EF06,355C8,2EEFA,Locator result in R4
+4972E,Temperature conversion - shared output,X,496EE,Alternate path,2F0A4,355C8,2F098,Locator result in R4
+497E2,Load multiplier by pressure and RPM,X,4A6C2,Primary,2F500,35720,2F4F4,RAM DFD2
+497E2,Load multiplier by pressure and RPM,Y,4A622,Primary,2F500,35720,2F4F8,RAM DFC8
+49A22,Intake temperature sensitivity,X,4A6C2,Primary,2F526,35720,2F51A,RAM DFD2
+49A22,Intake temperature sensitivity,Y,4A622,Primary,2F526,35720,2F51E,RAM DFC8
+49C62,Intake temperature gain,X,4A702,Primary,2E77E,355C8,2E77A,RAM DFD8
+49C82,Coolant multiplier for load,X,4A6C2,Primary,2E7A6,35720,2E79A,RAM DFD2
+49C82,Coolant multiplier for load,Y,4A732,Primary,2E7A6,35720,2E79E,RAM DFDC
+49E02,High-load state threshold,X,4A652,Primary,2F62E,355C8,2F62A,RAM DFCA
+49E2E,Substitute pressure model,X,497C2,Primary,2F2EC,35720,2F2D6,Locator result in R4
+49E2E,Substitute pressure model,Y,4A652,Primary,2F2EC,35720,2F2E4,RAM DFCA
+4A02E,Throttle correction for pressure model,X,4A5DA,Primary,2F2B2,35720,2F2A6,RAM DFC2
+4A02E,Throttle correction for pressure model,Y,4A780,Primary,2F2B2,35720,2F2AA,RAM DFE6
+4A12E,Model pressure offset by coolant,X,4A732,Primary,2E7B6,355C8,2E7B2,RAM DFDC
+4A14E,Coolant term in pressure substitute,X,4A732,Primary,2E78E,355C8,2E78A,RAM DFDC
+4A192,Second pressure filter weight,X,4A172,Primary,2FD54,355C8,2FD46,Locator result in R4
+4A1B2,First pressure filter weight,X,4A172,Primary,2FD70,355C8,2FD46,Locator result in R4
+4A1D2,Pressure error change gain,X,4A652,Primary,2FC3E,355C8,2FC3A,RAM DFCA
+4A1F2,Accumulated pressure error gain,X,4A652,Primary,2FC28,355C8,2FC24,RAM DFCA
+4A212,Current pressure error gain,X,4A652,Primary,2FC12,355C8,2FC0E,RAM DFCA
+4A23C,Pressure model history weight,X,4A652,Primary,2FC82,355C8,2FC7E,RAM DFCA
+4A42A,Knock spark correction floor,X,4A682,Primary,33DDE,3556E,33DDA,RAM DFCE
+4A44A,Alternate knock spark correction,X,4A682,Primary,3409A,3556E,34096,RAM DFCE
+4A46C,"Positive correction limit, channel 0",X,4A682,Primary,33E5C,3556E,33E58,RAM DFCE
+4A48C,"Positive correction limit, channel 1",X,4A682,Primary,33E5C,3556E,33E58,Same input as channel 0. Byte offset is channel index times 32.
+4A4AC,"Positive correction limit, channel 2",X,4A682,Primary,33E5C,3556E,33E58,Same input as channel 0. Byte offset is channel index times 32.
+4A4CC,"Positive correction limit, channel 3",X,4A682,Primary,33E5C,3556E,33E58,Same input as channel 0. Byte offset is channel index times 32.
+4A4F0,Knock excess gain by RPM,X,4A682,Primary,33E00,355C8,33DFC,RAM DFCE
+4A52E,Knock learning RPM half-widths,X,4A51C,Primary,341B2,Indexed,341AE,"Paired point and half-width, same index"
+4A536,Knock learning load half-widths,X,4A516,Primary,34208,Indexed,34202,"Paired point and half-width, same index"
+4A53C,Positive knock adaptation reference,X,4A51C,Primary,344DE,3556E,344DA,RAM DE16
+4A544,Negative knock adaptation reference,X,4A51C,Primary,34516,3556E,34512,RAM DE16
+4A552,Knock sampling window offset,X,4A682,Primary,3535E,355C8,3535A,RAM DFCE
+4A572,Knock sampling window width,X,4A682,Primary,3536C,355C8,35368,RAM DFCE
+4A7CE,Rising load margin by coolant,X,4A732,Primary,3C048,355C8,3C044,RAM DFDC
+4A7EE,Falling load margin by coolant,X,4A732,Primary,3C038,355C8,3C034,RAM DFDC
+4A80E,Opening throttle change threshold,X,4A5DA,Primary,3CC2E,355C8,3CC2A,RAM DFC2
+4A830,Closing throttle change threshold,X,4A5DA,Primary,3CCBA,355C8,3CCB6,RAM DFC2
+4A850,Coolant-based transition delay,X,4A732,Primary,3C502,355C8,3C4FE,RAM DFDC
+4A87E,Initial transition delay by coolant,X,4A764,Primary,3C026,355C8,3C022,RAM DFE2
+4A87E,Initial transition delay by coolant,X,4A764,Primary,3C538,355C8,3C534,RAM DFE2
+4A898,Low throttle delay by RPM,X,4A652,Primary,3CEB8,355C8,3CEB4,RAM DFCA
+4A8BA,Low throttle - state 512 entry RPM offset 2,X,4A776,Primary,3CF3C,35720,3CE76,DFE4 saved in R8
+4A8BA,Low throttle - state 512 entry RPM offset 2,Y,4A752,Primary,3CF3C,35720,3CE72,DFDE saved in R9
+4A914,Low throttle - state 512 entry RPM offset 1,X,4A776,Primary,3CF2A,35720,3CE76,DFE4 saved in R8
+4A914,Low throttle - state 512 entry RPM offset 1,Y,4A752,Primary,3CF2A,35720,3CE72,DFDE saved in R9
+4A970,Entry coolant threshold,X,4A752,Primary,3C514,355C8,3C50A,RAM DFE0
+4A986,Alternate transition RPM offset,X,4A776,Primary,3CFE2,35720,3CFC2,RAM DFE4
+4A986,Alternate transition RPM offset,Y,4A752,Primary,3CFE2,35720,3CFBE,RAM DFDE
+4A9E0,Low throttle transition RPM offset,X,4A776,Primary,3CFD0,35720,3CFC2,RAM DFE4
+4A9E0,Low throttle transition RPM offset,Y,4A752,Primary,3CFD0,35720,3CFBE,RAM DFDE
+4A9E0,Low throttle transition RPM offset,X,4A776,Primary,3D106,35720,3D0FC,RAM DFE4
+4A9E0,Low throttle transition RPM offset,Y,4A752,Primary,3D106,35720,3D100,RAM DFDE

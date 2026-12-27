@@ -1,0 +1,4 @@
+PASS ST4s 20 ADC to throttle point conversions and main throttle coordinate generation.
+PASS ST4s 640 direct fuel and spark cell pairs on the throttle and speed coordinates.
+PASS ST4s voltage curve 3C2A8 and temperature curve 39ED0, 16 points each.
+PASS ST4s speed flag across 18 input and prior-state combinations.

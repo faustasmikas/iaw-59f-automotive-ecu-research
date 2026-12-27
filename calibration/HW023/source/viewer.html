@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IAW 59F · HW023 calibration atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#f5f7f6;font:15px/1.48 system-ui,sans-serif}
+header{background:#102e39;color:white;padding:13px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font-size:20px;letter-spacing:-.4px}header span{font:14px monospace;color:#9be2d3}
+small{font-size:12px}header small{margin-left:auto;color:#e8eeee}
+main{display:grid;grid-template-columns:310px minmax(0,1fr);height:calc(100vh - 56px)}
+aside,article{overflow:auto}aside{background:white;border-right:1px solid #d5dfe0}
+article{padding:20px 28px 36px}nav{background:#fff;position:sticky;top:0;padding:13px;border-bottom:1px solid #ccd7dc}
+input,select,button{color:inherit;font:inherit;background:white;border:1px solid #c8d6d8;border-radius:5px;padding:8px}input,select{width:100%;margin-bottom:7px}button{cursor:pointer}button:hover{background:#e8f4f3}
+#items button{width:100%;border:0;border-bottom:1px solid #e4eaeb;border-radius:0;text-align:left;padding:9px 14px;line-height:1.35;font-size:13px}
+#items button.on{background:#d7eeea;box-shadow:inset 4px 0 #087861}#items b{font:600 14px monospace;color:#086655}#items small{float:right;color:#55727c}#items div{margin-top:4px}
+h1{font-size:24px;line-height:1.25;margin:6px 0 12px}h2{font-size:15px;margin-bottom:4px}p{margin:6px 0 12px}code{font:14px monospace;color:#066754} .note{font-size:13px;color:#516b75}
+.panel{padding:12px 15px;border:1px solid #d7dede;background:#fff;border-radius:6px;margin:12px 0}.scroll{overflow:auto;max-height:62vh;border:1px solid #d4dfdf;border-radius:6px}
+table{width:100%;border-spacing:0;font:13px/1.35 ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums;background:white}
+td,th{padding:5px 7px;border:1px solid #fff;white-space:nowrap}th{position:sticky;top:0;color:white;background:#29505f;z-index:2}tbody th{left:0;z-index:1}thead th:first-child{left:0;z-index:3}
+td:hover,td:focus{outline:2px solid #142e38;outline-offset:-2px}td{cursor:crosshair}
+#probe{min-height:26px;font:14px monospace;padding-top:7px}
+label{cursor:pointer;font-size:13px}input[type=checkbox]{width:auto;margin:0 6px 10px 0;accent-color:#087861}
+a{color:#075947}#axisdetail{overflow-wrap:anywhere}#related button{padding:4px 7px;margin:2px;font:13px monospace}
+@media(max-width:760px){main{display:block;height:auto}aside{max-height:275px;border-bottom:2px solid #ccd7dc}article{padding:16px}header small{display:none}header{gap:7px}nav{padding:8px}}
+</style>
+<header><b>IAW 59F.M3</b><span>HW023 / 3804-ML4</span><small>Original image • 256 KiB • Read-only analysis</small></header>
+<main><aside><nav><select id="mode" aria-label="View"><option value="all">All map views</option><option value="matrix">Multi-row tables</option><option value="curve">Curves</option><option value="default">RAM defaults</option><option value="tag">Annotated fixed operands</option><option value="allfix">All fixed operands</option></select><input id="q" placeholder="Search offset, RPM, sensor or PC" aria-label="Search"><small id="count"></small></nav><div id="items"></div></aside><article id="detail"></article></main>
+<script>
+const [maps,axes,notes,vals,fixed]=/*DATA*/;
+const el=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),hex=n=>n.toString(16).toUpperCase().padStart(5,'0'),brief=v=>v.split(' |')[0];
+let current=maps.find(m=>m.data==='38888'),convert=false,list=[];
+function apply(reset=true){
+ const mode=el('mode').value,q=el('q').value.trim().toLowerCase().replace(/^0x/,'');
+ let pool=mode==='allfix'||mode==='tag'?fixed:maps;
+ list=pool.filter(m=>(mode!=='curve'||m.rows===1)&&(mode!=='matrix'||m.rows>1)&&(mode!=='default'||m.status==='default')&&(mode!=='tag'||m.role||m.adjacent_compare)&&Object.values(m).join(' ').toLowerCase().includes(q));
+ if(!list.includes(current))current=list[0];el('count').textContent=list.length+(pool===maps?' views · X across, Y down':' operands · use is evidence only');
+ el('items').innerHTML=list.map((m,i)=>'<button data-i="'+i+'"><small>'+(m.data?m.cols+' × '+m.rows+' '+m.z:m.bytes+' B')+'</small><b>'+ (m.data||m.address)+'</b><div>'+esc(m.data?(m.role==='Unresolved'?[m.x_input,m.y_input].filter(Boolean).join(' × '):brief(m.role)+(m.data==='3C876'?' / '+m.x:'')):brief(m.role||m.adjacent_compare||m.classification))+'</div></button>').join('');
+ if(reset)el('items').parentNode.scrollTop=0;render();
+}
+function render(){
+ let m=current,d=el('detail');
+ document.querySelectorAll('#items button').forEach((b,i)=>b.classList.toggle('on',list[i]===m));
+ if(!m){d.textContent='No matches in this view. Try a shorter search.';return}
+ if(!m.data){
+ d.innerHTML='<code>0x'+m.address+' · '+m.bytes+' bytes</code><h1>'+esc(brief(m.role||m.classification))+'</h1><p>'+esc(m.role||'Physical role unresolved')+'</p><div class="panel"><b>'+m.hex+'</b> &nbsp; Unsigned '+m.unsigned+' &nbsp; Signed '+m.signed+'</div><h2>Adjacent RAM comparison</h2>'+esc(m.adjacent_compare||'None resolved')+'<h2>Operations</h2>'+m.operations+'<h2>Instruction offsets</h2><code>'+m.pcs+'</code><p class="note">Two numeric interpretations of the same bytes. This entry can be part of a larger object or a pointer. A reference does not establish adjustability.</p>';return}
+ const a=parseInt(m.data,16),v=vals[m.data],w=m.z==='u8'?1:2;
+ function points(k){return k?axes[k][1].map(n=>convert&&notes[k].includes('degC')?n-40:n):['–']}
+ let xs=points(m.x),ys=points(m.y),axisText=['x','y'].filter(k=>m[k]).map(k=>'<div><b>'+k.toUpperCase()+' &nbsp;</b><code>'+m[k]+'</code> &nbsp;'+esc(notes[m[k]])+'</div>').join('');
+ let html='<code>0x'+m.data+' – 0x'+hex(a+v.length*w-1)+' &nbsp; '+m.cols+' × '+m.rows+' &nbsp; '+m.z+' &nbsp; '+m.status+'</code><h1>'+esc(m.role==='Unresolved'?'Output unresolved':brief(m.role))+'</h1><p>'+esc([m.role.split(' |')[1],m.detail].filter(Boolean).join(' '))+'</p><div class="panel" id="axisdetail">'+axisText+'</div>';
+ if([m.x,m.y].some(k=>k&&notes[k].includes('degC')))html+='<label><input id="convert" type="checkbox" '+(convert?'checked':'')+'>Show temperature breakpoints in °C</label>';
+ html+='<div class="note">Raw cells &nbsp; '+m.lo+' to '+m.hi+' &nbsp; • &nbsp; Colour range is local to this table. Select a cell for its address.</div><div id="probe"></div><div class="scroll"><table><thead><tr><th>Y / X</th>'+xs.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr></thead><tbody>';
+ for(let r=0;r<m.rows;r++){html+='<tr><th>'+esc(ys[r])+'</th>';for(let c=0;c<m.cols;c++){
+ const i=r*m.cols+c,n=v[i],t=m.hi===m.lo?.5:(n-m.lo)/(m.hi-m.lo);
+ html+='<td tabindex="0" data-i="'+i+'" style="background:hsl('+(t<.5?190:31)+' 68% '+(97-Math.abs(t-.5)*68)+'%)">'+n+'</td>';
+ }html+='</tr>'}
+ d.innerHTML=html+'</tbody></table></div><p class="note">Use sites &nbsp; <code>'+m.calls+'</code></p><div id="related"></div><p class="note">Numeric addresses are hexadecimal. Axes default to original values. An input label does not identify output units. Static analysis cannot establish live branch activity.</p>';
+ function show(e){let i=Number(e.target.dataset.i);if(Number.isInteger(i))el('probe').textContent='0x'+hex(a+w*i)+'  ·  X '+xs[i%m.cols]+'  Y '+ys[Math.floor(i/m.cols)]+'  ·  '+v[i]+'  (0x'+(v[i]&(w===1?255:65535)).toString(16).toUpperCase().padStart(w*2,'0')+')'}
+ for(let e of ['pointerover','focusin','click'])d.querySelector('table').addEventListener(e,show);
+ if(el('convert'))el('convert').onchange=e=>{convert=e.target.checked;render()};
+ for(let k of [m.x,m.y].filter(Boolean)){
+ let others=maps.filter(r=>r!==m&&(r.x===k||r.y===k));if(!others.length)continue;
+ let section=document.createElement('div');section.innerHTML='<h2>Also using '+k+'</h2>';
+ others.forEach(o=>{let b=document.createElement('button');b.textContent=o.data;b.onclick=()=>{el('q').value='';el('mode').value='all';current=o;apply();d.scrollTop=0;el('items').parentNode.scrollTop=document.querySelector('.on').offsetTop-190};section.append(b)});el('related').append(section)}
+}
+el('mode').onchange=()=>apply();el('q').oninput=()=>apply();el('items').onclick=e=>{const b=e.target.closest('button');if(b){current=list[+b.dataset.i];render();el('detail').scrollTop=0}};apply();
+</script></html>

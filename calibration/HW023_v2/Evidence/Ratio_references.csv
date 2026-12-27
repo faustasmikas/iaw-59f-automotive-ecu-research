@@ -1,0 +1,8 @@
+﻿slot,address,active,reference,continuous_kmh_at_1000_rpm,first_accepted_raw,last_accepted_raw,reference_RAM,scope
+1,3D47A,True,330,7.734375,248,412,45862,"Single default band before precedence, learning, filtering and confirmation."
+2,3D47C,True,600,14.0625,451,749,45864,"Single default band before precedence, learning, filtering and confirmation."
+3,3D47E,True,870,20.390625,653,1087,45866,"Single default band before precedence, learning, filtering and confirmation."
+4,3D480,True,1150,26.953125,863,1437,45868,"Single default band before precedence, learning, filtering and confirmation."
+5,3D482,True,1440,33.75,1081,1799,4586A,"Single default band before precedence, learning, filtering and confirmation."
+6,3D484,False,0,,,,4586C,Inactive slot.
+7,3D486,False,0,,,,4586E,Inactive slot.

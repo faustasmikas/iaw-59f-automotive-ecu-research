@@ -1,0 +1,101 @@
+﻿offset,PID,signal,ram,path,sites,reason,scale,unit
+44028,05,Coolant,DBA4,Direct,14A62 14A66,Consecutive word load and comparison in the same register.,X-40,deg C
+44028,05,Coolant,DBA4,Direct,14AD6 14ADA,Consecutive word load and comparison in the same register.,X-40,deg C
+44028,05,Coolant,DBA4,Direct,15366 1536A,Consecutive word load and comparison in the same register.,X-40,deg C
+440B8,0C,Engine speed,DC6A,Direct,1532E 15334,DC6A supplied to the locator.,X,RPM
+440C8,0B,Manifold pressure,DBAA,Selected,2F834 2F838 3022A 3022E 15322,A path copies DBAA through DBB0 to DBAE. Other paths filter or replace the pressure.,X/10,kPa eq.
+440D8,05,Coolant,DBA4,Direct,15340 15346,DBA4 supplied to the locator.,X-40,deg C
+4440C,0E,Spark advance output,D2C0,Indirect,18CDA 18EE0 18B10 18B14 1A620 1A624 1AAEE 1AAF6,PID 0E supports 0.1 degree for the output. A direct unscaled chain through every correction is unproven.,X/10,deg
+44656,0E,Spark advance output,D2C0,Indirect,18CC0 18EE0 18B10 18B14 1A620 1A624 1AAEE 1AAF6,PID 0E supports 0.1 degree for the output. A direct unscaled chain through every correction is unproven.,X/10,deg
+44BF6,0F,Intake temperature,DB9E,Saved,18A58 18A5C 19280 19294,Intake temperature sample saved in D220.,X-40,deg C
+44C66,0C,Engine speed,DC6A,Direct,193D0 193D4,Consecutive word load and comparison in the same register.,X,RPM
+44DD6,05,Coolant,DBA4,Direct,18872 18876,Consecutive word load and comparison in the same register.,X-40,deg C
+459EA,0D,Vehicle speed,DC70,Direct,1A3F2 1A3F6,Consecutive word load and comparison in the same register.,X,km/h
+459EA,0D,Vehicle speed,DC70,Direct,1A450 1A454,Consecutive word load and comparison in the same register.,X,km/h
+45A56,0C,Engine speed,DC6A,Direct,19DCA 19DCE,Consecutive word load and comparison in the same register.,X,RPM
+45A6A,0D,Vehicle speed,DC70,Direct,18F6C 18F70,Consecutive word load and comparison in the same register.,X,km/h
+45C3A,05,Coolant,DBA4,Direct,25A90 25A94,Consecutive word load and comparison in the same register.,X-40,deg C
+45D48,0F,Intake temperature,DB9E,Direct,261BA 261BE,Consecutive word load and comparison in the same register.,X-40,deg C
+45D4C,05,Coolant,DBA4,Direct,261CA 261CE,Consecutive word load and comparison in the same register.,X-40,deg C
+45D4C,05,Coolant,DBA4,Direct,261F2 261F6,Consecutive word load and comparison in the same register.,X-40,deg C
+45DD8,05,Coolant,DBA4,Direct,26E2A 26E2E,Consecutive word load and comparison in the same register.,X-40,deg C
+45DDC,0F,Intake temperature,DB9E,Direct,26E38 26E3C,Consecutive word load and comparison in the same register.,X-40,deg C
+461C2,0C,Engine speed,DC6A,Direct,270C6 270CC,DC6A supplied to the locator.,X,RPM
+4623A,0C,Engine speed,DC6A,Direct,1559C 155A2,DC6A supplied to the locator.,X,RPM
+4624A,0B,Manifold pressure,DBAA,Selected,2F834 2F838 3022A 3022E 155B2,A path copies DBAA through DBB0 to DBAE. Other paths filter or replace the pressure.,X/10,kPa eq.
+46536,05,Coolant,DBA4,Direct,285F8 285FC,Consecutive word load and comparison in the same register.,X-40,deg C
+46570,05,Coolant,DBA4,Direct,28270 28274,Consecutive word load and comparison in the same register.,X-40,deg C
+468FC,05,Coolant,DBA4,Direct,393D4 393D8,Consecutive word load and comparison in the same register.,X-40,deg C
+46A28,0F,Intake temperature,DB9E,Direct,3AA1C 3AA20,Consecutive word load and comparison in the same register.,X-40,deg C
+46A28,0F,Intake temperature,DB9E,Direct,3AA4A 3AA4E,Consecutive word load and comparison in the same register.,X-40,deg C
+46A28,0F,Intake temperature,DB9E,Direct,3AA66 3AA6A,Consecutive word load and comparison in the same register.,X-40,deg C
+46A36,0D,Vehicle speed,DC70,Direct,3AAB8 3AABC,Consecutive word load and comparison in the same register.,X,km/h
+46B58,05,Coolant,DBA4,Direct,3AD04 3AD08,Consecutive word load and comparison in the same register.,X-40,deg C
+46DE0,05,Coolant,DBA4,Direct,3D9AC 3D9B0,Consecutive word load and comparison in the same register.,X-40,deg C
+48000,05,Coolant,DBA4,Direct,17CEA 17CEE,Consecutive word load and comparison in the same register.,X-40,deg C
+48006,0C,Engine speed,DC6A,Direct,17D0C 17D10,Consecutive word load and comparison in the same register.,X,RPM
+48016,05,Coolant,DBA4,Direct,17D60 17D64,Consecutive word load and comparison in the same register.,X-40,deg C
+48030,05,Coolant,DBA4,Direct,18196 1819A,Consecutive word load and comparison in the same register.,X-40,deg C
+48398,05,Coolant,DBA4,Direct,1A69A 1A69E,Consecutive word load and comparison in the same register.,X-40,deg C
+483BC,0C,Engine speed,DC6A,Direct,1A950 1A954,Consecutive word load and comparison in the same register.,X,RPM
+483BE,0C,Engine speed,DC6A,Direct,1ACCE 1ACD2,Consecutive word load and comparison in the same register.,X,RPM
+489DE,0C,Engine speed,DC6A,Direct,214EE 214F4,DC6A supplied to the locator.,X,RPM
+48A18,05,Coolant,DBA4,Direct,21F20 21F24,Consecutive word load and comparison in the same register.,X-40,deg C
+48A18,05,Coolant,DBA4,Direct,222F4 222F8,Consecutive word load and comparison in the same register.,X-40,deg C
+48A18,05,Coolant,DBA4,Direct,225B2 225B6,Consecutive word load and comparison in the same register.,X-40,deg C
+48A38,05,Coolant,DBA4,Direct,23A90 23A94,Consecutive word load and comparison in the same register.,X-40,deg C
+49236,05,Coolant,DBA4,Direct,22AF4 22AF8,Consecutive word load and comparison in the same register.,X-40,deg C
+49384,05,Coolant,DBA4,Direct,25D82 25D86,Consecutive word load and comparison in the same register.,X-40,deg C
+493FA,0C,Engine speed,DC6A,Direct,25D4C 25D50,Consecutive word load and comparison in the same register.,X,RPM
+493FC,0C,Engine speed,DC6A,Direct,25D38 25D3C,Consecutive word load and comparison in the same register.,X,RPM
+4940C,05,Coolant,DBA4,Direct,29738 2973C,Consecutive word load and comparison in the same register.,X-40,deg C
+49416,0C,Engine speed,DC6A,Direct,298FA 298FE,Consecutive word load and comparison in the same register.,X,RPM
+49656,0C,Engine speed,DC6A,Direct,2E956 2E95A,Consecutive word load and comparison in the same register.,X,RPM
+4972E,05,Coolant,DBA4,Shared,2EF06 2EF1E,Conversion curve feeds two temperature signals. Third use has a separate input axis.,X-40,deg C
+4972E,0F,Intake temperature,DB9E,Shared,2ECFE 2ED04,Conversion curve feeds two temperature signals. Third use has a separate input axis.,X-40,deg C
+4976C,0F,Intake temperature,DB9E,Direct,2EECA 2EECE,Consecutive word load and comparison in the same register.,X-40,deg C
+49790,0C,Engine speed,DC6A,Direct,2F774 2F778,Consecutive word load and comparison in the same register.,X,RPM
+49790,0C,Engine speed,DC6A,Direct,2F788 2F78C,Consecutive word load and comparison in the same register.,X,RPM
+4979E,0C,Engine speed,DC6A,Direct,2F3EC 2F3F0,Consecutive word load and comparison in the same register.,X,RPM
+497BE,05,Coolant,DBA4,Direct,2F3E0 2F3E4,Consecutive word load and comparison in the same register.,X-40,deg C
+4A25C,0B,Manifold pressure,DBAA,Direct,2F71E 2F722,Consecutive word load and comparison in the same register.,X/10,kPa
+4A270,0C,Engine speed,DC6A,Direct,2F9C2 2F9C6,Consecutive word load and comparison in the same register.,X,RPM
+4A272,0C,Engine speed,DC6A,Direct,2FA0A 2FA0E,Consecutive word load and comparison in the same register.,X,RPM
+4A2A0,0C,Engine speed,DC6A,Direct,30918 3091C 30940 30944,Limiter state comparison with engine speed.,X,RPM
+4A2A2,0C,Engine speed,DC6A,Direct,30920 30924 3094C 30950,Limiter state comparison with engine speed.,X,RPM
+4A2A4,0C,Engine speed,DC6A,Offset,303C2 303C6 30994 30998,Subtracted from the primary speed threshold.,X,RPM
+4A2A6,0C,Engine speed,DC6A,Direct,30A34 30A38,Consecutive word load and comparison in the same register.,X,RPM
+4A2A8,0C,Engine speed,DC6A,Direct,30A26 30A2A,Consecutive word load and comparison in the same register.,X,RPM
+4A2D6,05,Coolant,DBA4,Direct,1B658 1B65C,Consecutive word load and comparison in the same register.,X-40,deg C
+4A2F2,0C,Engine speed,DC6A,Direct,319A2 319A6,Consecutive word load and comparison in the same register.,X,RPM
+4A2F2,0C,Engine speed,DC6A,Direct,31AE0 31AE4,Consecutive word load and comparison in the same register.,X,RPM
+4A2FA,05,Coolant,DBA4,Direct,31998 3199C,Consecutive word load and comparison in the same register.,X-40,deg C
+4A2FA,05,Coolant,DBA4,Direct,31AD6 31ADA,Consecutive word load and comparison in the same register.,X-40,deg C
+4A310,0C,Engine speed,DC6A,Direct,31808 3180C,Consecutive word load and comparison in the same register.,X,RPM
+4A370,0F,Intake temperature,DB9E,Direct,33688 3368C,Consecutive word load and comparison in the same register.,X-40,deg C
+4A372,05,Coolant,DBA4,Direct,33692 33696,Consecutive word load and comparison in the same register.,X-40,deg C
+4A378,0C,Engine speed,DC6A,Direct,33618 3361C,Consecutive word load and comparison in the same register.,X,RPM
+4A37A,0C,Engine speed,DC6A,Direct,3362E 33632,Consecutive word load and comparison in the same register.,X,RPM
+4A37E,0D,Vehicle speed,DC70,Direct,1B9FC 1BA00,Consecutive word load and comparison in the same register.,X,km/h
+4A3BE,05,Coolant,DBA4,Direct,33CA2 33CA6,Consecutive word load and comparison in the same register.,X-40,deg C
+4A5A4,0C,Engine speed,DC6A,Direct,34FF4 34FF8,Consecutive word load and comparison in the same register.,X,RPM
+4A5A4,0C,Engine speed,DC6A,Direct,35016 3501A,Consecutive word load and comparison in the same register.,X,RPM
+4A5A4,0C,Engine speed,DC6A,Direct,35032 35036,Consecutive word load and comparison in the same register.,X,RPM
+4A5A4,0C,Engine speed,DC6A,Direct,350B8 350BC,Consecutive word load and comparison in the same register.,X,RPM
+4A5A4,0C,Engine speed,DC6A,Direct,350D2 350D6,Consecutive word load and comparison in the same register.,X,RPM
+4A5A4,0C,Engine speed,DC6A,Direct,350E6 350EA,Consecutive word load and comparison in the same register.,X,RPM
+4A622,0C,Engine speed,DC6A,Direct,3078E 30792 3B850 3B85E,DC6A passed to the shared speed coordinate routine.,X,RPM
+4A652,0C,Engine speed,DC6A,Direct,3078E 30792 3B850 365CC,DC6A passed to the shared speed coordinate routine.,X,RPM
+4A672,0C,Engine speed,DC6A,Direct,3078E 30792 3B850 3B87E,DC6A passed to the shared speed coordinate routine.,X,RPM
+4A682,0C,Engine speed,DC6A,Direct,3078E 30792 3B850 3B88E,DC6A passed to the shared speed coordinate routine.,X,RPM
+4A6C2,0B,Manifold pressure,DBAA,Selected,2F834 2F838 3022A 3022E 2F3C8 2F3CC 3B8CC,A path copies DBAA through DBB0 to DBAE. Other paths filter or replace the pressure.,X/10,kPa eq.
+4A6DA,0B,Manifold pressure,DBAA,Selected,2F834 2F838 3022A 3022E 2F3C8 2F3CC 3B8E0,A path copies DBAA through DBB0 to DBAE. Other paths filter or replace the pressure.,X/10,kPa eq.
+4A702,0F,Intake temperature,DB9E,Direct,2ED08 2ED0C 3B8F4,DB9E supplied to intake temperature coordinate routine.,X-40,deg C
+4A722,0F,Intake temperature,DB9E,Direct,2ED10 2ED14 3B908,DB9E supplied to intake temperature coordinate routine.,X-40,deg C
+4A732,05,Coolant,DBA4,Direct,2EF22 2EF26 3B91C,DBA4 supplied to coolant coordinate routine.,X-40,deg C
+4A752,05,Coolant,DBA4,Direct,2EF22 2EF26 3B930,DBA4 supplied to coolant coordinate routine.,X-40,deg C
+4A764,05,Coolant,DBA4,Saved,2EC62 2EC66 2EC76 2EC7A 3BB14,Coolant sample saved in DBA6.,X-40,deg C
+4A7A6,0C,Engine speed,DC6A,Direct,3B962 3B966,Consecutive word load and comparison in the same register.,X,RPM
+4A890,0C,Engine speed,DC6A,Direct,3CDEE 3CDF2,Consecutive word load and comparison in the same register.,X,RPM
+4A890,0C,Engine speed,DC6A,Direct,3CE0C 3CE10,Consecutive word load and comparison in the same register.,X,RPM
+4AA5A,0D,Vehicle speed,DC70,Direct,3C312 3C316,Consecutive word load and comparison in the same register.,X,km/h

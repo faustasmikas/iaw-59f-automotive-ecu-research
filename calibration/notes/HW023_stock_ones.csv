@@ -1,0 +1,114 @@
+﻿HW023 offset,Group,Parameter,Format,Raw value,Observed use in 3804-ML4,Code references (hex)
+0x3D3D8,02 Battery voltage and coil dwell,Battery input range reporting,u8,1,Supplies the enable byte to the range check before the P0560 system voltage report. Scaling and fallback processing are separate.,10D8C 10D94 10DA2
+0x3D3D9,03 Manifold pressure and calculated load,MAP plausibility check,u8,1,Selects the pressure plausibility tests that precede the P0105 report. Other checks of the ADC signal occur separately.,11270 11276 11334
+0x3D3DB,03 Manifold pressure and calculated load,Pressure correction branch,u8,1,Permits the calculation using the intermediate at RAM 4517C and the adjustment at 4522A when earlier conditions pass.,1194C 11952 11956
+0x3D3DA,03 Manifold pressure and calculated load,Stored pressure reference selection,u8,1,The nonzero startup branch loads RAM 4516E from the stored reference at 45872. The other branch uses a fixed reference.,102A8 102AE
+0x3D3D2,04 Pressure tracking and filtering,Pressure update mode byte,u8,1,Provides the working mode at 11A12 unless the alternative branch forces 1. Its stock value is also 1.,11A08 11A0E 11A12
+0x3D3D4,05 Throttle sensing,Throttle input range reporting,u8,1,Supplies the range check enable for the throttle signal immediately before the P0120 report.,107D4 107DC 107EC
+0x3D3D7,06 Intake and coolant temperature,Coolant input plausibility check,u8,1,"Enables the low, high and conditional plausibility checks that feed the P0115 report.",109E4 109EA 10A46
+0x3D3D5,06 Intake and coolant temperature,Intake temperature range reporting,u8,1,Enables the ADC range helper before reporting P0110 for the intake air temperature channel.,1091A 10922 10930
+0x3A1BA,08 Ignition corrections and limits,Ignition scheduling branch above 450 RPM,u8,1,Nonzero enables the calculation using the angle and RAM 448EA above 450 RPM. Other conditions also affect the hardware path.,22790 22798 2279E 227B0
+0x39FEE,08 Ignition corrections and limits,Signed speed correction rise step,s16,1,Added to the internal correction before division by ten. The resulting term is bounded by the calculated target.,249E0
+0x39FD8,08 Ignition corrections and limits,Startup spark auxiliary input option,u8,1,"When this byte is set, the active input at RAM 453DC can set flag 448AA and inhibit activation on this path.",23358 23368
+0x3A13A,08 Ignition corrections and limits,State 32 spark correction load ceiling,u16,1,Upper bound on calculated load for this optional correction. The stock branch is inactive.,245A4
+0x39C6C,10 Ignition by speed ratio,Additional timing correction gate,u8,1,Controls the extra term derived from 39C86 and the counters at RAM 4486C and 4486E.,24016 244EA
+0x3932C,10 Ignition by speed ratio,Ratio timing correction gate,u8,1,Zero skips the transition test after throttle and other entry conditions. The stock value is 1.,23F3C 23F42
+0x39D20,10 Ignition by speed ratio,State 128 timing change lower bound,s16,1,For this path into timing state 2 the TPS change must exceed this word and remain below 39D24.,24048 2404E
+0x3A1A8,10 Ignition by speed ratio,Throttle event counter threshold,u16,1,Limits counting above the throttle curve and participates in the state 128 branch.,23E62 2403A
+0x39330,10 Ignition by speed ratio,Time since low throttle entry,u16,1,The update count at 4487A must exceed this value. The counter restarts on entry into throttle state 1.,23F0E 23F12 24BE6 24BEC
+0x39C6D,10 Ignition by speed ratio,Timing transition state 4 option,u8,1,"After a throttle change above 39D22, the set branch enters state 4 of the timing correction and reads its two count tables.",24284 2427A
+0x3E8DB,11 Fuel calculation,Four-channel correction selector,u8,1,Above the load threshold a nonzero value selects the average directly. Zero adds channel-state tests.,05DB8 05DC2 05DE8
+0x3E8DA,11 Fuel calculation,Mode 2 unity divisor gate,u8,1,Allows a direct divisor of 1000 when RAM 44F33 equals 2. Other branches use the calculated factors.,04ACA 04AD4
+0x3EF3E,12 Fuel factor transitions,Fuel factor elapsed count,u8,1,Delay before applying the bound from 3E852. The physical time base is unverified.,04988 049A8
+0x3ED5B,13 Transient pulse calculation,Pair A state condition selector,u8,1,Selects whether pair A takes the additional state checks after the difference test.,056B6
+0x3EDA2,13 Transient pulse calculation,Paired gain decay step,u16,1,"Amount removed from the initial extra gain on each update, bounded at zero.",055EA 055F8
+0x3E8FF,13 Transient pulse calculation,Paired pulse calculation gate,u8,1,Selects the paired pressure and RPM calculation. One bypass copies the incoming command directly to RAM 457C2.,0542A 0558E
+0x3EDFE,13 Transient pulse calculation,State 4096 first channel delay,u16,1,Delay on the first selected recovery channel. Stock 1 is in the range that the routine replaces with zero.,0518A
+0x3EE08,13 Transient pulse calculation,State 8192 first channel delay,u16,1,Delay on the first selected recovery channel. Stock 1 is treated as zero by the comparison with four.,05128
+0x3ED5A,13 Transient pulse calculation,Transient RPM multiplier gate,u8,1,Enables a short application of the RPM gains on eligible paths of both pairs.,056E0 0583E
+0x3A452,14 Injector pulse and phase,Pulse scheduling window check,u8,1,"Along with a mode above 2, permits a window test of the pending pulse relative to the current crank position.",21BF2
+0x3E154,15 Low throttle and fuel transitions,Closing throttle counter preload,u16,1,Initial multiplier for the closing TPS change test. The counter can decrease toward zero.,0747A 07484
+0x3E0F2,15 Low throttle and fuel transitions,Opening throttle counter preload,u16,1,Initial multiplier for the opening TPS change test. The counter can decrease toward zero.,07402 0740C
+0x3E0BB,17 Oxygen sensor inputs,Downstream oxygen channel configuration,u8,1,Tested before sampling ADC FFF2C0 and by the sensor 2 heater and monitoring code.,1170C 1174C 1B77E 2659E
+0x3D3DE,17 Oxygen sensor inputs,Downstream signal diagnostic gate,u8,1,Qualifies the downstream signal checks with heater state 5 and the sensor 2 heater status.,11870 11876 1187E
+0x3E0BA,17 Oxygen sensor inputs,Upstream oxygen channel configuration,u8,1,Tested before sampling ADC FFF2BE and by the sensor 1 heater logic. This flag has multiple consumers.,116CA 11708 1B76A 264BA
+0x3D3DD,17 Oxygen sensor inputs,Upstream signal diagnostic gate,u8,1,Used with heater state 5 before the upstream signal fault checks. Other tests also apply.,117E0 117E6
+0x3E0BD,18 Oxygen sensor heaters,Downstream heater configuration,u8,1,Controls the second heater path and its P0141 diagnostic. The oxygen signal channel has a separate flag.,1B70A 1B784 1BE46 265A4
+0x3E0BC,18 Oxygen sensor heaters,Upstream heater configuration,u8,1,"Controls heater initialization, command and diagnostic paths for the channel associated with P0135.",1B6F0 1B770 1BE24 264C0
+0x3B9F6,19 Upstream oxygen feedback,Upstream control eligibility flag,u8,1,One of several conditions for upstream feedback at RAM 44F33. Failing this check clears the state and reloads the entry counter.,1680A 16810 1687A 16882
+0x3BA7E,20 Downstream oxygen feedback,Rear feedback eligibility,u8,1,A nonzero value allows the speed and pressure window checks after the operating state and other conditions are met.,16218 16220 1623E 16252
+0x3BB83,20 Downstream oxygen feedback,Rear feedback outer branch option,u8,1,"When set, the outer response clears the current error term at RAM 44F74 and retains the scaled response in a separate term.",15E5A
+0x3BB86,20 Downstream oxygen feedback,Rear feedback wait step B,u8,1,Increment used when neither prior state test selects its own step. The accumulated count is compared with the wait derived from 3BB90.,1633C 16340 16344
+0x38022,21 Learned fuel correction,Adaptive fuel correction gate,u8,1,Controls both the update routine and application of the learned pressure and RPM table to the pulse command.,28182 28BF4 28CF2
+0x380FE,21 Learned fuel correction,Rear trim learning eligibility,u8,1,"If clear, the routine clears the interpolation result and restarts its tracking. Other checks include feedback state and status bits.",27C20 27C36
+0x380FF,21 Learned fuel correction,Rear trim learning transfer option,u8,1,Nonzero permits the transfer logic subject to the feedback substate and update flags. Another branch refreshes the signed RAM interpolation.,27D58 27D8A
+0x3A602,22 Oxygen feedback after fuel cut,Learned transition step,s16,1,Signed in opposite directions by the routine before updating RAM 458AC.,1C106 1C11C 1C164
+0x3A938,23 Catalyst monitoring,Alternate model filter coefficient,u16,1,Used with the fixed target at 3A932 in the other filter stage.,1ADFE 1AEEE
+0x3A97C,23 Catalyst monitoring,Catalyst monitor gate,u8,1,Checked after updating the model. The evaluation branch also requires the runtime monitor flag.,1AF4C 1AF52
+0x3A9B5,23 Catalyst monitoring,Catalyst signal accumulation method,u8,1,Nonzero squares each of the two filtered terms. The other branch accumulates absolute values. Both paths limit the sums.,1B324 1B330 1B338 1B34C 1B352
+0x3B2C6,24 Front oxygen monitoring,Front oxygen lower threshold test,u8,1,Permits the rate comparison against the lowest visited 3B204 threshold to increment the event counter.,18DE2 18E68 18E6E 18EC2
+0x3B2C9,24 Front oxygen monitoring,Front oxygen monitor gate,u8,1,The P0130 evaluation branch checks this flag before selecting the current speed and load bin.,18C0A 18C2E 18F0E
+0x3B2C8,24 Front oxygen monitoring,Front oxygen signal band test,u8,1,Applies the upper and lower bounds at 3B2C2 and 3B2C4 to the monitor quantity 44DEC.,18E98 18EA2 18EA8 18EC2
+0x3B2C7,24 Front oxygen monitoring,Front oxygen signed band test,u8,1,"When set, the signed quantity 44DDC outside the retained 3B240 and 3B27C bounds counts as an event.",18DE8 18DEE 18E78 18E82 18E88
+0x3811C,24 Front oxygen monitoring,Monitor 107 delayed report count,u8,1,"If the event ratio does not exceed 3811A, the sample counter must still reach this byte for reporting. The separate 3811D minimum acts first.",2811C 2813A 2814A 28168
+0x3AEDF,25 Misfire monitoring,Extra misfire holdoff condition,u8,1,"When set, RAM 44C42 must be active before a sample can pass the combined gating test.",19C74 19CE0 19CE6 19CEC
+0x3B09C,25 Misfire monitoring,Misfire eligibility and fuel branch flag,u8,1,Checked in the misfire monitor and separately during initialization of per-channel fuel terms. Changing it can affect more than diagnostics.,04D32 04D38 19CAA 19CB6
+0x3B09D,25 Misfire monitoring,Misfire entry stationary check,u8,1,Nonzero requires zero vehicle speed before the elapsed test using 3B0DE.,19E9A 19EA6 19EAA 19EAE
+0x3AEDE,25 Misfire monitoring,Misfire operating state selection,u8,1,Selects between the status 64 or qualified status 16 path and the path excluding both statuses before the optional road speed check.,19E66 19E6C 19E7C 19E84 19E9A
+0x3D6C6,26 Knock detection and spark correction,Channel correction calculation gate,u8,1,When clear the routine skips the lookup path and clears the per-channel results. Other monitoring code is separate.,0C808 0CB2C
+0x3D716,26 Knock detection and spark correction,"First knock configuration, command 3",u16,1,One is subtracted before reversing the low byte and appending command 3. Stored at 454B6 after encoding.,0BF8E 0BF92 0BF96 0BF9E 0C70E
+0x3D6C8,26 Knock detection and spark correction,Knock adaptation update gate,u8,1,Qualifies the call that checks channel stability and the load and RPM windows.,0CA1E 0CA24
+0x3D6CA,26 Knock detection and spark correction,Knock learned term selector,u8,1,Selects whether to include the RAM 4547C bank before applying the signed RPM floor.,0CA3E 0CA48 0CA72
+0x3D6C9,26 Knock detection and spark correction,Knock live term selector,u8,1,Selects the current channel term at RAM 454A6 or zero for the final sum.,0CA2A 0CA34
+0x3D724,26 Knock detection and spark correction,P0325 result reporting,u8,1,Checked before the sum-based diagnostic reports an outcome to index 7. The accumulation and reporting conditions are separate.,0C330 0C33E 0C34A 0C34E
+0x3D725,26 Knock detection and spark correction,P1325 result reporting,u8,1,Enables the conditional diagnostic call for index 8 after the channel signal tests.,0C482 0C49C 0C4A8 0C4AC
+0x3B41D,28 Auxiliary relay P1531,P1531 response to status 29,u8,1,For diagnostic status 29 this byte permits the state 8 response. Stock value is one.,18190 18196 181B0
+0x3B338,28 Auxiliary relay P1531,Relay state 17 delay,u16,1,Added to the current timer before setting state 17 in the throttle transition logic.,17FB4
+0x3B33E,28 Auxiliary relay P1531,Relay throttle change threshold,s16,1,A TPS rise above this value starts the separate test of speed and throttle for state 17.,17EA8 17FA0
+0x3DCB6,30 Idle speed targets,Idle target fall limit,u16,1,Maximum downward change per call through the same rate limiter. No time conversion assumed.,09F82 09F92 04186
+0x3DD5C,30 Idle speed targets,Idle target offset on flag 4564C,u16,1,When the flag is active the working speed reference is RAM 454EA plus this word. Stock addition is one RPM.,09FF8 09FFE 0A002 0A006 0A00C
+0x3DCB4,30 Idle speed targets,Idle target rise limit,u16,1,Maximum upward change per call on the rate-limited path from RAM 454FE to 454EA. Some states copy directly.,09F86 09F92 04170
+0x3DD5F,31 Idle air and actuator command,Timing-related weighting selector,u8,1,Selects how the additional idle request is weighted. The stock branch uses differences between spark terms.,086FC 08724
+0x3DD87,32 Idle speed feedback,Idle coefficient 3 weighting,u8,1,"In mode 1, nonzero scales the third coefficient by the error-dependent gain. This flag is set in the stock file.",0A344 0A35C
+0x3DD88,32 Idle speed feedback,Idle coefficient 4 weighting,u8,1,"In mode 1, nonzero scales the fourth coefficient by the error-dependent gain. This flag is set in the stock file.",0A37E 0A396
+0x3DC9E,32 Idle speed feedback,Idle learning step,u16,1,The sign of controller RAM 454F6 chooses the direction for updating one of two learned idle terms. Selected bounds apply afterwards.,0886C 08872 08890 088DA 088F4
+0x3DD63,32 Idle speed feedback,Idle mode 1 status override,u8,1,Nonzero forces the status byte 45506 on this path. Otherwise the additional RPM term at 45526 is also checked.,098F2 098F8 098FE
+0x3DD62,32 Idle speed feedback,Idle pressure scaling selection,u8,1,Zero selects scaling by saved RPM. Nonzero uses working reference RPM and filters the result before the pressure correction.,094B4 094BA 094C4 094DA 094E4 094F0
+0x3DD89,33 Low voltage and rolling idle,Low-voltage accumulation selector,u8,1,Selects between fixed updates and error-proportional accumulation of the supply voltage difference.,08CD0 08D12 08D76
+0x3D4B2,34 Road speed and ratio classification,Road speed slew limit,u8,1,Maximum filtered speed change in km/h per update. Zero holds the old filtered speed while status is healthy.,0FE20 0FE2C 0FE46 0FE52 0FE64 0FE6C
+0x3D41C,34 Road speed and ratio classification,Speed ratio initialization value,u16,1,Copied into each of seven words at RAM 45854 while loading the ratio references at 3D47A.,0E69C 0E6BA 0E6C4 0E6C8
+0x3E0B7,34 Road speed and ratio classification,Vehicle speed processing configuration,u8,1,Controls entry to the road speed and ratio update routines. It also affects speed-based timing logic. The separate 3E0BE flag selects the data source.,0EA4A 0EA50 0EA5E 23E7C 24782
+0x3BDBC,35 Purge valve and fuel compensation,Purge initial ramp delay,u16,1,Above this update count the initial ramp increments duty by one up to 1000 and resets the count.,1578A 157A6 157AC 157B4 157B6
+0x3BE0A,35 Purge valve and fuel compensation,Purge rate above threshold,u16,1,Counter limit for changing the duty by one when the higher-duty branch is selected.,15572 15624
+0x3E0BF,36 Crank and cam signal checks,Cam input configuration,u8,1,"A shared configuration input to synchronization, the P0340 check and misfire logic. This file uses the cam input path.",0D7B0 0D8D6 0D920 19134 19DBA
+0x3D522,36 Crank and cam signal checks,Cam signal plausibility check,u8,1,The monitor compares consecutive logic levels when this byte and 3E0BF are set. It reports through P0340.,0D8D6 0D8DC 0D920 0D924
+0x3D51E,36 Crank and cam signal checks,Conditional crank phase change,u8,1,In one synchronization branch this flag allows a shift of 15360 timer positions and selection of the 59-count endpoint. Other branches can also select it.,0D7B6 0D7C6 0D7DA 0D7E0 0D7E6 0D7EA
+0x3D428,36 Crank and cam signal checks,Crank signal plausibility branch,u8,1,Selects a P0335 check that counts pressure changes under specified operating conditions. It is separate from the crank signal decoder.,0F174 0F186 0F2F2
+0x3D4B1,37 Vehicle speed monitoring,Direct speed input jump filter,u8,1,Selects the jump and hold logic for the direct speed source. The stock CAN branch obtains road speed through a separate path.,0F3F2 0F4E0 0F55E 101DE
+0x3D429,37 Vehicle speed monitoring,Road speed plausibility branch,u8,1,Controls entry to the P0500 comparison sequence. The ECU reports the resulting status through diagnostic index 9.,0F4A8 0F4C6 0F63C
+0x3E0C2,38 Fuel level input,Fuel level input configuration,u8,1,"Zero skips level updates. With 3D3DC still set, the resulting clear level flag and zero status can block selected fault snapshots and event counts.",1147A 11480 11550 11556 11678
+0x3D3DC,38 Fuel level input,Fuel level status selection,u8,1,Zero bypasses the tested P0460 failure path and changes low-level event handling. Level updates continue if 3E0C2 is enabled.,10304 1148C 1158C 116B2
+0x383D5,39 Output diagnostics,Auxiliary relay output check,u8,1,Controls the driver status branch at RAM 4475D associated with P1531. Relay commands are calculated separately.,25FCC 25FDC
+0x383C8,39 Output diagnostics,Coil output monitoring,u8,1,Permits checks of both coil feedback samples. The two diagnostic paths report P0351 and P0352 and also check supply status.,26908 26982 269CA 26A44
+0x383CB,39 Output diagnostics,First fan output check,u8,1,Enables the driver check that writes RAM 44761 and can clear output bit 6. The corresponding record reports P0480.,262BE 262C4
+0x383D2,39 Output diagnostics,Front heater status checks,u8,1,Controls checks of the first heater associated with P0135. This is separate from the voltage compensation used for the command.,1BC80 1BE88 2653A
+0x383D4,39 Output diagnostics,Fuel pump relay output check,u8,1,The status path at RAM 44760 is associated with P0230. A separate coil diagnostic also tests this option.,2624A 26250 26B18
+0x383CE,39 Output diagnostics,Idle control output check,u8,1,Enables the branch recording idle actuator status at RAM 4475F for P0505.,260F4 2610C
+0x383C9,39 Output diagnostics,Injector output status checks,u8,1,Controls the common output status branch that writes RAM 44758 through 4475B. The four records map to P0201 through P0204.,25DBE 25DF8 25E5C 25EBA 25F18
+0x383CA,39 Output diagnostics,Purge valve output check,u8,1,The output diagnostic writes status to RAM 4475C. The matching record reports P0443.,25F64 25F74
+0x383D3,39 Output diagnostics,Rear heater status checks,u8,1,Controls checks of the second heater associated with P0141. Heater control and feedback checks use separate parameters.,1BD56 1BEDE 2661E
+0x383CC,39 Output diagnostics,Second fan output check,u8,1,Enables the second fan status path. RAM 44762 corresponds to P0481. Another condition uses 383DC.,26274 26294
+0x3A9F6,40 Fuel trim monitoring,P0170 threshold result flag,u8,1,Permits the low and high learned trim comparisons to write status values for diagnostic index 47.,1A722 1A742 1A772 1A792 1AA74
+0x3A9F5,40 Fuel trim monitoring,P1171 clamp result flag,u8,1,Checked before the upper and lower dwell paths write their respective diagnostic status.,1A60A 1A67A 1AA50
+0x3A9ED,40 Fuel trim monitoring,Trim monitor scheduling flag,u8,1,"Nonzero permits the clamp check and, subject to 3A463 and operating state, the activity check.",1AAFC 1AB1C 1AB20 1AB26
+0x3B2D2,41 Rear oxygen monitoring,Rear oxygen state check,u8,1,"Selects the extended transition checks for states 32 and 64, reported through diagnostic index 6, P0136.",189BE 18A0E 18AB2 18B34 118E0 11904
+0x3E0BE,42 External inputs,CAN initialization and input source,u8,1,"The stock 1 enters CAN setup and selects received speed, fuel level and other inputs. Several functions share this byte. Its effect on startup is unverified.",061D8 061DE 0F3F2 0F55E 1147A 11556 121CA
+0x3C190,42 External inputs,CAN timeout reporting,u8,1,After startup a lapse in reception can report diagnostic index 45. Separate code handles individual inputs.,12648 12668 126B8 1250A
+0x3D515,42 External inputs,Input word bit 5 cross-check,u8,1,Nonzero enables the bit 5 debounce and allows a low result to clear the bit 4 input state at RAM 453DF.,0E4C6 0E4D2 0E508 0E510 0E518
+0x3D514,42 External inputs,Port FFF448 bit 7 input selector,u8,1,Nonzero selects the filtered bit from the input port. Zero forces RAM 453DE to one. Physical switch identity unresolved.,0E536 0E544 0E578 0E582
+0x3D530,42 External inputs,Port FFFA19 bit 3 state control,u8,1,Nonzero permits the state machine at RAM 453E1. Zero selects state 3 directly. Its physical input function is unresolved.,0E146 0E184 0E23C 15862
+0x3C10C,43 Diagnostic load and monitor conditions,Monitor initialization and result control,u8,1,The monitor manager tests this configuration at initialization and when updating its result bits. The stock setting is one.,13DFC 13E02 14118 14144
+0x3BFD9,46 Diagnostic events and warm-up,Alternate recovery observation count,u8,1,When 4498D is set this byte supplies the magnitude for the recovery boundary.,14BC2 14BCA 14BF8 14C00
+0x3BFD7,46 Diagnostic events and warm-up,Diagnostic event count with flag 4498D,u8,1,Overrides the usual positive event count when this status byte is nonzero.,14968 14970 14A76 14A7E
+0x3BFD4,46 Diagnostic events and warm-up,"Diagnostic event count, branch A",u8,1,Chosen when the status helper at 27930 returns nonzero. The signed event counter is compared with this magnitude on the state update path.,14A5C 14A6A 14ABA
+0x3A461,47 OBD data selection,PID 21 distance source,u8,1,Selects the saved distance counter sent in response to PID 21. Stock one uses RAM 45B30. The response saturates at 65535.,14F88 14F92 1E9FA 1EA00 1EA06 1EA0A 1EA26

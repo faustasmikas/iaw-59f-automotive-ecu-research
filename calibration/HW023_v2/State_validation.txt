@@ -1,0 +1,14 @@
+PASS 1224 individual RPM state and output flag checks, including the three threshold equalities.
+PASS 112 gated timer and filtered RPM tests. Count and scaled interval only. No output hardware simulated.
+PASS 1206 pre-filter speed ratio calculations. Sampled inputs in 0.1 km/h and period counts.
+PASS 659 OBD trim helper tests with the stock reporting range.
+RPM 6500 main 24-point coordinate 0x16C0
+RPM 6530 main 24-point coordinate 0x16D3
+RPM 6600 main 24-point coordinate 0x1700
+RPM 7000 main 24-point coordinate 0x1700
+PASS 8001 RPM values on each of four axes. Main 24-point index clamps at 6600 RPM.
+PASS 11 normal period to speed conversion cases.
+PASS 288 paired main map intersections. Direct spark and neutral fuel corrections. Denominator test with fixed scaled load 5564 and no pressure change.
+PASS 16 voltage points. Verified zero and nonzero pulse additions, initial dwell and conversion to timer counts.
+PASS 20 excess duration to angle calculations, including the 540-degree cap.
+PASS 124 fan temperature hysteresis helper cases. Other fan requests omitted.

@@ -1,0 +1,342 @@
+﻿offset,role,unit,equation,evidence,minimum,maximum,pcs
+38024,Coolant adaptation threshold,deg C,X-40,Coolant comparison,80,80,283CE 28C5C
+380B4,Engine RPM - 8 points,RPM,X,Code,750,3550,28C24
+380C4,Selected MAP (raw) - 8 points,kPa eq.,X/10,MAP source via PID 0B. The ECU can use substitute pressure.,26.5,75.0,28C10
+380D4,Coolant (C + 40) - 9 points,deg C,X-40,Temperature path,0,80,28C36
+380F0,Adaptive fuel multiplier floor,factor,X/40000,Fuel correction unity,0.75,0.75,28CB0 28CDA 28CF2 1E800 1F8C8
+380F2,Adaptive fuel multiplier ceiling,factor,X/40000,Fuel correction unity,1.25,1.25,28CBE 28CC6 1E7FC 1F8DC
+380FA,RPM midpoint margin,RPM,X,Code,50,50,281F4 28230
+38104,Rear trim RPM midpoint margin,RPM,X,Code,20,20,27C88 27CC0
+38110,PID 15 trim lower clamp,factor,X/40000,Fuel correction unity,0.75,0.75,1E99E 27F44
+38112,PID 15 trim upper clamp,factor,X/40000,Fuel correction unity,1.25,1.25,1E99A 27F50
+383BC,Coil high sample voltage condition,V,X/10,Supply signal and motorcycle comparison,7.0,7.0,268DA 26944 2694A 26A0C
+383BE,Coil low sample voltage condition,V,X/10,Supply signal and motorcycle comparison,15.0,15.0,268DA 26918 269DA
+383EC,Actuator test high coolant limit,deg C,X-40,Temperature path and PIDs 05 / 0F,80,80,2504A 25054
+383F2,Actuator test high RPM limit,RPM,X,Code,4000,4000,25070 2507A
+38402,Idle actuator mode 16 coolant limit,deg C,X-40,Temperature path and PIDs 05 / 0F,-40,-40,250B6 250D8
+38412,Actuator low voltage boundary,V,X/10,Supply signal and motorcycle comparison,8.0,8.0,253D8 2541E
+38414,Actuator mode 4 low voltage,V,X/10,Supply signal and motorcycle comparison,9.0,9.0,253F2 25434
+38416,Actuator voltage recovery margin,V,X/10,Supply signal and motorcycle comparison,1.0,1.0,25422 25438
+3841E,Idle position error filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,1.0,1.0,255B4 255C2
+38718,Absolute RPM error - 16 points,RPM,X,Code,0,2000,2560E
+38778,Engine RPM - 8 points,RPM,X,Code,250,600,22E68
+38888,Main spark advance,deg,X/10,Timing path and PID 0E,-7.0,51.0,23566 2361A 23342 22EAC
+38AD2,Alternate spark advance,deg,X/10,Timing path and PID 0E,-7.0,34.0,23520 23548
+39072,Saved IAT (C + 40) - 3 points,deg C,X-40,Temperature path,50,90,23AC6 23B06
+390E0,Early spark ceiling coolant cutoff,deg C,X-40,Temperature path and PIDs 05 / 0F,0,0,232D4 2347A
+39248,Common main timing addition,deg,X/10,Timing path and PID 0E,0.0,0.0,232F0 233AC 04198
+3924A,Spark offset for channel 0,deg,X/10,Timing path and PID 0E,0.0,0.0,22FBA 23000
+3924C,Spark offset for channel 1,deg,X/10,Timing path and PID 0E,0.0,0.0,22FEC 23074
+3924E,Spark offset for channel 2,deg,X/10,Timing path and PID 0E,0.0,0.0,2301E 22FCE
+39250,Spark offset for channel 3,deg,X/10,Timing path and PID 0E,0.0,0.0,2305A 2303C
+39252,Road speed (km/h) - 4 points,km/h,X,Code,10,30,24794
+39278,Cold ignition dispatch threshold,deg C,X-40,Temperature path and PIDs 05 / 0F,-10,-10,230CE 0B264
+392FC,RPM minus reference - 16 points,RPM,X,Code,-400,350,2314E 23174 231A8 231C4 231E6 23208
+397D4,Ignition correction factor by speed ratio,factor,X/1000,Local multiplier,0.6,1.0,2440E 24418 2441C
+39C72,Engine RPM - 10 points,RPM,X,Code,900,4900,243CE
+39FD2,Startup ignition coolant lower boundary,deg C,X-40,Temperature path and PIDs 05 / 0F,-30,-30,232D4 23370 23378
+39FD4,Startup ignition coolant upper boundary,deg C,X-40,Temperature path and PIDs 05 / 0F,-29,-29,23370 23378
+39FD6,Minimum intake temperature for early spark,deg C,X-40,Temperature path and PIDs 05 / 0F,-30,-30,232D8 23382 23480
+3A0CC,Conditional timing road speed limit,km/h,X,Code,250,250,24D8A 24DEA
+3A138,State 32 spark correction RPM ceiling,RPM,X,Code,0,0,2459A
+3A142,Road speed entry boundary for timing,km/h,X,Code,13,13,22DF4 23E86 23EA8
+3A144,Road speed timing hysteresis,km/h,X,Code,9,9,23E86
+3A14C,Startup spark road speed boundary,km/h,X,Code,100,100,23814 2382A
+3A14E,State 128 timing RPM boundary,RPM,X,Code,1600,1600,24048 2404E 24054
+3A1B2,Positive spark change limit,deg,X/10,Timing path and PID 0E,0.5,0.5,22D38 22D40 22594
+3A1B4,Negative spark change limit,deg,X/10,Timing path and PID 0E,-20.0,-20.0,22D40 22D56 22594
+3A1B6,Startup ignition coolant boundary,deg C,X-40,Temperature path and PIDs 05 / 0F,-13,-13,222D6 222DA 222E0 222F6
+3A1C0,Normal pulse floor,ms,X/500,Derived from RPM and pulse scheduling,1.2,1.2,208E2 208F0 208FC
+3A1C2,Transition pulse threshold,ms,X/500,Derived from RPM and pulse scheduling,0.6,0.6,208B2 208BA 208C2
+3A1C4,Alternate pulse floor,ms,X/500,Derived from RPM and pulse scheduling,1.2,1.2,208E2 208EA 208FC
+3A1C6,Alternate zero comparison,ms,X/500,Derived from RPM and pulse scheduling,0.8,0.8,208CA 208D6 208DE
+3A1C8,Mode-dependent pulse gain,factor,X/1000,Local multiplier,1.1,1.1,20846 20856
+3A1E6,Pulse gain by pressure difference,factor,X/250,"For original positive range, four times the cell divided by 1000",1.856,2.044,207D0 2082A 20842
+3A1FE,Pulse addition by battery voltage,ms,X/500,Derived from RPM and pulse scheduling,0.228,3.92,2080E 2092E 20814 20932 2134C 216EC 21706 21714
+3A21E,Pulse offset by pressure difference,ms,X/500,Derived from RPM and pulse scheduling,-0.174,0.774,207E0 20894 20932 21706 21714
+3A236,Auxiliary injection angle,crank deg,X,Code,90,90,21B02 21C10 21C14 21C18 21CFC 21D0A 0B586
+3A24A,Injection phase by load and RPM,crank deg,X,Code,85,280,2094C 211D2 21286 20772 21226 21248 2151E 2152A 0B5A4
+3A3CA,Pulse gain by battery voltage,factor,X/1000,Local multiplier,1.0,1.0,207FC 2086A
+3A422,Coolant snapshot gain for pulse threshold,factor,X/1000,Local multiplier,1.0,1.0,2097A 209AE 209F0
+3A450,Injection phase slew limit,crank deg,X,Code,360,360,21286 2077A 21226 2152A
+3A60C,Front O2 (mV domain) - 8 points,mV,X,Code,0,900,1BFE8
+3A684,Heater reference voltage,V,X/10,Supply signal and motorcycle comparison,13.5,13.5,1B734 1B7CA 1B7D8 1B9FA
+3A686,Heater feedback filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.3,0.3,1BC1E 1BCF4
+3A852,Heater supply upper threshold,V,X/10,Supply signal and motorcycle comparison,15.0,15.0,1B72E 1B734 1B738 1B75E
+3A856,High coolant status threshold,deg C,X-40,Temperature path,120,120,1B560 1B572 1B640 1B644 1B64A
+3A858,High coolant status release margin,deg C delta,X,Code,10,10,1B650 1B654 1B65A
+3A85E,Alternate coolant report threshold,deg C,X-40,Temperature path,80,80,1B580 1B59C 1B5A0 1B5AA
+3A860,Alternate coolant report release margin,deg C delta,X,Code,0,0,1B5BC 1B5C6 1B5CE 1B5D2
+3A93E,Catalyst downstream signal filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.02,0.02,1AF6C 1AF7E
+3A9A2,Engine RPM - 8 points,RPM,X,Code,700,4000,1AD86
+3A9B8,"Oxygen activity test, idle speed limit",RPM,X,Code,800,800,1A92A 1A92E 1A99C
+3A9CC,P0170 low learned multiplier,factor,X/40000,Fuel correction unity,0.752,0.752,1A764 1A768 1A778 1A782 1AA74
+3A9D0,P0170 high learned multiplier,factor,X/40000,Fuel correction unity,1.248,1.248,1A788 1A79A 1A7A2 1AA6E
+3A9D4,P0170 pressure coordinate lower bound,grid intervals,X/256,Packed locator coordinate,4.49609375,4.49609375,28C02 28C10 28C16 1A4F0 1A4F4
+3A9D6,P0170 pressure coordinate upper bound,grid intervals,X/256,Packed locator coordinate,7.00390625,7.00390625,28C16 1A4F0 1A4FA
+3A9D8,P0170 speed coordinate lower bound,grid intervals,X/256,Packed locator coordinate,5.39453125,5.39453125,28C1C 28C24 28C26 1A504
+3A9DA,P0170 speed coordinate upper bound,grid intervals,X/256,Packed locator coordinate,7.00390625,7.00390625,28C26 1A50A 1A50E
+3A9DC,Minimum coolant for trim monitoring,deg C,X-40,Temperature path,80,80,1A5DA 1A902
+3A9F4,Minimum intake temperature for activity test,deg C,X-40,Temperature path,22,22,1A91A 1A91E 1A922
+3AA04,Misfire state entry coolant minimum,deg C,X-40,Temperature path,-40,-40,19E3C 19E42 19E46 19E56
+3AD3A,Misfire transition speed A,RPM,X,Code,600,600,192CA 19FB0 19FB6 19FC0 1A0F0
+3AD3C,Misfire transition speed B,RPM,X,Code,500,500,19F82 19F88 19F8E 19F92
+3AD48,Speed band upper RPM,RPM,X,Code,4500,4500,190BE 190C2 190CA 1930C 19310 19316
+3AD4A,Speed band middle RPM,RPM,X,Code,3500,3500,192B0 19412 19416 19420 19426
+3AD4C,Speed band lower RPM,RPM,X,Code,2500,2500,190C2 1931E 19322 19330 19336
+3AE5E,Misfire window lower RPM,RPM,X,Code,750,750,192B0 192CA 19A90 19C96 1A0F0
+3AE60,Misfire window upper RPM,RPM,X,Code,4500,4500,19A8E 19A96 19A9A 19C96
+3AE62,Misfire window coolant minimum,deg C,X-40,Temperature path,-8,-8,192BA 192BE 19A70 19A74
+3AE64,Misfire window coolant maximum,deg C,X-40,Temperature path,100,100,19A7A 19A7E 19A86 19C90
+3AE66,Misfire positive comparison weight,factor,X/100,Local scaling,0.5,0.5,1977A 19780 198F0 198F8 1990E
+3AE6A,Misfire negative comparison weight,factor,X/100,Local scaling,-0.5,-0.5,198FE 19906 19916 19918
+3AEDA,First misfire comparison speed limit,RPM,X,Code,6000,6000,19D40 19D46 19D4C 19D62 19D68
+3AEDC,Second misfire comparison speed limit,RPM,X,Code,100,100,19D52 19D56 19D58 19D68
+3AEE0,Misfire holdoff speed boundary,RPM,X,Code,4500,4500,19C40 19C48 19C54 19C60 19C6A
+3B09E,Misfire ignition change threshold,deg delta,X/10,Timing path and PID 0E,8.0,8.0,19B9E 19BA2 19BB0 19BB6 19C14 22244 22248
+3B0C6,Misfire speed drop margin,RPM delta,X,Code,250,250,192B0 19B7E 19B82 19B8A 19B8E
+3B0CA,Mean RPM - 5 points,RPM,X,Code,900,4500,1A288
+3B0E0,Misfire calculation RPM split,RPM,X,Code,4900,4900,192B0 19782 19786 1978A
+3B1D2,Saved RPM - 16 points,RPM,X,Code,750,4500,1983C
+3B202,Speed band sampling coolant minimum,deg C,X-40,Temperature path,70,70,192BA 1933C 19356 1935C
+3B2CC,Oxygen test RPM stability limit,RPM,X,Code,20,20,18C62 18C70
+3B2DE,Rear oxygen upper switching margin,mV,X,Code,10,10,18972 18982 189A4 189A8 18A58
+3B2E0,Rear oxygen lower switching margin,mV,X,Code,10,10,18972 18988 1898C 18AD8
+3B2E2,Rear oxygen high persistence threshold,mV,X,Code,512,512,18AF4 18AFC 18B04 18B10
+3B2E4,Rear oxygen low persistence threshold,mV,X,Code,512,512,18A74 18A7A 18A82 18A8E
+3B2EA,Dwell feedback voltage floor,V,X/10,Supply signal and motorcycle comparison,10.0,10.0,18846
+3B2EC,Base coil dwell by voltage,ms,X/500,Common timer scaling with pulse scheduling,2.9,10.0,187BC 18868 223B8 225A6 225AE 225B2 225D0
+3B30C,State 1 dwell gain,factor,X/1000,Local multiplier,1.0,1.0,18878
+3B30E,Dwell feedback gain A,factor,X/1000,Local multiplier,1.4,1.4,188AA
+3B310,Dwell feedback gain B,factor,X/1000,Local multiplier,1.0,1.0,188BE
+3B312,Dwell feedback gain by voltage,factor,X/1000,Local multiplier,1.0,1.25,188EE 188B4
+3B332,Coil dwell ceiling,ms,X/500,Common timer scaling with pulse scheduling,14.0,14.0,188CE 225A6 225AE 225B2 225D0
+3B342,Engine RPM - 8 points,RPM,X,Code,1000,5000,17F42
+3B3F2,Relay high RPM threshold,RPM,X,Code,6500,6500,17ED2 17EE0 180B0
+3B3F4,Relay high RPM release margin,RPM,X,Code,50,50,17ECE 04142
+3B3F6,Relay low RPM threshold,RPM,X,Code,650,650,17EF0 17EF8 1804A
+3B3F8,Relay low RPM margin,RPM,X,Code,100,100,17EEC 17EF6
+3B3FA,Relay high coolant threshold,deg C,X-40,Temperature path and PIDs 05 / 0F,114,114,17F08 17F12 180A4
+3B3FC,Relay coolant release margin,deg C delta,X,Code,4,4,17F04 17F10
+3B418,Relay second coolant limit,deg C,X-40,Temperature path,120,120,18108
+3B41A,Relay road speed limit,km/h,X,Code,255,255,18116 18124
+3B4B2,Knock background filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.35,0.35,17D6C 17DC2
+3B4B4,High RPM knock offset selection,RPM,X,Code,4800,4800,17DB0 17DB6
+3B4B6,Low RPM knock offset selection,RPM,X,Code,4700,4700,17D98 17DA2
+3B4C6,"Fan 1 coolant threshold, modes 0 2 4",deg C,X-40,Temperature path and PIDs 05 / 0F,97,97,17B64 17B7C 17B84 17CC2
+3B4C8,"Fan 1 coolant threshold, other modes",deg C,X-40,Temperature path and PIDs 05 / 0F,97,97,17B76 17B84
+3B4CA,Fan 1 release margin,deg C delta,X,Code,3,3,17B60 17B84 04142
+3B4CC,"Fan 2 coolant threshold, modes 0 2 4",deg C,X-40,Temperature path and PIDs 05 / 0F,101,101,17B9A 17BB2 17BBA 17CDE
+3B4CE,"Fan 2 coolant threshold, other modes",deg C,X-40,Temperature path and PIDs 05 / 0F,101,101,17BAC 17BBA
+3B4D0,Fan 2 release margin,deg C delta,X,Code,3,3,17B96 17BBA 04142
+3B5BC,Coolant weight in temperature blend,factor,X/1000,Local multiplier,0.1,0.1,17930 1793C 17946
+3B5C0,Supply threshold for temperature blend,V,X/10,Supply signal,10.0,10.0,1750A 1750E 1753C 1760C
+3B5C2,Temperature bank intake boundary,deg C,X-40,Temperature path,60,60,1748E 17492
+3B5C4,Intake threshold for temperature blend,deg C,X-40,Temperature path,0,0,1752C 17530 1762E 17936
+3B5C6,Temperature bank coolant boundary,deg C,X-40,Temperature path,60,60,174A2 174D0
+3B5C8,Coolant threshold for temperature blend,deg C,X-40,Temperature path,0,0,17522 17526 17624 17930
+3B5CA,Default temperature factor gain,factor,X/1000,Local multiplier,1.0,1.0,179B4 179B8
+3B5CC,Alternate temperature factor gain,factor,X/1000,Local multiplier,1.0,1.0,17992 179A2
+3B628,Switching reference position,factor,X/1000,Local multiplier,0.5,0.5,16438 1643C 16444 1644A 16454
+3B64C,Feedback RPM lower bound,RPM,X,Code,600,600,16990
+3B64E,Feedback RPM upper bound,RPM,X,Code,7000,7000,167A6 16996
+3B650,Conditional feedback coolant floor,deg C,X-40,Temperature path,15,15,167F2 167FE 169D2 169D8 169E0
+3B652,Feedback coolant comparison,deg C,X-40,Temperature path,15,15,169D2
+3B654,Conditional coolant floor in status 64,deg C,X-40,Temperature path,15,15,167F2 167F8 169D8
+3B656,Feedback intake temperature floor,deg C,X-40,Temperature path,-20,-20,169E0
+3B65C,Upstream trim lower clamp,factor,X/40000,Fuel correction unity,0.75,0.75,1715E 1E95A 04CB6 1E7DE 1F8C8 1F8E4
+3B65E,Upstream trim upper clamp,factor,X/40000,Fuel correction unity,1.25,1.25,17170 1E956 1E7DA 1F8DC 1F8E4
+3B8E8,Trim difference contribution,factor,X/1000,Local multiplier,0.55,0.55,170EE 170FC 17102 17112 1711A
+3B8EA,Upstream trim smoothing,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.015,0.015,171CA 171CE 171D8 171DC
+3B8EC,High-load front signal smoothing,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.1,0.1,1734E 17354 17358 17376
+3B8EE,Filtered trim lower limit,factor,X/40000,Fuel correction unity,0.75,0.75,171DE 171E4 171E8 171EE
+3B8F0,Filtered trim upper limit,factor,X/40000,Fuel correction unity,1.25,1.25,171F2 171F6 171FA
+3B9FC,Alternate trim blend weight,factor,X/1000,Local multiplier,1.0,1.0,16928 16932 1693A 16942 16950
+3BA3C,Engine RPM - 8 points,RPM,X,Code,850,4500,16C28
+3BA6E,High-load oxygen change boundary,mV delta,X,Code,-500,-500,17362 17366 17374 17376 1737C
+3BA8A,Rear oxygen reference interpolation,factor,X/1000,Local multiplier,0.529,0.529,15FBA
+3BAB4,Engine RPM - 8 points,RPM,X,Code,1500,4200,163B4 27BB4
+3BAC4,Selected MAP (raw) - 8 points,kPa eq.,X/10,MAP source via PID 0B. The ECU can use substitute pressure.,20.0,102.0,163C6 27BCA
+3BB78,Rear trim smoothing coefficient,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.005,0.005,15F92
+3BB88,Rear feedback pressure minimum,kPa eq.,X/10,MAP source via PID 0B. The ECU can use substitute pressure.,28.0,28.0,15CF8 15C8C 1620A 1624E 16252
+3BB8A,Rear feedback pressure maximum,kPa eq.,X/10,MAP source via PID 0B. The ECU can use substitute pressure.,92.0,92.0,15CF8 16256 1625A
+3BB8C,Rear feedback minimum RPM,RPM,X,Code,1200,1200,15CF8 1623A 1623E
+3BB8E,Rear feedback maximum RPM,RPM,X,Code,4000,4000,15CF8 16244 16248
+3BCA2,Purge to idle actuator gain,factor,X/1000,Local multiplier,0.055,0.055,1576C 15778 09C18
+3BDB6,Purge eligibility coolant minimum,deg C,X-40,Temperature path,45,45,15858 1585C 15860
+3BDEA,Purge compensation return filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.15,0.15,1599A 05A30
+3BDEC,Purge fuel correction filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.99,0.99,15A06 15A0A 15A14 05A30
+3BDEE,Purge high-load compensation gain,factor,X/1000,Local multiplier,1.0,1.0,159B0 159B6 159CA 159D2 159D8
+3BDF0,Purge initialization coolant boundary,deg C,X-40,Temperature path and PIDs 05 / 0F,50,50,1549A 154A8 154AC 154CA
+3BDF4,Purge trim upper inner threshold,factor,X/40000,Fuel correction unity,1.05,1.05,15A5C 15A76 15A7C 15B62
+3BDF6,Purge trim lower inner threshold,factor,X/40000,Fuel correction unity,0.95,0.95,15A82 15A88 15A8E
+3BDF8,Purge trim upper outer threshold,factor,X/40000,Fuel correction unity,1.1,1.1,15A60 15A6A 15A70 15B66
+3BDFA,Purge trim lower outer threshold,factor,X/40000,Fuel correction unity,0.9,0.9,15A8E 15A98 15A9E 15AA4
+3BE00,Purge target gain,factor,X/1000,Local multiplier,3.0,3.0,155D4 155DA
+3BFE0,Warm-up coolant threshold,deg C,X-40,Temperature path,70,70,15234 1524A 1524E 15258 1525E
+3BFE2,Warm-up coolant rise requirement,deg C delta,X,Code,22,22,108DA 108DE 15254 15258 1525E
+3C118,Shared engine speed bin edges,RPM,X,Code,1600,3150,14096
+3C122,Monitor coolant lower boundary,deg C,X-40,Temperature path,60,60,140BE 140C8 140CC 140E4
+3C124,Monitor coolant upper boundary,deg C,X-40,Temperature path,110,110,140BE 140CE 140D2 140E4
+3C126,Shared monitor minimum road speed,km/h,X,Code,20,20,18C10 18C42 1AFAE 1B030
+3C128,Shared monitor maximum road speed,km/h,X,Code,130,130,18C48 1B036
+3C12B,Cold monitor inhibition threshold,deg C,X-40,Temperature path,-7,-7,140BE 140EA 140EE 14102 1A924
+3C12C,Pressure reference monitor threshold,kPa eq.,X/10,MAP and substitute pressure domain,75.0,75.0,140F2 140F6 140FC 14102 1B07A
+3C798,Throttle ADC gain,factor,X/1000,Local multiplier,1.057,1.057,104E0 1055C 10564 0BBAE
+3C79A,Throttle first filter coefficient,factor,X/1000,Local multiplier,1.0,1.0,10570 0BB2A
+3C79C,Throttle second filter coefficient,factor,X/1000,Local multiplier,0.7,0.7,10584 105A8 105B2 105B8
+3C79E,Throttle tracking RPM boundary,RPM,X,Code,300,300,10634 10644 1064A
+3C876,Shared temperature conversion,deg C,X-40,Temperature path and PIDs 05 / 0F,-30,125,10990 10AD2 10C20 10C68
+3C89A,Intake air fallback,deg C,X-40,Temperature path and PIDs 05 / 0F,40,40,1094E
+3C8A6,Coolant estimate offset,deg C delta,X,Code,5,5,10B10 10B28
+3C8A8,Coolant fallback addition,deg C delta,X,Code,15,15,10A90 17ACE
+3C8AA,Coolant estimate ceiling,deg C,X-40,Temperature path and PIDs 05 / 0F,60,60,10B3E 10BDA
+3C8B4,Coolant fallback selector,deg C,X-40,Temperature path and PIDs 05 / 0F,120,120,10A7E 10A84 10A90
+3C8B6,Coolant fallback value,deg C,X-40,Temperature path and PIDs 05 / 0F,80,80,10A84
+3C8C4,Voltage fallback in modes 1 and 2,V,X/10,Supply signal and motorcycle comparison,7.0,7.0,10D20 10D30
+3C8C6,Voltage fallback in other modes,V,X/10,Supply signal and motorcycle comparison,14.0,14.0,10D38
+3C8C8,Supply ADC conversion gain,factor,X/1000,Local integer product,0.236,0.236,10CE6 10CEC
+3C8CA,"Supply filter, flag set",weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.9,0.9,10CF4 10D0C
+3C8CC,"Supply filter, flag clear",weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.2,0.2,10D02 10D0C
+3C8D8,MAP plausibility RPM threshold,RPM,X,Code,2000,2000,112BE
+3C8DA,Fixed pressure fallback,kPa eq.,X/10,MAP and substitute pressure domain,61.0,61.0,11356 11364
+3C8DC,MAP model discrepancy limit,kPa eq.,X/10,MAP and substitute pressure domain,70.0,70.0,112E8 112EA 11304 1130A 1132A
+3C8DE,Falling substitute pressure gain,factor,X/1000,Local multiplier,0.08,0.08,10F18 10F20 10F26 10F2E 10F36 0BBB6
+3C8E0,MAP ADC gain,factor,X/1000,Local integer product,0.956,0.956,10F44 10F5A
+3C8E2,MAP ADC offset,kPa eq.,X/10,MAP and substitute pressure domain,12.1,12.1,10F6E 1E834
+3C8E4,Initial pressure reference,kPa eq.,X/10,MAP and substitute pressure domain,101.0,101.0,102AE 102B8 102A8 1143E
+3C8E6,Pressure reference update RPM bound,RPM,X,Code,3500,3500,10FBE
+3C8EA,Pressure to load gain,factor,X/1000,Local multiplier,8.897,8.897,11088 11092 1107C 11080 0BC26
+3C8EC,Intake temperature pivot,deg C,X-40,Temperature path,40,40,110EA
+3C8F6,Pressure reference minimum,kPa eq.,X/10,MAP and substitute pressure domain,60.0,60.0,1100A 11426
+3C8F8,Pressure reference maximum,kPa eq.,X/10,MAP and substitute pressure domain,103.6,103.6,11002 11208 11418
+3C902,Pressure model target for reference update,kPa eq.,X/10,Pressure reference update,102.0,102.0,10EC4 10FD4 10FFA 10FFC 10FFE 11012
+3C906,Reference update coolant threshold,deg C,X-40,Temperature path,20,20,10FB0
+3C92A,Load multiplier by pressure and RPM,factor,X/10000,Local multiplier,0.76,1.45,110A6 110AE 11130 1113E 079F4 079FA
+3CDAA,Intake temperature gain,factor,X/1000,Local integer product,1.0,1.326,10468 110D2
+3CDCA,Coolant multiplier for load,factor,X/10000,Local multiplier,1.0,1.37,1048C 11104 11112
+3D3C6,Upstream averaging release RPM,RPM,X,Code,7000,7000,11764 1176C
+3D3C8,Upstream averaging entry RPM,RPM,X,Code,8000,8000,117A6 117B8 164A0
+3D3E4,Crank period filter coefficient,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.3,0.3,0EE9C 0EEB2 0EEE8 0EE82 0EEEE
+3D3E6,RPM smoothing coefficient,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.2,0.2,0EF1C 0EF20 0EF2A 0EF2C 0BB3E 0BB58 21DC2
+3D3E8,Speed variation filter coefficient,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.01,0.01,0EFC0 0EFE8 0EFEC 0EFF8
+3D3F2,Filtered RPM comparison margin,RPM,X,Code,20,20,0F020 0F03E
+3D3FC,Primary RPM threshold,RPM,X,Code,6500,6500,0F050 05B0A 0F062 0F068 0F0C0
+3D3FE,Secondary RPM threshold,RPM,X,Code,6530,6530,0F06E 05B0E 0F082 21DC2 21DCA 21DDA
+3D400,RPM release margin,RPM,X,Code,50,50,0E762 0F096 0F09C 0F09E 0F0A0
+3D402,Low RPM output release,RPM,X,Code,200,200,0F156 0F168 0F16E
+3D404,Low RPM output activation,RPM,X,Code,400,400,0F156 0F15A 0F160
+3D40C,Speed ratio filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.22,0.22,0F71C 0F728
+3D40E,Speed ratio second filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.18,0.18,0F73A 0F742 0F748 0F752
+3D410,Speed ratio third filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.125,0.125,0F75A 0F760 0F76C 0F776 0F8EE
+3D432,Conditional pulse coolant boundary,deg C,X-40,Temperature path,48,48,2136C 21376 21380 21396 213A4
+3D434,Conditional pulse fraction,factor,X/1000,Local scaling,0.67,0.67,2139E 213A4 213AC 213B6 0BD06
+3D44E,Low road speed test upper RPM,RPM,X,Code,4000,4000,100F2 100F8 10106
+3D450,Low road speed test lower RPM,RPM,X,Code,2000,2000,100F2 100F8
+3D452,Excessive road speed boundary,km/h,X,Code,210,210,100BA 1013C
+3D454,Low road speed boundary,km/h,X,Code,10,10,10106 10164
+3D456,Low speed test coolant threshold,deg C,X-40,Temperature path and PIDs 05 / 0F,40,40,100E4 100E8 100F2
+3D468,Movement detection speed,km/h,X,Code,4,4,0F42C 0F576 0F57C
+3D46C,P0219 overspeed threshold,RPM,X,Code,6600,6600,0FE96 0FEB2
+3D474,Speed ratio parallel filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.06,0.06,0F77C 0F784 0F78A 0F794
+3D488,Speed ratio match tolerance,factor,X/1000,Local scaling,0.25,0.25,0FB38 0FB40 0FB48
+3D4AC,Ratio change smoothing gain,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.2,0.2,0FCBA 0FD32
+3D4B2,Road speed slew limit,km/h delta,X,Code,1,1,0FE20 0FE2C 0FE46 0FE52 0FE64 0FE6C
+3D4E8,Intake temperature qualification,deg C,X-40,Temperature path,20,20,0E2B4 0E2B8 0E2BC
+3D4EA,Coolant temperature qualification,deg C,X-40,Temperature path,20,20,0E2BE 0E2C2 0E2C8
+3D4F0,First sustained RPM threshold,RPM,X,Code,2200,2200,0E250 0E254 0E260 0E2E8
+3D4F2,Second sustained RPM threshold,RPM,X,Code,3600,3600,0E264 0E268 0E274 0E2A0
+3D696,Engine RPM - 4 points,RPM,X,Code,1500,6000,0C830
+3D6A8,Knock learning RPM half-widths,RPM,X,Code,400,500,0CB68 0CB6E 0CB90 0CB98
+3D71E,P0325 test speed threshold,RPM,X,Code,2500,2500,0C228 0C2BA 0C2CA 0C2D2 0C2E4
+3D73A,RPM above reference - 12 points,RPM,X,Code,0,3840,08264 08650
+3D752,Absolute RPM error - 8 points,RPM,X,Code,10,320,09746 0A2C0
+3D7A2,Alternate idle RPM by coolant,RPM,X,Code,800,1360,0820A 0821E 0A23E 0A24E 23676
+3D7C2,Normal idle RPM by coolant,RPM,X,Code,750,1350,083BC 0A25C 0A28A 09C8A 09F98 2367E
+3DBF0,Idle feedback clamp coolant split,deg C,X-40,Temperature path,-37,-37,085C2 08662 08666 0866C 0867A
+3DBFA,Idle voltage reference,V,X/10,Supply signal,12.4,12.4,08C62 08C68 08C6C
+3DBFC,Low-voltage idle coolant threshold,deg C,X-40,Temperature path,40,40,08E32 08E36
+3DC00,Saved RPM - 8 points,RPM,X,Code,650,880,08C9A
+3DC7E,Low-voltage speed reference minimum,RPM,X,Code,1000,1000,08C72 08C7E 08C86
+3DC82,Idle addition hot coolant gate,deg C,X-40,Temperature path,140,140,08EFC 08F00 08F06 08F0C
+3DC86,Hot idle floor above count split,RPM delta,X,Code,248,248,08F0C 08F12 08F1A 08F96 0E2CA
+3DC88,Hot idle floor below count split,RPM delta,X,Code,136,136,08F00 08F06 08F1E 08F26 08F96
+3DC94,Idle pressure count RPM band,RPM delta,X,Code,50,50,09444 09456 0956C 09584 09590 0959C
+3DC98,Idle learning coolant minimum,deg C,X-40,Temperature path,80,80,085C2 087A6 087AA 087AE
+3DC9A,Idle learning RPM error bound,RPM delta,X,Code,56,56,09444 09456 08788 087BE 087C2
+3DCAC,Falling RPM trigger,RPM delta,X,Code,-100,-100,08236 0823C 09858 0986C
+3DCAE,Falling RPM reference offset,RPM delta,X,Code,-350,-350,09872 09876 0987A 09880 0988E
+3DCD2,Alternate idle amount filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.5,0.5,091DA 092C6
+3DD2E,Idle reference filtering,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.5,0.5,0A26A 0A288 09D5A
+3DD38,Hot idle state coolant threshold,deg C,X-40,Temperature path,120,120,0A45A 0A462 0A472 0A47A 0A4F2
+3DD3A,Hot idle state intake threshold,deg C,X-40,Temperature path,120,120,0A468 0A46C 0A496 0A4A0 0A4A6
+3DD40,Hot idle addition rise step,RPM delta,X,Code,0,0,08F54 08F60 08F64 08F92
+3DD42,Hot idle addition return step,RPM delta,X,Code,0,0,08F72 08F7E 08F86 08F8A
+3DD44,Hot idle addition ceiling,RPM delta,X,Code,1000,1000,08F66 08F6A 08F6E 08F92
+3DD46,Steering idle state temperature threshold,deg C,X-40,Temperature path,120,120,0A51E 0A522 0A528 0A52E
+3DD48,Steering idle state speed limit,km/h,X,Code,50,50,0A514 0A518 0A51C
+3DD54,Idle air gain on selector RPM increment,factor,X/1000,Local multiplier,0.0,0.0,090BE 09158 0916E 09172 09176
+3DD5C,Idle target offset on flag 4564C,RPM delta,X,Code,1,1,09FF8 09FFE 0A002 0A006 0A00C
+3DD64,Idle pressure request filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.4,0.4,094D4 094EC 094F0 09516
+3DD8A,Small idle feedback gain,factor,X/1000,Local multiplier,0.7,0.7,09AC2 09AD8 09ADE 09AE4 09AF2
+3DD8E,Idle feedback output factor,factor,X/16384,Local multiplier,1.0,1.0,09792 0979C 097A4 097A8
+3DDDA,Low reference pressure threshold,kPa eq.,X/10,MAP and substitute pressure domain,95.0,95.0,0931A 0931E 0932E 0933A 09350
+3DDDC,Low pressure idle air gain,factor,X/1000,Local multiplier,1.0,1.0,09314 09336 0933A 0933E 09344
+3DDDE,Idle transition rising filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.6,0.6,08AEE 08B0E
+3DDE0,Idle transition falling filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,1.0,1.0,08AFA 08B1C
+3DE0E,Alternate idle pressure filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,1.0,1.0,094D4 09504 09516 0951A 0952E
+3DE14,Idle RPM contribution rise limit,RPM delta,X,Code,20,20,09092 09096 0909C 090A0 04170
+3DE16,Idle RPM contribution fall limit,RPM delta,X,Code,30,30,0908E 0909C 090A0 04186
+3DE72,Idle pressure addition gain,factor,X/100,Local scaling,0.0,0.0,09014 09020 0902E 09048 0907E
+3DE7C,Idle ramp speed change tolerance,RPM delta,X,Code,150,150,08236 0823C 09DE6 09DEC 09DF2
+3DE82,Idle ramp coolant threshold,deg C,X-40,Temperature path,70,70,09E32 09E36 09E3A
+3DE84,Idle ramp target tolerance,RPM delta,X,Code,100,100,09DCA 09DD2 09DDC 09DDE
+3DE93,Idle feedback ramp road speed limit,km/h,X,Code,255,255,09DB0 09DB4 09DB8
+3DE94,Low-voltage idle filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,1.0,1.0,08E86 08E9C
+3DE9A,Rolling idle coolant threshold,deg C,X-40,Temperature path,80,80,0A716 0A71A
+3DEAA,Rolling idle compensation gain,factor,X/1000,Local scaling,2.0,2.0,09314 0936C 09376 0937C 09386
+3DEAC,Road speed (km/h) - 8 points,km/h,X,Code,0,7,0A75E
+3DEDC,Normal idle speed ceiling,RPM,X,Code,1900,1900,0A646 09D8E 09D92
+3DEE0,Override idle speed ceiling,RPM,X,Code,2500,2500,0A630 09D8E 09D92
+3DEF2,First test fuel divisor factor,factor,X/1000,Local scaling,0.9,0.9,07DD0 07F3E 04BAA 04BB6 04BE2
+3DEF4,Second test fuel divisor factor,factor,X/1000,Local scaling,1.1,1.1,07F44 07F4C 07F5E 07E4A 07E52 07E5A 07F9A
+3DEF8,Test pressure override,kPa eq.,X/10,MAP and substitute pressure domain,30.0,30.0,07DEE 0A624 0A1E2 0A1EC
+3DEFA,Test idle RPM override,RPM,X,Code,2000,2000,07DEA 0A62A 0A276 0A27E 09C8A 07FA0
+3DF46,Engine RPM - 24 points,RPM,X,Code,650,6600,07A32
+3DF76,Engine RPM - 16 points,RPM,X,Code,700,6200,07A42 0B454
+3DF96,Engine RPM - 8 points,RPM,X,Code,1500,4200,07A52
+3DFA6,Engine RPM - 16 points,RPM,X,Code,500,6500,07A62
+3DFC6,Battery (0.1 V) - 16 points,V,X/10,Supply trace and comparison,6.0,16.0,07A7E
+3DFE6,Selected MAP (raw) - 12 points,kPa eq.,X/10,MAP source via PID 0B. The ECU can use substitute pressure.,23.0,100.0,07AB2
+3DFFE,Selected MAP (raw) - 8 points,kPa eq.,X/10,MAP source via PID 0B. The ECU can use substitute pressure.,20.0,102.0,07AC8
+3E026,IAT (C + 40) - 16 points,deg C,X-40,Temperature path,-40,110,07AE4
+3E046,IAT (C + 40) - 8 points,deg C,X-40,Temperature path,-40,100,07AFE
+3E056,Coolant (C + 40) - 16 points,deg C,X-40,Temperature path,-30,110,07B18
+3E076,Coolant (C + 40) - 9 points,deg C,X-40,Temperature path,-30,100,07B2E 07B4A
+3E088,Saved coolant (C + 40) - 9 points,deg C,X-40,Temperature path,-40,125,07D22
+3E0C4,Event update speed A,RPM,X,Code,3000,3000,07B74 07BCA 07C0C 07C68 233EA
+3E0C6,Spark update speed on event 3,RPM,X,Code,4500,4500,07B74 07C28 07C36 233EA
+3E0C8,Fuel update speed on events 1 and 2,RPM,X,Code,4700,4700,07BBC 07BC4 07C7A 04AE0 04B88
+3E0CA,Fuel update speed on event 3,RPM,X,Code,5700,5700,07B8E 07C1A 07C22 04AE0 04AF8
+3E0CC,Common RPM event limit,RPM,X,Code,4700,4700,07B74 07B7A 07B82 0B34E
+3E0CE,Auxiliary update speed on events 1 and 2,RPM,X,Code,4000,4000,07BD6 07BE2 07C92 08282
+3E0D0,Auxiliary update speed on event 3,RPM,X,Code,5700,5700,07C3A 07C46 07C52 07C5E 08282
+3E0D2,Filtered RPM - 16 points,RPM,X,Code,700,6000,07D08
+3E19C,Positive speed variation smoothing,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.018,0.018,074EC 074F0
+3E1A2,Negative speed variation smoothing,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.018,0.018,0754A
+3E1B6,Startup RPM persistence boundary,RPM,X,Code,1000,1000,0758E 075B4
+3E380,Rolling condition upper entry speed,km/h,X,Code,0,0,06B4A 06B56 06B5C
+3E382,Rolling condition upper hold speed,km/h,X,Code,0,0,06B7E 06B84 06B98
+3E38C,Rolling condition lower entry speed,km/h,X,Code,3,3,06B56 06B5C 06B62
+3E62C,Fuel coolant correction threshold,deg C,X-40,Temperature path and PIDs 05 / 0F,80,80,047EC 04812
+3EDA4,"Pulse reduction initial factor, request 2",factor,X/250,Channel arithmetic,0.972,0.972,04C74 04C84 04D18 04D1E 04F54
+3EDAA,"Pulse reduction decay, request 2",factor,X/250,Channel arithmetic,0.96,0.96,04D98 04F6E 04F74
+3EDAE,"Pulse reduction initial factor, other path",factor,X/250,Channel arithmetic,0.1,0.1,04DA6 04F50 04F54
+3EDF0,"Pulse reduction decay, other path",factor,X/250,Channel arithmetic,0.7,0.7,04E88 04F6E 04F74
+3EDF8,State 2048 recovery factor,factor,X/250,Channel arithmetic,0.652,0.652,05048 05342 0534A
+3EE02,State 4096 recovery factor,factor,X/250,Channel arithmetic,0.5,0.5,051AE 05342 0534A
+3EE0C,State 8192 recovery factor,factor,X/250,Channel arithmetic,0.6,0.6,0514C 05342 0534A
+3EE5C,Optional pulse-zero RPM threshold,RPM,X,Code,1500,1500,05CA4 05D2A
+3EE5E,Optional pulse-zero release margin,RPM delta,X,Code,200,200,05D2E 05D3E
+3EE60,Optional pressure filter coefficient,weight,X/1000,Accumulator update at 0BB2A or 0BB74,0.2,0.2,05CBC 05CCA
+3EF18,Pulse denominator filter,weight,X/1000,Accumulator update at 0BB2A or 0BB74,1.0,1.0,04C1E 04C2C

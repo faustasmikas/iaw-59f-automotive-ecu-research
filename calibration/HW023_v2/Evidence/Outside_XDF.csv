@@ -1,0 +1,59 @@
+﻿first_byte,last_byte,bytes,previous,following,comment,sha256
+38000,38021,34,,38022,Identification area,33e2c86a5e2ae0bcb6537cd3a162f618d3c6efed22ae52ab838c8d26c897b830
+38066,38071,12,38026,38072,"Possible row 0 of the adaptive block, unused by stock selector",c73d781d9ec9de4342bbf46d5c92d6dcf7c76ec54e214638fde83c67fb509e46
+3808A,380AD,36,38072,380AE,Additional possible rows of the block at 38066,9ee3bca3ded291cc3c89967f3d2de713a10c49fcb094bd2a7e9bf169a9cb789b
+38120,383AB,652,3811F,383AC,"DTC records, selectors and output routing",3325893a1a3e89b3e3b7f3b3dab12c36768abb2b0a39acf2711e1cb84bae5367
+383B0,383BB,12,383AC,383BC,Timer service operands,15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b
+383D1,383D1,1,383D0,383D2,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+383D7,383DA,4,383D6,383DB,"Unresolved, padding or non-map data",27ecd0a598e76f8a2fd264d427df0a119903e8eae384e478902541756f089dd1
+383E6,383EB,6,383E4,383EC,"Unresolved, padding or non-map data",9e51f3425e2304d2f22ea6340715c6a3e8f5ea2a8038db6f176ea72abea72cc6
+38435,38435,1,38434,38436,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+38AD1,38AD1,1,38AD0,38AD2,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3932D,3932D,1,3932C,3932E,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+39FD9,39FD9,1,39FD8,39FDA,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3A04B,3A04B,1,3A04A,3A04C,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3A1BB,3A1BB,1,3A1BA,3A1BC,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3A436,3A44D,24,3A434,3A44E,"Unresolved, padding or non-map data",924deec055441d9412caa1967d20dab37107713670606a62041a281e632c01c8
+3A453,3A453,1,3A452,3A454,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3A455,3A459,5,3A454,3A45A,"Unresolved, padding or non-map data",4ea560eee86aa2a38872510c633e9dc47fa20fecae029ed8c133246881abe274
+3A462,3A462,1,3A461,3A463,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3A464,3A5F5,402,3A463,3A5F6,Diagnostic records and masks,ddba6c12976eceb700597d92093d01127e1dfd162bf65c44a30e28666db547d2
+3A983,3A984,2,3A97D,3A985,"Unresolved, padding or non-map data",96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+3A9F7,3A9F7,1,3A9F6,3A9F8,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3A9FC,3AA03,8,3A9FA,3AA04,"Unresolved, padding or non-map data",afb29f47ab7b6dbc721ba8e6e19b9192ff926ffa81355ab257b447610dcec8d8
+3B201,3B201,1,3B200,3B202,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3B2D1,3B2D1,1,3B2D0,3B2D2,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3B2D3,3B2D3,1,3B2D2,3B2D4,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3B2E8,3B2E9,2,3B2E7,3B2EA,"Unresolved, padding or non-map data",62c5e5f8411632eb7f39af424dd25eaf942f18fd47264f72462ba9b498ffd337
+3B5D5,3B5D5,1,3B5D4,3B5D6,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3B9F9,3B9F9,1,3B9F8,3B9FA,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3BA7F,3BA7F,1,3BA7E,3BA80,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3BE13,3BFD3,449,3BE12,3BFD4,Includes 56 pairs of RAM pointers at 3BE14,a80913b18dded61c15959eac0d0022d737aec6b0a4ca724b4e51b39310b9b5a3
+3BFE7,3BFE7,1,3BFE6,3BFE8,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3BFEA,3C10B,290,3BFE8,3C10C,"Unresolved, padding or non-map data",fb3ab616d7b287d901ded8f02b4d8df865593785f49c61b286a26544b783895f
+3C12E,3C18F,98,3C12C,3C190,"Unresolved, padding or non-map data",c33f9b0dbca0b3d8c7f6f4b5091c72d0bf1d9f33f28af64351a5363321b19a8b
+3C191,3C691,1281,3C190,3C692,Includes two 80-byte-stride message descriptor lists,8975e1c82743f468ae6bb91a3f2e325743d04cef28d032e5e2e5036a1a53fa44
+3D3C0,3D3C3,4,3D3BE,3D3C4,"Unresolved, padding or non-map data",df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+3D3CE,3D3D1,4,3D3CC,3D3D2,"Unresolved, padding or non-map data",df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+3D3DF,3D3E3,5,3D3DE,3D3E4,"Unresolved, padding or non-map data",f919bce9c6994b3ccd792c055551742b69ca2f3d8715936c284143ed5417c910
+3D3F1,3D3F1,1,3D3F0,3D3F2,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3D46B,3D46B,1,3D46A,3D46C,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3D48E,3D491,4,3D48C,3D492,"Unresolved, padding or non-map data",846114ac85f279fa7629cb4e850deb45940c79ca4f4aeac7762243cd9d02a57d
+3D4B5,3D4B5,1,3D4B4,3D4B6,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3D534,3D5A3,112,3D532,3D5A4,Includes knock adaptation RAM pointers,11244b9f1b7075b91a898e6258f22b6434320ffa4a3f00fc607aa20c076125be
+3D6C7,3D6C7,1,3D6C6,3D6C8,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3D6CB,3D6CB,1,3D6CA,3D6CC,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3D723,3D723,1,3D722,3D724,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3D72E,3D739,12,3D72C,3D73A,"Unresolved, padding or non-map data",64fdd3ca2d4d3829ed9e2de632c47cc726d2e9f6b071661ebf610ad1d4c7f81a
+3DB60,3DB67,8,3DB50,3DB68,Adjacent words before confirmed rows of coefficient bank,5121c1acfc138833d9166fc6251d5f2dc7f25f0b41f56ac30ffb297a73ab08fd
+3DB80,3DB87,8,3DB68,3DB88,Adjacent words after confirmed rows of coefficient bank,6b3a0fc2e26136d3889267ff1b34bbb5b4267b0a988abfb2d7a508f6a7790b36
+3DED7,3DED7,1,3DED6,3DED8,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3DEEE,3DEEF,2,3DEEA,3DEF0,"Unresolved, padding or non-map data",96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+3DEFD,3DEFD,1,3DEFC,3DEFE,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3E0B8,3E0B8,1,3E0B7,3E0B9,"Unresolved, padding or non-map data",4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a
+3E0C0,3E0C1,2,3E0BF,3E0C2,"Unresolved, padding or non-map data",47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254
+3E0C3,3E0C3,1,3E0C2,3E0C4,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3E38F,3E38F,1,3E38E,3E390,"Unresolved, padding or non-map data",6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+3E394,3E3EB,88,3E390,3E3EC,Channel and peripheral routing,1eff5ba6a36bab90548d515fa67796d498ede026678e4493a9052a663798f713
+3EF1C,3EF1D,2,3EF1A,3EF1E,"Unresolved, padding or non-map data",96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+3EF3F,3EF43,5,3EF3E,,"Unresolved, padding or non-map data",cb1773c44d5d1b6dfc10c754879cac1a9e5ef087586a05e730d0551a6025d982

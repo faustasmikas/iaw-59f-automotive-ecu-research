@@ -1,0 +1,1187 @@
+﻿offset,bytes,hex,unsigned,signed,status,objects,meaning,access,operations,nearby_test,pcs
+38022,1,0x01,1,1,in XDF,38022,Adaptive fuel correction gate,byte zero test,tstb,,28182 28BF4
+38023,1,0x00,0,0,in XDF,38023,Coolant adaptation gate,byte zero test,tstb,,283D4 28C66
+38024,2,0x0078,120,120,in XDF,38024,Coolant adaptation threshold,RAM comparison,cmpw,R45166 Coolant @283CE / R45166 Coolant @28440 / R45166 Coolant @28C5C,283CE 28440 28C5C
+380AE,2,0x0014,20,20,in XDF,380AE,Fuel learning factor tolerance,fixed operand,movew,,28346
+380B0,2,0x7530,30000,30000,in XDF,380B0,Near cell learning weight,fixed operand,movew,,289C4
+380B2,2,0x4E20,20000,20000,in XDF,380B2,Outer cell learning weight,fixed operand,movew,,289BC
+380B4,2,0x02EE,750,750,linked file only,380B4,Engine RPM - 8 points,axis_380B4,subw,,2862E
+380C2,2,0x0DDE,3550,3550,linked file only,380B4,Engine RPM - 8 points,axis_380B4,movew,,2862A
+380C4,2,0x0109,265,265,linked file only,380C4,Selected MAP (raw) - 8 points,axis_380C4,subw,,28642
+380D2,2,0x02EE,750,750,linked file only,380C4,Selected MAP (raw) - 8 points,axis_380C4,movew,,2863E
+380E6,2,0x2AF8,11000,11000,in XDF,380E6,Fuel learning update timeout,fixed operand,movew,,284A6 28568
+380E8,2,0x07D0,2000,2000,in XDF,380E8,Fuel learning entry delay,fixed operand,movew,,28400 2844E
+380EA,2,0x07D0,2000,2000,in XDF,380EA,Fuel learning trim tolerance,fixed operand,movew,,285A4
+380EC,2,0x373E,14142,14142,in XDF,380EC,Symmetric diagonal learning divisor,fixed operand,movew,,28AC2
+380EE,2,0x2F0B,12043,12043,in XDF,380EE,Asymmetric diagonal learning divisor,fixed operand,movew,,28ADE
+380F0,2,0x7530,30000,30000,in XDF,380F0,Adaptive fuel multiplier floor,fixed operand,movew,,1D7E2 1E800 1EC5E 28518 28688 28B50 28CB0
+380F2,2,0xC350,50000,-15536,in XDF,380F2,Adaptive fuel multiplier ceiling,comparison,cmpw movew,,1D7DE 1E7FC 1EC5A 28526 28530 28698 28B62 28CBE
+380F4,2,0x0187,391,391,in XDF,380F4,Fuel learning hold time scale,fixed operand,movew,,2887E
+380F6,2,0x000A,10,10,in XDF,380F6,Fuel feedback entry event count,fixed operand,movew,,2837A
+380F8,2,0x0004,4,4,in XDF,380F8,Fuel learning event interval,fixed operand,movew,,284BE 28580
+380FA,2,0x0032,50,50,in XDF,380FA,RPM midpoint margin,fixed operand,movew,,281F4 28230
+380FC,2,0x001E,30,30,in XDF,380FC,Pressure midpoint margin,fixed operand,movew,,28274 282AA
+380FE,1,0x01,1,1,in XDF,380FE,Rear trim learning eligibility,byte zero test,tstb,,27C20
+380FF,1,0x01,1,1,in XDF,380FF,Rear trim learning transfer option,byte zero test,tstb,,27D58
+38100,2,0x000F,15,15,in XDF,38100,Rear trim first event interval,fixed operand,movew,,27E88
+38102,2,0x00FA,250,250,in XDF,38102,Rear trim cell magnitude limit,fixed operand,movew,,27FB8
+38104,2,0x0014,20,20,in XDF,38104,Rear trim RPM midpoint margin,fixed operand,movew,,27C88 27CC0
+38106,2,0x0032,50,50,in XDF,38106,Rear trim pressure midpoint margin,fixed operand,movew,,27D0A 27D42
+38108,2,0x000F,15,15,in XDF,38108,Rear trim first time threshold,fixed operand,movew,,27EB6
+3810A,2,0x000A,10,10,in XDF,3810A,Rear trim second event interval,fixed operand,movew,,27DDC
+3810C,2,0x001D,29,29,in XDF,3810C,Rear trim second elapsed window,fixed operand,movew,,27DFE
+3810E,2,0x0018,24,24,in XDF,3810E,Rear trim valid time threshold,fixed operand,movew,,27E1E
+38110,2,0x7530,30000,30000,in XDF,38110,PID 15 trim lower clamp,fixed operand,movew,,1E99E 27F44
+38112,2,0xC350,50000,-15536,in XDF,38112,PID 15 trim upper clamp,fixed operand,movew,,1E99A 27F50
+38114,2,0xFB50,64336,-1200,in XDF,38114,Adaptive trim deviation lower bound,comparison,cmpw,,27F60
+38116,2,0x04B0,1200,1200,in XDF,38116,Adaptive trim deviation upper bound,comparison,cmpw,,27F66
+38118,2,0x044C,1100,1100,in XDF,38118,Monitor 107 absolute limit,comparison,cmpw,,280FE
+3811A,2,0x1388,5000,5000,in XDF,3811A,Monitor 107 event ratio,comparison,cmpw movew,,27AE2 2813A
+3811C,1,0x01,1,1,in XDF,3811C,Monitor 107 delayed report count,comparison,cmpb,,2814A
+3811D,1,0x0A,10,10,in XDF,3811D,Monitor 107 sample minimum,comparison,cmpb,,2811C
+3811E,1,0x60,96,96,in XDF,3811E,Rear trim initial grid weight,fixed operand,moveb,,27FD8
+3811F,1,0x00,0,0,in XDF,3811F,Rear trim return step,fixed operand,moveb,,27AE8
+38240,1,0x01,1,1,unassigned,,,byte zero test,tstb,,26EDC 271B4 27236 272E2 2740A 274F6 27656
+38241,1,0x00,0,0,unassigned,,,byte zero test,tstb,,14B9A 27336 273B0 27464 2749A
+383AC,4,0x00001F40,8000,8000,in XDF,383AC,Temporary temperature report interval,fixed operand,movel,,26D2A
+383B0,2,0x0000,0,0,unassigned,,,fixed operand,movew,,25AE8 25B48
+383B2,2,0x0000,0,0,unassigned,,,fixed operand,movew,,25AB2 25B2E
+383B4,2,0x0000,0,0,unassigned,,,fixed operand,movew,,25AFC
+383B6,2,0x0000,0,0,unassigned,,,fixed operand,movew,,25AB8
+383B8,2,0x0000,0,0,unassigned,,,fixed operand,movew,,25ABE
+383BA,2,0x0000,0,0,unassigned,,,fixed operand,movew,,25AC4
+383BC,2,0x0046,70,70,in XDF,383BC,Coil high sample voltage condition,RAM comparison,cmpw,R4519E  @26AC2,2694A 26A0C 26AC2
+383BE,2,0x0096,150,150,in XDF,383BE,Coil low sample voltage condition,comparison,cmpw,,26918 269DA
+383C0,2,0x1B58,7000,7000,in XDF,383C0,Coil feedback upper limit,comparison,cmpw,,26944 26A06
+383C2,2,0x00FA,250,250,in XDF,383C2,Coil feedback lower limit,RAM comparison,cmpw,R44E1C  @26912 / R44E1E  @269D4,26912 269D4
+383C4,2,0x0064,100,100,in XDF,383C4,Output test qualification delay,fixed operand,movew,,26C90
+383C6,2,0x0020,32,32,in XDF,383C6,Service actuator request word,fixed operand,movew,,1FC50
+383C8,1,0x01,1,1,in XDF,383C8,Coil output monitoring,byte zero test,tstb,,26908 269CA 26A8A
+383C9,1,0x01,1,1,in XDF,383C9,Injector output status checks,byte zero test,tstb,,25DBE
+383CA,1,0x01,1,1,in XDF,383CA,Purge valve output check,byte zero test,tstb,,25F64
+383CB,1,0x01,1,1,in XDF,383CB,First fan output check,byte zero test,tstb,,262BE
+383CC,1,0x01,1,1,in XDF,383CC,Second fan output check,byte zero test,tstb,,26274
+383CD,1,0x00,0,0,in XDF,383CD,MIL output status check,byte zero test,tstb,,2608C
+383CE,1,0x01,1,1,in XDF,383CE,Idle control output check,byte zero test,tstb,,260F4
+383CF,1,0x00,0,0,in XDF,383CF,P1664 output status option,byte zero test,tstb,,26316
+383D0,1,0x00,0,0,in XDF,383D0,P1663 output status option,byte zero test,tstb,,262FC
+383D2,1,0x01,1,1,in XDF,383D2,Front heater status checks,byte zero test,tstb,,1BC80 1BE88 264B4
+383D3,1,0x01,1,1,in XDF,383D3,Rear heater status checks,byte zero test,tstb,,1BD56 1BEDE 26598
+383D4,1,0x01,1,1,in XDF,383D4,Fuel pump relay output check,byte zero test,tstb,,2624A 26B18
+383D5,1,0x01,1,1,in XDF,383D5,Auxiliary relay output check,byte zero test,tstb,,25FCC
+383D6,1,0x00,0,0,in XDF,383D6,Engine speed output check,byte zero test,tstb,,262DE
+383D7,1,0x01,1,1,unassigned,,,byte zero test,tstb,,26B7C 26D78
+383D8,1,0x01,1,1,unassigned,,,byte zero test,tstb,,26834
+383D9,1,0x01,1,1,unassigned,,,byte zero test,tstb,,2688C
+383DA,1,0x01,1,1,unassigned,,,byte zero test,tstb,,268B8 26D54
+383DB,1,0x00,0,0,in XDF,383DB,Temporary temperature status gate,byte zero test,tstb,,26D0E
+383DC,1,0x00,0,0,in XDF,383DC,Second fan status qualification,byte zero test,tstb,,26288
+383DD,1,0x02,2,2,in XDF,383DD,Heater output settling delay,fixed operand,moveb,,26492 26576
+383DE,2,0x02B8,696,696,in XDF,383DE,Front heater upper feedback boundary,comparison,cmpw,,264D0 26502
+383E0,2,0x019A,410,410,in XDF,383E0,Front heater lower feedback boundary,comparison,cmpw,,264EC 2651C
+383E2,2,0x02B8,696,696,in XDF,383E2,Rear heater upper feedback boundary,comparison,cmpw,,265B4 265E6
+383E4,2,0x019A,410,410,in XDF,383E4,Rear heater lower feedback boundary,comparison,cmpw,,265D0 26600
+383EC,2,0x0078,120,120,in XDF,383EC,Actuator test high coolant limit,RAM comparison,cmpw,R45166 Coolant @2504A,2504A
+383EE,2,0x02BC,700,700,in XDF,383EE,Actuator test high throttle limit,RAM comparison,cmpw,R45192 Throttle position @25054,25054
+383F0,2,0x0010,16,16,in XDF,383F0,Actuator test RPM stability limit,comparison,cmpw,,25064
+383F2,2,0x0FA0,4000,4000,in XDF,383F2,Actuator test high RPM limit,RAM comparison,cmpw,R4523C RPM @25070,25070
+383F4,2,0x0014,20,20,in XDF,383F4,Actuator test state 64 entry count,RAM comparison,cmpw,R44786  @2507A,2507A
+383F6,4,0x00007530,30000,30000,in XDF,383F6,Actuator test qualifying interval,fixed operand,movel,,25080
+383FA,4,0x00000064,100,100,in XDF,383FA,Idle actuator mode delay,fixed operand,movel,,24F78
+383FE,4,0x00000096,150,150,in XDF,383FE,Idle actuator startup wait,fixed operand,movel,,252A6
+38402,2,0x0000,0,0,in XDF,38402,Idle actuator mode 16 coolant limit,RAM comparison,cmpw,R45166 Coolant @250B6,250B6
+38404,4,0x00001388,5000,5000,in XDF,38404,Idle actuator mode 16 ratio threshold,comparison,cmpl,,250D8
+38408,2,0x00FF,255,255,in XDF,38408,Large negative actuator target,fixed operand,movew,,252FA
+3840A,2,0x0014,20,20,in XDF,3840A,Small negative actuator target,fixed operand,movew,,252EC 25308
+3840C,2,0x0000,0,0,in XDF,3840C,Idle actuator target minimum,fixed operand,movew,,25276
+3840E,2,0x00D2,210,210,in XDF,3840E,Idle actuator target maximum,fixed operand,movew,,2528A
+38410,2,0x00B0,176,176,in XDF,38410,Idle actuator fixed position,fixed operand,movew,,25326
+38412,2,0x0050,80,80,in XDF,38412,Actuator low voltage boundary,RAM comparison,cmpw movew,R4519E  @253D8,253D8 2541E
+38414,2,0x005A,90,90,in XDF,38414,Actuator mode 4 low voltage,RAM comparison,cmpw movew,R4519E  @253F2,253F2 25434
+38416,2,0x000A,10,10,in XDF,38416,Actuator voltage recovery margin,fixed operand,addw,,25422 25438
+38418,2,0x1770,6000,6000,in XDF,38418,Actuator drive interval on transition,fixed operand,movew,,2549A
+3841A,2,0x0008,8,8,in XDF,3841A,Idle actuator low position threshold,comparison,cmpw,,25470
+3841C,2,0x00A0,160,160,in XDF,3841C,Idle position check coolant minimum,RAM comparison,cmpw,R45166 Coolant @25516,25516
+3841E,2,0x03E8,1000,1000,in XDF,3841E,Idle position error filter,fixed operand,movew,,255B4
+38420,2,0x0000,0,0,in XDF,38420,Idle position learning stability test,comparison,cmpw,,256B4
+38422,4,0x00007530,30000,30000,in XDF,38422,Idle position check wait,fixed operand,movel,,2554A
+38426,4,0x00000FA0,4000,4000,in XDF,38426,Idle position check repeat wait,fixed operand,movel,,255CC
+3842A,4,0x00004E20,20000,20000,in XDF,3842A,Idle position learning time,fixed operand,movel,,256BC
+3842E,2,0x0EA6,3750,3750,in XDF,3842E,Actuator default drive interval,fixed operand,movew,,24ECC 24EFC 254A8
+38430,2,0x0EA6,3750,3750,in XDF,38430,Actuator states 5 to 7 drive interval,fixed operand,movew,,254AE
+38432,2,0x0EA6,3750,3750,in XDF,38432,Actuator selected drive interval,fixed operand,movew,,254A2
+38434,1,0x00,0,0,in XDF,38434,P1505 idle actuator monitor gate,byte zero test,tstb,,25660
+38436,2,0x0028,40,40,in XDF,38436,P1505 idle error magnitude,comparison,cmpw,,25672
+38AD0,1,0x00,0,0,in XDF,38AD0,Alternate spark table gate,byte zero test,tstb,,23520
+390D8,2,0x0054,84,84,in XDF,390D8,Hot intake correction entry,comparison,cmpw,,23AAA
+390DA,2,0x0052,82,82,in XDF,390DA,Hot intake correction release,comparison,cmpw,,23AEA
+390DC,4,0x00038270,230000,230000,in XDF,390DC,Early spark ceiling time window,comparison,cmpl,,23470
+390E0,2,0x0028,40,40,in XDF,390E0,Early spark ceiling coolant cutoff,comparison,cmpw,,2347A
+390E2,2,0x0C1C,3100,3100,in XDF,390E2,Spark ceiling RPM boundary,RAM comparison,cmpw,R4523C RPM @23C0E,23C0E
+390E4,4,0x000005DC,1500,1500,in XDF,390E4,Spark ceiling release delay,fixed operand,movel,,23C32
+390E8,2,0x00FA,250,250,in XDF,390E8,Spark ceiling throttle test,RAM comparison,cmpw,R45192 Throttle position @23C22 / R45192 Throttle position @23C4A,23C22 23C4A
+3912A,2,0x0000,0,0,in XDF,3912A,Spark ceiling response boundary,RAM comparison,cmpw,R45246  @23BD2,23BD2
+3912C,2,0x0005,5,5,in XDF,3912C,Spark ceiling downward step,fixed operand,movew,,23BD8
+3917E,2,0x01F4,500,500,in XDF,3917E,Spark rise rate limit,fixed operand,movew,,234A4
+39180,2,0x2710,10000,10000,in XDF,39180,Spark fall rate limit,fixed operand,movew,,234A0 23D82
+39242,2,0x012C,300,300,in XDF,39242,Spark rise limit with flag 45649,fixed operand,movew,,23D8C
+39244,2,0x012C,300,300,in XDF,39244,Spark rise limit with flag 4564A,fixed operand,movew,,23D98
+39246,2,0x012C,300,300,in XDF,39246,Default spark rise limit,fixed operand,movew,,23D9E
+39248,2,0x0000,0,0,in XDF,39248,Common main timing addition,fixed operand,movew,,232F0 23326 233D0 234B2
+3924A,2,0x0000,0,0,in XDF,3924A,Spark offset for channel 0,fixed operand,movew,,22FBA 23000
+3924C,2,0x0000,0,0,in XDF,3924C,Spark offset for channel 1,fixed operand,movew,,22FEC 23074
+3924E,2,0x0000,0,0,in XDF,3924E,Spark offset for channel 2,fixed operand,movew,,22FCE 2301E
+39250,2,0x0000,0,0,in XDF,39250,Spark offset for channel 3,fixed operand,movew,,2303C 2305A
+3925A,2,0x0708,1800,1800,within object,3925A,Spark RPM reference by road speed,table_3925A,movew,,247B0
+39262,2,0x0000,0,0,in XDF,39262,Negative RPM difference spark offset,fixed operand,movew,,247CC
+39264,2,0x0000,0,0,in XDF,39264,Negative RPM correction floor,fixed operand,movew,,247D8
+39266,2,0x0000,0,0,in XDF,39266,Negative RPM difference gain,fixed operand,movew,,247BC
+39268,4,0x000003E8,1000,1000,in XDF,39268,"Spark offset hold, mode 2",fixed operand,movel,,2460C
+3926C,4,0x000003E8,1000,1000,in XDF,3926C,"Spark offset fade, mode 2",fixed operand,movel,,2462A 24644
+39270,4,0x000003E8,1000,1000,in XDF,39270,"Spark offset hold, mode 4",fixed operand,movel,,246A8
+39274,4,0x000003E8,1000,1000,in XDF,39274,"Spark offset fade, mode 4",fixed operand,movel,,246C6 246E0
+39278,2,0x001E,30,30,in XDF,39278,Cold ignition dispatch threshold,RAM comparison,cmpw,R45166 Coolant @230CE,230CE
+3927A,2,0x001E,30,30,in XDF,3927A,Spark window pair B threshold,RAM comparison,cmpw,R447F4  @23198,23198
+392FC,2,0xFE70,65136,-400,linked file only,392FC,RPM minus reference - 16 points,axis_392FC,movew subw,,22D98 23122
+3932C,1,0x01,1,1,in XDF,3932C,Ratio timing correction gate,byte zero test,tstb,,23F3C
+3932E,2,0x0058,88,88,in XDF,3932E,Timing transition minimum count,fixed operand,movew,,23F02
+39330,2,0x0001,1,1,in XDF,39330,Time since low throttle entry,fixed operand,movew,,23F0E
+39332,2,0x0000,0,0,in XDF,39332,Timing transition throttle change test,comparison,cmpw,,23F42
+39C6C,1,0x01,1,1,in XDF,39C6C,Additional timing correction gate,byte zero test,tstb,,24016 2409A 2410A 2418A 2425C 242D8 2433E 244EA
+39C6D,1,0x01,1,1,in XDF,39C6D,Timing transition state 4 option,byte zero test,tstb,,24284
+39C6E,2,0x0096,150,150,in XDF,39C6E,Additional timing hold count,fixed operand,movew,,2401C 240A4 2411A 24194 24262 242DE 24348
+39C70,2,0x004B,75,75,in XDF,39C70,Additional timing fade count,fixed operand,movew,,24022 240B8 24120 2419A 24268 242E4 2434E 24522
+39D1E,2,0x0000,0,0,in XDF,39D1E,Timing state 1 throttle change boundary,RAM comparison,cmpw,R44880  @241B2,23F58 241B2
+39D20,2,0x0001,1,1,in XDF,39D20,State 128 timing change lower bound,comparison,cmpw,,2404E
+39D22,2,0x001E,30,30,in XDF,39D22,High throttle change boundary,RAM comparison,cmpw,R44880  @241C4 / R44880  @2427E,23F7C 241C4 2427E
+39D24,2,0x000F,15,15,in XDF,39D24,State 128 timing change upper bound,RAM comparison,cmpw,R44880  @242F6,24048 242F6
+39D26,2,0x000D,13,13,in XDF,39D26,Timing transition observation count,fixed operand,movew,,23F64 23FC6 24094 241CA
+39D48,2,0xFE0C,65036,-500,in XDF,39D48,Ratio timing lower clamp,fixed operand,movew,,2454A
+39D4A,2,0x0000,0,0,in XDF,39D4A,Ratio timing upper clamp,fixed operand,movew,,24556
+39D4C,2,0x0384,900,900,in XDF,39D4C,State 8 ratio correction gain,fixed operand,movew,,2456C
+39F8E,4,0x0000000A,10,10,in XDF,39F8E,Startup spark entry time limit,comparison,cmpl,,2338C 23430
+39F92,4,0x00038270,230000,230000,in XDF,39F92,Startup spark phase duration,fixed operand,movel,,237F2 23944
+39F96,4,0x000003E8,1000,1000,in XDF,39F96,Startup blend time at low throttle,fixed operand,movel,,2396E
+39F9A,4,0x000001F4,500,500,in XDF,39F9A,Startup blend time at other throttle,fixed operand,movel,,23976
+39F9E,4,0x000001F4,500,500,in XDF,39F9E,Startup spark blend interval,fixed operand,movel,,238B0
+39FA2,2,0x0014,20,20,within object,39FA2,Throttle-weighted spark starting value,table_39FA2,movew,,24CDA
+39FD2,2,0x000A,10,10,in XDF,39FD2,Startup ignition coolant lower boundary,comparison,cmpw,,23370 23414
+39FD4,2,0x000B,11,11,in XDF,39FD4,Startup ignition coolant upper boundary,comparison,cmpw,,23378 2341C
+39FD6,2,0x000A,10,10,in XDF,39FD6,Minimum intake temperature for early spark,RAM comparison,cmpw,R447F6  @23382 / R447F6  @23426 / R447F6  @23484,23382 23426 23484
+39FD8,1,0x01,1,1,in XDF,39FD8,Startup spark auxiliary input option,byte zero test,tstb,,23358 23406 237D0 23844
+39FDA,2,0x001E,30,30,in XDF,39FDA,Received-input ignition retard limit,fixed operand,movew,,24878
+39FDC,2,0x000A,10,10,in XDF,39FDC,Received-input retard increment,fixed operand,movew,,24898
+39FDE,2,0x000A,10,10,in XDF,39FDE,Received-input retard decrement,fixed operand,movew,,248AA
+39FE0,2,0x0000,0,0,in XDF,39FE0,Auxiliary relay base timing offset,fixed operand,movew,,24862 24C72
+39FE2,2,0x0000,0,0,in XDF,39FE2,Auxiliary relay timing offset in state 4,fixed operand,movew,,24854
+39FE4,2,0x0005,5,5,in XDF,39FE4,Auxiliary relay timing return step,fixed operand,movew,,24C6A
+39FE6,2,0x0064,100,100,in XDF,39FE6,Speed correction decay interval,fixed operand,movew,,24932
+39FE8,2,0x0064,100,100,in XDF,39FE8,Speed correction rise interval,fixed operand,movew,,249DA 24A7A 24B18
+39FEA,2,0x0064,100,100,in XDF,39FEA,Upper speed correction endpoint,fixed operand,movew,,248F6 249B2
+39FEC,2,0x0032,50,50,in XDF,39FEC,Lower speed correction endpoint,fixed operand,movew,,248F2 2499E
+39FEE,2,0x0001,1,1,in XDF,39FEE,Signed speed correction rise step,fixed operand,movew,,249E0 24A80 24B1E
+39FF0,2,0xFFFE,65534,-2,in XDF,39FF0,Signed speed correction decay,fixed operand,movew,,24938
+39FF2,2,0x0000,0,0,in XDF,39FF2,Conditional spark addition,fixed operand,movew,,24CCE
+3A03C,2,0x0000,0,0,in XDF,3A03C,Pre-blend timing reduction gain,fixed operand,movew,,2370E
+3A03E,2,0x0000,0,0,in XDF,3A03E,Pre-blend reduction ceiling,fixed operand,movew,,2371E
+3A040,2,0x0000,0,0,in XDF,3A040,Post-blend timing reduction gain,fixed operand,movew,,23778
+3A042,2,0x0000,0,0,in XDF,3A042,Post-blend reduction ceiling,fixed operand,movew,,23788
+3A044,2,0x0000,0,0,in XDF,3A044,Fixed timing reduction in mode 3,fixed operand,movew,,23772
+3A046,2,0x0104,260,260,in XDF,3A046,Throttle ceiling during startup spark,RAM comparison,cmpw,R45192 Throttle position @237EC / R45192 Throttle position @23988,237EC 23988
+3A048,2,0x0000,0,0,in XDF,3A048,Spark ceiling upward step,fixed operand,movew,,23BEC
+3A04A,1,0x00,0,0,in XDF,3A04A,Load-based spark ceiling selector,byte zero test,moveb tstb,,22F70 24E4C
+3A0CC,2,0x00FA,250,250,in XDF,3A0CC,Conditional timing road speed limit,RAM comparison,cmpw,R45242 Vehicle speed km/h @24D8A / R45242 Vehicle speed km/h @24DF4,24D8A 24DF4
+3A0CE,2,0x0000,0,0,in XDF,3A0CE,Conditional timing input limit,RAM comparison,cmpw,R4527C  @24DEA,24DEA
+3A0D0,2,0x1388,5000,5000,in XDF,3A0D0,Spark blend denominator,fixed operand,movew,,235A4 235FC
+3A132,2,0x1770,6000,6000,in XDF,3A132,RPM offset for spark blending,fixed operand,addw,,23582
+3A134,2,0x000A,10,10,in XDF,3A134,Throttle threshold for spark blending,RAM comparison,cmpw,R45192 Throttle position @2359E,2359E
+3A136,1,0x00,0,0,in XDF,3A136,Individual timing offset gate,byte zero test,tstb,,22FAC
+3A137,1,0x00,0,0,in XDF,3A137,Optional state 32 spark correction,byte zero test,tstb,,24588
+3A138,2,0x0000,0,0,in XDF,3A138,State 32 spark correction RPM ceiling,RAM comparison,cmpw,R4523C RPM @2459A,2459A
+3A13A,2,0x0001,1,1,in XDF,3A13A,State 32 spark correction load ceiling,RAM comparison,cmpw,"R4518C Calculated load, internal @245A4",245A4
+3A13C,2,0x0000,0,0,in XDF,3A13C,State 32 speed variation gain,fixed operand,movew,,245B0
+3A13E,2,0x0000,0,0,in XDF,3A13E,State 32 minimum timing correction,fixed operand,movew,,245CE
+3A140,2,0x0000,0,0,in XDF,3A140,State 32 maximum timing correction,fixed operand,movew,,245C2
+3A142,2,0x000D,13,13,in XDF,3A142,Road speed entry boundary for timing,comparison,cmpw movew,,22DF4 23E8E 23EA8 23EB0 23EB8
+3A144,2,0x0009,9,9,in XDF,3A144,Road speed timing hysteresis,fixed operand,movew,,23E86
+3A146,4,0x00001388,5000,5000,in XDF,3A146,Road speed timing hold time,fixed operand,movel,,23EBE
+3A14A,2,0x03E8,1000,1000,in XDF,3A14A,Startup spark road condition wait,fixed operand,movew,,2382A
+3A14C,2,0x0064,100,100,in XDF,3A14C,Startup spark road speed boundary,RAM comparison,cmpw,R45242 Vehicle speed km/h @23814,23814
+3A14E,2,0x0640,1600,1600,in XDF,3A14E,State 128 timing RPM boundary,comparison,cmpw,,24054
+3A150,2,0x00DC,220,220,in XDF,3A150,State 128 change threshold,comparison,cmpw,,24134
+3A152,2,0x02BC,700,700,in XDF,3A152,State 128 RPM lower bound,comparison,cmpw,,2413C
+3A154,2,0x0640,1600,1600,in XDF,3A154,State 128 RPM upper bound,comparison,cmpw,,24142
+3A166,2,0x0000,0,0,in XDF,3A166,Startup spark inhibit count,fixed operand,movew,,22DC0
+3A1A8,2,0x0001,1,1,in XDF,3A1A8,Throttle event counter threshold,comparison,cmpw,,23E62 2403A
+3A1AE,2,0x0064,100,100,in XDF,3A1AE,Ignition startup angle,fixed operand,movew,,222E0 222F6
+3A1B0,2,0x0078,120,120,in XDF,3A1B0,Ignition sequence angle reference,fixed operand,movew,,22BC8
+3A1B2,2,0x0005,5,5,in XDF,3A1B2,Positive spark change limit,fixed operand,movew,,22D38
+3A1B4,2,0xFF38,65336,-200,in XDF,3A1B4,Negative spark change limit,comparison,cmpw movew,,22D40 22D56
+3A1B6,2,0x001B,27,27,in XDF,3A1B6,Startup ignition coolant boundary,RAM comparison,cmpw,R45166 Coolant @222DA,222DA
+3A1B8,2,0x0000,0,0,in XDF,3A1B8,Ignition speed estimate gain,fixed operand,movew,,222AC
+3A1BA,1,0x01,1,1,in XDF,3A1BA,Ignition scheduling branch above 450 RPM,byte zero test,tstb,,22798
+3A1BC,4,0x00000006,6,6,in XDF,3A1BC,Fan final release delay,fixed operand,movel,,2219C
+3A1C0,2,0x0258,600,600,in XDF,3A1C0,Normal pulse floor,fixed operand,movew,,208F0
+3A1C2,2,0x012C,300,300,in XDF,3A1C2,Transition pulse threshold,fixed operand,movew,,208BA
+3A1C4,2,0x0258,600,600,in XDF,3A1C4,Alternate pulse floor,fixed operand,movew,,208EA
+3A1C6,2,0x0190,400,400,in XDF,3A1C6,Alternate zero comparison,fixed operand,movew,,208D6
+3A1C8,2,0x044C,1100,1100,in XDF,3A1C8,Mode-dependent pulse gain,fixed operand,movew,,20856
+3A1CA,4,0x00003E80,16000,16000,in XDF,3A1CA,Pulse scheduling division input,fixed operand,movel,,20A74
+3A236,2,0x005A,90,90,in XDF,3A236,Auxiliary injection angle,fixed operand,movew,,21B02
+3A3EA,2,0x0064,100,100,in XDF,3A3EA,Speed state 8 intervention level,fixed operand,movew,,21E0A
+3A3EC,2,0x07D0,2000,2000,in XDF,3A3EC,Filtered RPM threshold in speed state 8,RAM comparison,cmpw,R45240 Filtered RPM @21E04,21E04
+3A3EE,2,0x04B0,1200,1200,in XDF,3A3EE,Low throttle filtered RPM threshold,RAM comparison,cmpw,R45240 Filtered RPM @21E22,21E22
+3A3FC,2,0x0000,0,0,in XDF,3A3FC,Excess RPM bin width,fixed operand,movew,,21D8A
+3A3FE,4,0x000003E8,1000,1000,in XDF,3A3FE,Intervention timer threshold,fixed operand,movel,,21DCC
+3A434,2,0x02EE,750,750,in XDF,3A434,Reported pulse accumulation divisor,fixed operand,movew,,21FEC
+3A44E,2,0x03E8,1000,1000,in XDF,3A44E,Pulse accumulator decrement,fixed operand,movew,,2202A
+3A450,2,0x0168,360,360,in XDF,3A450,Injection phase slew limit,fixed operand,movew,,21286
+3A452,1,0x01,1,1,in XDF,3A452,Pulse scheduling window check,byte zero test,tstb,,21BF2
+3A454,1,0x00,0,0,in XDF,3A454,Pulse accumulator selection,byte zero test,tstb,,22010
+3A456,2,0x01FF,511,511,unassigned,,,fixed operand,movew,,1F812
+3A458,2,0x01FF,511,511,unassigned,,,fixed operand,movew,,1F80A
+3A45A,1,0xBE,190,-66,within object,3A45A,Mode 01 supported PID list,fixed operand,moveb,,1E5FA 1E676
+3A45B,1,0x3E,62,62,within object,3A45A,Mode 01 supported PID list,fixed operand,moveb,,1E5F2 1E682
+3A45C,1,0xB8,184,-72,within object,3A45A,Mode 01 supported PID list,fixed operand,moveb,,1E5EA 1E68E
+3A45D,1,0x11,17,17,within object,3A45A,Mode 01 supported PID list,fixed operand,moveb,,1E5E2 1E69A
+3A45E,1,0x07,7,7,in XDF,3A45E,Continuous monitor support bits,fixed operand,moveb,,1E6DE
+3A45F,1,0x61,97,97,in XDF,3A45F,Additional monitor support bits,fixed operand,andb moveb,,1E74E 1E778
+3A460,1,0x80,128,-128,in XDF,3A460,Mode 01 extended PID support,fixed operand,moveb,,1E61C 1E9D4
+3A461,1,0x01,1,1,in XDF,3A461,PID 21 distance source,byte zero test,tstb,,1E9FA
+3A462,1,0x00,0,0,unassigned,,,byte zero test,tstb,,1DB16 1DBCC 1DC84
+3A463,1,0x00,0,0,in XDF,3A463,Trim diagnostic variant,byte zero test,moveb tstb,,14E18 14E34 1509A 15128 1A6EE 1AA84 1AB20 1E06C 1E528 1EF98 1EFAA 1F014 20310 203B6
+3A48A,1,0xE0,224,-32,unassigned,,,fixed operand,moveb,,1D8A4
+3A48B,1,0x0E,14,14,unassigned,,,fixed operand,moveb,,1DA9E
+3A496,1,0xFF,255,-1,unassigned,,,comparison,cmpib,,1D720
+3A5BC,2,0x0170,368,368,unassigned,,,comparison,cmpw,,20326
+3A5C0,2,0x1170,4464,4464,unassigned,,,comparison,cmpw,,2033A
+3A5F6,1,0x32,50,50,in XDF,3A5F6,Oxygen event count limit,fixed operand,moveb,,1C130
+3A5F7,1,0x00,0,0,in XDF,3A5F7,State 1024 oxygen correction gate,byte zero test,tstb,,1BF8A
+3A5F8,2,0x0000,0,0,in XDF,3A5F8,Transition correction lower bound,fixed operand,movew,,1C0C6
+3A5FA,2,0x1A40,6720,6720,in XDF,3A5FA,Transition correction initial value,fixed operand,movew,,1BFA2 1C0FC 1C200
+3A5FC,2,0x0064,100,100,in XDF,3A5FC,Transition gain for nonnegative deviation,fixed operand,movew,,1C010
+3A5FE,2,0x00FA,250,250,in XDF,3A5FE,Transition gain for negative deviation,fixed operand,movew,,1C028
+3A600,2,0x00FA,250,250,in XDF,3A600,Alternate negative transition gain,fixed operand,movew,,1C020
+3A602,2,0x0001,1,1,in XDF,3A602,Learned transition step,fixed operand,movew,,1C106 1C11C
+3A604,2,0x4E20,20000,20000,in XDF,3A604,Load rate gain for transition,fixed operand,movew,,1C030
+3A606,2,0x008C,140,140,in XDF,3A606,Catalyst model lower blend limit,fixed operand,movew,,1C07C
+3A608,2,0x00F0,240,240,in XDF,3A608,Catalyst model upper blend limit,fixed operand,movew,,1C08E
+3A60A,2,0x00E6,230,230,in XDF,3A60A,Rear oxygen transition threshold,comparison,cmpw,,1C114
+3A686,2,0x012C,300,300,in XDF,3A686,Heater feedback filter,fixed operand,movew,,1BC1E 1BCF4
+3A688,4,0x000003E8,1000,1000,in XDF,3A688,Heater sequencing delay,fixed operand,movel,,1BE6E 1BEC6
+3A68C,2,0x1388,5000,5000,in XDF,3A68C,Front heater feedback ceiling,comparison,cmpw,,1BC86
+3A68E,2,0xC350,50000,-15536,in XDF,3A68E,Front heater ratio upper limit,comparison,cmpw,,1BC9E
+3A690,2,0x0FA0,4000,4000,in XDF,3A690,Front heater ratio lower limit,comparison,cmpw,,1BC98
+3A6C8,2,0x0320,800,800,in XDF,3A6C8,Upstream heater initial command,fixed operand,movew,,1B7BE
+3A76E,2,0x1388,5000,5000,in XDF,3A76E,Rear heater feedback ceiling,comparison,cmpw,,1BD5C
+3A770,2,0xC350,50000,-15536,in XDF,3A770,Rear heater ratio upper limit,comparison,cmpw,,1BD74
+3A772,2,0x0FA0,4000,4000,in XDF,3A772,Rear heater ratio lower limit,comparison,cmpw,,1BD6E
+3A7AA,2,0x0320,800,800,in XDF,3A7AA,Downstream heater initial command,fixed operand,movew,,1B9E0
+3A850,2,0x7530,30000,30000,in XDF,3A850,Heater feedback test delay,fixed operand,movew,,1BC58 1BD2E
+3A854,2,0x03B6,950,950,in XDF,3A854,Alternate throttle report fixed value,fixed operand,movew,,1B68C
+3A856,2,0x00A0,160,160,in XDF,3A856,High coolant status threshold,RAM comparison,cmpw,R45166 Coolant @1B644,1B644 1B654
+3A858,2,0x000A,10,10,in XDF,3A858,High coolant status release margin,fixed operand,addw,,1B650
+3A85A,4,0x00002710,10000,10000,in XDF,3A85A,High coolant status delay,fixed operand,movel,,1B626
+3A85E,2,0x0078,120,120,in XDF,3A85E,Alternate coolant report threshold,RAM comparison,cmpw movew,R45166 Coolant @1B5A0,1B5A0 1B5C2
+3A860,2,0x0000,0,0,in XDF,3A860,Alternate coolant report release margin,fixed operand,movew,,1B5BC
+3A862,2,0x006E,110,110,in XDF,3A862,Catalyst partial window minimum,fixed operand,movew,,1B2BC 1B2EC
+3A864,2,0x0002,2,2,in XDF,3A864,Catalyst second stage transition count,fixed operand,movew,,1B286
+3A866,2,0x0000,0,0,in XDF,3A866,Catalyst first stage transition count,fixed operand,movew,,1B26A
+3A870,2,0x1FA4,8100,8100,in XDF,3A870,Catalyst monitor current sample gain,fixed operand,movew,,1B1A0
+3A8AE,2,0x01C2,450,450,within object,3A8AE,Catalyst monitor model by load and RPM,table_3A8AE,movew,,1AD30 1ADBE
+3A92E,4,0x000007D0,2000,2000,in XDF,3A92E,Model transition wait,fixed operand,movel,,1AECC
+3A932,2,0x0078,120,120,in XDF,3A932,Alternate model target,fixed operand,movew,,1ADF8 1AEE8
+3A934,2,0x0064,100,100,in XDF,3A934,Model rise load-rate gain,fixed operand,movew,,1AE32
+3A936,2,0x011A,282,282,in XDF,3A936,Catalyst model filter coefficient,fixed operand,movew,,1AE10 1AE82
+3A938,2,0x0001,1,1,in XDF,3A938,Alternate model filter coefficient,fixed operand,movew,,1ADFE 1AEEE
+3A93A,2,0x000A,10,10,in XDF,3A93A,Catalyst rear signal minimum,comparison,cmpw,,1B068
+3A93C,2,0x03DE,990,990,in XDF,3A93C,Catalyst rear signal maximum,comparison,cmpw,,1B06E
+3A93E,2,0x0014,20,20,in XDF,3A93E,Catalyst downstream signal filter,fixed operand,movew,,1AF7E
+3A97C,1,0x01,1,1,in XDF,3A97C,Catalyst monitor gate,byte zero test,tstb,,1AF52
+3A985,1,0x00,0,0,in XDF,3A985,Catalyst upstream input selector,byte zero test,tstb,,1AF58
+3A986,2,0x0096,150,150,in XDF,3A986,Catalyst accumulation requirement,fixed operand,movew,,1B418
+3A988,2,0x0008,8,8,in XDF,3A988,Catalyst sample minimum,RAM comparison,cmpw,R44B36  @1B47E,1B47E
+3A98A,2,0x0003,3,3,in XDF,3A98A,Catalyst secondary count minimum,RAM comparison,cmpw,R44B96  @1B488,1B488
+3A98C,2,0x1CE8,7400,7400,in XDF,3A98C,Catalyst event ratio threshold,comparison,cmpw movew,,1B4A2 1F5DE
+3A98D,1,0xE8,232,-24,within object,3A98C,Catalyst event ratio threshold,fixed operand,moveb,,1F5F6
+3A98E,2,0x0154,340,340,in XDF,3A98E,Catalyst model eligibility threshold,RAM comparison,cmpw,R44B3E  @1AFF4,1AFF4
+3A990,2,0x020C,524,524,in XDF,3A990,Model rise multiplier,fixed operand,movew,,1AE2C
+3A9B2,2,0x07D0,2000,2000,in XDF,3A9B2,Catalyst trim change limit,comparison,cmpw,,1B012
+3A9B4,1,0x00,0,0,in XDF,3A9B4,Catalyst rate denominator selector,byte zero test,tstb,,1B3BE
+3A9B5,1,0x01,1,1,in XDF,3A9B5,Catalyst signal accumulation method,byte zero test,tstb,,1B324
+3A9B6,2,0x2EE0,12000,12000,in XDF,3A9B6,"Oxygen activity test, idle term maximum",RAM comparison,cmpw,R454FC  @1A938,1A938
+3A9B8,2,0x0320,800,800,in XDF,3A9B8,"Oxygen activity test, idle speed limit",RAM comparison,cmpw,R454EA  @1A92E,1A92E
+3A9BA,2,0x0064,100,100,in XDF,3A9BA,"Oxygen activity test, pressure tolerance",comparison,cmpw,,1A94E
+3A9BC,2,0x04B0,1200,1200,in XDF,3A9BC,P1171 upper trim dwell count,RAM comparison,cmpw,R44BEA  @1A604,1A604
+3A9BE,2,0x04B0,1200,1200,in XDF,3A9BE,P1171 lower trim dwell count,RAM comparison,cmpw,R44BE8  @1A674,1A674
+3A9C0,2,0x07D0,2000,2000,in XDF,3A9C0,P1171 observation window,comparison,cmpw,,1A6AE
+3A9C2,2,0x0145,325,325,in XDF,3A9C2,Oxygen activity accumulation length,fixed operand,movew,,1A9CA
+3A9C4,4,0xFFFFD8F0,4294957296,-10000,in XDF,3A9C4,P0170 low difference threshold,comparison,cmpl,,1A710
+3A9C8,4,0x00002710,10000,10000,in XDF,3A9C8,P0170 high difference threshold,comparison,cmpl,,1A730
+3A9CC,4,0x00007580,30080,30080,in XDF,3A9CC,P0170 low learned multiplier,comparison,cmpl,,1A768
+3A9D0,4,0x0000C300,49920,49920,in XDF,3A9D0,P0170 high learned multiplier,comparison,cmpl,,1A788
+3A9D4,2,0x047F,1151,1151,in XDF,3A9D4,P0170 pressure coordinate lower bound,RAM comparison,cmpw,R445F8  @1A4F4,1A4F4
+3A9D6,2,0x0701,1793,1793,in XDF,3A9D6,P0170 pressure coordinate upper bound,comparison,cmpw,,1A4FA
+3A9D8,2,0x0565,1381,1381,in XDF,3A9D8,P0170 speed coordinate lower bound,RAM comparison,cmpw,R445FA  @1A504,1A504
+3A9DA,2,0x0701,1793,1793,in XDF,3A9DA,P0170 speed coordinate upper bound,RAM comparison,cmpw,R445FA  @1A50E,1A50E
+3A9DC,2,0x0078,120,120,in XDF,3A9DC,Minimum coolant for trim monitoring,RAM comparison,cmpw,R45166 Coolant @1A5DA / R45166 Coolant @1A902 / R45166 Coolant @1AB4C,1A5DA 1A902 1AB4C
+3A9DE,2,0x0096,150,150,in XDF,3A9DE,Trim observation start delay,fixed operand,movew,,1A5C0 1ABE8
+3A9E0,2,0x0096,150,150,in XDF,3A9E0,Activity test state 64 duration,RAM comparison,cmpw,R44BF8  @1A800 / R44BF8  @1A8F8,1A800 1A8F8
+3A9E2,2,0x000A,10,10,in XDF,3A9E2,Activity test sample delay,comparison,addw cmpw,,1A992 1A9CE
+3A9E4,2,0x0003,3,3,in XDF,3A9E4,Qualifying state 64 occurrences,RAM comparison,cmpw,R44BFA  @1A80E,1A80E
+3A9E6,4,0x7D2B7500,2100000000,2100000000,in XDF,3A9E6,Oxygen activity accumulator boundary,comparison,cmpl,,1A9F2
+3A9EA,1,0x02,2,2,in XDF,3A9EA,P0170 averaging count,comparison,cmpb moveb,,1A52C 1A53E
+3A9EB,1,0x02,2,2,in XDF,3A9EB,P0170 class 2 sample count,comparison,cmpb,,1A586
+3A9EC,1,0x02,2,2,in XDF,3A9EC,Activity test repetition boundary,fixed operand,moveb,,1A9DC
+3A9ED,1,0x01,1,1,in XDF,3A9ED,Trim monitor scheduling flag,byte zero test,tstb,,1AAFC 1AB2C
+3A9EE,2,0x0032,50,50,in XDF,3A9EE,First activity stability band,comparison,cmpw,,1A836
+3A9F0,2,0x0032,50,50,in XDF,3A9F0,Second activity stability band,comparison,cmpw,,1A892
+3A9F2,1,0x14,20,20,in XDF,3A9F2,Activity stability entry delay,fixed operand,moveb,,1A85C 1A8B8
+3A9F3,1,0x64,100,100,in XDF,3A9F3,Activity stability exit delay,fixed operand,moveb,,1A854 1A8B0
+3A9F4,1,0x3E,62,62,in XDF,3A9F4,Minimum intake temperature for activity test,fixed operand,moveb,,1A91A
+3A9F5,1,0x01,1,1,in XDF,3A9F5,P1171 clamp result flag,byte zero test,tstb,,1A60A 1A67A
+3A9F6,1,0x01,1,1,in XDF,3A9F6,P0170 threshold result flag,byte zero test,tstb,,1A722 1A742 1A772 1A792
+3A9F8,2,0x015E,350,350,in XDF,3A9F8,Lower clamp state 8 count,comparison,cmpw,,1A646
+3A9FA,2,0x0190,400,400,in XDF,3A9FA,Lower clamp state 8 window,comparison,cmpw,,1A6A2
+3A9FC,4,0x00044CE0,281824,281824,structure / address,,,address operand,moveal,,1A168 1A1A6 1A1F0 1A20E 1A480
+3AA00,4,0x00044CE4,281828,281828,structure / address,,,address operand,moveal,,1A1F8 1A2EC 1A344 1A360 1A488
+3AA04,2,0x0000,0,0,in XDF,3AA04,Misfire state entry coolant minimum,RAM comparison,cmpw,R45166 Coolant @19E46,19E46
+3AA18,2,0x2EE0,12000,12000,in XDF,3AA18,Misfire state restart count,RAM comparison,cmpw movew,R44C60  @1A062 / R44C60  @1A0A2,1A062 1A084 1A0A2
+3AD3A,2,0x0258,600,600,in XDF,3AD3A,Misfire transition speed A,comparison,cmpw,,19FB6
+3AD3C,2,0x01F4,500,500,in XDF,3AD3C,Misfire transition speed B,comparison,cmpw,,19F8E
+3AD3E,2,0x028A,650,650,in XDF,3AD3E,Misfire state lower RPM,comparison,cmpw,,19DE0
+3AD40,2,0x0DAC,3500,3500,in XDF,3AD40,Misfire state upper RPM,comparison,cmpw,,19DE8
+3AD42,2,0x00C8,200,200,in XDF,3AD42,First speed band interval limit,comparison,cmpw,,1951A
+3AD44,2,0x00C8,200,200,in XDF,3AD44,Second speed band interval limit,comparison,cmpw,,1952A
+3AD46,2,0x0003,3,3,in XDF,3AD46,Speed band acceptance count,RAM comparison,cmpw,R44CEE  @19348,19348
+3AD48,2,0x1194,4500,4500,in XDF,3AD48,Speed band upper RPM,fixed operand,movew,,190BE 1930C
+3AD4A,2,0x0DAC,3500,3500,in XDF,3AD4A,Speed band middle RPM,comparison,cmpw,,19416
+3AD4C,2,0x09C4,2500,2500,in XDF,3AD4C,Speed band lower RPM,comparison,cmpw movew subw,,190C2 1931E 194B0
+3AD4E,2,0x0005,5,5,in XDF,3AD4E,Speed band count,comparison,cmpw movew,,190BA 19316 193C8 1965A 19666 196CE
+3AE50,2,0x0008,8,8,in XDF,3AE50,Misfire load delay reload,fixed operand,movew,,19060 199F8
+3AE52,2,0x0004,4,4,in XDF,3AE52,Operating state exclusion countdown,fixed operand,movew,,19074 19ADE
+3AE54,2,0x0018,24,24,in XDF,3AE54,Throttle settling countdown,fixed operand,movew,,1906E 19A56
+3AE56,2,0x0010,16,16,in XDF,3AE56,Misfire observation entry delay,fixed operand,movew,,1907A 19D0A 19D30
+3AE58,2,0x0064,100,100,in XDF,3AE58,Misfire throttle change limit,fixed operand,movew,,19A0E
+3AE5A,2,0x0014,20,20,in XDF,3AE5A,Throttle opening exclusion count,fixed operand,movew,,19A20
+3AE5C,2,0x0014,20,20,in XDF,3AE5C,Throttle closing exclusion count,fixed operand,movew,,19A42
+3AE5E,2,0x02EE,750,750,in XDF,3AE5E,Misfire window lower RPM,comparison,cmpw,,19A90
+3AE60,2,0x1194,4500,4500,in XDF,3AE60,Misfire window upper RPM,comparison,cmpw,,19A96
+3AE62,2,0x0020,32,32,in XDF,3AE62,Misfire window coolant minimum,comparison,cmpw,,19A74
+3AE64,2,0x008C,140,140,in XDF,3AE64,Misfire window coolant maximum,comparison,cmpw,,19A7A
+3AE66,4,0x00000032,50,50,in XDF,3AE66,Misfire positive comparison weight,fixed operand,movel,,198F0 19954
+3AE6A,4,0xFFFFFFCE,4294967246,-50,in XDF,3AE6A,Misfire negative comparison weight,fixed operand,movel,,198FE 19962
+3AEDA,2,0x1770,6000,6000,in XDF,3AEDA,First misfire comparison speed limit,comparison,cmpw,,19D46
+3AEDC,2,0x0064,100,100,in XDF,3AEDC,Second misfire comparison speed limit,comparison,cmpw,,19D52
+3AEDE,1,0x01,1,1,in XDF,3AEDE,Misfire operating state selection,byte zero test,tstb,,19E66 19E84
+3AEDF,1,0x01,1,1,in XDF,3AEDF,Extra misfire holdoff condition,byte zero test,tstb,,19CE6
+3AEE0,2,0x1194,4500,4500,in XDF,3AEE0,Misfire holdoff speed boundary,comparison,cmpw,,19C60
+3AEE2,2,0x0064,100,100,in XDF,3AEE2,Misfire holdoff length,fixed operand,movew,,19C6A
+3B064,2,0x0050,80,80,in XDF,3B064,Misfire channel attribution threshold,fixed operand,movew,,1A2E4
+3B066,2,0x0190,400,400,in XDF,3B066,Misfire channel attribution multiplier,fixed operand,movew,,1A3EA
+3B068,2,0x0055,85,85,in XDF,3B068,Second misfire comparison multiplier,fixed operand,muluw,,1A3C6
+3B09C,1,0x01,1,1,in XDF,3B09C,Misfire eligibility and fuel branch flag,byte zero test,tstb,,04D32 04DBE 07864 19CAA
+3B09D,1,0x01,1,1,in XDF,3B09D,Misfire entry stationary check,byte zero test,tstb,,19E9A
+3B09E,2,0x0050,80,80,in XDF,3B09E,Misfire ignition change threshold,comparison,cmpw,,19BB6
+3B0A0,2,0x000A,10,10,in XDF,3B0A0,Misfire ratio state countdown,fixed operand,movew,,19080 19B0E
+3B0A2,2,0x000A,10,10,in XDF,3B0A2,Misfire speed flag countdown,fixed operand,movew,,19086 19B2A
+3B0C4,2,0x0032,50,50,in XDF,3B0C4,Misfire idle transition countdown,fixed operand,movew,,1909E 19B68
+3B0C6,2,0x00FA,250,250,in XDF,3B0C6,Misfire speed drop margin,fixed operand,movew,,19B7E
+3B0C8,2,0x0008,8,8,in XDF,3B0C8,Misfire speed drop delay,fixed operand,movew,,190A4 19B8E
+3B0DE,2,0x01F4,500,500,in XDF,3B0DE,Stationary check follow-up delay,fixed operand,movew,,19EAE
+3B0E0,2,0x1324,4900,4900,in XDF,3B0E0,Misfire calculation RPM split,comparison,cmpw,,19786
+3B1FE,1,0x04,4,4,in XDF,3B1FE,Ignition history offset,fixed operand,moveb,,19BD6
+3B202,2,0x006E,110,110,in XDF,3B202,Speed band sampling coolant minimum,comparison,cmpw,,19356
+3B2B8,2,0x006E,110,110,in XDF,3B2B8,Front oxygen interrupted window minimum,fixed operand,movew,,18E34
+3B2BA,2,0x012C,300,300,in XDF,3B2BA,Front oxygen steady window boundary,fixed operand,movew,,18CB4 18E22
+3B2BC,2,0x0007,7,7,in XDF,3B2BC,Front oxygen sample minimum,comparison,cmpw,,18EC6
+3B2BE,2,0x0003,3,3,in XDF,3B2BE,Front oxygen bin count minimum,RAM comparison,cmpw,R44DD0  @18ED0,18ED0
+3B2C0,2,0x15E0,5600,5600,in XDF,3B2C0,Front oxygen event ratio threshold,fixed operand,movew,,18EE8 1F572
+3B2C1,1,0xE0,224,-32,within object,3B2C0,Front oxygen event ratio threshold,fixed operand,moveb,,1F58A
+3B2C2,2,0x02D0,720,720,in XDF,3B2C2,Front oxygen upper signal limit,comparison,cmpw,,18EA2
+3B2C4,2,0x0154,340,340,in XDF,3B2C4,Front oxygen lower signal limit,RAM comparison,cmpw,R44DEC  @18E9C,18E9C
+3B2C6,1,0x01,1,1,in XDF,3B2C6,Front oxygen lower threshold test,byte zero test,tstb,,18E6E
+3B2C7,1,0x01,1,1,in XDF,3B2C7,Front oxygen signed band test,byte zero test,tstb,,18E88
+3B2C8,1,0x01,1,1,in XDF,3B2C8,Front oxygen signal band test,byte zero test,tstb,,18EA8
+3B2C9,1,0x01,1,1,in XDF,3B2C9,Front oxygen monitor gate,byte zero test,tstb,,18C0A
+3B2CA,1,0x00,0,0,in XDF,3B2CA,Front oxygen monitor input selector,byte zero test,tstb,,18CC6 18F40
+3B2CB,1,0x28,40,40,in XDF,3B2CB,Front oxygen difference deadband,fixed operand,moveb,,18CDC
+3B2CC,2,0x0014,20,20,in XDF,3B2CC,Oxygen test RPM stability limit,comparison,cmpw,,18C70
+3B2CE,2,0x001E,30,30,in XDF,3B2CE,Oxygen test pressure stability limit,comparison,cmpw,,18C8C
+3B2D0,1,0x00,0,0,in XDF,3B2D0,Front oxygen rate denominator selector,byte zero test,tstb,,18DA4
+3B2D2,1,0x01,1,1,in XDF,3B2D2,Rear oxygen state check,byte zero test,tstb,,189BE 18A0E 18AB2 18B34
+3B2D4,2,0x000A,10,10,in XDF,3B2D4,Rear oxygen transition allowance,fixed operand,movew,,118C0 18ABE 18B40
+3B2D6,2,0x000A,10,10,in XDF,3B2D6,High rear signal reload A,fixed operand,movew,,189B0 189C4 18A42 18A66
+3B2D8,2,0x000A,10,10,in XDF,3B2D8,Low rear signal reload A,fixed operand,movew,,18994 189FC 18A14 18AE6
+3B2DA,2,0x0258,600,600,in XDF,3B2DA,High rear signal reload B,fixed operand,movew,,189B6 189CA 18A48 18A6C 18B22
+3B2DC,2,0x0320,800,800,in XDF,3B2DC,Low rear signal reload B,fixed operand,movew,,1899A 18A02 18A1A 18AA0 18AEC
+3B2DE,2,0x000A,10,10,in XDF,3B2DE,Rear oxygen upper switching margin,fixed operand,addw,,189A4 18A2A 18A58
+3B2E0,2,0x000A,10,10,in XDF,3B2E0,Rear oxygen lower switching margin,fixed operand,subw,,18988 189DA 18AD8
+3B2E2,2,0x0200,512,512,in XDF,3B2E2,Rear oxygen high persistence threshold,comparison,cmpw,,18B04
+3B2E4,2,0x0200,512,512,in XDF,3B2E4,Rear oxygen low persistence threshold,comparison,cmpw,,18A82
+3B2EA,2,0x0064,100,100,in XDF,3B2EA,Dwell feedback voltage floor,RAM comparison,cmpw,R4519E  @1884A,1884A
+3B30C,2,0x03E8,1000,1000,in XDF,3B30C,State 1 dwell gain,fixed operand,movew,,18882
+3B30E,2,0x0578,1400,1400,in XDF,3B30E,Dwell feedback gain A,fixed operand,movew,,188AA
+3B310,2,0x03E8,1000,1000,in XDF,3B310,Dwell feedback gain B,fixed operand,movew,,188BE
+3B332,2,0x1B58,7000,7000,in XDF,3B332,Coil dwell ceiling,fixed operand,movew,,188CE
+3B334,2,0x1388,5000,5000,in XDF,3B334,Relay condition maximum duration,fixed operand,movew,,18086
+3B336,2,0x0005,5,5,in XDF,3B336,Relay state 2 delay,fixed operand,movew,,17FDC 18012
+3B338,2,0x0001,1,1,in XDF,3B338,Relay state 17 delay,fixed operand,movew,,17FB4
+3B33A,2,0x0BB8,3000,3000,in XDF,3B33A,Relay state 9 delay,fixed operand,movew,,17FC8
+3B33C,2,0x0032,50,50,in XDF,3B33C,Relay throttle change opening limit,comparison,cmpw,,17FAC
+3B33E,2,0x0001,1,1,in XDF,3B33E,Relay throttle change threshold,comparison,cmpw,,17FA0
+3B340,2,0x05DC,1500,1500,in XDF,3B340,Relay throttle change RPM limit,comparison,cmpw,,17FA6
+3B3F2,2,0x1964,6500,6500,in XDF,3B3F2,Relay high RPM threshold,fixed operand,movew,,17ED2
+3B3F4,2,0x0032,50,50,in XDF,3B3F4,Relay high RPM release margin,fixed operand,movew,,17ECE
+3B3F6,2,0x028A,650,650,in XDF,3B3F6,Relay low RPM threshold,fixed operand,movew,,17EF0
+3B3F8,2,0x0064,100,100,in XDF,3B3F8,Relay low RPM margin,fixed operand,movew,,17EEC
+3B3FA,2,0x009A,154,154,in XDF,3B3FA,Relay high coolant threshold,fixed operand,movew,,17F08
+3B3FC,2,0x0004,4,4,in XDF,3B3FC,Relay coolant release margin,fixed operand,movew,,17F04
+3B416,2,0x1B58,7000,7000,in XDF,3B416,Relay wait after state change,fixed operand,movew,,180B8
+3B418,2,0x00A0,160,160,in XDF,3B418,Relay second coolant limit,RAM comparison,cmpw,R45166 Coolant @18108,18108
+3B41A,1,0xFF,255,-1,in XDF,3B41A,Relay road speed limit,fixed operand,moveb,,18116
+3B41B,1,0x00,0,0,in XDF,3B41B,P1531 response to status 26,byte zero test,tstb,,1818A
+3B41C,1,0x00,0,0,in XDF,3B41C,P1531 response to status 28,byte zero test,tstb,,181A2
+3B41D,1,0x01,1,1,in XDF,3B41D,P1531 response to status 29,byte zero test,tstb,,18196
+3B43E,2,0x0064,100,100,in XDF,3B43E,Knock correction coolant minimum,RAM comparison,cmpw,R45166 Coolant @17DEA,17DEA
+3B460,2,0x01F4,500,500,in XDF,3B460,Second knock load release margin,fixed operand,subw,,17E22
+3B462,2,0x0096,150,150,within object,3B462,Knock offset by channel at low RPM,block_3B462,movew,,17D14
+3B4B2,2,0x015E,350,350,in XDF,3B4B2,Knock background filter,fixed operand,movew,,17D6C
+3B4B4,2,0x12C0,4800,4800,in XDF,3B4B4,High RPM knock offset selection,comparison,cmpw,,17DB0
+3B4B6,2,0x125C,4700,4700,in XDF,3B4B6,Low RPM knock offset selection,RAM comparison,cmpw,R4523C RPM @17D98,17D98
+3B4B8,2,0x0800,2048,2048,in XDF,3B4B8,Knock filter starting value,fixed operand,movew,,17CEE
+3B4BA,4,0x00002710,10000,10000,in XDF,3B4BA,First fan timed hold,fixed operand,movel,,17C04
+3B4C6,2,0x0089,137,137,in XDF,3B4C6,"Fan 1 coolant threshold, modes 0 2 4",fixed operand,movew,,17B7C
+3B4C8,2,0x0089,137,137,in XDF,3B4C8,"Fan 1 coolant threshold, other modes",fixed operand,movew,,17B76
+3B4CA,2,0x0003,3,3,in XDF,3B4CA,Fan 1 release margin,fixed operand,movew,,17B60
+3B4CC,2,0x008D,141,141,in XDF,3B4CC,"Fan 2 coolant threshold, modes 0 2 4",fixed operand,movew,,17BB2
+3B4CE,2,0x008D,141,141,in XDF,3B4CE,"Fan 2 coolant threshold, other modes",fixed operand,movew,,17BAC
+3B4D0,2,0x0003,3,3,in XDF,3B4D0,Fan 2 release margin,fixed operand,movew,,17B96
+3B4DA,1,0x0A,10,10,in XDF,3B4DA,Temperature eligibility recheck interval,fixed operand,moveb,,1746C 17540 1763E 17974
+3B4DB,1,0x64,100,100,in XDF,3B4DB,Temperature state 4 first countdown,fixed operand,moveb,,175B6 176C6
+3B4DC,1,0xC8,200,-56,in XDF,3B4DC,Temperature state 4 second countdown,fixed operand,moveb,,175BC 176CC 176DC
+3B4DD,1,0xFF,255,-1,in XDF,3B4DD,Temperature state 6 reload count,fixed operand,moveb,,178F4
+3B57E,2,0x000A,10,10,in XDF,3B57E,Initial temperature factor increase,fixed operand,movew,,1775E
+3B580,2,0x000A,10,10,in XDF,3B580,Initial temperature factor decrease,fixed operand,movew,,17744
+3B582,2,0x0064,100,100,in XDF,3B582,Factor increase on state change,fixed operand,movew,,1784E
+3B584,2,0x0064,100,100,in XDF,3B584,Factor decrease on state change,fixed operand,movew,,17874
+3B586,2,0x0064,100,100,in XDF,3B586,Repeated temperature factor increase,fixed operand,movew,,1788E
+3B588,2,0x0064,100,100,in XDF,3B588,Repeated temperature factor decrease,fixed operand,movew,,17838
+3B58A,2,0x0064,100,100,in XDF,3B58A,State 6 factor return step,fixed operand,movew,,178D0
+3B5BC,2,0x0064,100,100,in XDF,3B5BC,Coolant weight in temperature blend,fixed operand,movew,,1793C
+3B5BE,2,0x2710,10000,10000,in XDF,3B5BE,Temperature bank recheck count,comparison,cmpw,,174C0 1759E
+3B5C0,2,0x0064,100,100,in XDF,3B5C0,Supply threshold for temperature blend,RAM comparison,cmpw,R4519E  @1750E / R4519E  @1760C,1750E 1760C
+3B5C2,2,0x0064,100,100,in XDF,3B5C2,Temperature bank intake boundary,RAM comparison,cmpw,R45160 IAT @17492,17492
+3B5C4,2,0x0028,40,40,in XDF,3B5C4,Intake threshold for temperature blend,RAM comparison,cmpw,R44ED2  @17530 / R44ED2  @1762E,17530 1762E
+3B5C6,2,0x0064,100,100,in XDF,3B5C6,Temperature bank coolant boundary,comparison,cmpw,,174A2 174D0
+3B5C8,2,0x0028,40,40,in XDF,3B5C8,Coolant threshold for temperature blend,RAM comparison,cmpw,R44ED0  @17526 / R44ED0  @17624,17526 17624
+3B5CA,2,0x03E8,1000,1000,in XDF,3B5CA,Default temperature factor gain,fixed operand,movew,,179B4
+3B5CC,2,0x03E8,1000,1000,in XDF,3B5CC,Alternate temperature factor gain,fixed operand,movew,,179A2
+3B5CE,2,0xFFFF,65535,-1,in XDF,3B5CE,Temperature blend count cutoff,comparison,cmpw,,17516 17614
+3B5D0,1,0x00,0,0,in XDF,3B5D0,Temperature blend state gate,byte zero test,tstb,,17430 177DA
+3B5D1,1,0x64,100,100,in XDF,3B5D1,Temperature factor update interval,fixed operand,moveb,,17724 178B4
+3B5D2,1,0x6E,110,110,in XDF,3B5D2,Temperature blend entry threshold,comparison,cmpb,,17590 176A2
+3B5D3,1,0x28,40,40,in XDF,3B5D3,Minimum blended temperature,comparison,cmpb,,1751C 1761A
+3B5D4,1,0x64,100,100,in XDF,3B5D4,Temperature blend drop threshold,fixed operand,moveb,,17502 17600
+3B616,2,0x0007,7,7,in XDF,3B616,Front oxygen transition count,fixed operand,movew,,11826 165F8 166A0
+3B618,2,0x000A,10,10,in XDF,3B618,High signal counter A,fixed operand,movew,,164D2 1657E 166D2
+3B61A,2,0x0064,100,100,in XDF,3B61A,Low signal counter A,fixed operand,movew,,164FE 1666E 1671C
+3B61C,2,0x012C,300,300,in XDF,3B61C,High signal counter B,fixed operand,movew,,164D8 16584 1663C 166D8
+3B61E,2,0x0028,40,40,in XDF,3B61E,Low signal counter B,fixed operand,movew,,16504 16546 16674 16722
+3B622,2,0x01C7,455,455,in XDF,3B622,Upstream switching reference ceiling,fixed operand,movew,,16472
+3B624,2,0x01BD,445,445,in XDF,3B624,Upstream switching reference floor,fixed operand,movew,,16488
+3B626,2,0x0002,2,2,in XDF,3B626,Upstream switching reference margin,fixed operand,movew,,16462
+3B628,2,0x01F4,500,500,in XDF,3B628,Switching reference position,fixed operand,movew,,1643C
+3B62A,2,0x0064,100,100,in XDF,3B62A,Minimum load for oxygen feedback,comparison,cmpw,,16828
+3B64C,2,0x0258,600,600,in XDF,3B64C,Feedback RPM lower bound,comparison,cmpw,,16990
+3B64E,2,0x1B58,7000,7000,in XDF,3B64E,Feedback RPM upper bound,comparison,cmpw,,167A6 16996
+3B650,2,0x0037,55,55,in XDF,3B650,Conditional feedback coolant floor,fixed operand,movew,,167FE
+3B652,2,0x0037,55,55,in XDF,3B652,Feedback coolant comparison,comparison,cmpw,,169D2
+3B654,2,0x0037,55,55,in XDF,3B654,Conditional coolant floor in status 64,fixed operand,movew,,167F8
+3B656,2,0x0014,20,20,in XDF,3B656,Feedback intake temperature floor,RAM comparison,cmpw,R45160 IAT @169E0,169E0
+3B658,2,0x0014,20,20,in XDF,3B658,Feedback entry countdown,fixed operand,movew,,16882 1696E 16A0C
+3B65A,2,0x0003,3,3,in XDF,3B65A,Feedback count in status 64,fixed operand,movew,,16BDA
+3B65C,2,0x7530,30000,30000,in XDF,3B65C,Upstream trim lower clamp,RAM comparison,cmpw movew,R44F3A  @1B058,168F2 16A56 1715E 1722C 17248 1A632 1B058 1D7CE 1E7DE 1E95A 1EC44
+3B65E,2,0xC350,50000,-15536,in XDF,3B65E,Upstream trim upper clamp,RAM comparison,cmpw movew,R44F3A  @1A5EE / R44F3A  @1B062,168F8 1695E 16A5C 17170 171BA 17236 17254 1A5EE 1B062 1D7CA 1E7DA 1E956 1EC40
+3B6E0,2,0x0026,38,38,in XDF,3B6E0,Fixed downward trim step,fixed operand,movew,,16CF0 16E04
+3B6E2,2,0x0026,38,38,in XDF,3B6E2,Fixed upward trim step,fixed operand,movew,,16D4A 16DFC
+3B7E4,2,0x0208,520,520,in XDF,3B7E4,Feedback step rescale,fixed operand,movew,,16E62
+3B7E6,2,0x03E8,1000,1000,in XDF,3B7E6,Fixed switching adjustment,fixed operand,movew,,16E96
+3B8E8,2,0x0226,550,550,in XDF,3B8E8,Trim difference contribution,fixed operand,movew,,170FC
+3B8EA,2,0x000F,15,15,in XDF,3B8EA,Upstream trim smoothing,fixed operand,movew,,171CA
+3B8EC,2,0x0064,100,100,in XDF,3B8EC,High-load front signal smoothing,fixed operand,movew,,17354
+3B8EE,2,0x7530,30000,30000,in XDF,3B8EE,Filtered trim lower limit,fixed operand,movew,,171E4
+3B8F0,2,0xC350,50000,-15536,in XDF,3B8F0,Filtered trim upper limit,fixed operand,movew,,171F2
+3B8F2,2,0x00C8,200,200,in XDF,3B8F2,Trim return step,fixed operand,movew,,16C78 16C8A 16CCC 16D70
+3B9F4,2,0x03DE,990,990,in XDF,3B9F4,Feedback throttle blend ceiling,comparison,cmpw,,169A4
+3B9F6,1,0x01,1,1,in XDF,3B9F6,Upstream control eligibility flag,byte zero test,tstb,,16810
+3B9F7,1,0x00,0,0,in XDF,3B9F7,Alternate feedback entry path,byte zero test,tstb,,16888
+3B9F8,1,0x00,0,0,in XDF,3B9F8,Upstream feedback input selector,byte zero test,tstb,,164A0
+3B9FA,2,0x0005,5,5,in XDF,3B9FA,Alternate entry transition limit,fixed operand,movew,,168BC
+3B9FC,2,0x03E8,1000,1000,in XDF,3B9FC,Alternate trim blend weight,fixed operand,movew subw,,16928 1693A
+3B9FE,2,0x0FA0,4000,4000,in XDF,3B9FE,Alternate trim window width,fixed operand,addw,,16958
+3BA00,2,0x0028,40,40,in XDF,3BA00,Feedback window expansion step,fixed operand,movew,,17242
+3BA02,4,0x0000EA60,60000,60000,in XDF,3BA02,Trim window elapsed comparison,fixed operand,movel,,168DE 16A42
+3BA06,2,0x0007,7,7,in XDF,3BA06,Minimum dwell before oxygen switching,RAM comparison,movew,R44F1A  @16554 / R44F1A  @1664A,16550 16646
+3BA08,2,0x01F4,500,500,in XDF,3BA08,Feedback correction gain,fixed operand,movew,,16ED6
+3BA6C,2,0xFDE8,65000,-536,in XDF,3BA6C,Feedback counter maximum,RAM comparison,cmpw,R44F2C  @167D0 / R44F2C  @169B8,167D0 169B8
+3BA6E,2,0xFE0C,65036,-500,in XDF,3BA6E,High-load oxygen change boundary,comparison,cmpw,,17376
+3BA70,4,0x00001388,5000,5000,in XDF,3BA70,Oxygen state 8 qualification delay,fixed operand,movel,,172A6
+3BA74,4,0x00001388,5000,5000,in XDF,3BA74,High-load qualification delay,fixed operand,movel,,172EC
+3BA78,4,0x0000C350,50000,50000,in XDF,3BA78,High-load oxygen exit delay,fixed operand,movel,,173B8
+3BA7C,2,0x0640,1600,1600,in XDF,3BA7C,Extra transition trim subtraction,fixed operand,movew,,17048
+3BA7E,1,0x01,1,1,in XDF,3BA7E,Rear feedback eligibility,byte zero test,tstb,,16220
+3BA80,2,0x0002,2,2,in XDF,3BA80,Rear feedback event margin,fixed operand,movew,,16278 1629C 162BA
+3BA82,2,0x0014,20,20,in XDF,3BA82,Rear feedback high load wait,fixed operand,movew,,1605C
+3BA84,2,0x002D,45,45,in XDF,3BA84,Rear feedback second high load wait,fixed operand,movew,,1612A
+3BA86,2,0x0014,20,20,in XDF,3BA86,Rear feedback state 1024 wait,fixed operand,movew,,1604A
+3BA88,2,0x002D,45,45,in XDF,3BA88,Rear feedback state 32 wait,fixed operand,movew,,16082
+3BA8A,2,0x0211,529,529,in XDF,3BA8A,Rear oxygen reference interpolation,fixed operand,movew,,15FBA
+3BA8C,2,0x0005,5,5,in XDF,3BA8C,Rear oxygen reference dead band,fixed operand,movew,,15FF4
+3BA8E,2,0x01B8,440,440,in XDF,3BA8E,Rear oxygen reference lower limit,comparison,cmpw,,16014
+3BA90,2,0x01E0,480,480,in XDF,3BA90,Rear oxygen reference upper limit,comparison,cmpw,,16002
+3BA92,2,0x0002,2,2,in XDF,3BA92,Rear oxygen endpoint step,fixed operand,movew,,160BE 16166
+3BB74,2,0x01F4,500,500,in XDF,3BB74,Rear feedback inner response gain,fixed operand,movew,,15E2C
+3BB76,2,0xFE0C,65036,-500,in XDF,3BB76,Rear feedback outer response gain,fixed operand,movew,,15E68
+3BB78,2,0x0005,5,5,in XDF,3BB78,Rear trim smoothing coefficient,fixed operand,movew,,15F92
+3BB7A,2,0x03E8,1000,1000,in XDF,3BB7A,Rear feedback variation threshold,fixed operand,movew,,1636E
+3BB7C,4,0x000001F4,500,500,in XDF,3BB7C,Rear feedback variation factor,fixed operand,movel,,16378
+3BB80,1,0x3C,60,60,in XDF,3BB80,Rear oxygen error upper boundary,fixed operand,moveb,,15E04
+3BB81,1,0xC4,196,-60,in XDF,3BB81,Rear oxygen error lower boundary,fixed operand,moveb,,15E12
+3BB82,1,0x3C,60,60,in XDF,3BB82,Rear response scale,fixed operand,moveb,,15DEA
+3BB83,1,0x01,1,1,in XDF,3BB83,Rear feedback outer branch option,byte zero test,tstb,,15E5A
+3BB84,1,0x00,0,0,in XDF,3BB84,Rear feedback inner branch option,byte zero test,tstb,,15E22
+3BB85,1,0x00,0,0,in XDF,3BB85,Rear feedback wait step A,fixed operand,moveb,,16332
+3BB86,1,0x01,1,1,in XDF,3BB86,Rear feedback wait step B,fixed operand,moveb,,1633C
+3BB87,1,0x02,2,2,in XDF,3BB87,Rear feedback wait step C,fixed operand,moveb,,16320
+3BCA2,2,0x0037,55,55,in XDF,3BCA2,Purge to idle actuator gain,fixed operand,movew,,1576C
+3BCA4,2,0x0021,33,33,in XDF,3BCA4,Purge duty subtraction,fixed operand,movew,,15758
+3BDB6,2,0x0055,85,85,in XDF,3BDB6,Purge eligibility coolant minimum,RAM comparison,cmpw,R45166 Coolant @1585C,1585C
+3BDB8,2,0x0064,100,100,in XDF,3BDB8,Purge ramp first duty boundary,comparison,cmpw,,15796
+3BDBA,2,0x01C2,450,450,in XDF,3BDBA,Purge ramp second duty boundary,fixed operand,movew,,157BA
+3BDBC,2,0x0001,1,1,in XDF,3BDBC,Purge initial ramp delay,comparison,cmpw,,157A6
+3BDBE,2,0x000A,10,10,in XDF,3BDBE,Purge ramp delay below second boundary,comparison,cmpw,,157C2
+3BDC0,2,0x0008,8,8,in XDF,3BDC0,Purge ramp delay above second boundary,comparison,cmpw,,157CC
+3BDC2,2,0x014D,333,333,in XDF,3BDC2,Purge initial ramp duration,RAM comparison,cmpw,R44FAE  @157A0,157A0
+3BDC4,2,0x0000,0,0,in XDF,3BDC4,Purge ceiling in status 64,fixed operand,movew,,155C2
+3BDC6,2,0x003C,60,60,in XDF,3BDC6,Purge reference duty,fixed operand,movew,,15546 15564 1566C 1567A 15C7E
+3BDC8,2,0x0016,22,22,in XDF,3BDC8,Purge decay interval,fixed operand,movew,,15932 15BF2
+3BDEA,2,0x0096,150,150,in XDF,3BDEA,Purge compensation return filter,fixed operand,movew,,1599A
+3BDEC,2,0x03DE,990,990,in XDF,3BDEC,Purge fuel correction filter,fixed operand,movew,,15A06
+3BDEE,2,0x03E8,1000,1000,in XDF,3BDEE,Purge high-load compensation gain,fixed operand,movew,,159D2
+3BDF2,2,0x007D,125,125,in XDF,3BDF2,Purge adaptation interval,fixed operand,movew,,15494 15ACC
+3BDF4,2,0xA410,42000,-23536,in XDF,3BDF4,Purge trim upper inner threshold,comparison,cmpw,,15A76
+3BDF6,2,0x9470,38000,-27536,in XDF,3BDF6,Purge trim lower inner threshold,comparison,cmpw,,15A82
+3BDF8,2,0xABE0,44000,-21536,in XDF,3BDF8,Purge trim upper outer threshold,RAM comparison,cmpw,R44F38  @15A60,15A60
+3BDFA,2,0x8CA0,36000,-29536,in XDF,3BDFA,Purge trim lower outer threshold,comparison,cmpw,,15A8E
+3BDFC,2,0x0008,8,8,in XDF,3BDFC,Small purge adaptation step,fixed operand,movew,,15AE0 15AF6
+3BDFE,2,0x03E8,1000,1000,in XDF,3BDFE,Purge command ceiling,fixed operand,movew,,155E2 15664
+3BE00,2,0x0BB8,3000,3000,in XDF,3BE00,Purge target gain,fixed operand,movew,,155D4
+3BE02,2,0x00C8,200,200,in XDF,3BE02,Purge return floor,fixed operand,movew,,15C04
+3BE04,2,0x0005,5,5,in XDF,3BE04,Purge decay step,fixed operand,movew,,15BF6
+3BE06,2,0x00FA,250,250,in XDF,3BE06,Purge subtraction margin,fixed operand,movew,,15956
+3BE08,2,0x00C8,200,200,in XDF,3BE08,Purge rate selection threshold,comparison,cmpw,,1556C 1561E
+3BE0A,2,0x0001,1,1,in XDF,3BE0A,Purge rate above threshold,fixed operand,movew,,15572 15624
+3BE0C,2,0x0002,2,2,in XDF,3BE0C,Purge rate below threshold,fixed operand,movew,,15578 1562A
+3BE0E,2,0x0000,0,0,in XDF,3BE0E,Purge four-channel delay,comparison,cmpw,,15C46
+3BE10,2,0x0064,100,100,in XDF,3BE10,Purge correction size threshold,RAM comparison,cmpw,R44FB4  @15A6A / R44FB4  @15A98,15A6A 15A98
+3BE12,1,0x00,0,0,in XDF,3BE12,Purge state selection,comparison,cmpib,,15824 158A2 15986
+3BF94,4,0x00045B98,285592,285592,structure / address,,,block_3BE14,moveal,,14990 14C80 14CCE 14D26
+3BFD4,1,0x01,1,1,in XDF,3BFD4,"Diagnostic event count, branch A",fixed operand,moveb,,14A6A
+3BFD5,1,0x03,3,3,in XDF,3BFD5,Default diagnostic event count,fixed operand,moveb,,14964 14A72
+3BFD6,1,0x0A,10,10,in XDF,3BFD6,Alternate diagnostic event count,fixed operand,moveb,,14956
+3BFD7,1,0x01,1,1,in XDF,3BFD7,Diagnostic event count with flag 4498D,fixed operand,moveb,,14970 14A7E
+3BFD8,1,0x03,3,3,in XDF,3BFD8,Normal recovery observation count,fixed operand,moveb,,14BD2
+3BFD9,1,0x01,1,1,in XDF,3BFD9,Alternate recovery observation count,fixed operand,moveb,,14BCA
+3BFDA,4,0x000001F4,500,500,in XDF,3BFDA,Diagnostic indication toggle interval,fixed operand,movel,,14D6A
+3BFDE,2,0x06B0,1712,1712,in XDF,3BFDE,OBD calculated load reference,fixed operand,muluw,,26BAC
+3BFE0,2,0x006E,110,110,in XDF,3BFE0,Warm-up coolant threshold,RAM comparison,cmpw,R45166 Coolant @1524E,1524E
+3BFE2,2,0x0016,22,22,in XDF,3BFE2,Warm-up coolant rise requirement,comparison,cmpw,,15258
+3BFE4,1,0x00,0,0,in XDF,3BFE4,Conditional diagnostic status input,byte zero test,tstb,,15294
+3BFE5,1,0x00,0,0,in XDF,3BFE5,Diagnostic indication selection,byte zero test,tstb,,14C92 14CE0 14D38 1D446
+3BFE6,1,0x00,0,0,in XDF,3BFE6,Two-stage indication control,byte zero test,tstb,,1535A
+3BFE8,2,0x1F40,8000,8000,in XDF,3BFE8,Two-stage indication interval,fixed operand,movew,,1537A 153AC
+3C10C,1,0x01,1,1,in XDF,3C10C,Monitor initialization and result control,byte zero test,tstb,,13DFC 13ED6 14118
+3C10D,1,0x03,3,3,in XDF,3C10D,Monitor 1 event delay,comparison,cmpb,,14134
+3C120,2,0x0096,150,150,in XDF,3C120,Purge term upper bound for monitoring,RAM comparison,cmpw,R44FD6  @140D8,140D8
+3C122,2,0x0064,100,100,in XDF,3C122,Monitor coolant lower boundary,comparison,cmpw,,140C8
+3C124,2,0x0096,150,150,in XDF,3C124,Monitor coolant upper boundary,comparison,cmpw,,140CE
+3C126,2,0x0014,20,20,in XDF,3C126,Shared monitor minimum road speed,comparison,cmpw,,18C42 1B030
+3C128,2,0x0082,130,130,in XDF,3C128,Shared monitor maximum road speed,comparison,cmpw,,18C48 1B036
+3C12A,1,0x28,40,40,in XDF,3C12A,Monitor record counter limit,comparison,cmpb moveb,,13FF4 27A8A
+3C12B,1,0x21,33,33,in XDF,3C12B,Cold monitor inhibition threshold,fixed operand,moveb,,140EA
+3C12C,2,0x02EE,750,750,in XDF,3C12C,Pressure reference monitor threshold,RAM comparison,cmpw,R4516E  @140F6,140F6
+3C13C,2,0x01F4,500,500,unassigned,,,RAM comparison,cmpw,R45192 Throttle position @13738 / R45192 Throttle position @1376A,13738 1376A 13828
+3C13E,2,0x00C8,200,200,unassigned,,,RAM comparison,cmpw,R45192 Throttle position @137F2 / R45192 Throttle position @13894,137B4 137F2 13894
+3C140,2,0x1F40,8000,8000,unassigned,,,fixed operand,movew,,13772
+3C142,2,0x0FA0,4000,4000,unassigned,,,fixed operand,movew,,1386C 1396C 13994
+3C144,2,0x61A8,25000,25000,unassigned,,,fixed operand,movew,,13590
+3C146,2,0x0028,40,40,unassigned,,,fixed operand,movew,,12EFA 12FAC 132D8 13442
+3C190,1,0x01,1,1,in XDF,3C190,CAN timeout reporting,byte zero test,tstb,,1250A 12648
+3C1EC,4,0x00000031,49,49,structure / address,,,block_3C192,movel,,21FDC
+3C692,2,0x000C,12,12,in XDF,3C692,TPS ADC lower limit,fixed operand,movew,,107CE
+3C694,2,0x03EB,1003,1003,in XDF,3C694,TPS ADC upper limit,fixed operand,movew,,107CA
+3C796,2,0x01F4,500,500,in XDF,3C796,Fixed throttle fallback,fixed operand,movew,,105F2
+3C798,2,0x0421,1057,1057,in XDF,3C798,Throttle ADC gain,fixed operand,movew,,104E0 1055C
+3C79A,2,0x03E8,1000,1000,in XDF,3C79A,Throttle first filter coefficient,fixed operand,movew,,10570
+3C79C,2,0x02BC,700,700,in XDF,3C79C,Throttle second filter coefficient,fixed operand,movew,,10584
+3C79E,2,0x012C,300,300,in XDF,3C79E,Throttle tracking RPM boundary,RAM comparison,cmpw,R4523C RPM @10634,10634
+3C7A0,2,0x00D2,210,210,in XDF,3C7A0,Throttle lower reference,comparison,cmpw movew,,104CC 105F6 10822
+3C7A2,2,0x02BC,700,700,in XDF,3C7A2,Throttle upper reference,comparison,cmpw movew,,104D2 1053C 10878
+3C7A4,4,0x00057E40,360000,360000,in XDF,3C7A4,Throttle reference tracking interval,fixed operand,movel,,10828 1087E
+3C7A8,2,0x0004,4,4,in XDF,3C7A8,Throttle lower reference rise step,fixed operand,movew,,1083A
+3C7AA,2,0x0008,8,8,in XDF,3C7AA,Throttle upper reference fall step,fixed operand,movew,,10890
+3C7AC,2,0x0014,20,20,in XDF,3C7AC,High throttle entry margin,fixed operand,subw,,1069E 106B0
+3C7AE,2,0x001E,30,30,in XDF,3C7AE,High throttle exit margin,fixed operand,subw,,10668 1067A
+3C7B0,2,0x0010,16,16,in XDF,3C7B0,Exit low throttle state,comparison,cmpw,,10652
+3C7B2,2,0x000C,12,12,in XDF,3C7B2,Enter low throttle state,comparison,cmpw,,1068A
+3C7B4,2,0x015E,350,350,in XDF,3C7B4,Throttle blend divisor,fixed operand,movew,,1078A
+3C896,2,0x000C,12,12,in XDF,3C896,Intake air ADC lower limit,fixed operand,movew,,10914
+3C898,2,0x03F8,1016,1016,in XDF,3C898,Intake air ADC upper limit,fixed operand,movew,,10910
+3C89A,2,0x0050,80,80,in XDF,3C89A,Intake air fallback,fixed operand,movew,,1094E
+3C89C,2,0x000A,10,10,in XDF,3C89C,Third temperature input low limit,fixed operand,movew,,10C00
+3C89E,2,0x03E8,1000,1000,in XDF,3C89E,Third temperature input high limit,fixed operand,movew,,10BFC
+3C8A0,2,0x0028,40,40,in XDF,3C8A0,Third temperature fallback,fixed operand,movew,,10C26
+3C8A2,2,0x03E8,1000,1000,in XDF,3C8A2,Coolant ADC upper boundary,comparison,cmpw movew,,108C4 109F4
+3C8A4,2,0x000A,10,10,in XDF,3C8A4,Coolant ADC lower boundary,comparison,cmpw,,109EA
+3C8A6,2,0x0005,5,5,in XDF,3C8A6,Coolant estimate offset,fixed operand,addw movew,,10B10 10B28 10B6A 10B92
+3C8A8,2,0x000F,15,15,in XDF,3C8A8,Coolant fallback addition,fixed operand,addw movew,,10A90 17ACE
+3C8AA,2,0x0064,100,100,in XDF,3C8AA,Coolant estimate ceiling,RAM comparison,movew,R45164  @10B42 / R45164  @10BDE,10B3E 10BDA 17AD2
+3C8AC,4,0x00004E20,20000,20000,in XDF,3C8AC,Coolant estimate update interval,fixed operand,movel,,10B72 10BB2
+3C8B0,2,0x019A,410,410,in XDF,3C8B0,Coolant ADC difference threshold,fixed operand,addw,,10A26
+3C8B2,2,0x039A,922,922,in XDF,3C8B2,Coolant ADC reference boundary,comparison,cmpw,,10A30
+3C8B4,2,0x00A0,160,160,in XDF,3C8B4,Coolant fallback selector,comparison,cmpw,,10A7E
+3C8B6,2,0x0078,120,120,in XDF,3C8B6,Coolant fallback value,fixed operand,movew,,10A84
+3C8B8,4,0x0001D4C0,120000,120000,in XDF,3C8B8,Coolant plausibility delay,comparison,cmpl,,109C2
+3C8BC,2,0x053F,1343,1343,in XDF,3C8BC,Coolant plausibility decrement,fixed operand,movew,,109DE
+3C8BE,2,0x0171,369,369,in XDF,3C8BE,Coolant plausibility accumulator boundary,fixed operand,movew,,109CC
+3C8C0,2,0x00FE,254,254,in XDF,3C8C0,Supply ADC lower limit,fixed operand,movew,,10D86
+3C8C2,2,0x02B1,689,689,in XDF,3C8C2,Supply ADC upper limit,fixed operand,movew,,10D82
+3C8C4,2,0x0046,70,70,in XDF,3C8C4,Voltage fallback in modes 1 and 2,fixed operand,movew,,10D30
+3C8C6,2,0x008C,140,140,in XDF,3C8C6,Voltage fallback in other modes,fixed operand,movew,,10D38
+3C8C8,2,0x00EC,236,236,in XDF,3C8C8,Supply ADC conversion gain,fixed operand,movew,,10C98 10CE6
+3C8CA,2,0x0384,900,900,in XDF,3C8CA,"Supply filter, flag set",fixed operand,movew,,10CFC
+3C8CC,2,0x00C8,200,200,in XDF,3C8CC,"Supply filter, flag clear",fixed operand,movew,,10D02
+3C8CE,2,0x000C,12,12,in XDF,3C8CE,MAP ADC lower limit,RAM comparison,cmpw,R451E8  @112A4,112A4
+3C8D0,2,0x03F8,1016,1016,in XDF,3C8D0,MAP ADC upper limit,RAM comparison,cmpw,R451E8  @11294,11294
+3C8D2,4,0x00000BB8,3000,3000,in XDF,3C8D2,MAP fault timer,fixed operand,movel,,1130A
+3C8D6,2,0x00D2,210,210,in XDF,3C8D6,MAP plausibility throttle threshold,fixed operand,movew,,112AE
+3C8D8,2,0x07D0,2000,2000,in XDF,3C8D8,MAP plausibility RPM threshold,RAM comparison,cmpw,R4523C RPM @112BE / R4523C RPM @112CC,112BE 112CC
+3C8DA,2,0x0262,610,610,in XDF,3C8DA,Fixed pressure fallback,fixed operand,movew,,11364
+3C8DC,2,0x02BC,700,700,in XDF,3C8DC,MAP model discrepancy limit,comparison,cmpw,,11304
+3C8DE,2,0x0050,80,80,in XDF,3C8DE,Falling substitute pressure gain,fixed operand,movew,,10F26
+3C8E0,2,0x03BC,956,956,in XDF,3C8E0,MAP ADC gain,fixed operand,movew,,10DD8 10F5A 11226
+3C8E2,2,0x0079,121,121,in XDF,3C8E2,MAP ADC offset,fixed operand,movew,,10DE8 10F6E 1123A
+3C8E4,2,0x03F2,1010,1010,in XDF,3C8E4,Initial pressure reference,fixed operand,movew,,10290 102B8
+3C8E6,2,0x0DAC,3500,3500,in XDF,3C8E6,Pressure reference update RPM bound,RAM comparison,cmpw,R4523C RPM @10FBE,10FBE
+3C8E8,2,0x0424,1060,1060,in XDF,3C8E8,Pressure reference divisor,fixed operand,movew,,1106A
+3C8EA,2,0x22C1,8897,8897,in XDF,3C8EA,Pressure to load gain,fixed operand,movew,,1108C
+3C8EC,2,0x0050,80,80,in XDF,3C8EC,Intake temperature pivot,fixed operand,subw,,110EE
+3C8EE,2,0x002D,45,45,in XDF,3C8EE,Scaled load factor A,fixed operand,muluw,,11124
+3C8F0,2,0x0136,310,310,in XDF,3C8F0,Scaled load factor B,fixed operand,movew,,11120
+3C8F2,2,0x0004,4,4,in XDF,3C8F2,Load rate multiplier,fixed operand,movew,,11162
+3C8F4,2,0x0064,100,100,in XDF,3C8F4,High-load release margin,fixed operand,subw,,111E0
+3C8F6,2,0x0258,600,600,in XDF,3C8F6,Pressure reference minimum,fixed operand,movew,,1100A 1103C 11426
+3C8F8,2,0x040C,1036,1036,in XDF,3C8F8,Pressure reference maximum,fixed operand,movew,,102BE 11002 11034 11208 11418
+3C8FA,2,0x0064,100,100,in XDF,3C8FA,Reference sample start in state 2,fixed operand,movew,,113BA
+3C8FC,2,0x0096,150,150,in XDF,3C8FC,Reference update delay in state 2,fixed operand,movew,,113BE
+3C8FE,2,0x4E20,20000,20000,in XDF,3C8FE,Reference sample start in other states,fixed operand,movew,,113C4
+3C900,2,0x0C1C,3100,3100,in XDF,3C900,Reference update delay in other states,fixed operand,movew,,113C8
+3C902,2,0x03FC,1020,1020,in XDF,3C902,Pressure model target for reference update,fixed operand,movew,,10FD4 11056
+3C904,2,0x0005,5,5,in XDF,3C904,Reference update model allowance,fixed operand,subw,,10FDA
+3C906,2,0x003C,60,60,in XDF,3C906,Reference update coolant threshold,RAM comparison,cmpw,R45166 Coolant @10FB4,10FB4
+3C908,2,0x0002,2,2,in XDF,3C908,Reference update stability limit,RAM comparison,cmpw,R45186  @10FF4,10FF4
+3CF6A,4,0xFFFFF060,4294963296,-4000,in XDF,3CF6A,Pressure error sum minimum,fixed operand,movel,,11B42
+3CF6E,4,0x00000FA0,4000,4000,in XDF,3CF6E,Pressure error sum maximum,fixed operand,movel,,11B34
+3CF72,2,0xF060,61536,-4000,in XDF,3CF72,Pressure error change minimum,fixed operand,movew,,11B0E
+3CF74,2,0x0FA0,4000,4000,in XDF,3CF74,Pressure error change maximum,fixed operand,movew,,11AFC
+3D2B6,2,0x03FC,1020,1020,in XDF,3D2B6,Model pressure divisor,fixed operand,movew,,10ECC 10EF4 11962
+3D2B8,2,0x02BC,700,700,in XDF,3D2B8,Pressure history coefficient,fixed operand,movew subw,,11AB4 11BCE
+3D37A,2,0x0FA0,4000,4000,in XDF,3D37A,Corrected pressure upper clamp,fixed operand,movew,,11BA2
+3D37C,2,0xF060,61536,-4000,in XDF,3D37C,Corrected pressure lower clamp,fixed operand,movew,,11BB2
+3D37E,2,0x0064,100,100,in XDF,3D37E,Modelled pressure floor,fixed operand,movew,,1198E
+3D380,2,0x0028,40,40,in XDF,3D380,Pressure transition band A,RAM comparison,cmpw movew,R4521E  @11D72,11D58 11D72
+3D382,2,0x0064,100,100,in XDF,3D382,Pressure transition band B,comparison,cmpw movew,,11E06 11E1A
+3D3A4,2,0x0000,0,0,in XDF,3D3A4,Low MAP plausibility boundary,RAM comparison,cmpw,R4516C MAP @1127A,1127A
+3D3A6,4,0x000003E8,1000,1000,in XDF,3D3A6,Low MAP plausibility time,comparison,cmpl,,11284
+3D3AA,2,0x0032,50,50,in XDF,3D3AA,Pressure transition threshold,comparison,cmpw,,11D50
+3D3AC,2,0x0003,3,3,in XDF,3D3AC,Pressure transition interval,fixed operand,movew,,11D22
+3D3AE,2,0x0014,20,20,in XDF,3D3AE,Fuel level hysteresis half-width,fixed operand,movew,,11688
+3D3B0,2,0x0000,0,0,in XDF,3D3B0,Fuel level switch comparison,comparison,cmpw,,11568
+3D3B2,2,0x00B4,180,180,in XDF,3D3B2,Fuel level midpoint,fixed operand,movew,,11684
+3D3B4,2,0x00C8,200,200,in XDF,3D3B4,Fuel switch stability time,fixed operand,movew,,1163C
+3D3B6,2,0x00C8,200,200,in XDF,3D3B6,Fuel switch initial test interval,fixed operand,movew,,1159E
+3D3B8,2,0x0FA0,4000,4000,in XDF,3D3B8,Fuel status startup interval,fixed operand,movew,,11502
+3D3BA,2,0x0008,8,8,in XDF,3D3BA,Fuel switch change count,comparison,cmpw,,115B8
+3D3BC,2,0x1314,4884,4884,in XDF,3D3BC,Upstream oxygen ADC gain,fixed operand,movew,,116E6
+3D3BE,2,0x0000,0,0,in XDF,3D3BE,Upstream oxygen ADC offset,fixed operand,movew,,116E2
+3D3C4,2,0x03C3,963,963,in XDF,3D3C4,Shared oxygen ADC high threshold,comparison,cmpw movew,,117FA 11890 1F208 1F262 1F396 1F408
+3D3C6,2,0x1B58,7000,7000,in XDF,3D3C6,Upstream averaging release RPM,RAM comparison,cmpw,R4523C RPM @11764,11764
+3D3C8,2,0x1F40,8000,8000,in XDF,3D3C8,Upstream averaging entry RPM,RAM comparison,cmpw,R4523C RPM @117A6,117A6
+3D3CA,2,0x1314,4884,4884,in XDF,3D3CA,Downstream oxygen ADC gain,fixed operand,movew,,1172A
+3D3CC,2,0x0000,0,0,in XDF,3D3CC,Downstream oxygen ADC offset,fixed operand,movew,,11726
+3D3D2,1,0x01,1,1,in XDF,3D3D2,Pressure update mode byte,fixed operand,moveb,,11A12
+3D3D3,1,0x00,0,0,in XDF,3D3D3,Pressure and actuator source selector,byte zero test,tstb,,10E4C 11A08 11DE8
+3D3D4,1,0x01,1,1,in XDF,3D3D4,Throttle input range reporting,fixed operand,moveb,,107D4
+3D3D5,1,0x01,1,1,in XDF,3D3D5,Intake temperature range reporting,fixed operand,moveb,,1091A
+3D3D6,1,0x00,0,0,in XDF,3D3D6,Third temperature input check,fixed operand,moveb,,10C06
+3D3D7,1,0x01,1,1,in XDF,3D3D7,Coolant input plausibility check,byte zero test,tstb,,109E4
+3D3D8,1,0x01,1,1,in XDF,3D3D8,Battery input range reporting,fixed operand,moveb,,10D8C
+3D3D9,1,0x01,1,1,in XDF,3D3D9,MAP plausibility check,byte zero test,tstb,,11270
+3D3DA,1,0x01,1,1,in XDF,3D3DA,Stored pressure reference selection,byte zero test,tstb,,102A8
+3D3DB,1,0x01,1,1,in XDF,3D3DB,Pressure correction branch,byte zero test,tstb,,1194C
+3D3DC,1,0x01,1,1,in XDF,3D3DC,Fuel level status selection,byte zero test,moveb tstb,,10304 1148C 114B2 114D0 114F6 1158C 1489C 14936
+3D3DD,1,0x01,1,1,in XDF,3D3DD,Upstream signal diagnostic gate,byte zero test,tstb,,117E0
+3D3DE,1,0x01,1,1,in XDF,3D3DE,Downstream signal diagnostic gate,byte zero test,tstb,,11870
+3D3E0,4,0x00045364,283492,283492,structure / address,,,address operand,cmpal,,0FF4C
+3D3E4,2,0x012C,300,300,in XDF,3D3E4,Crank period filter coefficient,fixed operand,movew,,0EEB2
+3D3E6,2,0x00C8,200,200,in XDF,3D3E6,RPM smoothing coefficient,fixed operand,movew,,0EF1C
+3D3E8,2,0x000A,10,10,in XDF,3D3E8,Speed variation filter coefficient,fixed operand,movew,,0EFE8
+3D3EA,2,0x00AA,170,170,in XDF,3D3EA,Speed variation gain,fixed operand,movew,,0EFFC
+3D3EC,2,0x249F,9375,9375,in XDF,3D3EC,Short crank period boundary,comparison,cmpw,,0ED76
+3D3EE,2,0x30D4,12500,12500,in XDF,3D3EE,Long crank period boundary,comparison,cmpw,,0EDA2
+3D3F0,1,0x03,3,3,in XDF,3D3F0,Crank startup event allowance,fixed operand,moveb,,0ECCC
+3D3F2,2,0x0014,20,20,in XDF,3D3F2,Filtered RPM comparison margin,fixed operand,movew,,0E768 0F024
+3D3F4,4,0x0000000F,15,15,in XDF,3D3F4,Crank check minimum interval,comparison,cmpl,,0F218 0F276
+3D3F8,4,0x000003E8,1000,1000,in XDF,3D3F8,Crank check maximum interval,comparison,cmpl,,0F21E 0F27E
+3D3FC,2,0x1964,6500,6500,in XDF,3D3FC,Primary RPM threshold,fixed operand,movew,,0E756 0F054
+3D3FE,2,0x1982,6530,6530,in XDF,3D3FE,Secondary RPM threshold,fixed operand,movew,,0E75C 0F058
+3D400,2,0x0032,50,50,in XDF,3D400,RPM release margin,fixed operand,movew,,0E762
+3D402,2,0x00C8,200,200,in XDF,3D402,Low RPM output release,comparison,cmpw,,0F168
+3D404,2,0x0190,400,400,in XDF,3D404,Low RPM output activation,RAM comparison,cmpw,R4523C RPM @0F15A,0F15A
+3D406,4,0x0000012C,300,300,in XDF,3D406,Crank timer recovery delay,fixed operand,movel,,0F0F2
+3D40A,2,0x0032,50,50,in XDF,3D40A,Speed ratio slew limit,fixed operand,movew,,0F6F6 0F70A
+3D40C,2,0x00DC,220,220,in XDF,3D40C,Speed ratio filter,fixed operand,movew,,0F71C
+3D40E,2,0x00B4,180,180,in XDF,3D40E,Speed ratio second filter,fixed operand,movew,,0F742
+3D410,2,0x007D,125,125,in XDF,3D410,Speed ratio third filter,fixed operand,movew,,0F760
+3D412,2,0x00B4,180,180,in XDF,3D412,Ratio first to third tolerance,comparison,cmpw,,0F7E0
+3D414,2,0x0032,50,50,in XDF,3D414,Speed ratio class delay,fixed operand,movew,,0FB66
+3D416,2,0x0064,100,100,in XDF,3D416,Ratio second to third tolerance,comparison,cmpw,,0F7B8
+3D418,2,0x0096,150,150,in XDF,3D418,Learned ratio merge tolerance,comparison,cmpw,,0F8FC
+3D41A,2,0x0046,70,70,in XDF,3D41A,Ratio third filter change limit,comparison,cmpw,,0F7CA
+3D41C,2,0x0001,1,1,in XDF,3D41C,Speed ratio initialization value,fixed operand,movew,,0E69C 0F980 0FA08 0FA84
+3D41E,2,0x00FE,254,254,in XDF,3D41E,Maximum ratio observation weight,fixed operand,movew,,0FA44 0FAB4
+3D420,2,0x09C4,2500,2500,in XDF,3D420,Ratio learning delay,fixed operand,movew,,0F890
+3D422,2,0x0070,112,112,in XDF,3D422,Ratio learning change threshold,comparison,cmpw,,0F960
+3D424,2,0x00A0,160,160,in XDF,3D424,Ratio instability threshold,comparison,cmpw,,0F82C
+3D426,2,0x0005,5,5,in XDF,3D426,Speed ratio reference count,fixed operand,movew,,0E88A 0E89A 0FBD2
+3D428,1,0x01,1,1,in XDF,3D428,Crank signal plausibility branch,byte zero test,tstb,,0F174
+3D429,1,0x01,1,1,in XDF,3D429,Road speed plausibility branch,byte zero test,tstb,,0F4A8 0F5D0 0F5FA 100B2
+3D42A,2,0x0005,5,5,in XDF,3D42A,Crank check pressure event count,RAM comparison,cmpw,R452F4  @0F2E0,0F2E0
+3D42C,2,0x0005,5,5,in XDF,3D42C,Crank check pressure difference,comparison,cmpw,,0F1C0 0F264
+3D42E,2,0x0005,5,5,in XDF,3D42E,Crank check pressure change,comparison,cmpw,,0F210 0F258
+3D430,1,0x00,0,0,in XDF,3D430,Cam check status sequence,byte zero test,tstb,,1913C 191DE 19DC0 1A050 1A092
+3D431,1,0x00,0,0,in XDF,3D431,Shared event comparison byte,comparison,cmpb moveb,,19E3C 19EDA 19FC6 21376
+3D432,2,0x0058,88,88,in XDF,3D432,Conditional pulse coolant boundary,RAM comparison,cmpw,R45166 Coolant @21380,21380
+3D434,2,0x029E,670,670,in XDF,3D434,Conditional pulse fraction,fixed operand,movew,,213A4
+3D44E,2,0x0FA0,4000,4000,in XDF,3D44E,Low road speed test upper RPM,RAM comparison,cmpw,R4523C RPM @100F2,100F2
+3D450,2,0x07D0,2000,2000,in XDF,3D450,Low road speed test lower RPM,comparison,cmpw,,100F8
+3D452,2,0x00D2,210,210,in XDF,3D452,Excessive road speed boundary,comparison,cmpw,,100BA 1013C
+3D454,2,0x000A,10,10,in XDF,3D454,Low road speed boundary,comparison,cmpw,,10106 10164
+3D456,2,0x0050,80,80,in XDF,3D456,Low speed test coolant threshold,RAM comparison,cmpw,R45166 Coolant @100E8,100E8
+3D458,4,0x000007D0,2000,2000,in XDF,3D458,Low road speed fault delay,fixed operand,movel,,1010C
+3D45C,4,0x000007D0,2000,2000,in XDF,3D45C,High road speed fault delay,fixed operand,movel,,100C0
+3D460,4,0x000007D0,2000,2000,in XDF,3D460,High road speed recovery delay,fixed operand,movel,,10142
+3D464,4,0x000007D0,2000,2000,in XDF,3D464,Low road speed recovery delay,fixed operand,movel,,1016A
+3D468,2,0x0004,4,4,in XDF,3D468,Movement detection speed,comparison,cmpw,,0F42C 0F576
+3D46A,1,0x00,0,0,in XDF,3D46A,Overspeed diagnostic gate,byte zero test,tstb,,0FE86
+3D46C,2,0x19C8,6600,6600,in XDF,3D46C,P0219 overspeed threshold,RAM comparison,cmpw,R4523C RPM @0FE96,0FE96
+3D46E,2,0x006E,110,110,in XDF,3D46E,P0219 counter reload,fixed operand,movew,,0E7DC 0FEA8
+3D470,2,0x0004,4,4,in XDF,3D470,RPM change filter divisor,fixed operand,movew,,0EF56
+3D472,2,0x003C,60,60,in XDF,3D472,Ratio parallel filter tolerance,comparison,cmpw,,0F810
+3D474,2,0x003C,60,60,in XDF,3D474,Speed ratio parallel filter,fixed operand,movew,,0F784
+3D476,2,0x0032,50,50,in XDF,3D476,Parallel ratio change limit,comparison,cmpw,,0F7FA
+3D478,2,0x61A8,25000,25000,in XDF,3D478,Ratio learning delay weight,fixed operand,movew,,0F884
+3D488,2,0x00FA,250,250,in XDF,3D488,Speed ratio match tolerance,comparison,cmpw,,0FB48
+3D48A,2,0x0014,20,20,in XDF,3D48A,Crank timing setting for state 2,fixed operand,movew,,0A984 0EB04
+3D48C,2,0x000F,15,15,in XDF,3D48C,Crank timing setting for state 1,fixed operand,movew,,0EAD8
+3D492,2,0x00C8,200,200,in XDF,3D492,Fixed ratio lower limit,fixed operand,movew,,0FC08
+3D494,2,0x0640,1600,1600,in XDF,3D494,Fixed ratio upper limit,fixed operand,movew,,0FC0C
+3D496,2,0x062C,1580,1580,in XDF,3D496,Fixed ratio return limit,fixed operand,movew,,0FC12
+3D498,2,0x006E,110,110,in XDF,3D498,First ratio margin,fixed operand,movew,,0FBE0
+3D49A,2,0x003C,60,60,in XDF,3D49A,Last ratio upper margin,fixed operand,addw,,0FBF4
+3D49C,2,0x001E,30,30,in XDF,3D49C,Last ratio return margin,fixed operand,addw,,0FBFE
+3D49E,2,0x0834,2100,2100,in XDF,3D49E,Raw ratio change high threshold,comparison,cmpw,,0FD44
+3D4A0,2,0x044C,1100,1100,in XDF,3D4A0,Filtered ratio change high threshold,comparison,cmpw,,0FD32
+3D4A2,2,0x0708,1800,1800,in XDF,3D4A2,Raw ratio change low threshold,comparison,cmpw,,0FD6C
+3D4A4,2,0x0064,100,100,in XDF,3D4A4,Filtered ratio change low threshold,comparison,cmpw,,0FD5A
+3D4A6,2,0x279B,10139,10139,in XDF,3D4A6,Ratio change input gain,fixed operand,movew,,0FC28
+3D4A8,2,0xFBB1,64433,-1103,in XDF,3D4A8,Ratio change history gain A,fixed operand,mulsw,,0FC3A
+3D4AA,2,0x0129,297,297,in XDF,3D4AA,Ratio change history gain B,fixed operand,mulsw,,0FC40
+3D4AC,2,0x00C8,200,200,in XDF,3D4AC,Ratio change smoothing gain,fixed operand,movew,,0FCBA
+3D4AE,2,0x00C8,200,200,in XDF,3D4AE,Ratio state RPM proximity,comparison,cmpw,,0FCA2
+3D4B0,1,0x00,0,0,in XDF,3D4B0,Ratio calculation method,byte zero test,tstb,,0F52C 0F656
+3D4B1,1,0x01,1,1,in XDF,3D4B1,Direct speed input jump filter,byte zero test,tstb,,101DE
+3D4B2,1,0x01,1,1,in XDF,3D4B2,Road speed slew limit,fixed operand,moveb,,0FE46
+3D4B3,1,0x00,0,0,in XDF,3D4B3,Crank reference pattern selector,fixed operand,moveb,,06500
+3D4B4,1,0x0A,10,10,in XDF,3D4B4,Direct speed jump threshold,fixed operand,moveb,,10216
+3D4B6,4,0x0000012C,300,300,in XDF,3D4B6,Direct speed jump hold time,fixed operand,movel,,10246
+3D4D6,4,0x0000012C,300,300,in XDF,3D4D6,Port FFFA19 bit 5 startup poll limit,comparison,cmpl,,0DBDE
+3D4DA,4,0x00000014,20,20,in XDF,3D4DA,Port FFFA19 bit 5 sample interval,fixed operand,movel mulul,,0DBF0 12D0E
+3D4DE,2,0x0006,6,6,in XDF,3D4DE,Port FFFA19 bit 5 confirmation count,comparison,cmpw movew,,0DC44 12D0A
+3D4E0,4,0x000003E8,1000,1000,in XDF,3D4E0,First RPM qualification delay,fixed operand,movel,,0E282
+3D4E4,4,0x00001388,5000,5000,in XDF,3D4E4,Second RPM qualification delay,fixed operand,movel,,0E2A0
+3D4E8,2,0x003C,60,60,in XDF,3D4E8,Intake temperature qualification,RAM comparison,cmpw,R45160 IAT @0E2B8,0E2B8
+3D4EA,2,0x003C,60,60,in XDF,3D4EA,Coolant temperature qualification,RAM comparison,cmpw,R45166 Coolant @0E2C2,0E2C2
+3D4EC,2,0x0BB8,3000,3000,in XDF,3D4EC,First calculated load floor,RAM comparison,cmpw,"R4518C Calculated load, internal @0E27C",0E27C
+3D4EE,2,0x1B58,7000,7000,in XDF,3D4EE,Second calculated load floor,RAM comparison,cmpw,"R4518C Calculated load, internal @0E29A",0E29A
+3D4F0,2,0x0898,2200,2200,in XDF,3D4F0,First sustained RPM threshold,RAM comparison,cmpw,R4523C RPM @0E254,0E254
+3D4F2,2,0x0E10,3600,3600,in XDF,3D4F2,Second sustained RPM threshold,RAM comparison,cmpw,R4523C RPM @0E268,0E268
+3D4F4,2,0x00BE,190,190,in XDF,3D4F4,Sustained condition count ceiling,fixed operand,movew,,0E2CA
+3D4F6,2,0x05DC,1500,1500,in XDF,3D4F6,P0700 input timeout,fixed operand,movew,,0DD5A
+3D4F8,2,0x0032,50,50,in XDF,3D4F8,Road speed comparison for intervention,RAM comparison,cmpw,R45242 Vehicle speed km/h @0DDB8 / R45242 Vehicle speed km/h @21DFA,0DDB8 21DFA
+3D4FA,2,0x00FA,250,250,in XDF,3D4FA,P0705 input confirmation interval,fixed operand,movew,,0DE60 0DE92
+3D4FC,4,0x00000BB8,3000,3000,in XDF,3D4FC,Port FFFA19 bit 3 transition delay,fixed operand,movel,,0E1A8 0E1F0
+3D500,4,0x00007530,30000,30000,in XDF,3D500,Port FFFA19 bit 3 state 1 duration,fixed operand,movel,,0E1CE 0E220
+3D504,4,0x000000FA,250,250,in XDF,3D504,Input word bit 7 debounce,fixed operand,movel,,0E320
+3D508,4,0x000000FA,250,250,in XDF,3D508,Steering switch debounce time,fixed operand,movel,,0E3C2
+3D50C,4,0x000000FA,250,250,in XDF,3D50C,Steering input status delay,comparison,cmpl,,0E40E
+3D510,4,0x000000FA,250,250,in XDF,3D510,Port FFF448 bit 7 debounce,fixed operand,movel,,0E564
+3D514,1,0x01,1,1,in XDF,3D514,Port FFF448 bit 7 input selector,byte zero test,moveb tstb,,0E536 0E58C
+3D515,1,0x01,1,1,in XDF,3D515,Input word bit 5 cross-check,byte zero test,tstb,,0E4C6 0E522
+3D516,4,0x000000FA,250,250,in XDF,3D516,Input word bit 4 debounce,fixed operand,movel,,0E4AE
+3D51A,4,0x000000FA,250,250,in XDF,3D51A,Input word bit 5 debounce,fixed operand,movel,,0E4F4
+3D51E,1,0x01,1,1,in XDF,3D51E,Conditional crank phase change,byte zero test,tstb,,0D7C6
+3D51F,1,0x00,0,0,in XDF,3D51F,P0700 status reporting,byte zero test,tstb,,0DDE6
+3D520,1,0x00,0,0,in XDF,3D520,P0705 switch check,byte zero test,tstb,,0DE82
+3D521,1,0x00,0,0,in XDF,3D521,Power steering input monitor,byte zero test,tstb,,0E352 0E3E6
+3D522,1,0x01,1,1,in XDF,3D522,Cam signal plausibility check,byte zero test,tstb,,0D8DC
+3D523,1,0x03,3,3,in XDF,3D523,P0705 discrepancy limit,comparison,cmpb,,0DED0
+3D524,4,0x000000FA,250,250,in XDF,3D524,Input bits 2 and 3 debounce,fixed operand,movel,,0E63E
+3D528,2,0x00FA,250,250,in XDF,3D528,P1514 input debounce,fixed operand,movew,,0DFC4
+3D52A,2,0x07D0,2000,2000,in XDF,3D52A,P1514 first state delay,fixed operand,movew,,0E058
+3D52C,2,0x0FA0,4000,4000,in XDF,3D52C,P1514 second state delay,fixed operand,movew,,0E0AA
+3D52E,1,0x00,0,0,in XDF,3D52E,P1514 mode A,byte zero test,tstb,,0DF4A 0DF6C 0E0DA
+3D52F,1,0x00,0,0,in XDF,3D52F,P1514 mode B,byte zero test,tstb,,0DF50 0E03A
+3D530,1,0x01,1,1,in XDF,3D530,Port FFFA19 bit 3 state control,byte zero test,tstb,,0E146
+3D531,1,0x00,0,0,in XDF,3D531,Steering switch polarity,byte zero test,tstb,,0E3A2
+3D532,2,0x0014,20,20,in XDF,3D532,Startup polling delay multiplier,fixed operand,muluw,,0BB1A
+3D5E4,2,0x0005,5,5,in XDF,3D5E4,Knock internal scaling divisor,fixed operand,movew,,0C7C8 0C7DE 0C8BE 0C958 0CAFA
+3D666,2,0xFF9C,65436,-100,in XDF,3D666,Knock accumulator floor reference,fixed operand,movew,,0C7D0
+3D668,2,0x001E,30,30,in XDF,3D668,Knock decrement cap reference,fixed operand,movew,,0C7E6
+3D68A,2,0x0014,20,20,in XDF,3D68A,Knock recovery increment,fixed operand,movew,,0C88E
+3D68C,2,0x0014,20,20,in XDF,3D68C,Positive accumulator reduction,fixed operand,addw,,0C8F8
+3D68E,2,0xFFFB,65531,-5,in XDF,3D68E,Inactive knock return step,fixed operand,movew,,0CAA8 0CAD2
+3D690,2,0x1388,5000,5000,linked file only,3D690,Calculated load (raw) - 3 points,axis_3D690,movew,,0CC44
+3D696,2,0x05DC,1500,1500,linked file only,3D696,Engine RPM - 4 points,axis_3D696,movew,,0CC06
+3D69E,2,0x0005,5,5,in XDF,3D69E,Positive adaptation step gain,fixed operand,movew,,0CE58
+3D6A0,2,0x0005,5,5,in XDF,3D6A0,Negative adaptation step gain,fixed operand,movew,,0CE7C
+3D6A2,2,0x0000,0,0,in XDF,3D6A2,Knock adaptation upper clamp,fixed operand,movew,,0CEFE
+3D6A4,2,0xF060,61536,-4000,in XDF,3D6A4,Knock adaptation lower clamp,fixed operand,movew,,0CF1C
+3D6A6,2,0x0037,55,55,in XDF,3D6A6,Knock learning stability limit,comparison,cmpw,,0CB54
+3D6A8,2,0x0190,400,400,within object,3D6A8,Knock learning RPM half-widths,fixed operand,movew,,0CBFE
+3D6B0,2,0x01F4,500,500,within object,3D6B0,Knock learning load half-widths,fixed operand,movew,,0CC3C
+3D6C6,1,0x01,1,1,in XDF,3D6C6,Channel correction calculation gate,byte zero test,tstb,,0C808
+3D6C8,1,0x01,1,1,in XDF,3D6C8,Knock adaptation update gate,byte zero test,tstb,,0CA1E
+3D6C9,1,0x01,1,1,in XDF,3D6C9,Knock live term selector,byte zero test,tstb,,0CA2A
+3D6CA,1,0x01,1,1,in XDF,3D6CA,Knock learned term selector,byte zero test,tstb,,0CA3E
+3D70C,2,0x04B0,1200,1200,in XDF,3D70C,Knock sampling window limit,fixed operand,movew,,0C16E
+3D70E,2,0x003F,63,63,in XDF,3D70E,"First knock configuration, command 1",fixed operand,movew,,0BFA2
+3D710,2,0x0022,34,34,in XDF,3D710,"First knock configuration, command 2",fixed operand,movew,,0BFB2
+3D712,2,0x0031,49,49,in XDF,3D712,"Second knock configuration, command 1",fixed operand,movew,,0C110
+3D714,2,0x0031,49,49,in XDF,3D714,"Second knock configuration, command 2",fixed operand,movew,,0C120
+3D716,2,0x0001,1,1,in XDF,3D716,"First knock configuration, command 3",fixed operand,movew,,0BF8E
+3D718,2,0x0002,2,2,in XDF,3D718,"Second knock configuration, command 3",fixed operand,movew,,0C0F6
+3D71A,2,0x019A,410,410,in XDF,3D71A,Knock input diagnostic minimum,RAM comparison,movew,R454B8  @0C482,0C47E
+3D71C,2,0x0BB8,3000,3000,in XDF,3D71C,P0325 signal sum threshold,comparison,cmpw,,0C330
+3D71E,2,0x09C4,2500,2500,in XDF,3D71E,P0325 test speed threshold,comparison,cmpw movew,,0C2BA 0C2D2 0C360
+3D720,2,0x1770,6000,6000,in XDF,3D720,P0325 test load threshold,RAM comparison,cmpw,"R4518C Calculated load, internal @0C2C4 / R4518C Calculated load, internal @0C2DE / R4518C Calculated load, internal @0C2F0 / R4518C Calculated load, internal @0C36C / R4518C Calculated load, internal @0C37E / R4518C Calculated load, internal @0C38C",0C2C4 0C2DE 0C2F0 0C36C 0C37E 0C38C
+3D722,1,0x32,50,50,in XDF,3D722,P0325 sample window count,comparison,cmpb,,0C310
+3D724,1,0x01,1,1,in XDF,3D724,P0325 result reporting,byte zero test,tstb,,0C33E
+3D725,1,0x01,1,1,in XDF,3D725,P1325 result reporting,byte zero test,tstb,,0C49C
+3D726,2,0x0113,275,275,in XDF,3D726,Knock interface timer period argument,fixed operand,movew,,0BF22 0C4EC
+3D728,2,0x0133,307,307,in XDF,3D728,Knock reference sample cap,fixed operand,movew,,0C64A
+3D72A,2,0x0033,51,51,in XDF,3D72A,Knock reference subtraction,fixed operand,movew,,0BD84 0C664
+3D72C,2,0x00CD,205,205,in XDF,3D72C,Knock input repeatability limit,comparison,cmpw,,0B762 0B7A6
+3D7C0,2,0x0320,800,800,within object,3D7A2,Alternate idle RPM by coolant,table_3D7A2,movew,,23676
+3D7E0,2,0x02EE,750,750,within object,3D7C2,Normal idle RPM by coolant,table_3D7C2,cmpw movew,R45590  @0A17A,0A17A 2367E
+3DB88,2,0x0002,2,2,in XDF,3DB88,Idle feedback right shift,fixed operand,movew,,09B0E
+3DB8A,2,0x0002,2,2,in XDF,3DB8A,Alternate idle feedback right shift,fixed operand,movew,,09AF8
+3DBE4,2,0x0000,0,0,in XDF,3DBE4,Fixed idle air offset,fixed operand,addw,,092DC
+3DBE6,2,0x0000,0,0,in XDF,3DBE6,Fixed idle reference addition,fixed operand,movew,,09CA2
+3DBE8,2,0x01F4,500,500,in XDF,3DBE8,Below-target idle delay,fixed operand,movew,,0A162
+3DBEA,2,0x00D7,215,215,in XDF,3DBEA,State 4 idle feedback offset,fixed operand,subw,,08C1E 09604 0963E
+3DBEC,2,0x0002,2,2,in XDF,3DBEC,State 4 upward tracking step,fixed operand,movew,,08C34
+3DBEE,2,0x000A,10,10,in XDF,3DBEE,State 4 downward tracking step,fixed operand,movew,,08C48
+3DBF0,2,0x0003,3,3,in XDF,3DBF0,Idle feedback clamp coolant split,RAM comparison,cmpw,R4558E  @08666,08666
+3DBF2,2,0x1700,5888,5888,in XDF,3DBF2,Cold idle feedback upper clamp,fixed operand,movew,,0866C
+3DBF4,2,0x07D0,2000,2000,in XDF,3DBF4,Normal idle feedback upper clamp,fixed operand,movew,,0867A
+3DBF6,2,0xFED4,65236,-300,in XDF,3DBF6,Cold idle feedback lower clamp,fixed operand,movew,,08672
+3DBF8,2,0xFF92,65426,-110,in XDF,3DBF8,Normal idle feedback lower clamp,fixed operand,movew,,08680
+3DBFA,2,0x007C,124,124,in XDF,3DBFA,Idle voltage reference,fixed operand,movew,,08C62
+3DBFC,2,0x0050,80,80,in XDF,3DBFC,Low-voltage idle coolant threshold,RAM comparison,cmpw,R45166 Coolant @08E36,08E36
+3DBFE,2,0x9C40,40000,-25536,in XDF,3DBFE,Voltage accumulator threshold,fixed operand,movew,,08CF0 08D5E 08D8C 08DA4
+3DC10,2,0x0064,100,100,in XDF,3DC10,Low-voltage accumulation step A,fixed operand,movew,,08CB2
+3DC12,2,0x0064,100,100,in XDF,3DC12,Low-voltage release step A,fixed operand,movew,,08CB6
+3DC14,2,0x001E,30,30,in XDF,3DC14,Voltage error weight A,fixed operand,movew,,08CAE
+3DC16,2,0x0064,100,100,in XDF,3DC16,Low-voltage accumulation step B,fixed operand,movew,,08CC0
+3DC18,2,0x0064,100,100,in XDF,3DC18,Low-voltage release step B,fixed operand,movew,,08CC4
+3DC1A,2,0x001E,30,30,in XDF,3DC1A,Voltage error weight B,fixed operand,movew,,08CBC
+3DC1C,2,0x001E,30,30,in XDF,3DC1C,Low-voltage release count,RAM comparison,cmpw,R45562  @08D56,08D56
+3DC7E,2,0x03E8,1000,1000,in XDF,3DC7E,Low-voltage speed reference minimum,fixed operand,movew,,08C72
+3DC80,2,0x0064,100,100,in XDF,3DC80,Auxiliary relay idle RPM addition,RAM comparison,cmpw movew,R4552A  @09FCA,08EF8 09FCA
+3DC82,2,0x00B4,180,180,in XDF,3DC82,Idle addition hot coolant gate,RAM comparison,cmpw,R4558E  @08F00,08F00
+3DC84,2,0x0BB8,3000,3000,in XDF,3DC84,Idle addition count split,comparison,cmpw,,08F0C
+3DC86,2,0x00F8,248,248,in XDF,3DC86,Hot idle floor above count split,fixed operand,movew,,08F12
+3DC88,2,0x0088,136,136,in XDF,3DC88,Hot idle floor below count split,fixed operand,movew,,08F1E
+3DC8A,2,0x2710,10000,10000,in XDF,3DC8A,Pressure correction update interval,fixed operand,movew,,08FB4
+3DC8C,2,0x007F,127,127,in XDF,3DC8C,Pressure correction count deadband,fixed operand,movew,,08FC2
+3DC8E,2,0x0004,4,4,in XDF,3DC8E,Pressure correction step,fixed operand,movew,,08FCA 08FEA
+3DC90,2,0x006E,110,110,in XDF,3DC90,Auxiliary relay pressure addition,fixed operand,movew,,09054
+3DC92,2,0xFF6A,65386,-150,in XDF,3DC92,Idle pressure change threshold,RAM comparison,cmpw,R4554A  @09490,09490
+3DC94,2,0x0032,50,50,in XDF,3DC94,Idle pressure count RPM band,comparison,cmpw,,09584
+3DC96,2,0x0000,0,0,in XDF,3DC96,Learned idle term A starting value,fixed operand,movew,,083A6 0846A
+3DC98,2,0x0078,120,120,in XDF,3DC98,Idle learning coolant minimum,RAM comparison,cmpw,R4558E  @087AA,087AA
+3DC9A,2,0x0038,56,56,in XDF,3DC9A,Idle learning RPM error bound,comparison,cmpw,,087BE
+3DC9C,2,0x2710,10000,10000,in XDF,3DC9C,Idle learning update interval,fixed operand,movew,,087E2
+3DC9E,2,0x0001,1,1,in XDF,3DC9E,Idle learning step,fixed operand,movew,,08872 08890 088DA 088F4
+3DCA0,2,0x0050,80,80,in XDF,3DCA0,Stationary idle term B maximum,fixed operand,movew,,0884E
+3DCA2,2,0x00BE,190,190,in XDF,3DCA2,Stationary idle term A maximum,fixed operand,movew,,08846
+3DCA4,2,0xFFB0,65456,-80,in XDF,3DCA4,Stationary idle term B minimum,fixed operand,movew,,08852
+3DCA6,2,0xFF42,65346,-190,in XDF,3DCA6,Stationary idle term A minimum,fixed operand,movew,,0884A
+3DCA8,2,0x0005,5,5,in XDF,3DCA8,Idle transition throttle offset,fixed operand,movew,,08AB2
+3DCAA,2,0x0000,0,0,in XDF,3DCAA,Idle transition output offset,fixed operand,movew,,08B56
+3DCAC,2,0xFF9C,65436,-100,in XDF,3DCAC,Falling RPM trigger,RAM comparison,cmpw,R45594  @0986C,0986C
+3DCAE,2,0xFEA2,65186,-350,in XDF,3DCAE,Falling RPM reference offset,fixed operand,movew,,09872
+3DCB0,2,0x00FA,250,250,in XDF,3DCB0,Falling RPM feedback override,fixed operand,movew,,09850
+3DCB2,2,0x0000,0,0,in XDF,3DCB2,Actuator request lower clamp,fixed operand,movew,,09BDC
+3DCB4,2,0x0001,1,1,in XDF,3DCB4,Idle target rise limit,fixed operand,movew,,09F86
+3DCB6,2,0x0001,1,1,in XDF,3DCB6,Idle target fall limit,fixed operand,movew,,09F82
+3DCB8,2,0x0000,0,0,in XDF,3DCB8,Idle air addition from input 453DE,fixed operand,movew,,0A41C
+3DCBA,2,0x0028,40,40,in XDF,3DCBA,CAN idle adjustment maximum,fixed operand,movew,,0A3E2
+3DCBC,2,0x0005,5,5,in XDF,3DCBC,CAN idle adjustment rise step,fixed operand,movew,,0A3F2
+3DCBE,2,0x0014,20,20,in XDF,3DCBE,CAN idle adjustment fall step,fixed operand,movew,,0A404
+3DCD2,2,0x01F4,500,500,in XDF,3DCD2,Alternate idle amount filter,fixed operand,movew,,091DA 092C6
+3DD2E,2,0x01F4,500,500,in XDF,3DD2E,Idle reference filtering,fixed operand,movew,,09D5A 0A26A
+3DD30,2,0x0023,35,35,in XDF,3DD30,First fan idle air addition,fixed operand,movew,,0A438
+3DD32,2,0x000F,15,15,in XDF,3DD32,Second fan idle air addition,fixed operand,movew,,0A442
+3DD34,2,0x0000,0,0,in XDF,3DD34,First fan idle RPM contribution,fixed operand,movew,,08F2E
+3DD36,2,0x0000,0,0,in XDF,3DD36,Second fan idle RPM contribution,fixed operand,movew,,08F3E
+3DD38,2,0x00A0,160,160,in XDF,3DD38,Hot idle state coolant threshold,comparison,cmpw,,0A462 0A496 0A4AE
+3DD3A,2,0x00A0,160,160,in XDF,3DD3A,Hot idle state intake threshold,RAM comparison,cmpw,R45160 IAT @0A46C / R45160 IAT @0A4A0 / R45160 IAT @0A4B8,0A46C 0A4A0 0A4B8
+3DD3C,4,0x00000000,0,0,in XDF,3DD3C,Hot idle state exit delay,fixed operand,movel,,0A4CE
+3DD40,2,0x0000,0,0,in XDF,3DD40,Hot idle addition rise step,fixed operand,movew,,08F60
+3DD42,2,0x0000,0,0,in XDF,3DD42,Hot idle addition return step,fixed operand,movew,,08F7E
+3DD44,2,0x03E8,1000,1000,in XDF,3DD44,Hot idle addition ceiling,fixed operand,movew,,08F66
+3DD46,2,0x00A0,160,160,in XDF,3DD46,Steering idle state temperature threshold,RAM comparison,cmpw,R4558E  @0A522,0A522
+3DD48,2,0x0032,50,50,in XDF,3DD48,Steering idle state speed limit,RAM comparison,cmpw,R45242 Vehicle speed km/h @0A518,0A518
+3DD4A,4,0x00000000,0,0,in XDF,3DD4A,Steering idle return delay,fixed operand,movel,,0A5A2 0A602
+3DD4E,2,0x0000,0,0,in XDF,3DD4E,"Idle RPM increment, selector 1",fixed operand,movew,,09C4A
+3DD50,2,0x0000,0,0,in XDF,3DD50,"Idle RPM decrement, selector 2",fixed operand,movew,,09C66
+3DD52,2,0x03E8,1000,1000,in XDF,3DD52,Idle RPM increment ceiling,fixed operand,movew,,09C50
+3DD54,2,0x0000,0,0,in XDF,3DD54,Idle air gain on selector RPM increment,fixed operand,movew,,0916E
+3DD56,2,0x0000,0,0,in XDF,3DD56,Idle air increment limit,fixed operand,movew,,0917A
+3DD58,2,0x0000,0,0,in XDF,3DD58,"Idle RPM addition, selector 3",fixed operand,movew,,09C7C
+3DD5A,2,0x0000,0,0,in XDF,3DD5A,Idle air increment for selector 3,fixed operand,movew,,09168
+3DD5C,2,0x0001,1,1,in XDF,3DD5C,Idle target offset on flag 4564C,fixed operand,movew,,0A002
+3DD5E,1,0x00,0,0,in XDF,3DD5E,Idle reference update order,byte zero test,tstb,,08624 09438
+3DD5F,1,0x01,1,1,in XDF,3DD5F,Timing-related weighting selector,byte zero test,tstb,,086FC
+3DD60,2,0x01F4,500,500,in XDF,3DD60,Idle transition bound multiplier,fixed operand,movew,,08A94 08AA2
+3DD62,1,0x01,1,1,in XDF,3DD62,Idle pressure scaling selection,byte zero test,tstb,,094B4
+3DD63,1,0x01,1,1,in XDF,3DD63,Idle mode 1 status override,byte zero test,tstb,,098F2
+3DD64,2,0x0190,400,400,in XDF,3DD64,Idle pressure request filter,fixed operand,movew,,094EC
+3DD86,1,0x00,0,0,in XDF,3DD86,Idle coefficient 2 weighting,byte zero test,tstb,,0A30A
+3DD87,1,0x01,1,1,in XDF,3DD87,Idle coefficient 3 weighting,byte zero test,tstb,,0A344
+3DD88,1,0x01,1,1,in XDF,3DD88,Idle coefficient 4 weighting,byte zero test,tstb,,0A37E
+3DD89,1,0x01,1,1,in XDF,3DD89,Low-voltage accumulation selector,byte zero test,cmpib tstb,,08CD0 08D12 08D76
+3DD8A,2,0x02BC,700,700,in XDF,3DD8A,Small idle feedback gain,fixed operand,movew,,09ADE
+3DD8C,2,0x0032,50,50,in XDF,3DD8C,Idle feedback gain boundary,comparison,cmpw,,09AD8
+3DD8E,2,0x4000,16384,16384,in XDF,3DD8E,Idle feedback output factor,fixed operand,movew,,0979C
+3DD90,2,0x0C80,3200,3200,in XDF,3DD90,Speed change threshold for reference path,RAM comparison,cmpw,R45248  @0A062,0A062
+3DDDA,2,0x03B6,950,950,in XDF,3DDDA,Low reference pressure threshold,fixed operand,movew,,0931E
+3DDDC,2,0x03E8,1000,1000,in XDF,3DDDC,Low pressure idle air gain,fixed operand,movew,,0933E
+3DDDE,2,0x0258,600,600,in XDF,3DDDE,Idle transition rising filter,fixed operand,movew,,08B0E
+3DDE0,2,0x03E8,1000,1000,in XDF,3DDE0,Idle transition falling filter,fixed operand,movew,,08AFA
+3DDE2,2,0x0050,80,80,in XDF,3DDE2,Moving idle term A maximum,comparison,cmpw movew,,08806 08832
+3DDE4,2,0xFF42,65346,-190,in XDF,3DDE4,Moving idle term A minimum,comparison,cmpw movew,,0880C 08836
+3DDE6,2,0x001E,30,30,in XDF,3DDE6,Moving idle term B maximum,comparison,cmpw movew,,08822 0883A
+3DDE8,2,0xFFD8,65496,-40,in XDF,3DDE8,Moving idle term B minimum,comparison,cmpw movew,,08828 0883E
+3DDEA,2,0x0000,0,0,in XDF,3DDEA,Idle term B positive decay,fixed operand,movew,,08980
+3DDEC,2,0x0000,0,0,in XDF,3DDEC,Idle term A positive decay,fixed operand,movew,,0895C
+3DE0E,2,0x03E8,1000,1000,in XDF,3DE0E,Alternate idle pressure filter,fixed operand,movew,,09516
+3DE10,2,0x0003,3,3,in XDF,3DE10,Signed idle addition rise limit,fixed operand,movew,,09136
+3DE12,2,0x0064,100,100,in XDF,3DE12,Signed idle addition fall limit,fixed operand,movew,,09132
+3DE14,2,0x0014,20,20,in XDF,3DE14,Idle RPM contribution rise limit,fixed operand,movew,,09092
+3DE16,2,0x001E,30,30,in XDF,3DE16,Idle RPM contribution fall limit,fixed operand,movew,,0908E
+3DE72,2,0x0000,0,0,in XDF,3DE72,Idle pressure addition gain,fixed operand,movew,,09020
+3DE74,2,0x05DC,1500,1500,in XDF,3DE74,Idle reference filter history weight,fixed operand,movew,,0A0B2
+3DE76,2,0x0190,400,400,in XDF,3DE76,Idle error filter history weight,fixed operand,movew,,0A0DE
+3DE78,2,0x03E8,1000,1000,in XDF,3DE78,Idle reference filter input gain,fixed operand,movew,,0A0AC
+3DE7A,2,0x07D0,2000,2000,in XDF,3DE7A,Idle error filter input gain,fixed operand,movew,,0A0D6
+3DE7C,2,0x0096,150,150,in XDF,3DE7C,Idle ramp speed change tolerance,comparison,cmpw,,09DEC
+3DE7E,2,0x01F4,500,500,in XDF,3DE7E,Idle ramp controller tolerance,comparison,cmpw,,09E08
+3DE80,2,0x012C,300,300,in XDF,3DE80,Idle ramp term change tolerance,comparison,cmpw,,09E2A
+3DE82,2,0x006E,110,110,in XDF,3DE82,Idle ramp coolant threshold,RAM comparison,cmpw,R4558E  @09E36,09E36
+3DE84,2,0x0064,100,100,in XDF,3DE84,Idle ramp target tolerance,comparison,cmpw,,09DDE
+3DE86,2,0x03E8,1000,1000,in XDF,3DE86,Idle feedback ramp duration,fixed operand,movew,,09E9C 09EE6
+3DE88,2,0x01F4,500,500,in XDF,3DE88,Idle feedback initial ramp wait,comparison,cmpw,,09E74
+3DE8A,2,0x0000,0,0,in XDF,3DE8A,Idle feedback ramp maximum,fixed operand,movew,,097D0
+3DE8C,2,0x00C8,200,200,in XDF,3DE8C,Idle request lower boundary,fixed operand,movew,,09D38 0A104
+3DE8E,2,0x0000,0,0,in XDF,3DE8E,Idle ramp signed amplitude,fixed operand,movew,,097E2
+3DE90,2,0x0014,20,20,in XDF,3DE90,Idle reference qualification count,fixed operand,movew,,0834E 084E4 093DC 0A046 0A0A0
+3DE92,1,0x00,0,0,in XDF,3DE92,Transition filter internal limiting,byte zero test,tstb,,08B22
+3DE93,1,0xFF,255,-1,in XDF,3DE93,Idle feedback ramp road speed limit,fixed operand,moveb,,09DB0
+3DE94,2,0x03E8,1000,1000,in XDF,3DE94,Low-voltage idle filter,fixed operand,movew,,08E78 08EA8
+3DE96,2,0x000A,10,10,in XDF,3DE96,Idle transition release margin,fixed operand,movew,,08A4C
+3DE98,2,0x000A,10,10,in XDF,3DE98,Temperature-state idle addition,fixed operand,movew,,09F48
+3DE9A,2,0x0078,120,120,in XDF,3DE9A,Rolling idle coolant threshold,RAM comparison,cmpw,R45166 Coolant @0A71A,0A71A
+3DE9C,2,0x03E8,1000,1000,in XDF,3DE9C,Rolling idle trigger count,comparison,cmpw movew,,0A796 0A7B6
+3DE9E,2,0x4E20,20000,20000,in XDF,3DE9E,Rolling idle first increment,fixed operand,movew,,0A7C2
+3DEA0,2,0x4E20,20000,20000,in XDF,3DEA0,Rolling idle first decrement,fixed operand,movew,,0A7FC
+3DEA2,2,0x4E20,20000,20000,in XDF,3DEA2,Rolling idle first ceiling,fixed operand,movew,,0A7D0
+3DEA4,2,0x4E20,20000,20000,in XDF,3DEA4,Rolling idle second increment,fixed operand,movew,,0A7DC
+3DEA6,2,0x4E20,20000,20000,in XDF,3DEA6,Rolling idle second decrement,fixed operand,movew,,0A80E
+3DEA8,2,0x4E20,20000,20000,in XDF,3DEA8,Rolling idle second ceiling,fixed operand,movew,,0A7EA
+3DEAA,2,0x07D0,2000,2000,in XDF,3DEAA,Rolling idle compensation gain,fixed operand,movew,,0936C
+3DED6,1,0x00,0,0,in XDF,3DED6,Rolling idle correction gate,byte zero test,tstb,,0A720
+3DED8,2,0x0000,0,0,in XDF,3DED8,Rolling pressure threshold fallback,fixed operand,movew,,0A77A
+3DEE2,4,0x00007D00,32000,32000,in XDF,3DEE2,State transition pulse ramp interval,fixed operand,movel,,080A8
+3DEE6,4,0x00000BB8,3000,3000,in XDF,3DEE6,Transition wait in state 2 or after 16,fixed operand,movel,,08048 08064
+3DEEA,4,0x000000C8,200,200,in XDF,3DEEA,State 8 alternate wait,fixed operand,movel,,08080
+3DEF0,2,0x7530,30000,30000,in XDF,3DEF0,Oxygen response timeout,RAM comparison,cmpw,R45602  @07E8A,07E8A
+3DEF2,2,0x0384,900,900,in XDF,3DEF2,First test fuel divisor factor,comparison,cmpw movew,,07DD0 07F3E
+3DEF4,2,0x044C,1100,1100,in XDF,3DEF4,Second test fuel divisor factor,fixed operand,movew,,07E4A 07F5E
+3DEF6,2,0x012C,300,300,in XDF,3DEF6,Test idle air override,fixed operand,movew,,07DF2
+3DEF8,2,0x012C,300,300,in XDF,3DEF8,Test pressure override,fixed operand,movew,,07DEE
+3DEFA,2,0x07D0,2000,2000,in XDF,3DEFA,Test idle RPM override,fixed operand,movew,,07DEA
+3DEFC,1,0x00,0,0,in XDF,3DEFC,Oxygen response request mask,fixed operand,orb,,07D6E
+3E0B4,2,0x3E80,16000,16000,in XDF,3E0B4,Vehicle speed conversion factor,fixed operand,movew,,0F41C 0F47E 0F676 0FDDE
+3E0B6,1,0x00,0,0,in XDF,3E0B6,Speed ratio and idle mode selector,byte zero test,tstb,,0820A 0DB4E 0DF44 0F526 0F65C 0F670 0FB10 0FCFC 1B580 1B672 22F00 23670 24D06 262F6 2631C 26414 2643A
+3E0B7,1,0x01,1,1,in XDF,3E0B7,Vehicle speed processing configuration,byte zero test,tstb,,0EA4A 0EA5E 23E7C 23EE4 24782
+3E0B9,1,0x00,0,0,in XDF,3E0B9,Power steering input configuration,byte zero test,tstb,,0A528 0E35E 0E382
+3E0BA,1,0x01,1,1,in XDF,3E0BA,Upstream oxygen channel configuration,byte zero test,moveb tstb,,116CA 1B76A 1BC74 1BE8E 264BA 28190
+3E0BB,1,0x01,1,1,in XDF,3E0BB,Downstream oxygen channel configuration,byte zero test,tstb,,1170C 1A65E 1B77E 1BD4A 1BEEA 2659E
+3E0BC,1,0x01,1,1,in XDF,3E0BC,Upstream heater configuration,byte zero test,tstb,,1B6F0 1B770 1BC7A 1BE24 1BE82 1BF40 264C0
+3E0BD,1,0x01,1,1,in XDF,3E0BD,Downstream heater configuration,byte zero test,tstb,,1B70A 1B784 1BD50 1BE46 1BED8 1BF60 265A4
+3E0BE,1,0x01,1,1,in XDF,3E0BE,CAN initialization and input source,byte zero test,moveb tstb,,05F50 061D8 062DC 0A3DC 0AF4A 0B002 0B160 0D226 0DF3E 0E358 0E5E4 0EA50 0F3F2 102FA 1147A 11556 12DCE 131D6 13244 13346 1338A 13498 134A6 139F2 13BD8 1FCA2 2006E 24872
+3E0BF,1,0x01,1,1,in XDF,3E0BF,Cam input configuration,byte zero test,tstb,,0D7B0 0D7B6 0D8D6 19134 191D8 19DBA 1EF86 2037C 2039E
+3E0C2,1,0x01,1,1,in XDF,3E0C2,Fuel level input configuration,byte zero test,tstb,,11480 11550 14930
+3E0C4,2,0x0BB8,3000,3000,in XDF,3E0C4,Event update speed A,comparison,cmpw movew,,07BCA 07C0C 07C68
+3E0C6,2,0x1194,4500,4500,in XDF,3E0C6,Spark update speed on event 3,comparison,cmpw,,07C28
+3E0C8,2,0x125C,4700,4700,in XDF,3E0C8,Fuel update speed on events 1 and 2,comparison,cmpw,,07BBC 07C7A
+3E0CA,2,0x1644,5700,5700,in XDF,3E0CA,Fuel update speed on event 3,comparison,cmpw,,07C1A
+3E0CC,2,0x125C,4700,4700,in XDF,3E0CC,Common RPM event limit,comparison,cmpw,,07B7A
+3E0CE,2,0x0FA0,4000,4000,in XDF,3E0CE,Auxiliary update speed on events 1 and 2,fixed operand,movew,,07BD6 07C92
+3E0D0,2,0x1644,5700,5700,in XDF,3E0D0,Auxiliary update speed on event 3,fixed operand,movew,,07C3A
+3E0F2,2,0x0001,1,1,in XDF,3E0F2,Opening throttle counter preload,fixed operand,movew,,07402
+3E154,2,0x0001,1,1,in XDF,3E154,Closing throttle counter preload,fixed operand,movew,,0747A
+3E196,2,0x0032,50,50,in XDF,3E196,Positive speed variation filter seed,fixed operand,movew,,074CA
+3E198,2,0x0032,50,50,in XDF,3E198,Speed variation filter input limit,fixed operand,movew,,074DE 0753A
+3E19A,2,0x0004,4,4,in XDF,3E19A,Positive variation completion boundary,comparison,cmpw,,07500
+3E19C,2,0x0012,18,18,in XDF,3E19C,Positive speed variation smoothing,fixed operand,movew,,074EC
+3E19E,2,0x0032,50,50,in XDF,3E19E,Negative speed variation filter seed,fixed operand,movew,,07522
+3E1A0,2,0x000A,10,10,in XDF,3E1A0,Negative variation completion boundary,fixed operand,movew,,0755C
+3E1A2,2,0x0012,18,18,in XDF,3E1A2,Negative speed variation smoothing,fixed operand,movew,,0754A
+3E1B6,2,0x03E8,1000,1000,in XDF,3E1B6,Startup RPM persistence boundary,RAM comparison,cmpw,R4523C RPM @0758E / R4523C RPM @075A8,0758E 075A8
+3E1B8,2,0x0BB8,3000,3000,in XDF,3E1B8,Startup RPM persistence interval,fixed operand,movew,,075B4
+3E1BA,2,0x0000,0,0,in XDF,3E1BA,Low load entry threshold,RAM comparison,cmpw,"R4518C Calculated load, internal @0767E",0767E
+3E1BC,2,0x4E20,20000,20000,in XDF,3E1BC,Alternate transition load limit,RAM comparison,cmpw,"R4518C Calculated load, internal @077F4",077F4
+3E1DE,2,0x0002,2,2,in XDF,3E1DE,Low load entry delay,fixed operand,movew,,0769A
+3E294,2,0x0028,40,40,in XDF,3E294,Entry intake air threshold,fixed operand,movew,,06D84
+3E2A8,2,0x0078,120,120,in XDF,3E2A8,"State 512 delay, request 1",fixed operand,movew,,0701C 070E6
+3E2AA,2,0x0032,50,50,in XDF,3E2AA,"State 512 delay, request 2",fixed operand,movew,,07030 070FA
+3E360,2,0xFFC9,65481,-55,in XDF,3E360,Change threshold for transition timer,RAM comparison,cmpw,R4524A  @077CC / R4524A  @078FC,077CC 078FC
+3E362,2,0x001E,30,30,in XDF,3E362,State 2048 transition duration,fixed operand,movew,,071D0 0726A
+3E364,2,0x000C,12,12,in XDF,3E364,State 8192 transition duration,fixed operand,movew,,07258
+3E366,2,0x0003,3,3,in XDF,3E366,State 4096 transition duration,fixed operand,movew,,07236
+3E368,2,0x015E,350,350,in XDF,3E368,State comparison RPM margin,fixed operand,addw movew,,06DBA 06E60 0704A 07114 08C7A 08C86
+3E36A,2,0x1F40,8000,8000,in XDF,3E36A,Alternative state comparison RPM,fixed operand,movew,,06DC6 06E6A 07056 0711E
+3E36C,2,0x0050,80,80,in XDF,3E36C,Shared RPM comparison offset,fixed operand,addw,,06E8E 07142 08C80 08C8A
+3E36E,2,0x00C8,200,200,in XDF,3E36E,Speed boundary for leaving state 4,fixed operand,addw,,06F26 06FBC
+3E370,2,0x012C,300,300,in XDF,3E370,Falling load RPM margin,fixed operand,addw,,06DEE 0707E
+3E372,2,0x0050,80,80,in XDF,3E372,Additional transition RPM margin,fixed operand,addw,,07824 078D0
+3E374,2,0x0005,5,5,in XDF,3E374,State 512 to 4096 interval,fixed operand,movew,,0719C
+3E376,2,0x000A,10,10,in XDF,3E376,State 512 to 8192 interval,fixed operand,movew,,071BE
+3E378,2,0x0014,20,20,in XDF,3E378,Entry inhibit count,fixed operand,movew,,06B18 06B38 071A0 0723A 072B8
+3E37A,2,0x0005,5,5,in XDF,3E37A,State 2048 to 4096 interval,fixed operand,movew,,072B2
+3E37C,2,0x000A,10,10,in XDF,3E37C,State 2048 to 8192 interval,fixed operand,movew,,072DA
+3E37E,2,0x000A,10,10,in XDF,3E37E,State 4096 to 8192 interval,fixed operand,movew,,07352
+3E380,2,0x0000,0,0,in XDF,3E380,Rolling condition upper entry speed,RAM comparison,cmpw,R45242 Vehicle speed km/h @06B56,06B56
+3E382,2,0x0000,0,0,in XDF,3E382,Rolling condition upper hold speed,comparison,cmpw,,06B84
+3E384,2,0x0000,0,0,in XDF,3E384,Rolling condition entry RPM offset,fixed operand,addw,,06B6E
+3E386,2,0x0000,0,0,in XDF,3E386,Rolling condition hold RPM offset,fixed operand,addw,,06B8E
+3E388,2,0x0032,50,50,in XDF,3E388,Conditional reference RPM increase,fixed operand,addw,,0772A 077C4 078F4
+3E38A,2,0x0032,50,50,in XDF,3E38A,Transition timer count,fixed operand,movew,,0780C 07912
+3E38C,2,0x0003,3,3,in XDF,3E38C,Rolling condition lower entry speed,comparison,cmpw,,06B5C
+3E38E,1,0x00,0,0,in XDF,3E38E,High throttle startup branch,byte zero test,tstb,,06D2A
+3E394,4,0x00000002,2,2,structure / address,,,fixed operand,movel,,22A8C
+3E398,4,0x00000003,3,3,structure / address,,,fixed operand,movel,,22AC0
+3E3B4,4,0x00FFFF20,16776992,16776992,structure / address,,,block_3E3A4,moveal,,187E2
+3E3BC,4,0x00FFFF30,16777008,16777008,structure / address,,,block_3E3A4,moveal,,18802
+3E3C4,4,0x00000004,4,4,structure / address,,,block_3E3A4,movel,,217DC
+3E3C8,4,0x00000007,7,7,structure / address,,,block_3E3A4,movel,,218A0
+3E3CC,4,0x00000005,5,5,structure / address,,,block_3E3A4,movel,,21964
+3E3D0,4,0x00000006,6,6,structure / address,,,block_3E3A4,movel,,21A34
+3E3D4,4,0x00FFFF40,16777024,16777024,structure / address,,,block_3E3A4,moveal,,1C626 217E0 25BC8
+3E3D8,4,0x00FFFF70,16777072,16777072,structure / address,,,block_3E3A4,moveal,,1C648 218A4 25C0C
+3E3DC,4,0x00FFFF50,16777040,16777040,structure / address,,,block_3E3A4,moveal,,1C66A 21968 25C48
+3E3E0,4,0x00FFFF60,16777056,16777056,structure / address,,,block_3E3A4,moveal,,1C68C 21A38 25C84
+3E3E4,1,0x00,0,0,structure / address,,,fixed operand,moveb,,0E902 0EBB6 0FEE8
+3E3E5,1,0x02,2,2,structure / address,,,fixed operand,moveb,,0E924 0E93A
+3E3E6,1,0x03,3,3,structure / address,,,fixed operand,moveb,,0E952 0E968
+3E3E7,1,0x01,1,1,structure / address,,,fixed operand,moveb,,0E97A 0E990
+3E3E8,4,0x000445BC,279996,279996,structure / address,,,address operand,moveal,,061BA
+3E62C,2,0x0078,120,120,in XDF,3E62C,Fuel coolant correction threshold,RAM comparison,cmpw,R45166 Coolant @047EC,047EC
+3E80E,2,0x03E3,995,995,in XDF,3E80E,Fuel factor completion threshold,comparison,cmpw,,049AC
+3E830,2,0x0005,5,5,in XDF,3E830,Fuel factor update interval,fixed operand,movew,,048F2 04944
+3E8D4,2,0x03CF,975,975,in XDF,3E8D4,Intake timing to fuel gain reference,fixed operand,subw,,04A54
+3E8D6,2,0x03E8,1000,1000,in XDF,3E8D6,Final fuel divisor multiplier,fixed operand,movew,,04BBC
+3E8D8,2,0x03E8,1000,1000,in XDF,3E8D8,Spark ceiling to fuel gain,fixed operand,movew tstw,,04A88 169EC
+3E8DA,1,0x01,1,1,in XDF,3E8DA,Mode 2 unity divisor gate,byte zero test,tstb,,04ACA
+3E8DB,1,0x01,1,1,in XDF,3E8DB,Four-channel correction selector,byte zero test,tstb,,05DC2
+3E8FC,2,0x0000,0,0,in XDF,3E8FC,Intake timing sum offset,fixed operand,addw,,04A40
+3E8FE,1,0x00,0,0,in XDF,3E8FE,Intake timing to fuel gate,byte zero test,tstb,,04A32
+3E8FF,1,0x01,1,1,in XDF,3E8FF,Paired pulse calculation gate,byte zero test,tstb,,0542A 0558E
+3ED40,2,0x0000,0,0,in XDF,3ED40,Pair A subtraction gain,fixed operand,movew,,05736
+3ED42,2,0x0000,0,0,in XDF,3ED42,Pair B subtraction gain,fixed operand,movew,,05892
+3ED44,2,0x0014,20,20,in XDF,3ED44,Pair A ramp length,RAM comparison,movew,R45718  @05798,05794
+3ED46,2,0x4A38,19000,19000,in XDF,3ED46,Pair A upper limit,fixed operand,movew,,057BC
+3ED5A,1,0x01,1,1,in XDF,3ED5A,Transient RPM multiplier gate,byte zero test,tstb,,056E0 0583E
+3ED5B,1,0x01,1,1,in XDF,3ED5B,Pair A state condition selector,byte zero test,tstb,,056B6
+3ED5C,4,0xFFFD2394,4294779796,-187500,in XDF,3ED5C,Signed pulse difference boundary,comparison,cmpl,,056B0 0581A
+3EDA0,2,0x02BC,700,700,in XDF,3EDA0,Initial paired gain excess,fixed operand,movew,,055C8
+3EDA2,2,0x0001,1,1,in XDF,3EDA2,Paired gain decay step,fixed operand,movew,,055EA
+3EDA4,2,0x00F3,243,243,in XDF,3EDA4,"Pulse reduction initial factor, request 2",fixed operand,movew,,04D1E
+3EDA6,2,0x0002,2,2,in XDF,3EDA6,Pulse reduction first channel delay,fixed operand,movew,,04D58
+3EDA8,2,0x0004,4,4,in XDF,3EDA8,Pulse reduction following delay,fixed operand,movew,,04D42
+3EDAA,2,0x00F0,240,240,in XDF,3EDAA,"Pulse reduction decay, request 2",fixed operand,movew,,04D98
+3EDAC,2,0x00FA,250,250,in XDF,3EDAC,"Pulse reduction lower boundary, request 2",fixed operand,movew,,04D9E
+3EDAE,2,0x0019,25,25,in XDF,3EDAE,"Pulse reduction initial factor, other path",fixed operand,movew,,04DA6
+3EDF0,2,0x00AF,175,175,in XDF,3EDF0,"Pulse reduction decay, other path",fixed operand,movew,,04E88
+3EDF2,2,0x00BC,188,188,in XDF,3EDF2,"Pulse reduction lower boundary, other path",fixed operand,movew,,04E8E
+3EDF4,2,0x0005,5,5,in XDF,3EDF4,State 2048 first channel delay,fixed operand,movew,,050D0
+3EDF6,2,0x0002,2,2,in XDF,3EDF6,State 2048 following delay,fixed operand,movew,,050B4 0520E
+3EDF8,2,0x00A3,163,163,in XDF,3EDF8,State 2048 recovery factor,fixed operand,movew,,05048 05224
+3EDFA,2,0x0005,5,5,in XDF,3EDFA,State 2048 recovery end threshold,fixed operand,movew,,0504E 05228
+3EDFC,2,0x000D,13,13,in XDF,3EDFC,State 4096 initial pulse offset,fixed operand,movew,,05158
+3EDFE,2,0x0001,1,1,in XDF,3EDFE,State 4096 first channel delay,fixed operand,movew,,0518A
+3EE00,2,0x0000,0,0,in XDF,3EE00,State 4096 following delay,fixed operand,movew,,05174 0525C
+3EE02,2,0x007D,125,125,in XDF,3EE02,State 4096 recovery factor,fixed operand,movew,,051AE 0527C
+3EE04,2,0x30D4,12500,12500,in XDF,3EE04,State 4096 recovery end threshold,fixed operand,movew,,051B2 05280
+3EE06,2,0x0000,0,0,in XDF,3EE06,State 8192 initial pulse offset,fixed operand,movew,,050FC
+3EE08,2,0x0001,1,1,in XDF,3EE08,State 8192 first channel delay,fixed operand,movew,,05128
+3EE0A,2,0x0000,0,0,in XDF,3EE0A,State 8192 following delay,fixed operand,movew,,05112 05238
+3EE0C,2,0x0096,150,150,in XDF,3EE0C,State 8192 recovery factor,fixed operand,movew,,0514C 0524E
+3EE0E,2,0x30D4,12500,12500,in XDF,3EE0E,State 8192 recovery end threshold,fixed operand,movew,,05150 05252
+3EE48,2,0x0092,146,146,in XDF,3EE48,Pulse denominator constant,fixed operand,movew,,04C2E
+3EE4A,2,0x044C,1100,1100,in XDF,3EE4A,Speed state 2 factor start,fixed operand,addw movew subw,,05A86 05B22 05B30 05BDC 05C1A
+3EE4C,2,0x0514,1300,1300,in XDF,3EE4C,Speed state 2 factor end,fixed operand,movew,,05B1E 05BC2
+3EE4E,2,0x041A,1050,1050,in XDF,3EE4E,Pulse divisor upward step reference,fixed operand,movew,,05B64 05BE8
+3EE50,2,0x03B6,950,950,in XDF,3EE50,Pulse divisor downward step reference,fixed operand,movew,,05A98
+3EE52,2,0x0064,100,100,in XDF,3EE52,Upward factor counter reload,fixed operand,movew,,05B86 05B90 05BE4
+3EE54,2,0x0064,100,100,in XDF,3EE54,Downward factor counter reload,fixed operand,movew,,05AB6 05AC0
+3EE56,1,0x00,0,0,in XDF,3EE56,Paired subtraction correction gate,byte zero test,tstb,,0572C 0588A
+3EE57,1,0x00,0,0,in XDF,3EE57,Optional pulse-zero routine gate,byte zero test,tstb,,05C66
+3EE58,4,0x00001388,5000,5000,in XDF,3EE58,Optional low throttle wait,fixed operand,movel,,05C8E
+3EE5C,2,0x05DC,1500,1500,in XDF,3EE5C,Optional pulse-zero RPM threshold,comparison,cmpw movew,,05CA4 05D2A
+3EE5E,2,0x00C8,200,200,in XDF,3EE5E,Optional pulse-zero release margin,fixed operand,subw,,05D2E
+3EE60,2,0x00C8,200,200,in XDF,3EE60,Optional pressure filter coefficient,fixed operand,movew,,05CBC
+3EE62,2,0x0078,120,120,in XDF,3EE62,Optional pressure and RPM divisor,fixed operand,movew,,05CD2
+3EED4,2,0x03E5,997,997,in XDF,3EED4,Initial fuel blend ceiling,fixed operand,movew,,048BC
+3EED6,2,0x03E8,1000,1000,in XDF,3EED6,Conditional fuel divisor multiplier,fixed operand,movew,,04BD6
+3EF18,2,0x03E8,1000,1000,in XDF,3EF18,Pulse denominator filter,fixed operand,movew,,04C1E
+3EF1A,2,0x03E8,1000,1000,in XDF,3EF1A,Mode 8 fixed fuel divisor,fixed operand,movew,,04ADA
+3EF3E,1,0x01,1,1,in XDF,3EF3E,Fuel factor elapsed count,fixed operand,moveb,,04988
+3EF84,2,0x0066,102,102,outside calibration survey,,,outside survey,andw,,043AA 04440
+3F09E,2,0x0020,32,32,outside calibration survey,,,outside survey,orw,,04282
+3FFB8,2,0x444C,17484,17484,outside calibration survey,,,outside survey,cmpw,,2685C

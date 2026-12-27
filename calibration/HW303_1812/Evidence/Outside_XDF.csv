@@ -1,0 +1,60 @@
+﻿first,last,bytes,nonzero_M3,variable_bytes,comment,sha256
+00000,43F7F,278400,177678,0,"Startup data, program and shared regions. See separate learned default records.",0982182a1c71a2ffe0c211bd073654bdd00dcbf44a43284ff69310009e5d5609
+43F80,44025,166,143,34,"Identification and header area, excluded from editing.",be14c5e01f93e4f879a1b1d946d247ea3e3b2e83ea8af5c09a38d4a4087f8c26
+4406A,44075,12,10,0,Possible extra learning weight rows. All four class selection grids contain only codes 1 and 2.,5cf38ff19f9927e0ba81cc02328a679df8a5452a5dca5c184b17f97b18aac07f
+4408E,440B1,36,32,0,Possible extra learning weight rows. All four class selection grids contain only codes 1 and 2.,3631f50862136e1814f751afa4de2bfdd0a0f42b899adc7d1831f5d826e198cb
+442E1,442E1,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+442EB,442EB,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+442F6,442FB,6,2,0,Boundary marker and zero bytes.,9e51f3425e2304d2f22ea6340715c6a3e8f5ea2a8038db6f176ea72abea72cc6
+44655,44655,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+44E8B,44E8B,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+458F7,458F7,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+45D5B,45D5B,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4617F,4617F,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+46205,46205,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+46593,46593,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+46595,46595,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+46B95,46B95,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+476D0,476D1,2,0,0,Unassigned or alignment bytes. No independent meaning established.,96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+476F3,47FFF,2317,0,0,Zero-filled span common to all four inputs.,f2d6bd5a0087d6c7fada2e5a1e6e4b8333e7bf4f4ec711f60ae4a246a620f3f2
+48049,4804B,3,1,0,Contains a possible HW023 38436 analogue without a confirmed reader.,df236376becfe951a5a3dfa7c274ed26a75f1ccba7cf432772a9cc349017eaac
+483BB,483BB,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+483D4,483D5,2,0,0,Neighbor of the 16-bit read at 483D2. No second half read established.,96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+4863E,48655,24,8,0,Zero words and four copies of 1000. No confirmed use as an independent map.,389d7786b133fc14237b9e1ad7938119b4d2a0076cdb9b5f986ba35e477fef34
+4865B,4865B,1,0,0,Diagnostic service data or alignment. Masks and unrelated selectors are outside the definition.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4865D,48661,5,4,4,Diagnostic service data or alignment. Masks and unrelated selectors are outside the definition.,baeab1bb2c55530143a09beae78eefb2ffe6e9aa6a23037221ac44ee266552fd
+4866A,4866A,1,0,1,Diagnostic service data or alignment. Masks and unrelated selectors are outside the definition.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+48696,486CB,54,27,17,Diagnostic service data or alignment. Masks and unrelated selectors are outside the definition.,aa0a0e10873773f44e2fe40172f62a2be9d47c5a828cc9a8760203bcada5a782
+4889D,4889D,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+489BF,489C0,2,0,0,Unassigned or alignment bytes. No independent meaning established.,96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+48A33,48A33,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+49235,49235,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+49305,49305,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+49307,49307,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+49516,49517,2,1,1,Unassigned or alignment bytes. No independent meaning established.,47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254
+4953A,4953D,4,4,0,Four-byte index used in a bitwise recurrence. No engine control function established.,d90e81273cdff6e024fce4dd29510a3bdd9e13b1395818daf1b488d562bdab87
+4A26A,4A26D,4,0,0,Unassigned or alignment bytes. No independent meaning established.,df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+4A278,4A27B,4,0,0,Unassigned or alignment bytes. No independent meaning established.,df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
+4A295,4A295,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A30F,4A30F,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A32E,4A335,8,5,0,Four potential timing words. Matching the older values did not establish HW303 readers.,3caaf28ee48f8ca138ed5f1f1f744fba38de031b68c9904902e13f05172f4ed5
+4A357,4A357,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A359,4A359,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A3A5,4A3A5,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A3AD,4A3AD,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A3B0,4A3B1,2,0,2,Variant-dependent word near fuel level comparisons. No confirmed fixed read.,96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+4A3BD,4A3BD,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A3C6,4A429,100,1,0,Contains an unreferenced 120 and zero padding. Earlier report boundaries were omitted.,a10672c822763d79dfff68cd676098cca267742262b568d3affc566f2f4a145b
+4A54D,4A54D,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A551,4A551,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A5A9,4A5A9,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A5BD,4A5BD,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A5CA,4A5CB,2,0,0,Unassigned or alignment bytes. No independent meaning established.,96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+4A5D9,4A5D9,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4A793,4A793,1,1,0,Byte value of one. No standalone reference found.,4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a
+4A79B,4A79B,1,1,0,Byte value of one. No standalone reference found.,4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a
+4A79D,4A79D,1,0,0,Unassigned or alignment bytes. No independent meaning established.,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+4AA69,4AD55,749,607,0,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",c66ff1915fcfb6257ade5996d0511c077a34ac8d2348b7232dd62cd639350d4a
+4AD58,4B1AB,1108,485,0,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",edd602515d1e10849eccaaebc609a2d0a60a18fd0b46a519db34522034aebaf7
+4B1B4,4B21B,104,89,0,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",b2b806c36b984aa87d31355b28e1ebdbf707d93439430f96f7040fbfb67eecd7
+4B220,4BFFF,3552,107,0,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",a193d10ed23cd7d54271779dfe3358c3020a51442952560eef50bc2ca3ce0654

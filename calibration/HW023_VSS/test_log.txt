@@ -1,0 +1,38 @@
+CAN ID, DLC 0xe5 4
+raw 0 0 0
+raw 39 3 0
+raw 40 4 1
+raw 500 50 1
+raw 753 75 1
+PASSED conversion, moving flag and independence from pulse period 7503
+idle 0 0 5888 -300
+idle 0 1 5888 -300
+idle 2 0 5888 -300
+idle 2 1 5888 -300
+idle 3 0 5888 -300
+idle 3 1 2000 -110
+idle 130 0 5888 -300
+idle 130 1 2000 -110
+plausibility 0 90 3000 1024 2001 27 2
+plausibility 9 90 3000 1024 2001 27 2
+plausibility 10 90 3000 1024 2001 0 0
+plausibility 0 90 3000 0 2001 0 0
+plausibility 0 40 3000 1024 2001 0 0
+plausibility 0 90 2000 1024 2001 0 0
+plausibility 0 90 4000 1024 2001 0 0
+plausibility 0 90 3000 1024 1999 0 0
+plausibility 0 90 3000 1024 2000 27 2
+plausibility 211 90 3000 0 10000 27 1
+received 1 (500, 0, 0, 50, 1, 0)
+zero 1 (0, 0, 0, 0, 0, 0)
+invalid 1 (500, 1, 0, 50, 1, 2)
+invalid 14 (500, 1, 0, 50, 1, 3)
+0xE5 timed out 1 (0, 1, 0, 0, 0, 2)
+0xE5 timed out 14 (0, 1, 0, 0, 0, 3)
+all timed out 1 (500, 0, 4, 50, 1, 4)
+all silent from reset 1 (0, 0, 4, 0, 0, 4)
+moving, other, mode, spark curve, 80 C idle term by class 0 0 2 0x38d42 [0, 0, 0, 0, 0, 0]
+moving, other, mode, spark curve, 80 C idle term by class 0 1 2 0x38d42 [0, 0, 0, 0, 0, 0]
+moving, other, mode, spark curve, 80 C idle term by class 1 0 1 0x38b92 [0, 200, 50, 50, 50, 50]
+moving, other, mode, spark curve, 80 C idle term by class 1 1 2 0x38d42 [0, 0, 0, 0, 0, 0]
+Passed all mode checks and 216 exact-grid idle cases

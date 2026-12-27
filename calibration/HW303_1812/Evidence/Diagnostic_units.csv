@@ -1,0 +1,7 @@
+﻿PID,signal,dispatch,handler,ram,load,encoder,encoding,internal_scale,unit
+05,Coolant,007E6,1E5E6,DBA4,1E5FC,1F682,U8 saturation,X-40,deg C
+0B,Manifold pressure,007F2,1E640,DBAA,1E656,1F61C,"Unsigned divide by 10, U8 saturation",X/10,kPa
+0C,Engine speed,007F4,1E662,DC6A,1E678,1F64A,"Shift left two below 16384, emit high byte first",X,RPM
+0D,Vehicle speed,007F6,1E684,DC70,1E69A,1F682,U8 saturation,X,km/h
+0E,Spark advance output,007F8,1E6A6,D2C0,1E6A8,1F6A0,"Signed addition of 640 then division by 5, U8 clamp",X/10,deg
+0F,Intake temperature,007FA,1E6CE,DB9E,1E6E4,1F682,U8 saturation,X-40,deg C

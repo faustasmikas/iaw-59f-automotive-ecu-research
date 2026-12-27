@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>IAW 59F • HW303 checksum comparison</title>
+<style>
+*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:28px 16px;color:#1b3444;background:#f2f5f6;font:15px/1.53 system-ui,sans-serif}
+h1{font-size:clamp(23px,3.8vw,35px);letter-spacing:-.03em;line-height:1.1;margin:.3em 0}p{margin:.5em 0}h2{font-size:17px;margin:0 0 8px}article,details{margin:14px 0;padding:16px;background:white;border:1px solid #d5dfe2;border-radius:12px;min-width:0}
+b,code,output{font:bold 14px/1.5 ui-monospace,monospace;color:#06665d}output{font-size:28px}small{color:#506675;display:block;font-size:13px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}section article{margin:14px 0 0}input{max-width:100%;margin:8px 0}button,input::file-selector-button{border:1px solid #b6cbcc;padding:8px;border-radius:7px;cursor:pointer;background:#edf5f5;color:#134842;font-weight:600}
+section p{overflow-wrap:anywhere}#result{border-left:4px solid #b77918;background:#fff9e9}.err{color:#922b0f}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;font:14px ui-monospace,monospace;width:100%}td,th{padding:9px 5px;text-align:right;border-bottom:1px solid #dae2e3;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{background:#edf5f5}.wrap{overflow:auto}#reset{float:right}dl{font-size:14px;display:grid;grid-template-columns:auto auto;gap:8px 6px}dd{margin:0;text-align:right;font-family:monospace}footer{margin-top:16px}
+@media(max-width:630px){body{padding:16px 10px}section{grid-template-columns:1fr;gap:0}article{padding:12px}#reset{float:none;margin-top:8px}table{font-size:12px}}
+</style>
+<header><b>IAW 59F · HW303 &nbsp; / &nbsp; 304 KiB</b><h1>Calibration checksum comparison</h1>
+<p>Inspect a BIN or compare an original with a calibration edit made from that same file. Everything runs locally. No files are modified or uploaded.</p>
+<small>Experimental · Only 1812 installer examples were available. The donor 1808-0MZ is untested.</small></header>
+<section>
+<article><h2><label for="a">1 &nbsp; Original BIN</label></h2><small>Use an unchanged reference from the same ECU.</small><input type="file" id="a" accept=".bin,.ori"><div id="aInfo"></div></article>
+<article><h2><label for="b">2 &nbsp; Edited BIN</label></h2><small>Optional. Keep the original file length and offsets.</small><input type="file" id="b" accept=".bin,.ori"><div id="bInfo"></div></article>
+</section>
+<article id="result" aria-live="polite"><button id="reset">Clear files</button><h2>Reference-based estimate</h2><div id="message"></div></article>
+<details open><summary>What the 1812 reference files show</summary>
+<p>Three distinct calibration bodies are available. M5 and M7 differ only in the model digit. The calculated remainder varies across these files, so the M3 remainder cannot be assumed for another file.</p>
+<div class="wrap"><table><thead><tr><th>BIN</th><th>Visible sum</th><th>Stored</th><th>Remainder</th><th>From M3*</th></tr></thead><tbody>
+<tr><td>M2 · 0F5</td><td>6FA3</td><td>E6F5</td><td>7752</td><td>041A</td></tr>
+<tr><td>M3 · 0MZ</td><td>8641</td><td>1AB8</td><td>9477</td><td>1AB8</td></tr>
+<tr><td>M5 · 0YZ</td><td>61C5</td><td>F63E</td><td>9479</td><td>F63C</td></tr>
+<tr><td>M7 · 0YZ</td><td>61C7</td><td>F63E</td><td>9477</td><td>F63E</td></tr>
+</tbody></table></div>
+<small>* Hexadecimal. The final column tests whether using M3’s remainder reproduces the stored value. M3 matches by definition. Only M7 independently matches under that assumption.</small></details>
+<details><summary>How to interpret this calculation</summary>
+<p>The visible sum adds unsigned bytes at file offsets 0x00000–0x03FFF and 0x14000–0x4BFFF, inclusive, modulo 65536. The remainder is the stored word minus that sum modulo 65536. The inferred memory layout omits the first 16 KiB of the ECU address space. The remainder may also reflect changes made to these installer files.</p>
+<p>The two value and complement pairs at 0x43F86 and 0x43FB0 use opposite byte orders. Their agreement tests internal consistency only. A stale checksum can pass this test.</p>
+<p>For a matched pair the estimate adds the signed change in the sum of bytes from 0x44000 through 0x4BFFF to the original stored value, keeping the low 16 bits. This assumes a correct original and the same additive rule. Different program or identification data make this comparison unsuitable.</p>
+<p>The tool cannot verify ECU acceptance, other integrity checks or writer behavior. A file checksum alone cannot establish flash readiness.</p></details>
+<footer><small>Offline research tool · Only accepts 311,296-byte IAW59FHW303 images with recognizable identification fields.</small></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const hex=x=>'0x'+(x&65535).toString(16).toUpperCase().padStart(4,'0');
+const addr=x=>'0x'+x.toString(16).toUpperCase().padStart(5,'0');
+const data={a:null,b:null},rev={a:0,b:0};
+function inspect(u){
+ if(u.length!==0x4C000)throw Error('Expected 311,296 bytes. File size differs.');
+ const id=(p,n)=>String.fromCharCode(...u.slice(p,p+n)).replace(/[^ -~]/g,'?');
+ if(id(0x43fb8,11)!=='IAW59FHW303'||id(0x43fc8,3)!=='59F')throw Error('This file does not have the expected HW303 layout.');
+ const dv=new DataView(u.buffer,u.byteOffset,u.byteLength);
+ const c=dv.getUint16(0x43fb0,true),ci=dv.getUint16(0x43fb2,true),m=dv.getUint16(0x43f86),mi=dv.getUint16(0x43f88);
+ const ok=c===m&&ci===mi&&ci===(65535^c);
+ let s=0;for(let i=0;i<0x4000;i++)s+=u[i];for(let i=0x14000;i<u.length;i++)s+=u[i];
+ const gap=!u.subarray(0x4000,0x14000).some(x=>x);
+ return {u,c,ci,m,mi,ok,gap,s:s&65535,model:id(0x43fc8,5),sw:id(0x43f96,7)};
+}
+function display(key,o){
+ const div=$(key+'Info');div.replaceChildren();let tag=document.createElement('b');
+ tag.textContent=o.model+' · '+o.sw.slice(0,4)+'-'+o.sw.slice(4);div.append(tag);
+ const dl=document.createElement('dl');
+ for(const [name,value] of [['Stored / inverse',hex(o.c)+' / '+hex(o.ci)],['Mirror / inverse',hex(o.m)+' / '+hex(o.mi)],['Visible sum',hex(o.s)],['Remainder',o.ok?hex(o.c-o.s):'—']]){
+ const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;dl.append(dt,dd)}
+ div.append(dl);let note=document.createElement('small');note.textContent=(o.ok?'Copies and complements agree. This checks only the fields.':'The checksum fields disagree.')+(o.gap?'':' Unexpected gap contents.')+(o.sw.startsWith('1812')?'':' This revision is outside the reference set.');div.append(note)
+}
+function update(){
+ const {a,b}=data,box=$('message');box.replaceChildren();
+ const say=txt=>box.textContent=txt;
+ if(!a)return say('Choose an original BIN to inspect the checksum fields.');
+ if(!a.ok)return say('Original checksum fields disagree. No estimate.');
+ if(!a.gap)return say('Unexpected contents in the original file gap. No estimate.');
+ if(!b)return say('Add a calibration edit to calculate the change from this reference. A single file does not establish a correct checksum.');
+ for(let i=0;i<0x44000;i++){
+ if((i>=0x43f86&&i<0x43f8a)||(i>=0x43fb0&&i<0x43fb4))continue;
+ if(a.u[i]!==b.u[i])return say('Program, header or padding differs at '+addr(i)+'. Use two copies of the same original calibration. No estimate.');
+ }
+ let n=0,delta=0,first=-1,last=-1;for(let i=0x44000;i<a.u.length;i++)if(a.u[i]!==b.u[i]){if(!n)first=i;last=i;n++;delta+=b.u[i]-a.u[i]}
+ const v=(a.c+delta)&65535;
+ const result=document.createElement('output');result.textContent=hex(v);box.append(result);
+ let detail=document.createElement('p');detail.textContent=n?n+' differing bytes from '+addr(first)+' to '+addr(last)+' · Byte sum change '+(delta>=0?'+':'')+delta:'No differences in the calibration region. This is a self-comparison.';box.append(detail);
+ let summary=document.createElement('p');summary.textContent=!b.ok?'The edited file has inconsistent checksum fields.':v===b.c?'The stored value agrees with this estimate.':'The edited file stores '+hex(b.c)+', which differs from this estimate.';box.append(summary);
+ let warning=document.createElement('small');warning.textContent='Conditional on a correct original and an unchanged additive rule. This result is not proof of ECU acceptance.';box.append(warning)
+}
+for(const k of ['a','b'])$(k).onchange=async()=>{
+ const ticket=++rev[k],f=$(k).files[0],div=$(k+'Info');data[k]=null;div.replaceChildren();update();if(!f)return;
+ try{if(f.size!==0x4c000)throw Error('Expected a 304 KiB BIN (311,296 bytes).');const u=new Uint8Array(await f.arrayBuffer());if(ticket!==rev[k])return;const o=inspect(u);data[k]=o;display(k,o)}
+ catch(e){if(ticket!==rev[k])return;let p=document.createElement('p');p.className='err';p.textContent=e.message;div.append(p)}update();
+};
+$('reset').onclick=()=>{for(const k of ['a','b']){rev[k]++;data[k]=null;$(k).value='';$(k+'Info').replaceChildren()}update()};update()
+</script></html>

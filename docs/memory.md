@@ -1,0 +1,55 @@
+# Identification, backup and programming
+
+**Current limit.** There is no demonstrated flash or EEPROM transfer on the project 59F.M3 HW303 1808-0MZ using a generic 409.1 KKL cable. This guide separates the available ID trial, analysis of existing files and the steps that require a programmer with confirmed support. A simulated download or installer image cannot recover the contents of an individual ECU.
+
+## Which operation do you need?
+
+| Operation | What it produces | Current project support |
+|---|---|---|
+| K-Line identification | A response with identification fields and a session log | Experimental in 59F Lab 0.1–0.3. No live donor result |
+| Read flash | Program and/or calibration bytes with defined coverage | Separate, confirmed programmer required |
+| Read ECU EEPROM | Persistent data specific to the target | Separate operation. Type, capacity and access on this donor unverified |
+| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2 and 0.3. Version 0.3 adds addressed Intel HEX |
+| Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
+| Configure the FTDI EEPROM | Changes how the USB interface identifies or behaves | Unrelated to backing up ECU EEPROM. Keep normal cable settings for Lab |
+
+## 1. Identify the unit
+
+Read the ECU label and record hardware, variant, complete software marking and part number. Keep a separate record for each spare. Use the intact diagnostic connector or a verified bench harness. Resolve [the wiring conflicts](../wiring/README.md) before applying power. Confirm that the adapter has a real automotive K-Line transceiver. A bare USB UART connected to a 12 V diagnostic line risks damaging both devices.
+
+Extract [59F Lab 0.3](../downloads/59F_Lab_0.3.zip), start the program and open the loopback address in its console. Close other diagnostic programs, select the correct port, check the wiring confirmation and choose **Read ECU ID once**. Save the session JSON locally even on failure. A normal diagnostic application with confirmed Punto coverage is useful for independent comparison.
+
+The Lab trial requests 10,400 baud, 8N1 with fast initialization. After a valid start response it tries `21 80` and expects a `61 80` prefix and 61 record bytes. The [trial source](../lab/0.3/source/protocol.go) and [1812 diagnostic evidence](../lab/0.3/Decoder_Evidence.md) explain the assumptions. A port opening successfully or the adapter echoing bytes does not prove that the ECU answered. A timeout does not establish that the ECU needs drilling or bootstrap access.
+
+### What the comparison tools taught us
+
+The six motorcycle utility builds examined in the project used `1A 80` with a `5A 80` positive response. In isolated PC-side tests their ID calls rejected a synthetic `61 80` response containing the same record. Both Writer 0.24 builds excluded the 311,296-byte 1812 file in the list and left its local file mode at zero. The EEPROM utility's 2,048-byte output size and default handling of unknown hardware cannot establish Fiat support. These are host observations. No motorcycle program or decompiled implementation is distributed here.
+
+The [ST10 comparison](../lab/0.3/ST10_compatibility.md) describes separate MCU programming software. Bootstrap communication is a distinct mechanism. An ID trial does not implement that protocol. Enabling boot mode would not turn Lab into a memory reader. Similar ST10 family names do not establish an exact part, a matching adapter, a flash map or separate EEPROM access. No drilling location or proven invasive procedure is established for this unit.
+
+## 2. Establish what a proposed programmer really reads
+
+For the tool and exact software version, obtain the supported ECU entry and the manufacturer's instructions. Record whether it can **read**, **write**, **verify** and **recover** each memory separately. Ask whether the output is a physical read, a database substitute, a calibration region, a full memory image or an addressed export. Record all covered ranges, padding rules and checksum policy. An OBD listing for another engine or a checksum-only feature leaves these questions open.
+
+* 256 KiB equals 262,144 bytes, the size of the HW023 study image.
+* 304 KiB equals 311,296 bytes, the size of the four 1812 HW303 references. The interval `04000–13FFF` in these files is zero-filled. A missing physical region is a possibility. Preserve the file intact.
+* 320 KiB equals 327,680 bytes. A hypothetical 16 KiB shift between representations does not identify the missing bytes. Do not pad or truncate a file to pass an application filter.
+* Intel HEX contains addresses. An absent address is distinct from an explicitly stored zero. Preserve the original HEX file and a coverage report before any conversion.
+
+## 3. Capture two independent backups
+
+1. Confirm the exact power and return paths, supply specifications, fusing and recovery procedure. Use a regulated supply suitable for the documented load and a stable PC connection. Keep the original ECU unchanged while validating the spare.
+2. With the supported programmer's documented **read** function, select the verified ECU and region. Save the original output without conversion or editing. If an operation first replaces the running application, stop and establish recovery before considering it a backup method.
+3. Start a second actual read of the same region to another file. Copying or renaming the first file is not independent. Repeat separately for any supported EEPROM operation.
+4. In Lab 0.3 choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
+5. Record the tool version, mode, hardware and software ID, date, bytes or address ranges and SHA-256 values in a private copy of the [record template](backup-record.csv). Keep an untouched second copy offline. Two matching reads prove repeatability for the returned bytes, not complete coverage.
+
+## 4. Prepare, write and verify using supported equipment
+
+A verified memory layout and a working recovery method are prerequisites for this stage. Neither has been demonstrated here on 1808-0MZ.
+
+* **Before transfer** — match the source to the same physical unit and memory. Compare any edited copy with its original and account for every changed byte. Establish the exact integrity requirements and who corrects them. The [HW303 checksum experiment](../calibration/HW303_checksum/README.md) estimates changes under an assumed layout. A matching SHA-256 or internally consistent pair of fields cannot establish ECU acceptance.
+* **During transfer** — use the programmer's documented procedure and target region. Follow its supply and ignition prompts. Monitor the connection and record the log. On an error, follow that tool's documented recovery process. An improvised reset, repeated write or file from another variant can make recovery harder.
+* **After transfer** — run the programmer's verification, then obtain a fresh independent readback if supported. Compare the intended output and readback with identical coverage. Account for explicitly documented checksum changes and any dynamic fields. Recheck ECU identification and faults under controlled conditions before returning the unit to service.
+
+Do not use the 1812 installer reference to restore an 1808 donor. Do not write another controller's personal EEPROM data. Keep session logs, key data, unique vehicle identifiers and live backups outside this public repository.

@@ -1,0 +1,53 @@
+﻿function,objects,scalars,breakpoints,tables_vectors,unit_rules,cells,bytes
+01 Engine speed and limiter,30,28,0,2,17,46,92
+02 Battery voltage and coil dwell,21,18,0,3,12,54,101
+03 Manifold pressure and calculated load,35,26,0,9,14,1242,2485
+04 Pressure tracking and filtering,29,23,0,6,3,119,240
+05 Throttle sensing,22,19,0,3,4,195,391
+06 Intake and coolant temperature,28,27,0,1,11,43,89
+07 Base ignition and blending,18,9,0,9,2,821,1641
+08 Ignition corrections and limits,76,61,0,15,16,733,1483
+09 Ignition transitions,18,10,0,8,0,430,860
+10 Ignition by speed ratio,38,24,0,14,4,1290,2591
+11 Fuel calculation,19,12,0,7,2,572,1141
+12 Fuel factor transitions,18,4,0,14,0,185,369
+13 Transient pulse calculation,42,33,0,9,7,618,1234
+14 Injector pulse and phase,21,13,0,8,13,295,592
+15 Low throttle and fuel transitions,52,40,0,12,6,334,667
+16 Conditional pulse intervention,17,15,0,2,5,55,111
+17 Oxygen sensor inputs,12,12,0,0,2,12,19
+18 Oxygen sensor heaters,27,15,0,12,3,233,466
+19 Upstream oxygen feedback,60,48,0,12,16,572,1150
+20 Downstream oxygen feedback,34,30,0,4,8,119,231
+21 Learned fuel correction,37,35,0,2,5,111,151
+22 Oxygen feedback after fuel cut,14,12,0,2,0,52,102
+23 Catalyst monitoring,32,25,0,7,4,168,328
+24 Front oxygen monitoring,20,17,0,3,1,107,206
+25 Misfire monitoring,60,49,0,11,19,981,1959
+26 Knock detection and spark correction,57,39,0,18,5,254,501
+27 Cooling fans,10,8,0,2,6,16,36
+28 Auxiliary relay P1531,22,19,0,3,8,111,218
+29 Temperature blend and counters,30,26,0,4,8,114,219
+30 Idle speed targets,34,29,0,5,14,138,279
+31 Idle air and actuator command,74,56,0,18,16,621,1254
+32 Idle speed feedback,85,66,0,19,16,510,1013
+33 Low voltage and rolling idle,29,25,0,4,6,70,138
+34 Road speed and ratio classification,42,41,0,1,7,48,92
+35 Purge valve and fuel compensation,35,33,0,2,11,289,577
+36 Crank and cam signal checks,18,16,0,2,0,44,59
+37 Vehicle speed monitoring,14,14,0,0,6,14,35
+38 Fuel level input,9,9,0,0,0,9,16
+39 Output diagnostics,28,28,0,0,2,28,41
+40 Fuel trim monitoring,34,34,0,0,9,34,69
+41 Rear oxygen monitoring,10,10,0,0,4,10,19
+42 External inputs,32,32,0,0,0,32,77
+43 Diagnostic load and monitor conditions,9,9,0,0,4,9,14
+44 Sustained speed and load flag,9,9,0,0,4,9,22
+45 Oxygen response test and idle override,7,7,0,0,4,7,13
+46 Diagnostic events and warm-up,13,13,0,0,2,13,19
+47 OBD data selection,6,5,0,1,0,9,9
+51 Breakpoints - speed and state,20,0,20,0,18,220,440
+52 Breakpoints - pressure and load,17,0,17,0,4,158,316
+53 Breakpoints - temperature and voltage,15,0,15,0,9,166,332
+54 Breakpoints - throttle and idle,9,0,9,0,4,116,232
+"55 Breakpoints - trim, purge and knock",7,0,7,0,0,72,144

@@ -1,0 +1,2805 @@
+﻿pc,bytes,instruction,items
+04120,4281,clrl %d1,Fan
+04122,322F0004,"movew %sp@(4),%d1",Fan
+04126,4280,clrl %d0,Fan
+04128,302F0006,"movew %sp@(6),%d0",Fan
+0412C,9280,"subl %d0,%d1",Fan
+0412E,4A2F000B,tstb %sp@(11),Fan
+04132,6600000E,bnew 0x4142,Fan
+04136,4A81,tstl %d1,Fan
+04138,6D00001C,bltw 0x4156,Fan
+0413C,7001,"moveq #1,%d0",Fan
+0413E,6000001A,braw 0x415a,Fan
+04142,4280,clrl %d0,Fan
+04144,302F0008,"movew %sp@(8),%d0",Fan
+04148,4480,negl %d0,Fan
+0414A,B280,"cmpl %d0,%d1",Fan
+0414C,6C000008,bgew 0x4156,Fan
+04150,4240,clrw %d0,Fan
+04152,60000006,braw 0x415a,Fan
+04156,102F000B,"moveb %sp@(11),%d0",Fan
+04748,48E73000,"moveml %d2-%d3,%sp@-",Fuel
+0474C,3B6D55EC56B8,"movew R4560E,R456DA",Fuel Load
+04752,3B6D521A56BC,"movew R4523C,R456DE",Fuel Load
+04758,3B6D561E56A8,"movew R45640,R456CA",Fuel
+0475E,1B6D562256AB,"moveb R45644,R456CD",Fuel
+04764,1B6D53B156AA,"moveb R453D3,R456CC",Fuel
+0476A,0C6D000156A8,"cmpiw #1,R456CA",Fuel
+04770,6762,beqs 0x47d4,Fuel
+04772,4EB9000047DA,jsr 0x47da,Fuel
+04778,4EB900004AB4,jsr 0x4ab4,Fuel
+0477E,4EB900005A6C,jsr 0x5a6c,Fuel
+04784,3B4057A6,"movew %d0,R457C8",Fuel
+04788,4EB900004BEA,jsr 0x4bea,Fuel
+0478E,4EB9000059F4,jsr 0x59f4,Fuel
+04794,4EB900005C62,jsr 0x5c62,Fuel
+0479A,4A2D579B,tstb R457BD,Fuel
+0479E,6706,beqs 0x47a6,Fuel
+047A0,426D57A0,clrw R457C2,Fuel
+047A4,6006,bras 0x47ac,Fuel
+047A6,4EB900005570,jsr 0x5570,Fuel
+047AC,422D579D,clrb R457BF,Fuel
+04AB4,48E73860,"moveml %d2-%d4/%a1-%a2,%sp@-",Fuel
+04AB8,343C03E8,"movew #1000,%d2",Fuel
+04ABC,45ED56E8,"lea R4570A,%a2",Fuel
+04AC0,162D4F11,"moveb R44F33,%d3",Fuel
+04AC4,0C030002,"cmpib #2,%d3",Fuel
+04AC8,660A,bnes 0x4ad4,Fuel
+04ACA,4A2DE8B8,tstb F3E8DA,Fuel
+04ACE,6704,beqs 0x4ad4,Fuel
+04AD0,3482,"movew %d2,%a2@",Fuel
+04AD2,607A,bras 0x4b4e,Fuel
+04AD4,0C030008,"cmpib #8,%d3",Fuel
+04AD8,6606,bnes 0x4ae0,Fuel
+04ADA,34ADEEF8,"movew F3EF1A,%a2@",Fuel
+04ADE,6072,bras 0x4b52,Fuel
+04AE0,4A2D5613,tstb R45635,Fuel
+04AE4,6770,beqs 0x4b56,Fuel
+04AE6,362D55E8,"movew R4560A,%d3",Fuel Load
+04AEA,3F3C0018,"movew #24,%sp@-",Fuel Load
+04AEE,3F2D56B8,"movew R456DA,%sp@-",Fuel Load
+04AF2,3F03,"movew %d3,%sp@-",Fuel Load
+04AF4,486DE3CA,pea F3E3EC,Fuel Load
+04AF8,4EB90000B9E2,jsr 0xb9e2,Fuel Load
+04AFE,3600,"movew %d0,%d3",Fuel Load
+04B00,3803,"movew %d3,%d4",Fuel
+04B02,227C0000BBAE,"moveal #48046,%a1",Fuel
+04B08,B46D56DE,"cmpw R45700,%d2",Fuel
+04B0C,DEFC000A,"addaw #10,%sp",Fuel
+04B10,670C,beqs 0x4b1e,Fuel
+04B12,3F2D56DE,"movew R45700,%sp@-",Fuel
+04B16,3F04,"movew %d4,%sp@-",Fuel
+04B18,4E91,jsr %a1@,Fuel
+04B1A,3800,"movew %d0,%d4",Fuel
+04B1C,588F,"addql #4,%sp",Fuel
+04B1E,4A6D513A,tstw R4515C,Fuel
+04B22,670A,beqs 0x4b2e,Fuel
+04B24,B86D56E2,"cmpw R45704,%d4",Fuel
+04B28,6304,blss 0x4b2e,Fuel
+04B2A,382D56E2,"movew R45704,%d4",Fuel
+04B2E,B46D56E4,"cmpw R45706,%d2",Fuel
+04B32,670C,beqs 0x4b40,Fuel
+04B34,3F2D56E4,"movew R45706,%sp@-",Fuel
+04B38,3F04,"movew %d4,%sp@-",Fuel
+04B3A,4E91,jsr %a1@,Fuel
+04B3C,3800,"movew %d0,%d4",Fuel
+04B3E,588F,"addql #4,%sp",Fuel
+04B40,B46D56E0,"cmpw R45702,%d2",Fuel
+04B44,671A,beqs 0x4b60,Fuel
+04B46,3F2D56E0,"movew R45702,%sp@-",Fuel
+04B4A,3F04,"movew %d4,%sp@-",Fuel
+04B4C,600C,bras 0x4b5a,Fuel
+04B4E,60000094,braw 0x4be4,Fuel
+04B52,60000090,braw 0x4be4,Fuel
+04B56,60000030,braw 0x4b88,Fuel
+04B5A,4E91,jsr %a1@,Fuel
+04B5C,3800,"movew %d0,%d4",Fuel
+04B5E,588F,"addql #4,%sp",Fuel
+04B60,B46D56EA,"cmpw R4570C,%d2",Fuel
+04B64,670C,beqs 0x4b72,Fuel
+04B66,3F2D56EA,"movew R4570C,%sp@-",Fuel
+04B6A,3F04,"movew %d4,%sp@-",Fuel
+04B6C,4E91,jsr %a1@,Fuel
+04B6E,3800,"movew %d0,%d4",Fuel
+04B70,588F,"addql #4,%sp",Fuel
+04B72,B46D56EC,"cmpw R4570E,%d2",Fuel
+04B76,670C,beqs 0x4b84,Fuel
+04B78,3F2D56EC,"movew R4570E,%sp@-",Fuel
+04B7C,3F04,"movew %d4,%sp@-",Fuel
+04B7E,4E91,jsr %a1@,Fuel
+04B80,3800,"movew %d0,%d4",Fuel
+04B82,588F,"addql #4,%sp",Fuel
+04B84,3B4456BE,"movew %d4,R456E0",Fuel
+04B88,382D56BE,"movew R456E0,%d4",Fuel
+04B8C,362D57A4,"movew R457C6,%d3",Fuel
+04B90,0C432710,"cmpiw #10000,%d3",Fuel
+04B94,670E,beqs 0x4ba4,Fuel
+04B96,3203,"movew %d3,%d1",Fuel
+04B98,C2C4,"muluw %d4,%d1",Fuel
+04B9A,4C7C100100002710,"divull #10000,%d1,%d1",Fuel
+04BA2,2801,"movel %d1,%d4",Fuel
+04BA4,227C0000BBAE,"moveal #48046,%a1",Fuel
+04BAA,362D57AC,"movew R457CE,%d3",Fuel
+04BAE,B443,"cmpw %d3,%d2",Fuel
+04BB0,670A,beqs 0x4bbc,Fuel
+04BB2,3F03,"movew %d3,%sp@-",Fuel
+04BB4,3F04,"movew %d4,%sp@-",Fuel
+04BB6,4E91,jsr %a1@,Fuel
+04BB8,3800,"movew %d0,%d4",Fuel
+04BBA,588F,"addql #4,%sp",Fuel
+04BBC,362DE8B4,"movew F3E8D6,%d3",Fuel
+04BC0,B443,"cmpw %d3,%d2",Fuel
+04BC2,670A,beqs 0x4bce,Fuel
+04BC4,3F03,"movew %d3,%sp@-",Fuel
+04BC6,3F04,"movew %d4,%sp@-",Fuel
+04BC8,4E91,jsr %a1@,Fuel
+04BCA,3800,"movew %d0,%d4",Fuel
+04BCC,588F,"addql #4,%sp",Fuel
+04BCE,082D00044FDA,"btst #4,R44FFC",Fuel
+04BD4,670C,beqs 0x4be2,Fuel
+04BD6,3F2DEEB4,"movew F3EED6,%sp@-",Fuel
+04BDA,3F04,"movew %d4,%sp@-",Fuel
+04BDC,4E91,jsr %a1@,Fuel
+04BDE,3800,"movew %d0,%d4",Fuel
+04BE0,588F,"addql #4,%sp",Fuel
+04BE2,3484,"movew %d4,%a2@",Fuel
+04BE4,4CDF061C,"moveml %sp@+,%d2-%d4/%a1-%a2",Fuel
+04BE8,4E75,rts,Fuel
+04BEA,48E73040,"moveml %d2-%d3/%a1,%sp@-",Fuel
+04BEE,3F3C000F,"movew #15,%sp@-",Fuel
+04BF2,322D5162,"movew R45184,%d1",Fuel
+04BF6,06412710,"addiw #10000,%d1",Fuel
+04BFA,3F01,"movew %d1,%sp@-",Fuel
+04BFC,486DEED6,pea F3EEF8,Fuel
+04C00,4EB90000B984,jsr 0xb984,Fuel
+04C06,3400,"movew %d0,%d2",Fuel
+04C08,3F02,"movew %d2,%sp@-",Fuel
+04C0A,486DEED6,pea F3EEF8,Fuel
+04C0E,4EB90000B9C6,jsr 0xb9c6,Fuel Load
+04C14,3400,"movew %d0,%d2",Fuel Load
+04C16,3F02,"movew %d2,%sp@-",Fuel Load
+04C18,43ED570E,"lea R45730,%a1",Fuel Load
+04C1C,2F11,"movel %a1@,%sp@-",Fuel Load
+04C1E,3F2DEEF6,"movew F3EF18,%sp@-",Fuel Load
+04C22,4EB90000BB2A,jsr 0xbb2a,Fuel Load
+04C28,2280,"movel %d0,%a1@",Fuel Load
+04C2A,2411,"movel %a1@,%d2",Fuel Load
+04C2C,E08A,"lsrl #8,%d2",Fuel Load
+04C2E,362DEE26,"movew F3EE48,%d3",Fuel Load
+04C32,C6ED57A6,"muluw R457C8,%d3",Fuel Load
+04C36,4281,clrl %d1,Fuel Load
+04C38,3202,"movew %d2,%d1",Fuel Load
+04C3A,4C013003,"mulul %d1,%d3",Fuel Load
+04C3E,4C7C3003000003E8,"divull #1000,%d3,%d3",Fuel Load
+04C46,2F03,"movel %d3,%sp@-",Fuel Load
+04C48,48787A12,pea 0x7a12,Fuel Load
+04C4C,4281,clrl %d1,Fuel Load
+04C4E,322D5166,"movew R45188,%d1",Fuel Load
+04C52,2F01,"movel %d1,%sp@-",Fuel Load
+04C54,4EB90000BAE0,jsr 0xbae0,Fuel Load
+04C5A,2400,"movel %d0,%d2",Fuel Load
+04C5C,43ED56D8,"lea R456FA,%a1",Fuel Load
+04C60,0C820000F424,"cmpil #62500,%d2",Fuel Load
+04C66,DEFC0022,"addaw #34,%sp",Fuel Load
+04C6A,6306,blss 0x4c72,Fuel Load
+04C6C,32BCF424,"movew #-3036,%a1@",Fuel Load
+04C70,6002,bras 0x4c74,Fuel Load
+04C72,3282,"movew %d2,%a1@",Fuel Load
+04C74,342D56A8,"movew R456CA,%d2",Fuel Load
+04C78,0C420400,"cmpiw #1024,%d2",Fuel
+04C7C,6706,beqs 0x4c84,Fuel
+04C7E,0C420200,"cmpiw #512,%d2",Fuel
+04C82,6608,bnes 0x4c8c,Fuel
+04C84,4EB900004CE8,jsr 0x4ce8,Fuel
+04C8A,601E,bras 0x4caa,Fuel
+04C8C,0C420800,"cmpiw #2048,%d2",Fuel
+04C90,670C,beqs 0x4c9e,Fuel
+04C92,0C421000,"cmpiw #4096,%d2",Fuel
+04C96,6706,beqs 0x4c9e,Fuel
+04C98,0C422000,"cmpiw #8192,%d2",Fuel
+04C9C,6608,bnes 0x4ca6,Fuel
+04C9E,4EB900004FF6,jsr 0x4ff6,Fuel
+04CA4,6004,bras 0x4caa,Fuel
+04CA6,3B5156DA,"movew %a1@,R456FC",Fuel
+04CAA,3F2D56DA,"movew R456FC,%sp@-",Fuel
+04CAE,4EB900028BEC,jsr 0x28bec,Fuel
+04CB4,3600,"movew %d0,%d3",Fuel
+04CB6,342D4F18,"movew R44F3A,%d2",Fuel
+04CBA,4281,clrl %d1,Fuel
+04CBC,3202,"movew %d2,%d1",Fuel
+04CBE,0C8100009C40,"cmpil #40000,%d1",Fuel
+04CC4,548F,"addql #2,%sp",Fuel
+04CC6,6716,beqs 0x4cde,Fuel
+04CC8,3F02,"movew %d2,%sp@-",Fuel
+04CCA,3F3C9C40,"movew #-25536,%sp@-",Fuel
+04CCE,3F03,"movew %d3,%sp@-",Fuel
+04CD0,4EB90000BA96,jsr 0xba96,Fuel
+04CD6,3B40579E,"movew %d0,R457C0",Fuel
+04CDA,5C8F,"addql #6,%sp",Fuel
+04CDC,6004,bras 0x4ce2,Fuel
+04CDE,3B43579E,"movew %d3,R457C0",Fuel
+05A6C,48E73870,"moveml %d2-%d4/%a1-%a3,%sp@-",Fuel
+05A70,607A,bras 0x5aec,Fuel
+05A72,342D56E8,"movew R4570A,%d2",Fuel
+05A76,47ED579C,"lea R457BE,%a3",Fuel
+05A7A,4A13,tstb %a3@,Fuel
+05A7C,6608,bnes 0x5a86,Fuel
+05A7E,0C2D000856B1,"cmpib #8,R456D3",Fuel
+05A84,666A,bnes 0x5af0,Fuel
+05A86,362DEE28,"movew F3EE4A,%d3",Fuel
+05A8A,B443,"cmpw %d3,%d2",Fuel
+05A8C,6506,bcss 0x5a94,Fuel
+05A8E,4213,clrb %a3@,Fuel
+05A90,3602,"movew %d2,%d3",Fuel
+05A92,6060,bras 0x5af4,Fuel
+05A94,45ED56FA,"lea R4571C,%a2",Fuel
+05A98,342DEE2E,"movew F3EE50,%d2",Fuel
+05A9C,0C4203E8,"cmpiw #1000,%d2",Fuel
+05AA0,6306,blss 0x5aa8,Fuel
+05AA2,34BC03E8,"movew #1000,%a2@",Fuel
+05AA6,6028,bras 0x5ad0,Fuel
+05AA8,43ED5708,"lea R4572A,%a1",Fuel
+05AAC,0C2D000856B1,"cmpib #8,R456D3",Fuel
+05AB2,6608,bnes 0x5abc,Fuel
+05AB4,3482,"movew %d2,%a2@",Fuel
+05AB6,32ADEE32,"movew F3EE54,%a1@",Fuel
+05ABA,6014,bras 0x5ad0,Fuel
+05ABC,4A51,tstw %a1@,Fuel
+05ABE,660E,bnes 0x5ace,Fuel
+05AC0,32ADEE32,"movew F3EE54,%a1@",Fuel
+05AC4,323C03E8,"movew #1000,%d1",Fuel
+05AC8,9242,"subw %d2,%d1",Fuel
+05ACA,9352,"subw %d1,%a2@",Fuel
+05ACC,6002,bras 0x5ad0,Fuel
+05ACE,5351,"subqw #1,%a1@",Fuel
+05AD0,3F12,"movew %a2@,%sp@-",Fuel
+05AD2,3F03,"movew %d3,%sp@-",Fuel
+05AD4,4EB90000BBAE,jsr 0xbbae,Fuel
+05ADA,3400,"movew %d0,%d2",Fuel
+05ADC,B46D56E8,"cmpw R4570A,%d2",Fuel
+05AE0,588F,"addql #4,%sp",Fuel
+05AE2,6216,bhis 0x5afa,Fuel
+05AE4,4213,clrb %a3@,Fuel
+05AE6,362D56E8,"movew R4570A,%d3",Fuel
+05AEA,600C,bras 0x5af8,Fuel
+05AEC,6000013A,braw 0x5c28,Fuel
+05AF0,60000010,braw 0x5b02,Fuel
+05AF4,6000014C,braw 0x5c42,Fuel
+05AF8,6006,bras 0x5b00,Fuel
+05AFA,3602,"movew %d2,%d3",Fuel
+05AFC,16BC0001,"moveb #1,%a3@",Fuel
+05B00,60F2,bras 0x5af4,Fuel
+05B02,3602,"movew %d2,%d3",Fuel
+05B04,60EE,bras 0x5af4,Fuel
+05B06,422D579C,clrb R457BE,Fuel Speed
+05B0A,342D522E,"movew R45250,%d2",Fuel Speed
+05B0E,322D5230,"movew R45252,%d1",Fuel Speed
+05B12,9242,"subw %d2,%d1",Fuel Speed
+05B14,3F01,"movew %d1,%sp@-",Fuel Speed
+05B16,322D56BC,"movew R456DE,%d1",Fuel Speed
+05B1A,9242,"subw %d2,%d1",Fuel Speed
+05B1C,3F01,"movew %d1,%sp@-",Fuel Speed
+05B1E,322DEE2A,"movew F3EE4C,%d1",Fuel Speed
+05B22,926DEE28,"subw F3EE4A,%d1",Fuel Speed
+05B26,3F01,"movew %d1,%sp@-",Fuel Speed
+05B28,4EB90000BA96,jsr 0xba96,Fuel Speed
+05B2E,3800,"movew %d0,%d4",Fuel Speed
+05B30,D86DEE28,"addw F3EE4A,%d4",Fuel Speed
+05B34,47ED56AF,"lea R456D1,%a3",Fuel Speed
+05B38,162D56B1,"moveb R456D3,%d3",Fuel
+05B3C,0C030002,"cmpib #2,%d3",Fuel
+05B40,5C8F,"addql #6,%sp",Fuel
+05B42,670E,beqs 0x5b52,Fuel
+05B44,0C030004,"cmpib #4,%d3",Fuel
+05B48,6708,beqs 0x5b52,Fuel
+05B4A,0C030008,"cmpib #8,%d3",Fuel
+05B4E,6702,beqs 0x5b52,Fuel
+05B50,4213,clrb %a3@,Fuel
+05B52,B86D56E8,"cmpw R4570A,%d4",Fuel
+05B56,6304,blss 0x5b5c,Fuel
+05B58,4A13,tstb %a3@,Fuel
+05B5A,6704,beqs 0x5b60,Fuel
+05B5C,3604,"movew %d4,%d3",Fuel
+05B5E,605E,bras 0x5bbe,Fuel
+05B60,45ED56F8,"lea R4571A,%a2",Fuel
+05B64,342DEE2C,"movew F3EE4E,%d2",Fuel
+05B68,0C4203E8,"cmpiw #1000,%d2",Fuel
+05B6C,6406,bccs 0x5b74,Fuel
+05B6E,34BC03E8,"movew #1000,%a2@",Fuel
+05B72,602C,bras 0x5ba0,Fuel
+05B74,43ED5706,"lea R45728,%a1",Fuel
+05B78,0C030002,"cmpib #2,%d3",Fuel
+05B7C,670E,beqs 0x5b8c,Fuel
+05B7E,0C030008,"cmpib #8,%d3",Fuel
+05B82,6708,beqs 0x5b8c,Fuel
+05B84,3482,"movew %d2,%a2@",Fuel
+05B86,32ADEE30,"movew F3EE52,%a1@",Fuel
+05B8A,6014,bras 0x5ba0,Fuel
+05B8C,4A51,tstw %a1@,Fuel
+05B8E,660E,bnes 0x5b9e,Fuel
+05B90,32ADEE30,"movew F3EE52,%a1@",Fuel
+05B94,3202,"movew %d2,%d1",Fuel
+05B96,044103E8,"subiw #1000,%d1",Fuel
+05B9A,D352,"addw %d1,%a2@",Fuel
+05B9C,6002,bras 0x5ba0,Fuel
+05B9E,5351,"subqw #1,%a1@",Fuel
+05BA0,3F12,"movew %a2@,%sp@-",Fuel
+05BA2,3F2D56E8,"movew R4570A,%sp@-",Fuel
+05BA6,4EB90000BBAE,jsr 0xbbae,Fuel
+05BAC,3400,"movew %d0,%d2",Fuel
+05BAE,B444,"cmpw %d4,%d2",Fuel
+05BB0,588F,"addql #4,%sp",Fuel
+05BB2,6308,blss 0x5bbc,Fuel
+05BB4,3604,"movew %d4,%d3",Fuel
+05BB6,16BC0001,"moveb #1,%a3@",Fuel
+05BBA,6002,bras 0x5bbe,Fuel
+05BBC,3602,"movew %d2,%d3",Fuel
+05BBE,6000FF34,braw 0x5af4,Fuel
+05BC2,362DEE2A,"movew F3EE4C,%d3",Fuel Speed
+05BC6,1B7C000156AF,"moveb #1,R456D1",Fuel Speed
+05BCC,6000FF26,braw 0x5af4,Fuel Speed
+05BD0,45ED5706,"lea R45728,%a2",Fuel Speed
+05BD4,43ED56AF,"lea R456D1,%a1",Fuel
+05BD8,4A11,tstb %a1@,Fuel
+05BDA,663E,bnes 0x5c1a,Fuel
+05BDC,382DEE28,"movew F3EE4A,%d4",Fuel
+05BE0,4A52,tstw %a2@,Fuel
+05BE2,6612,bnes 0x5bf6,Fuel
+05BE4,34ADEE30,"movew F3EE52,%a2@",Fuel
+05BE8,322DEE2C,"movew F3EE4E,%d1",Fuel
+05BEC,044103E8,"subiw #1000,%d1",Fuel
+05BF0,D36D56F8,"addw %d1,R4571A",Fuel
+05BF4,6002,bras 0x5bf8,Fuel
+05BF6,5352,"subqw #1,%a2@",Fuel
+05BF8,3F2D56F8,"movew R4571A,%sp@-",Fuel
+05BFC,3F2D56E8,"movew R4570A,%sp@-",Fuel
+05C00,4EB90000BBAE,jsr 0xbbae,Fuel
+05C06,3400,"movew %d0,%d2",Fuel
+05C08,B444,"cmpw %d4,%d2",Fuel
+05C0A,588F,"addql #4,%sp",Fuel
+05C0C,6308,blss 0x5c16,Fuel
+05C0E,3604,"movew %d4,%d3",Fuel
+05C10,12BC0001,"moveb #1,%a1@",Fuel
+05C14,6008,bras 0x5c1e,Fuel
+05C16,3602,"movew %d2,%d3",Fuel
+05C18,6004,bras 0x5c1e,Fuel
+05C1A,362DEE28,"movew F3EE4A,%d3",Fuel
+05C1E,1B7C0001579C,"moveb #1,R457BE",Fuel
+05C24,6000FECE,braw 0x5af4,Fuel
+05C28,4281,clrl %d1,Fuel Speed
+05C2A,122D5238,"moveb R4525A,%d1",Fuel Speed
+05C2E,4A41,tstw %d1,Fuel Speed
+05C30,6700FE40,beqw 0x5a72,Fuel Speed
+05C34,5541,"subqw #2,%d1",Fuel Speed
+05C36,6700FECE,beqw 0x5b06,Fuel Speed
+05C3A,5541,"subqw #2,%d1",Fuel Speed
+05C3C,6784,beqs 0x5bc2,Fuel Speed
+05C3E,5941,"subqw #4,%d1",Fuel Speed
+05C40,678E,beqs 0x5bd0,Fuel Speed
+05C42,1B6D523856B1,"moveb R4525A,R456D3",Fuel Speed
+05C48,0C4307D0,"cmpiw #2000,%d3",Speed
+05C4C,6306,blss 0x5c54,Speed
+05C4E,363C07D0,"movew #2000,%d3",Speed
+05C52,6006,bras 0x5c5a,Speed
+05C54,4A43,tstw %d3,Speed
+05C56,6602,bnes 0x5c5a,Speed
+05C58,7601,"moveq #1,%d3",Speed
+05C5A,3003,"movew %d3,%d0",Speed
+061D8,4A2DE09C,tstb F3E0BE,Inputs
+061DC,6706,beqs 0x61e4,Inputs
+061DE,4EB900012164,jsr 0x12164,Inputs
+061E4,4EB90000819C,jsr 0x819c,Inputs
+07416,4EB90000B9C6,jsr 0xb9c6,TPS fallback
+0741C,3600,"movew %d0,%d3",TPS fallback
+0741E,3202,"movew %d2,%d1",TPS fallback
+07420,C3D1,"mulsw %a1@,%d1",TPS fallback
+07422,B243,"cmpw %d3,%d1",TPS fallback
+07424,5C8F,"addql #6,%sp",TPS fallback
+07426,6312,blss 0x743a,TPS fallback
+07428,14BC0001,"moveb #1,%a2@",TPS fallback
+0742C,600C,bras 0x743a,TPS fallback
+0742E,4212,clrb %a2@,TPS fallback
+07430,16BC0001,"moveb #1,%a3@",TPS fallback
+0748E,4EB90000B9C6,jsr 0xb9c6,TPS fallback
+07494,3600,"movew %d0,%d3",TPS fallback
+07496,3202,"movew %d2,%d1",TPS fallback
+07498,4441,negw %d1,TPS fallback
+0749A,C3D1,"mulsw %a1@,%d1",TPS fallback
+0749C,B243,"cmpw %d3,%d1",TPS fallback
+0749E,5C8F,"addql #6,%sp",TPS fallback
+074A0,6312,blss 0x74b4,TPS fallback
+074A2,14BC0001,"moveb #1,%a2@",TPS fallback
+074A6,600C,bras 0x74b4,TPS fallback
+074A8,4212,clrb %a2@,TPS fallback
+074AA,16BC0001,"moveb #1,%a3@",TPS fallback
+079CE,3F3C000F,"movew #15,%sp@-",Load
+079D2,3F2F0006,"movew %sp@(6),%sp@-",Load
+079D6,486DDEFC,pea F3DF1E,Load
+079DA,4EB90000B984,jsr 0xb984,Load
+079E0,3B4055E6,"movew %d0,R45608",Load
+079E4,508F,"addql #8,%sp",Load
+079E6,4E75,rts,Load
+079E8,3F3C000B,"movew #11,%sp@-",Load
+079EC,3F2F0006,"movew %sp@(6),%sp@-",Load
+079F0,486DDF14,pea F3DF36,Load
+079F4,4EB90000B984,jsr 0xb984,Load
+079FA,3B4055E8,"movew %d0,R4560A",Load
+079FE,3F3C0007,"movew #7,%sp@-",Load
+07A02,3F2F000E,"movew %sp@(14),%sp@-",Load
+07A06,486DDF24,pea F3DF46,Load
+07A0A,4EB90000B984,jsr 0xb984,Load
+07A10,3B4055EA,"movew %d0,R4560C",Load
+07A14,DEFC0010,"addaw #16,%sp",Load
+07A18,4E75,rts,Load
+07A1A,48E72040,"moveml %d2/%a1,%sp@-",Load
+07A1E,342F000C,"movew %sp@(12),%d2",Load
+07A22,3F3C0017,"movew #23,%sp@-",Load
+07A26,3F02,"movew %d2,%sp@-",Load
+07A28,486DDF54,pea F3DF76,Load
+07A2C,227C0000B984,"moveal #47492,%a1",Load
+07A32,4E91,jsr %a1@,Load
+07A34,3B4055EC,"movew %d0,R4560E",Load
+07A38,3F3C000F,"movew #15,%sp@-",Load Locator
+07A3C,3F02,"movew %d2,%sp@-",Locator
+07A3E,486DDF74,pea F3DF96,Locator
+07A42,4E91,jsr %a1@,Locator
+07A44,3B4055EE,"movew %d0,R45610",Locator
+07A48,3F3C0007,"movew #7,%sp@-",Locator
+07A4C,3F02,"movew %d2,%sp@-",Locator
+07A4E,486DDF84,pea F3DFA6,Locator
+07A52,4E91,jsr %a1@,Locator
+07A54,3B4055F0,"movew %d0,R45612",Locator
+07A58,3F3C000F,"movew #15,%sp@-",Locator
+07A5C,3F02,"movew %d2,%sp@-",Locator
+07A5E,486DDFA4,pea F3DFC6,Locator
+07A62,4E91,jsr %a1@,Locator
+07A64,3B4055F2,"movew %d0,R45614",Locator
+07A68,DEFC0020,"addaw #32,%sp",Locator
+07A6C,4CDF0204,"moveml %sp@+,%d2/%a1",Locator
+07A70,4E75,rts,Locator
+07A72,3F3C000F,"movew #15,%sp@-",Locator Voltage
+07A76,3F2F0006,"movew %sp@(6),%sp@-",Locator Voltage
+07A7A,486DDFC4,pea F3DFE6,Locator Voltage
+07A7E,4EB90000B984,jsr 0xb984,Locator Voltage
+07A84,3B4055F4,"movew %d0,R45616",Locator Voltage
+07A88,508F,"addql #8,%sp",Locator Voltage
+07A8A,4E75,rts,Locator
+07A8C,3F3C000B,"movew #11,%sp@-",Locator
+07A90,3F2F0006,"movew %sp@(6),%sp@-",Locator
+07A94,486DE004,pea F3E026,Locator
+07A98,4EB90000B984,jsr 0xb984,Locator
+07A9E,3B4055FA,"movew %d0,R4561C",Locator
+07AA2,508F,"addql #8,%sp",Locator
+07AA4,4E75,rts,Locator
+07AA6,3F3C000B,"movew #11,%sp@-",Locator
+07AAA,3F2F0006,"movew %sp@(6),%sp@-",Locator
+07AAE,486DDFDC,pea F3DFFE,Locator
+07AB2,4EB90000B984,jsr 0xb984,Locator
+07AB8,3B4055F6,"movew %d0,R45618",Locator
+07ABC,3F3C0007,"movew #7,%sp@-",Locator
+07AC0,3F2F000E,"movew %sp@(14),%sp@-",Locator
+07AC4,486DDFEC,pea F3E00E,Locator
+07AC8,4EB90000B984,jsr 0xb984,Locator
+07ACE,3B4055F8,"movew %d0,R4561A",Locator
+07AD2,DEFC0010,"addaw #16,%sp",Locator
+07AD6,4E75,rts,Locator
+07AD8,3F3C000F,"movew #15,%sp@-",Locator
+07ADC,3F2F0006,"movew %sp@(6),%sp@-",Locator
+07AE0,486DE024,pea F3E046,Locator
+07AE4,4EB90000B984,jsr 0xb984,Locator
+07AEA,3B4055FC,"movew %d0,R4561E",Locator
+07AEE,508F,"addql #8,%sp",Locator
+07AF0,4E75,rts,Locator
+07AF2,3F3C0007,"movew #7,%sp@-",Locator
+07AF6,3F2F0006,"movew %sp@(6),%sp@-",Locator
+07AFA,486DE034,pea F3E056,Locator
+07AFE,4EB90000B984,jsr 0xb984,Locator
+07B04,3B4055FE,"movew %d0,R45620",Locator
+07B08,508F,"addql #8,%sp",Locator
+07B0A,4E75,rts,Locator
+07B0C,3F3C000F,"movew #15,%sp@-",Locator
+07B10,3F2F0006,"movew %sp@(6),%sp@-",Locator
+07B14,486DE054,pea F3E076,Locator
+07B18,4EB90000B984,jsr 0xb984,Locator
+07B1E,3B405600,"movew %d0,R45622",Locator
+07B22,3F3C0008,"movew #8,%sp@-",Locator
+07B26,3F2F000E,"movew %sp@(14),%sp@-",Locator
+07B2A,486DE066,pea F3E088,Locator
+07B2E,4EB90000B984,jsr 0xb984,Locator
+07B34,3B405602,"movew %d0,R45624",Locator
+07B38,DEFC0010,"addaw #16,%sp",Locator
+07B3C,4E75,rts,Locator
+07B74,302D521A,"movew R4523C,%d0",Fuel
+07B78,4287,clrl %d7,Fuel
+07B7A,B06DE0AA,"cmpw F3E0CC,%d0",Fuel
+07B7E,53C7,sls %d7,Fuel
+07B80,4407,negb %d7,Fuel
+07B82,1B475614,"moveb %d7,R45636",Fuel
+07B86,6078,bras 0x7c00,Fuel
+07B88,1B7C0001560E,"moveb #1,R45630",Fuel
+07B8E,1B7C00015613,"moveb #1,R45635",Fuel
+07B94,1B7C00015612,"moveb #1,R45634",Fuel
+07B9A,1B7C00015615,"moveb #1,R45637",Fuel
+07BA0,1B7C00015616,"moveb #1,R45638",Fuel
+07BA6,1B7C00015617,"moveb #1,R45639",Fuel
+07BAC,1B7C00015618,"moveb #1,R4563A",Fuel
+07BB2,607A,bras 0x7c2e,Fuel
+07BB4,1B7C0001560F,"moveb #1,R45631",Fuel
+07BBA,4287,clrl %d7,Fuel
+07BBC,B06DE0A6,"cmpw F3E0C8,%d0",Fuel
+07BC0,53C7,sls %d7,Fuel
+07BC2,4407,negb %d7,Fuel
+07BC4,1B475613,"moveb %d7,R45635",Fuel
+07BC8,4287,clrl %d7,Fuel
+07BCA,B06DE0A2,"cmpw F3E0C4,%d0",Fuel
+07BCE,53C7,sls %d7,Fuel
+07BD0,4407,negb %d7,Fuel
+07BD2,1B475612,"moveb %d7,R45634",Fuel
+07BD6,322DE0AC,"movew F3E0CE,%d1",Fuel
+07BDA,4287,clrl %d7,Fuel
+07BDC,B041,"cmpw %d1,%d0",Fuel
+07BDE,53C7,sls %d7,Fuel
+07BE0,4407,negb %d7,Fuel
+07BE2,1B475615,"moveb %d7,R45637",Fuel
+07BE6,4287,clrl %d7,Fuel
+07BE8,B041,"cmpw %d1,%d0",Fuel
+07BEA,53C7,sls %d7,Fuel
+07BEC,4407,negb %d7,Fuel
+07BEE,1B475616,"moveb %d7,R45638",Fuel
+07BF2,4287,clrl %d7,Fuel
+07BF4,B041,"cmpw %d1,%d0",Fuel
+07BF6,53C7,sls %d7,Fuel
+07BF8,4407,negb %d7,Fuel
+07BFA,1B475617,"moveb %d7,R45639",Fuel
+07BFE,6004,bras 0x7c04,Fuel
+07C00,600000C0,braw 0x7cc2,Fuel
+07C04,422D5618,clrb R4563A,Fuel
+07C08,6024,bras 0x7c2e,Fuel
+07C0A,4287,clrl %d7,Fuel
+07C0C,B06DE0A2,"cmpw F3E0C4,%d0",Fuel
+07C10,53C7,sls %d7,Fuel
+07C12,4407,negb %d7,Fuel
+07C14,1B47560E,"moveb %d7,R45630",Fuel
+07C18,4287,clrl %d7,Fuel
+07C1A,B06DE0A8,"cmpw F3E0CA,%d0",Fuel
+07C1E,53C7,sls %d7,Fuel
+07C20,4407,negb %d7,Fuel
+07C22,1B475613,"moveb %d7,R45635",Fuel
+07C26,4287,clrl %d7,Fuel
+07C28,B06DE0A4,"cmpw F3E0C6,%d0",Fuel
+07C2C,6004,bras 0x7c32,Fuel
+07C2E,600000AE,braw 0x7cde,Fuel
+07C32,53C7,sls %d7,Fuel
+07C34,4407,negb %d7,Fuel
+07C36,1B475612,"moveb %d7,R45634",Fuel
+07C3A,322DE0AE,"movew F3E0D0,%d1",Fuel
+07C3E,4287,clrl %d7,Fuel
+07C40,B041,"cmpw %d1,%d0",Fuel
+07C42,53C7,sls %d7,Fuel
+07C44,4407,negb %d7,Fuel
+07C46,1B475615,"moveb %d7,R45637",Fuel
+07C4A,4287,clrl %d7,Fuel
+07C4C,B041,"cmpw %d1,%d0",Fuel
+07C4E,53C7,sls %d7,Fuel
+07C50,4407,negb %d7,Fuel
+07C52,1B475616,"moveb %d7,R45638",Fuel
+07C56,4287,clrl %d7,Fuel
+07C58,B041,"cmpw %d1,%d0",Fuel
+07C5A,53C7,sls %d7,Fuel
+07C5C,4407,negb %d7,Fuel
+07C5E,1B475617,"moveb %d7,R45639",Fuel
+07C62,422D5618,clrb R4563A,Fuel
+07C66,60C6,bras 0x7c2e,Fuel
+07C68,322DE0A2,"movew F3E0C4,%d1",Fuel
+07C6C,4287,clrl %d7,Fuel
+07C6E,B041,"cmpw %d1,%d0",Fuel
+07C70,53C7,sls %d7,Fuel
+07C72,4407,negb %d7,Fuel
+07C74,1B47560F,"moveb %d7,R45631",Fuel
+07C78,4287,clrl %d7,Fuel
+07C7A,B06DE0A6,"cmpw F3E0C8,%d0",Fuel
+07C7E,53C7,sls %d7,Fuel
+07C80,4407,negb %d7,Fuel
+07C82,1B475613,"moveb %d7,R45635",Fuel
+07C86,4287,clrl %d7,Fuel
+07C88,B041,"cmpw %d1,%d0",Fuel
+07C8A,53C7,sls %d7,Fuel
+07C8C,4407,negb %d7,Fuel
+07C8E,1B475612,"moveb %d7,R45634",Fuel
+07C92,322DE0AC,"movew F3E0CE,%d1",Fuel
+07C96,4287,clrl %d7,Fuel
+07C98,B041,"cmpw %d1,%d0",Fuel
+07C9A,53C7,sls %d7,Fuel
+07C9C,4407,negb %d7,Fuel
+07C9E,1B475615,"moveb %d7,R45637",Fuel
+07DD0,3B6DDED057AC,"movew F3DEF2,R457CE",Fuel
+07DD6,12BC0002,"moveb #2,%a1@",Fuel
+07DDA,3F3C0005,"movew #5,%sp@-",Fuel
+07DDE,4EBAFF5C,jsr %pc@(0x7d3c),Fuel
+07DE2,3F3C0006,"movew #6,%sp@-",Fuel
+07DE6,4EBAFF54,jsr %pc@(0x7d3c),Fuel
+07DEA,3F2DDED8,"movew F3DEFA,%sp@-",Fuel
+07DEE,3F2DDED6,"movew F3DEF8,%sp@-",Fuel
+07DF2,3F2DDED4,"movew F3DEF6,%sp@-",Fuel
+07DF6,4EB90000A61E,jsr 0xa61e,Fuel
+07DFC,3F3C0001,"movew #1,%sp@-",Fuel
+07E00,4EB90000B436,jsr 0xb436,Fuel
+07F5E,3B6DDED257AC,"movew F3DEF4,R457CE",Fuel
+07F64,426D55E0,clrw R45602,Fuel
+07F68,4EB90000B53A,jsr 0xb53a,Fuel
+07F6E,3B4055E2,"movew %d0,R45604",Fuel
+07F72,6014,bras 0x7f88,Fuel
+07F74,322D55E2,"movew R45604,%d1",Fuel
+07F78,2F01,"movel %d1,%sp@-",Fuel
+07F7A,4EB90000B53A,jsr 0xb53a,Fuel
+07F80,221F,"movel %sp@+,%d1",Fuel
+07F82,9041,"subw %d1,%d0",Fuel
+07F84,3B4055E0,"movew %d0,R45602",Fuel
+07F88,6000FEA0,braw 0x7e2a,Fuel
+07F8C,426D55E0,clrw R45602,Fuel
+07F90,12BC0001,"moveb #1,%a1@",Fuel
+07F94,4EB90000B4BC,jsr 0xb4bc,Fuel
+07F9A,3B7C03E857AC,"movew #1000,R457CE",Fuel
+0B53A,202D543E,"movel R45460,%d0",Speed
+0B53E,4E75,rts,Speed
+0B540,222D543E,"movel R45460,%d1",Speed
+0B544,92AF0004,"subl %sp@(4),%d1",Speed
+0B548,2001,"movel %d1,%d0",Speed
+0B54A,4E75,rts,Speed
+0B54C,222D543E,"movel R45460,%d1",Speed
+0B550,92AF0004,"subl %sp@(4),%d1",Speed
+0B554,4280,clrl %d0,Speed
+0B556,B2AF0008,"cmpl %sp@(8),%d1",Speed
+0B55A,54C0,scc %d0,Speed
+0B55C,4400,negb %d0,Speed
+0B55E,4E75,rts,Speed
+0B560,202D5442,"movel R45464,%d0",Speed
+0B564,4E75,rts,Speed
+0B566,222D5442,"movel R45464,%d1",Speed
+0B56A,92AF0004,"subl %sp@(4),%d1",Speed
+0B56E,2001,"movel %d1,%d0",Speed
+0B570,4E75,rts,Speed
+0B572,222D5442,"movel R45464,%d1",Speed
+0B576,92AF0004,"subl %sp@(4),%d1",Speed
+0B57A,4280,clrl %d0,Speed
+0B57C,B2AF0008,"cmpl %sp@(8),%d1",Speed
+0B580,54C0,scc %d0,Speed
+0B582,4400,negb %d0,Speed
+0B584,4E75,rts,Speed
+0B586,2F07,"movel %d7,%sp@-",Time
+0B588,1E2F000D,"moveb %sp@(13),%d7",Time
+0B58C,E14F,"lslw #8,%d7",Time
+0B58E,3007,"movew %d7,%d0",Time
+0B590,48C0,extl %d0,Time
+0B592,4281,clrl %d1,Time
+0B594,122F000B,"moveb %sp@(11),%d1",Time
+0B598,3E2F0008,"movew %sp@(8),%d7",Time
+0B59C,48C7,extl %d7,Time
+0B59E,E18F,"lsll #8,%d7",Time
+0B5A0,4C071801,"mulsl %d7,%d1",Time
+0B5A4,4C7C180100000258,"divsll #600,%d1,%d1",Time
+0B5AC,2E00,"movel %d0,%d7",Time
+0B5AE,9E81,"subl %d1,%d7",Time
+0B5B0,2207,"movel %d7,%d1",Time
+0B5B2,6C08,bges 0xb5bc,Time
+0B5B4,2001,"movel %d1,%d0",Time
+0B5B6,06407800,"addiw #30720,%d0",Time
+0B5BA,6012,bras 0xb5ce,Time
+0B5BC,0C8100007800,"cmpil #30720,%d1",Time
+0B5C2,6F08,bles 0xb5cc,Time
+0B5C4,2001,"movel %d1,%d0",Time
+0B5C6,06408800,"addiw #-30720,%d0",Time
+0B5CA,6002,bras 0xb5ce,Time
+0B5CC,2001,"movel %d1,%d0",Time
+0B5CE,2E1F,"movel %sp@+,%d7",Time
+0B5D0,4E75,rts,Time
+0B984,48E73000,"moveml %d2-%d3,%sp@-",Locator
+0B988,4280,clrl %d0,Locator
+0B98A,206F000C,"moveal %sp@(12),%a0",Locator
+0B98E,302F0010,"movew %sp@(16),%d0",Locator
+0B992,322F0012,"movew %sp@(18),%d1",Locator
+0B996,B060,"cmpw %a0@-,%d0",Locator
+0B998,54C9FFFC,"dbcc %d1,0xb996",Locator
+0B99C,6500001A,bcsw 0xb9b8,Locator
+0B9A0,B26F0012,"cmpw %sp@(18),%d1",Locator
+0B9A4,67000014,beqw 0xb9ba,Locator
+0B9A8,3418,"movew %a0@+,%d2",Locator
+0B9AA,3610,"movew %a0@,%d3",Locator
+0B9AC,9642,"subw %d2,%d3",Locator
+0B9AE,9042,"subw %d2,%d0",Locator
+0B9B0,E188,"lsll #8,%d0",Locator
+0B9B2,80C3,"divuw %d3,%d0",Locator
+0B9B4,60000006,braw 0xb9bc,Locator
+0B9B8,4241,clrw %d1,Locator
+0B9BA,4240,clrw %d0,Locator
+0B9BC,E149,"lslw #8,%d1",Locator
+0B9BE,D041,"addw %d1,%d0",Locator
+0B9C0,4CDF000C,"moveml %sp@+,%d2-%d3",Locator
+0B9C4,4E75,rts,Locator
+0B9C6,206F0004,"moveal %sp@(4),%a0",Locator
+0B9CA,302F0008,"movew %sp@(8),%d0",Locator
+0B9CE,F8100140,"tbluw %a0@,%d0",Locator
+0B9D2,4E75,rts,Locator
+0B9D4,206F0004,"moveal %sp@(4),%a0",Locator
+0B9D8,302F0008,"movew %sp@(8),%d0",Locator
+0B9DC,F8100940,"tblsw %a0@,%d0",Locator
+0B9E0,4E75,rts,Locator
+0B9E2,48E73000,"moveml %d2-%d3,%sp@-",Locator
+0B9E6,206F000C,"moveal %sp@(12),%a0",Locator
+0B9EA,302F0012,"movew %sp@(18),%d0",Locator
+0B9EE,3400,"movew %d0,%d2",Locator
+0B9F0,E04A,"lsrw #8,%d2",Locator
+0B9F2,4283,clrl %d3,Locator
+0B9F4,362F0014,"movew %sp@(20),%d3",Locator
+0B9F8,C4C3,"muluw %d3,%d2",Locator
+0B9FA,D1C2,"addal %d2,%a0",Locator
+0B9FC,4A00,tstb %d0,Locator
+0B9FE,6600000E,bnew 0xba0e,Locator
+0BA02,302F0010,"movew %sp@(16),%d0",Locator
+0BA06,F8100140,"tbluw %a0@,%d0",Locator
+0BA0A,6000001E,braw 0xba2a,Locator
+0BA0E,2848,"moveal %a0,%a4",Locator
+0BA10,D9C3,"addal %d3,%a4",Locator
+0BA12,322F0010,"movew %sp@(16),%d1",Locator
+0BA16,3401,"movew %d1,%d2",Locator
+0BA18,F8101540,"tblunw %a0@,%d1",Locator
+0BA1C,F8142540,"tblunw %a4@,%d2",Locator
+0BA20,F8010082,"tblul %d1,%d2,%d0",Locator
+0BA24,E088,"lsrl #8,%d0",Locator
+0BA26,6402,bccs 0xba2a,Locator
+0BA28,5240,"addqw #1,%d0",Locator
+0BA2A,4CDF000C,"moveml %sp@+,%d2-%d3",Locator
+0BA2E,4E75,rts,Locator
+0BA30,48E73000,"moveml %d2-%d3,%sp@-",Locator
+0BA34,206F000C,"moveal %sp@(12),%a0",Locator
+0BA38,302F0012,"movew %sp@(18),%d0",Locator
+0BA3C,3400,"movew %d0,%d2",Locator
+0BA3E,E04A,"lsrw #8,%d2",Locator
+0BA40,4283,clrl %d3,Locator
+0BA42,362F0014,"movew %sp@(20),%d3",Locator
+0BA46,C4C3,"muluw %d3,%d2",Locator
+0BA48,D1C2,"addal %d2,%a0",Locator
+0BA4A,4A00,tstb %d0,Locator
+0BA4C,6600000E,bnew 0xba5c,Locator
+0BA50,302F0010,"movew %sp@(16),%d0",Locator
+0BA54,F8100940,"tblsw %a0@,%d0",Locator
+0BA58,6000001E,braw 0xba78,Locator
+0BA5C,2848,"moveal %a0,%a4",Locator
+0BA5E,D9C3,"addal %d3,%a4",Locator
+0BA60,322F0010,"movew %sp@(16),%d1",Locator
+0BA64,3401,"movew %d1,%d2",Locator
+0BA66,F8101D40,"tblsnw %a0@,%d1",Locator
+0BA6A,F8142D40,"tblsnw %a4@,%d2",Locator
+0BA6E,F8010882,"tblsl %d1,%d2,%d0",Locator
+0BA72,E088,"lsrl #8,%d0",Locator
+0BA74,6402,bccs 0xba78,Locator
+0BA76,5240,"addqw #1,%d0",Locator
+0BA78,4CDF000C,"moveml %sp@+,%d2-%d3",Locator
+0BA7C,4E75,rts,Locator
+0BA96,4A6F0008,tstw %sp@(8),Math
+0BA9A,67000012,beqw 0xbaae,Math
+0BA9E,302F0004,"movew %sp@(4),%d0",Math
+0BAA2,C0EF0006,"muluw %sp@(6),%d0",Math
+0BAA6,80EF0008,"divuw %sp@(8),%d0",Math
+0BAAA,68000006,bvcw 0xbab2,Math
+0BAAE,303CFFFF,"movew #-1,%d0",Math
+0BAB2,4E75,rts,Math
+0BAE0,4AAF000C,tstl %sp@(12),Math
+0BAE4,67000028,beqw 0xbb0e,Math
+0BAE8,202F0004,"movel %sp@(4),%d0",Math
+0BAEC,222F0008,"movel %sp@(8),%d1",Math
+0BAF0,4C010C01,"mulsl %d1,%d1,%d0",Math
+0BAF4,4C6F0C01000C,"divsl %sp@(12),%d1,%d0",Math
+0BAFA,68000018,bvcw 0xbb14,Math
+0BAFE,4A81,tstl %d1,Math
+0BB00,6A00000C,bplw 0xbb0e,Math
+0BB04,203C80000000,"movel #-2147483648,%d0",Math
+0BB0A,60000008,braw 0xbb14,Math
+0BB0E,203C7FFFFFFF,"movel #2147483647,%d0",Math
+0BB14,4E75,rts,Math
+0BB2A,48E73000,"moveml %d2-%d3,%sp@-",Math
+0BB2E,4280,clrl %d0,Math
+0BB30,302F0012,"movew %sp@(18),%d0",Math
+0BB34,262F000E,"movel %sp@(14),%d3",Math
+0BB38,4281,clrl %d1,Math
+0BB3A,322F000C,"movew %sp@(12),%d1",Math
+0BB3E,0C81000003E8,"cmpil #1000,%d1",Math
+0BB44,6F000008,blew 0xbb4e,Math
+0BB48,223C000003E8,"movel #1000,%d1",Math
+0BB4E,E188,"lsll #8,%d0",Math
+0BB50,2400,"movel %d0,%d2",Math
+0BB52,9083,"subl %d3,%d0",Math
+0BB54,4C010C01,"mulsl %d1,%d1,%d0",Math
+0BB58,4C7C0C01000003E8,"divsl #1000,%d1,%d0",Math
+0BB60,6700000A,beqw 0xbb6c,Math
+0BB64,D083,"addl %d3,%d0",Math
+0BB66,4CDF000C,"moveml %sp@+,%d2-%d3",Math
+0BB6A,4E75,rts,Math
+0BB6C,2002,"movel %d2,%d0",Math
+0BB6E,4CDF000C,"moveml %sp@+,%d2-%d3",Math
+0BB72,4E75,rts,Math
+0BB74,48E73000,"moveml %d2-%d3,%sp@-",Math
+0BB78,302F0012,"movew %sp@(18),%d0",Math
+0BB7C,48C0,extl %d0,Math
+0BB7E,262F000E,"movel %sp@(14),%d3",Math
+0BB82,4281,clrl %d1,Math
+0BB84,322F000C,"movew %sp@(12),%d1",Math
+0BB88,E188,"lsll #8,%d0",Math
+0BB8A,2400,"movel %d0,%d2",Math
+0BB8C,9083,"subl %d3,%d0",Math
+0BB8E,4C010C01,"mulsl %d1,%d1,%d0",Math
+0BB92,4C7C0C01000003E8,"divsl #1000,%d1,%d0",Math
+0BB9A,6700000A,beqw 0xbba6,Math
+0BB9E,D083,"addl %d3,%d0",Math
+0BBA0,4CDF000C,"moveml %sp@+,%d2-%d3",Math
+0BBA4,4E75,rts,Math
+0BBA6,2002,"movel %d2,%d0",Math
+0BBA8,4CDF000C,"moveml %sp@+,%d2-%d3",Math
+0BBAC,4E75,rts,Math
+0BBAE,302F0004,"movew %sp@(4),%d0",Math
+0BBB2,C0EF0006,"muluw %sp@(6),%d0",Math
+0BBB6,80FC03E8,"divuw #1000,%d0",Math
+0BBBA,68000006,bvcw 0xbbc2,Math
+0BBBE,303CFFFF,"movew #-1,%d0",Math
+0BBC2,4E75,rts,Math
+0BC26,302F0006,"movew %sp@(6),%d0",Math
+0BC2A,6A000016,bplw 0xbc42,Math
+0BC2E,4440,negw %d0,Math
+0BC30,322F0004,"movew %sp@(4),%d1",Math
+0BC34,C141,"exg %d0,%d1",Math
+0BC36,9041,"subw %d1,%d0",Math
+0BC38,64000014,bccw 0xbc4e,Math
+0BC3C,4240,clrw %d0,Math
+0BC3E,6000000E,braw 0xbc4e,Math
+0BC42,D06F0004,"addw %sp@(4),%d0",Math
+0BC46,64000006,bccw 0xbc4e,Math
+0BC4A,303CFFFF,"movew #-1,%d0",Math
+0BC4E,4E75,rts,Math
+0BCB0,4A6F0006,tstw %sp@(6),Math
+0BCB4,67000010,beqw 0xbcc6,Math
+0BCB8,4280,clrl %d0,Math
+0BCBA,302F0004,"movew %sp@(4),%d0",Math
+0BCBE,80EF0006,"divuw %sp@(6),%d0",Math
+0BCC2,68000006,bvcw 0xbcca,Math
+0BCC6,303CFFFF,"movew #-1,%d0",Math
+0BCCA,4E75,rts,Math
+0BD06,4AAF000C,tstl %sp@(12),Math
+0BD0A,6700001E,beqw 0xbd2a,Math
+0BD0E,202F0004,"movel %sp@(4),%d0",Math
+0BD12,222F0008,"movel %sp@(8),%d1",Math
+0BD16,4C010401,"mulul %d1,%d1,%d0",Math
+0BD1A,4C6F0401000C,"divul %sp@(12),%d1,%d0",Math
+0BD20,0C800000FFFF,"cmpil #65535,%d0",Math
+0BD26,63000008,blsw 0xbd30,Math
+0BD2A,203C0000FFFF,"movel #65535,%d0",Math
+0BD30,4E75,rts,Math
+0D1C2,48E70060,"moveml %a1-%a2,%sp@-",Speed
+0D1C6,45ED543E,"lea R45460,%a2",Speed
+0D1CA,5492,"addql #2,%a2@",Speed
+0D1CC,227C00004314,"moveal #17172,%a1",Speed
+0D1D2,222D5446,"movel R45468,%d1",Speed
+0D1D6,B292,"cmpl %a2@,%d1",Speed
+0D1D8,620C,bhis 0xd1e6,Speed
+0D1DA,58AD5446,"addql #4,R45468",Speed
+0E6A0,45EDD458,"lea F3D47A,%a2",Ratio
+0E6A4,2D4AFFFA,"movel %a2,%fp@(-6)",Ratio
+0E6A8,267C00045862,"moveal #284770,%a3",Ratio
+0E6AE,287C00045854,"moveal #284756,%a4",Ratio
+0E6B4,41F900045862,"lea R45862,%a0",Ratio
+0E6BA,246EFFFA,"moveal %fp@(-6),%a2",Ratio
+0E6BE,54AEFFFA,"addql #2,%fp@(-6)",Ratio
+0E6C2,36D2,"movew %a2@,%a3@+",Ratio
+0E6C4,38C1,"movew %d1,%a4@+",Ratio
+0E6C6,B9C8,"cmpal %a0,%a4",Ratio
+0E6C8,65F0,bcss 0xe6ba,Ratio
+0E6CA,42B900045850,clrl R45850,Ratio
+0E756,3B6DD3DA522E,"movew F3D3FC,R45250",Speed
+0E75C,3B6DD3DC5230,"movew F3D3FE,R45252",Speed
+0E762,3B6DD3DE5232,"movew F3D400,R45254",Speed
+0E768,3B6DD3D05234,"movew F3D3F2,R45256",Speed
+0E78A,422D5237,clrb R45259,Speed
+0E78E,422D5238,clrb R4525A,Speed
+0EE6E,343900FFFFFC,"movew 0xfffffc,%d2",Time
+0EE74,C4FC12C0,"muluw #4800,%d2",Time
+0EE78,4C7C2002000000C8,"divull #200,%d2,%d2",Time
+0EE80,6012,bras 0xee94,Time
+0EE82,343900FFFF00,"movew 0xffff00,%d2",Time
+0EE88,C4FC00A0,"muluw #160,%d2",Time
+0EE8C,4C7C2002000000C8,"divull #200,%d2,%d2",Time
+0EE94,0C820000FFFF,"cmpil #65535,%d2",Time
+0EE9A,6206,bhis 0xeea2,Time
+0EE9C,3B425216,"movew %d2,R45238",Time
+0EEA0,6006,bras 0xeea8,Time
+0EEA2,3B7CFFFF5216,"movew #-1,R45238",Time
+0EEA8,3F2D5216,"movew R45238,%sp@-",Time
+0EEAC,43ED526E,"lea R45290,%a1",Time
+0EEB0,2F11,"movel %a1@,%sp@-",Time
+0EEB2,3F2DD3C2,"movew F3D3E4,%sp@-",Time
+0EEB6,4EB90000BB2A,jsr 0xbb2a,Time
+0EEBC,2280,"movel %d0,%a1@",Time
+0EEBE,2211,"movel %a1@,%d1",Time
+0EEC0,E089,"lsrl #8,%d1",Time
+0EEC2,3B415218,"movew %d1,R4523A",Time
+0EEC6,43ED521A,"lea R4523C,%a1",Time
+0EECA,45ED521C,"lea R4523E,%a2",Time
+0EECE,3491,"movew %a1@,%a2@",Time
+0EED0,4A82,tstl %d2,Time
+0EED2,508F,"addql #8,%sp",Time
+0EED4,6606,bnes 0xeedc,Time
+0EED6,32BC4E20,"movew #20000,%a1@",Time
+0EEDA,6022,bras 0xeefe,Time
+0EEDC,0C8200098968,"cmpil #625000,%d2",Time
+0EEE2,6504,bcss 0xeee8,Time
+0EEE4,4251,clrw %a1@,Time
+0EEE6,6016,bras 0xeefe,Time
+0EEE8,223C00E4E1C0,"movel #15000000,%d1",Time
+0EEEE,4C421001,"divull %d2,%d1,%d1",Time
+0EEF2,3281,"movew %d1,%a1@",Time
+0EEF4,0C514E20,"cmpiw #20000,%a1@",Time
+0EEF8,6304,blss 0xeefe,Time
+0EEFA,32BC4E20,"movew #20000,%a1@",Time
+0EEFE,3F11,"movew %a1@,%sp@-",Time
+0EF00,4EB900007A1A,jsr 0x7a1a,Time
+0EF14,3F11,"movew %a1@,%sp@-",Filter
+0EF16,45ED5272,"lea R45294,%a2",Filter
+0EF1A,2F12,"movel %a2@,%sp@-",Filter
+0EF1C,3F2DD3C4,"movew F3D3E6,%sp@-",Filter
+0EF20,4EB90000BB2A,jsr 0xbb2a,Filter
+0EF26,2480,"movel %d0,%a2@",Filter
+0EF28,2212,"movel %a2@,%d1",Filter
+0EF2A,E089,"lsrl #8,%d1",Filter
+0EF2C,3B41521E,"movew %d1,R45240",Filter
+0EF30,3F2D521E,"movew R45240,%sp@-",Filter
+0EF34,4EB900007CFC,jsr 0x7cfc,Filter
+0F050,47ED522E,"lea R45250,%a3",Speed
+0F054,36ADD3DA,"movew F3D3FC,%a3@",Speed
+0F058,342DD3DC,"movew F3D3FE,%d2",Speed
+0F05C,3B425230,"movew %d2,R45252",Speed
+0F060,6044,bras 0xf0a6,Speed
+0F062,3211,"movew %a1@,%d1",Speed
+0F064,B253,"cmpw %a3@,%d1",Speed
+0F066,6558,bcss 0xf0c0,Speed
+0F068,14BC0002,"moveb #2,%a2@",Speed
+0F06C,6052,bras 0xf0c0,Speed
+0F06E,B451,"cmpw %a1@,%d2",Speed
+0F070,6204,bhis 0xf076,Speed
+0F072,14BC0004,"moveb #4,%a2@",Speed
+0F076,3211,"movew %a1@,%d1",Speed
+0F078,B253,"cmpw %a3@,%d1",Speed
+0F07A,6404,bccs 0xf080,Speed
+0F07C,14BC0008,"moveb #8,%a2@",Speed
+0F080,603E,bras 0xf0c0,Speed
+0F082,B451,"cmpw %a1@,%d2",Speed
+0F084,6304,blss 0xf08a,Speed
+0F086,14BC0002,"moveb #2,%a2@",Speed
+0F08A,6034,bras 0xf0c0,Speed
+0F08C,3211,"movew %a1@,%d1",Speed
+0F08E,B253,"cmpw %a3@,%d1",Speed
+0F090,6504,bcss 0xf096,Speed
+0F092,14BC0002,"moveb #2,%a2@",Speed
+0F096,3213,"movew %a3@,%d1",Speed
+0F098,926D5232,"subw R45254,%d1",Speed
+0F09C,B251,"cmpw %a1@,%d1",Speed
+0F09E,6302,blss 0xf0a2,Speed
+0F0A0,4212,clrb %a2@,Speed
+0F0A2,601C,bras 0xf0c0,Speed
+0F0A4,601A,bras 0xf0c0,Speed
+0F0A6,45ED5238,"lea R4525A,%a2",Speed
+0F0AA,4281,clrl %d1,Speed
+0F0AC,1212,"moveb %a2@,%d1",Speed
+0F0AE,4A41,tstw %d1,Speed
+0F0B0,67B0,beqs 0xf062,Speed
+0F0B2,5541,"subqw #2,%d1",Speed
+0F0B4,67B8,beqs 0xf06e,Speed
+0F0B6,5541,"subqw #2,%d1",Speed
+0F0B8,67C8,beqs 0xf082,Speed
+0F0BA,5941,"subqw #4,%d1",Speed
+0F0BC,67CE,beqs 0xf08c,Speed
+0F0BE,60E4,bras 0xf0a4,Speed
+0F0C0,3211,"movew %a1@,%d1",Speed
+0F0C2,B253,"cmpw %a3@,%d1",Speed
+0F0C4,6406,bccs 0xf0cc,Speed
+0F0C6,0C120008,"cmpib #8,%a2@",Speed
+0F0CA,6608,bnes 0xf0d4,Speed
+0F0CC,1B7C00015237,"moveb #1,R45259",Speed
+0F0D2,6004,bras 0xf0d8,Speed
+0F0D4,422D5237,clrb R45259,Speed
+0F0D8,4CDF0E3C,"moveml %sp@+,%d2-%d5/%a1-%a3",Speed
+0F3F2,4A2DE09C,tstb F3E0BE,Inputs
+0F3F6,6678,bnes 0xf470,Inputs
+0F3F8,43ED523A,"lea R4525C,%a1",Inputs
+0F470,600000EC,braw 0xf55e,Inputs
+0F55E,362D511C,"movew R4513E,%d3",Inputs
+0F562,4281,clrl %d1,Inputs
+0F564,3203,"movew %d3,%d1",Inputs
+0F566,82FC000A,"divuw #10,%d1",Inputs
+0F56A,47ED5220,"lea R45242,%a3",Inputs
+0F56E,3681,"movew %d1,%a3@",Inputs
+0F570,45ED5354,"lea R45376,%a2",Inputs
+0F574,3213,"movew %a3@,%d1",Inputs
+0F576,B26DD446,"cmpw F3D468,%d1",Inputs
+0F57A,6546,bcss 0xf5c2,Inputs
+0F57C,1B7C0001523A,"moveb #1,R4525C",Inputs
+0F652,43ED5266,"lea R45288,%a1",Ratio
+0F656,4A2DD48E,tstb F3D4B0,Ratio
+0F65A,6714,beqs 0xf670,Ratio
+0F65C,4A2DE094,tstb F3E0B6,Ratio
+0F660,6704,beqs 0xf666,Ratio
+0F662,4251,clrw %a1@,Ratio
+0F664,6008,bras 0xf66e,Ratio
+0F666,4EB90000FDCE,jsr 0xfdce,Ratio
+0F66C,3280,"movew %d0,%a1@",Ratio
+0F66E,6036,bras 0xf6a6,Ratio
+0F670,4A2DE094,tstb F3E0B6,Ratio
+0F674,662E,bnes 0xf6a4,Ratio
+0F676,342DE092,"movew F3E0B4,%d2",Ratio
+0F67A,C4C3,"muluw %d3,%d2",Ratio
+0F67C,EB8A,"lsll #5,%d2",Ratio
+0F67E,4C7C2002000003E8,"divull #1000,%d2,%d2",Ratio
+0F686,2F3C001B7740,"movel #1800000,%sp@-",Ratio
+0F68C,4281,clrl %d1,Ratio
+0F68E,322D5216,"movew R45238,%d1",Ratio
+0F692,2F01,"movel %d1,%sp@-",Ratio
+0F694,2F02,"movel %d2,%sp@-",Ratio
+0F696,4EB90000BD06,jsr 0xbd06,Ratio
+0F69C,3280,"movew %d0,%a1@",Ratio
+0F69E,DEFC000C,"addaw #12,%sp",Ratio
+0F6A2,6002,bras 0xf6a6,Ratio
+0F6A4,4251,clrw %a1@,Ratio
+0F6A6,382D5266,"movew R45288,%d4",Ratio
+0F6AA,43ED528A,"lea R452AC,%a1",Ratio
+0F6AE,3611,"movew %a1@,%d3",Ratio
+0F6B0,47ED528C,"lea R452AE,%a3",Ratio
+0F6B4,247C0000BB2A,"moveal #47914,%a2",Ratio
+0F6BA,4A2D5260,tstb R45282,Ratio
+0F6BE,662E,bnes 0xf6ee,Ratio
+0F718,3F11,"movew %a1@,%sp@-",Filter
+0F71A,2F13,"movel %a3@,%sp@-",Filter
+0F71C,3F2DD3EA,"movew F3D40C,%sp@-",Filter
+0F720,4E92,jsr %a2@,Filter
+0F722,2680,"movel %d0,%a3@",Filter
+0F724,2213,"movel %a3@,%d1",Filter
+0F726,E089,"lsrl #8,%d1",Filter
+0F728,3B415268,"movew %d1,R4528A",Filter
+0F72C,47ED5256,"lea R45278,%a3",Filter
+0F730,302D5268,"movew R4528A,%d0",Filter
+0F734,9053,"subw %a3@,%d0",Filter
+0F736,3B40526C,"movew %d0,R4528E",Filter
+0F73A,3F2D5268,"movew R4528A,%sp@-",Filter
+0F73E,2F2D5290,"movel R452B2,%sp@-",Filter
+0F742,3F2DD3EC,"movew F3D40E,%sp@-",Filter
+0F746,4E92,jsr %a2@,Filter
+0F748,2B405290,"movel %d0,R452B2",Filter
+0F74C,222D5290,"movel R452B2,%d1",Filter
+0F750,E089,"lsrl #8,%d1",Filter
+0F752,3681,"movew %d1,%a3@",Filter
+0F754,43ED525A,"lea R4527C,%a1",Filter
+0F758,3811,"movew %a1@,%d4",Filter
+0F75A,3F13,"movew %a3@,%sp@-",Filter
+0F75C,2F2D5294,"movel R452B6,%sp@-",Filter
+0F760,3F2DD3EE,"movew F3D410,%sp@-",Filter
+0F764,4E92,jsr %a2@,Filter
+0F766,6004,bras 0xf76c,Filter
+0F768,600000F0,braw 0xf85a,Filter
+0F76C,2B405294,"movel %d0,R452B6",Filter
+0F770,222D5294,"movel R452B6,%d1",Filter
+0F774,E089,"lsrl #8,%d1",Filter
+0F776,3281,"movew %d1,%a1@",Filter
+0F778,362D526A,"movew R4528C,%d3",Filter
+0F77C,3F2D5268,"movew R4528A,%sp@-",Filter
+0F780,2F2D5298,"movel R452BA,%sp@-",Filter
+0F784,3F2DD452,"movew F3D474,%sp@-",Filter
+0F788,4E92,jsr %a2@,Filter
+0F78A,2B405298,"movel %d0,R452BA",Filter
+0F78E,222D5298,"movel R452BA,%d1",Filter
+0F792,E089,"lsrl #8,%d1",Filter
+0F794,3B41526A,"movew %d1,R4528C",Filter
+0FB1A,227C00045862,"moveal #284770,%a1",Ratio
+0FB20,6034,bras 0xfb56,Ratio
+0FB22,3811,"movew %a1@,%d4",Ratio
+0FB24,362D5268,"movew R4528A,%d3",Ratio
+0FB28,9644,"subw %d4,%d3",Ratio
+0FB2A,4A43,tstw %d3,Ratio
+0FB2C,6C08,bges 0xfb36,Ratio
+0FB2E,3E03,"movew %d3,%d7",Ratio
+0FB30,4447,negw %d7,Ratio
+0FB32,3A07,"movew %d7,%d5",Ratio
+0FB34,6002,bras 0xfb38,Ratio
+0FB36,3A03,"movew %d3,%d5",Ratio
+0FB38,3F19,"movew %a1@+,%sp@-",Ratio
+0FB3A,3F3C03E8,"movew #1000,%sp@-",Ratio
+0FB3E,3F05,"movew %d5,%sp@-",Ratio
+0FB40,4EB90000BA96,jsr 0xba96,Ratio
+0FB46,3A00,"movew %d0,%d5",Ratio
+0FB48,BA6DD466,"cmpw F3D488,%d5",Ratio
+0FB4C,5C8F,"addql #6,%sp",Ratio
+0FB4E,6404,bccs 0xfb54,Ratio
+0FB50,7C01,"moveq #1,%d6",Ratio
+0FB52,6006,bras 0xfb5a,Ratio
+0FB54,5242,"addqw #1,%d2",Ratio
+0FB56,B453,"cmpw %a3@,%d2",Ratio
+0FB58,65C8,bcss 0xfb22,Ratio
+0FB5A,4A06,tstb %d6,Ratio
+0FB5C,672E,beqs 0xfb8c,Ratio
+0FB5E,B46D52AA,"cmpw R452CC,%d2",Ratio
+0FB62,6628,bnes 0xfb8c,Ratio
+0FB64,4287,clrl %d7,Ratio
+0FB66,3E2DD3F2,"movew F3D414,%d7",Ratio
+0FB6A,2F07,"movel %d7,%sp@-",Ratio
+0FB6C,2F2D52A4,"movel R452C6,%sp@-",Ratio
+0FB70,6004,bras 0xfb76,Ratio
+0FB72,6000002C,braw 0xfba0,Ratio
+0FB76,4EB90000B54C,jsr 0xb54c,Ratio
+0FB7C,4A00,tstb %d0,Ratio
+0FB7E,508F,"addql #8,%sp",Ratio
+0FB80,6722,beqs 0xfba4,Ratio
+0FB82,3E02,"movew %d2,%d7",Ratio
+0FB84,5247,"addqw #1,%d7",Ratio
+0FB86,3B475246,"movew %d7,R45268",Ratio
+0FE86,4A2DD448,tstb F3D46A,Monitor
+0FE8A,6738,beqs 0xfec4,Monitor
+0FE8C,4202,clrb %d2,Monitor
+0FE8E,43ED52C4,"lea R452E6,%a1",Monitor
+0FE92,322D521A,"movew R4523C,%d1",Monitor
+0FE96,B26DD44A,"cmpw F3D46C,%d1",Monitor
+0FE9A,630C,blss 0xfea8,Monitor
+0FE9C,4A51,tstw %a1@,Monitor
+0FE9E,6204,bhis 0xfea4,Monitor
+0FEA0,7406,"moveq #6,%d2",Monitor
+0FEA2,6008,bras 0xfeac,Monitor
+0FEA4,5351,"subqw #1,%a1@",Monitor
+0FEA6,6004,bras 0xfeac,Monitor
+0FEA8,32ADD44C,"movew F3D46E,%a1@",Monitor
+0FEAC,4281,clrl %d1,Monitor
+0FEAE,1202,"moveb %d2,%d1",Monitor
+0FEB0,3F01,"movew %d1,%sp@-",Monitor
+0FEB2,3F3C002B,"movew #43,%sp@-",Monitor
+0FEB6,4EB900027038,jsr 0x27038,Monitor
+0FEBC,1B405244,"moveb %d0,R45266",Monitor
+0FEC0,588F,"addql #4,%sp",Monitor
+0FEC2,6004,bras 0xfec8,Monitor
+0FEC4,422D5244,clrb R45266,Monitor
+102A8,4A2DD3B8,tstb F3D3DA,Load arithmetic
+102AC,670A,beqs 0x102b8,Load arithmetic
+102AE,3B7900045872514C,"movew R45872,R4516E",Load arithmetic
+102B6,6006,bras 0x102be,Load arithmetic
+102B8,3B6DC8C2514C,"movew F3C8E4,R4516E",Load arithmetic
+102BE,3B6DC8D65158,"movew F3C8F8,R4517A",Load arithmetic
+10456,48E70060,"moveml %a1-%a2,%sp@-",Load arithmetic
+1045A,3F2D55FC,"movew R4561E,%sp@-",Load arithmetic
+1045E,486DCD88,pea F3CDAA,Load arithmetic
+10462,247C0000B9C6,"moveal #47558,%a2",Load arithmetic
+10468,4E92,jsr %a2@,Load arithmetic
+1046A,3B4051CE,"movew %d0,R451F0",Load arithmetic
+1046E,43ED5600,"lea R45622,%a1",Load arithmetic
+10472,3F11,"movew %a1@,%sp@-",Load arithmetic
+10474,486DD274,pea F3D296,Load arithmetic
+10478,4E92,jsr %a2@,Load arithmetic
+1047A,3B4051DE,"movew %d0,R45200",Load arithmetic
+1047E,3F3C0018,"movew #24,%sp@-",Load arithmetic
+10482,3F11,"movew %a1@,%sp@-",Load arithmetic
+10484,3F2D55F6,"movew R45618,%sp@-",Load arithmetic
+10488,486DCDA8,pea F3CDCA,Load arithmetic
+1048C,4EB90000B9E2,jsr 0xb9e2,Load arithmetic
+10492,3B4051E0,"movew %d0,R45202",Load arithmetic
+10496,3F11,"movew %a1@,%sp@-",Load arithmetic
+104CC,3B6DC77E5174,"movew F3C7A0,R45196",TPS
+104D2,3B6DC7805176,"movew F3C7A2,R45198",TPS
+1053C,382DC780,"movew F3C7A2,%d4",TPS
+10540,343900FFF2B6,"movew 0xfff2b6,%d2",TPS
+10546,43ED5170,"lea R45192,%a1",TPS
+1054A,3B515172,"movew %a1@,R45194",TPS
+1054E,47ED51EA,"lea R4520C,%a3",TPS
+10552,45ED51EE,"lea R45210,%a2",TPS
+10556,6078,bras 0x105d0,TPS
+10558,3B425196,"movew %d2,R451B8",TPS
+1055C,3F2DC776,"movew F3C798,%sp@-",TPS
+10560,3F2D5196,"movew R451B8,%sp@-",TPS
+10564,4EB90000BBAE,jsr 0xbbae,TPS
+1056A,3800,"movew %d0,%d4",TPS
+1056C,3F04,"movew %d4,%sp@-",TPS
+1056E,2F13,"movel %a3@,%sp@-",TPS
+10570,3F2DC778,"movew F3C79A,%sp@-",TPS
+10574,4EB90000BB2A,jsr 0xbb2a,TPS
+1057A,2680,"movel %d0,%a3@",TPS
+1057C,2413,"movel %a3@,%d2",TPS
+1057E,E08A,"lsrl #8,%d2",TPS
+10580,3F02,"movew %d2,%sp@-",TPS
+10582,2F12,"movel %a2@,%sp@-",TPS
+10584,3F2DC77A,"movew F3C79C,%sp@-",TPS
+10588,4EB90000BB2A,jsr 0xbb2a,TPS
+1058E,2480,"movel %d0,%a2@",TPS
+10590,2612,"movel %a2@,%d3",TPS
+10592,E08B,"lsrl #8,%d3",TPS
+10594,322D5174,"movew R45196,%d1",TPS
+10598,4441,negw %d1,TPS
+1059A,3F01,"movew %d1,%sp@-",TPS
+1059C,3F02,"movew %d2,%sp@-",TPS
+1059E,4EB90000BC26,jsr 0xbc26,TPS
+105A4,3B40519A,"movew %d0,R451BC",TPS
+105A8,322D5174,"movew R45196,%d1",TPS
+105AC,4441,negw %d1,TPS
+105AE,3F01,"movew %d1,%sp@-",TPS
+105B0,3F03,"movew %d3,%sp@-",TPS
+105B2,4EB90000BC26,jsr 0xbc26,TPS
+105B8,3280,"movew %d0,%a1@",TPS
+105BA,DEFC001C,"addaw #28,%sp",TPS
+105BE,605E,bras 0x1061e,TPS
+105CC,6624,bnes 0x105f2,TPS fallback
+105CE,6004,bras 0x105d4,TPS fallback
+105D0,6000002E,braw 0x10600,TPS fallback
+105D4,3F3C0010,"movew #16,%sp@-",TPS fallback
+105D8,3F2D55EE,"movew R45610,%sp@-",TPS fallback
+105DC,3F2D55F8,"movew R4561A,%sp@-",TPS fallback
+105E0,486DC674,pea F3C696,TPS fallback
+105E4,4EB90000B9E2,jsr 0xb9e2,TPS fallback
+105EA,3280,"movew %d0,%a1@",TPS fallback
+105EC,DEFC000A,"addaw #10,%sp",TPS fallback
+105F0,6004,bras 0x105f6,TPS fallback
+105F2,32ADC774,"movew F3C796,%a1@",TPS fallback
+105F6,3B6DC77E5174,"movew F3C7A0,R45196",TPS fallback
+105FC,6020,bras 0x1061e,TPS fallback
+105FE,601E,bras 0x1061e,TPS fallback
+10600,4281,clrl %d1,TPS fallback
+10602,122D518C,"moveb R451AE,%d1",TPS fallback
+10606,0C410004,"cmpiw #4,%d1",TPS fallback
+1060A,62F2,bhis 0x105fe,TPS fallback
+1060C,303B1206,"movew %pc@(0x10614,%d1:w:2),%d0",TPS fallback
+10610,4EFB0002,"jmp %pc@(0x10614,%d0:w)",TPS fallback
+10614,FF44,.short 0xff44,TPS fallback
+10616,FFAC,.short 0xffac,TPS fallback
+10618,FFE2,.short 0xffe2,TPS fallback
+1061A,FFB4,.short 0xffb4,TPS fallback
+1061C,FFB4,.short 0xffb4,TPS fallback
+1061E,3F11,"movew %a1@,%sp@-",TPS TPS fallback
+10620,4EB9000079CE,jsr 0x79ce,TPS TPS fallback
+10626,3211,"movew %a1@,%d1",TPS TPS fallback
+10628,926D5172,"subw R45194,%d1",TPS TPS fallback
+1062C,3B415178,"movew %d1,R4519A",TPS TPS fallback
+107C2,3F3C001E,"movew #30,%sp@-",TPS
+107C6,3F3C001D,"movew #29,%sp@-",TPS
+107CA,3F2DC672,"movew F3C694,%sp@-",TPS
+107CE,3F2DC670,"movew F3C692,%sp@-",TPS
+107D2,4281,clrl %d1,TPS
+107D4,122DD3B2,"moveb F3D3D4,%d1",TPS
+107D8,3F01,"movew %d1,%sp@-",TPS
+107DA,3F02,"movew %d2,%sp@-",TPS
+107DC,4EB90000B5D2,jsr 0xb5d2,TPS
+107E2,1400,"moveb %d0,%d2",TPS
+107E4,4281,clrl %d1,TPS
+107E6,1202,"moveb %d2,%d1",TPS
+107E8,3F01,"movew %d1,%sp@-",TPS
+107EA,4267,clrw %sp@-,TPS
+107EC,4EB900027038,jsr 0x27038,TPS
+107F2,1B40518C,"moveb %d0,R451AE",TPS
+10808,247C0000B53A,"moveal #46394,%a2",TPS
+1080E,43ED51E2,"lea R45204,%a1",TPS
+10812,47ED5174,"lea R45196,%a3",TPS
+10816,B453,"cmpw %a3@,%d2",TPS
+10818,6408,bccs 0x10822,TPS
+1081A,3682,"movew %d2,%a3@",TPS
+1081C,4E92,jsr %a2@,TPS
+1081E,2280,"movel %d0,%a1@",TPS
+10820,6038,bras 0x1085a,TPS
+10822,B46DC77E,"cmpw F3C7A0,%d2",TPS
+10826,641E,bccs 0x10846,TPS
+10828,2F2DC782,"movel F3C7A4,%sp@-",TPS
+1082C,2F11,"movel %a1@,%sp@-",TPS
+1082E,4EB90000B54C,jsr 0xb54c,TPS
+10834,4A00,tstb %d0,TPS
+10836,508F,"addql #8,%sp",TPS
+10838,6710,beqs 0x1084a,TPS
+1083A,322DC786,"movew F3C7A8,%d1",TPS
+1083E,D353,"addw %d1,%a3@",TPS
+10840,4E92,jsr %a2@,TPS
+10842,2280,"movel %d0,%a1@",TPS
+10844,6004,bras 0x1084a,TPS
+10846,4E92,jsr %a2@,TPS
+10848,2280,"movel %d0,%a1@",TPS
+1084A,600E,bras 0x1085a,TPS
+1084C,4281,clrl %d1,TPS
+1084E,122D518C,"moveb R451AE,%d1",TPS
+10852,4A41,tstw %d1,TPS
+10854,0C410001,"cmpiw #1,%d1",TPS
+10858,63AE,blss 0x10808,TPS
+1085A,247C0000B53A,"moveal #46394,%a2",TPS
+10860,43ED51E6,"lea R45208,%a1",TPS
+10864,342D5198,"movew R451BA,%d2",TPS
+10868,47ED5176,"lea R45198,%a3",TPS
+1086C,B453,"cmpw %a3@,%d2",TPS
+1086E,6308,blss 0x10878,TPS
+10870,3682,"movew %d2,%a3@",TPS
+10872,4E92,jsr %a2@,TPS
+10874,2280,"movel %d0,%a1@",TPS
+10876,6028,bras 0x108a0,TPS
+10878,B46DC780,"cmpw F3C7A2,%d2",TPS
+1087C,631E,blss 0x1089c,TPS
+1087E,2F2DC782,"movel F3C7A4,%sp@-",TPS
+10882,2F11,"movel %a1@,%sp@-",TPS
+10884,4EB90000B54C,jsr 0xb54c,TPS
+1088A,4A00,tstb %d0,TPS
+1088C,508F,"addql #8,%sp",TPS
+1088E,6710,beqs 0x108a0,TPS
+10890,322DC788,"movew F3C7AA,%d1",TPS
+109A0,43ED513E,"lea R45160,%a1",Load arithmetic
+109A4,3F11,"movew %a1@,%sp@-",Load arithmetic
+109A6,4EB900007AD8,jsr 0x7ad8,Load arithmetic
+10AF6,45ED5144,"lea R45166,%a2",Load arithmetic
+10AFA,3F12,"movew %a2@,%sp@-",Load arithmetic
+10AFC,4EB900007B0C,jsr 0x7b0c,Load arithmetic
+10CC6,343900FFF2B8,"movew 0xfff2b8,%d2",Voltage
+10CCC,43ED51C2,"lea R451E4,%a1",Voltage
+10CD0,6070,bras 0x10d42,Voltage
+10CD2,3B4251C0,"movew %d2,R451E2",Voltage
+10CD6,3F2D51C0,"movew R451E2,%sp@-",Voltage
+10CDA,3F3C0001,"movew #1,%sp@-",Voltage
+10CDE,4EB900013DD4,jsr 0x13dd4,Voltage
+10CE4,3400,"movew %d0,%d2",Voltage
+10CE6,3F2DC8A6,"movew F3C8C8,%sp@-",Voltage
+10CEA,3F02,"movew %d2,%sp@-",Voltage
+10CEC,4EB90000BBAE,jsr 0xbbae,Voltage
+10CF2,3400,"movew %d0,%d2",Voltage
+10CF4,4A2D5624,tstb R45646,Voltage
+10CF8,508F,"addql #8,%sp",Voltage
+10CFA,6706,beqs 0x10d02,Voltage
+10CFC,362DC8A8,"movew F3C8CA,%d3",Voltage
+10D00,6004,bras 0x10d06,Voltage
+10D02,362DC8AA,"movew F3C8CC,%d3",Voltage
+10D06,3F02,"movew %d2,%sp@-",Voltage
+10D08,2F11,"movel %a1@,%sp@-",Voltage
+10D0A,3F03,"movew %d3,%sp@-",Voltage
+10D0C,4EB90000BB2A,jsr 0xbb2a,Voltage
+10D12,2280,"movel %d0,%a1@",Voltage
+10D14,2211,"movel %a1@,%d1",Voltage
+10D16,E089,"lsrl #8,%d1",Voltage
+10D18,3B41517C,"movew %d1,R4519E",Voltage
+10D1C,508F,"addql #8,%sp",Voltage
+10D1E,6040,bras 0x10d60,Voltage
+10D20,142D5622,"moveb R45644,%d2",Voltage
+10D24,0C020002,"cmpib #2,%d2",Voltage
+10D28,6706,beqs 0x10d30,Voltage
+10D2A,0C020001,"cmpib #1,%d2",Voltage
+10D2E,6608,bnes 0x10d38,Voltage
+10D30,3B6DC8A2517C,"movew F3C8C4,R4519E",Voltage
+10D36,6006,bras 0x10d3e,Voltage
+10D38,3B6DC8A4517C,"movew F3C8C6,R4519E",Voltage
+10D3E,6020,bras 0x10d60,Voltage
+10D40,601E,bras 0x10d60,Voltage
+10D42,4281,clrl %d1,Voltage
+10D44,122D5191,"moveb R451B3,%d1",Voltage
+10D48,0C410004,"cmpiw #4,%d1",Voltage
+10D4C,62F2,bhis 0x10d40,Voltage
+10D4E,303B1206,"movew %pc@(0x10d56,%d1:w:2),%d0",Voltage
+10D52,4EFB0002,"jmp %pc@(0x10d56,%d0:w)",Voltage
+10D56,FF7C,.short 0xff7c,Voltage
+10D58,FFCA,.short 0xffca,Voltage
+10D5A,FFCA,.short 0xffca,Voltage
+10D5C,FFCA,.short 0xffca,Voltage
+10D5E,FFCA,.short 0xffca,Voltage
+10D60,3F2D517C,"movew R4519E,%sp@-",Voltage
+10D64,4EB900007A72,jsr 0x7a72,Voltage
+10D6A,548F,"addql #2,%sp",Voltage
+10D6C,4CDF020C,"moveml %sp@+,%d2-%d3/%a1",Voltage
+10D70,4E75,rts,Voltage
+10D72,2F02,"movel %d2,%sp@-",Voltage
+10D74,343900FFF2B8,"movew 0xfff2b8,%d2",Voltage
+10D7A,3F3C0006,"movew #6,%sp@-",Voltage
+10D7E,3F3C0007,"movew #7,%sp@-",Voltage
+10D82,3F2DC8A0,"movew F3C8C2,%sp@-",Voltage
+10D86,3F2DC89E,"movew F3C8C0,%sp@-",Voltage
+10D8A,4281,clrl %d1,Voltage
+10D8C,122DD3B6,"moveb F3D3D8,%d1",Voltage
+10D90,3F01,"movew %d1,%sp@-",Voltage
+10D92,3F02,"movew %d2,%sp@-",Voltage
+10D94,4EB90000B5D2,jsr 0xb5d2,Voltage
+10D9A,1400,"moveb %d0,%d2",Voltage
+10D9C,4281,clrl %d1,Voltage
+10D9E,1202,"moveb %d2,%d1",Voltage
+10DA0,3F01,"movew %d1,%sp@-",Voltage
+10DA2,3F3C0005,"movew #5,%sp@-",Voltage
+10DA6,4EB900027038,jsr 0x27038,Voltage
+10DAC,1B405191,"moveb %d0,R451B3",Voltage
+10DB0,DEFC0010,"addaw #16,%sp",Voltage
+10DB4,241F,"movel %sp@+,%d2",Voltage
+10DB6,4E75,rts,Voltage
+10E4C,4A2DD3B1,tstb F3D3D3,TPS
+10E50,670E,beqs 0x10e60,TPS
+10E52,3F2D5892,"movew R458B4,%sp@-",TPS
+10E56,4EB900007CE2,jsr 0x7ce2,TPS
+10E5C,548F,"addql #2,%sp",TPS
+10E5E,600C,bras 0x10e6c,TPS
+10E60,3F2D5894,"movew R458B6,%sp@-",TPS
+10E64,4EB900007CE2,jsr 0x7ce2,TPS
+10E6A,548F,"addql #2,%sp",TPS
+10E6C,3F03,"movew %d3,%sp@-",TPS
+10E6E,3F2D560A,"movew R4562C,%sp@-",TPS
+10E72,3F2D55E6,"movew R45608,%sp@-",TPS
+10E76,486DD154,pea F3D176,TPS
+10E7A,4EB90000B9E2,jsr 0xb9e2,TPS
+10E80,3400,"movew %d0,%d2",TPS
+10E82,43ED520A,"lea R4522C,%a1",TPS
+10E86,D06D519A,"addw R451BC,%d0",TPS
+10E8A,3280,"movew %d0,%a1@",TPS
+10E8C,3F3C000F,"movew #15,%sp@-",TPS
+10E90,3F11,"movew %a1@,%sp@-",TPS
+10E92,486DC908,pea F3C92A,TPS
+10E96,4EB90000B984,jsr 0xb984,TPS
+10E9C,3F3C000F,"movew #15,%sp@-",TPS
+10EA0,3F11,"movew %a1@,%sp@-",TPS
+10EA2,486DC908,pea F3C92A,TPS
+10EA6,4EB90000B984,jsr 0xb984,TPS
+10EAC,3B4051CC,"movew %d0,R451EE",TPS
+10EB0,3F03,"movew %d3,%sp@-",TPS
+10EB2,3F2D55EE,"movew R45610,%sp@-",TPS
+10EB6,3F2D51CC,"movew R451EE,%sp@-",TPS
+10EBA,486DCF54,pea F3CF76,TPS
+10EBE,4EB90000B9E2,jsr 0xb9e2,TPS
+10EC4,3400,"movew %d0,%d2",TPS
+10EF4,3F2DD294,"movew F3D2B6,%sp@-",Load arithmetic
+10EF8,43ED514C,"lea R4516E,%a1",Load arithmetic
+10EFC,3F11,"movew %a1@,%sp@-",Load arithmetic
+10EFE,3F05,"movew %d5,%sp@-",Load arithmetic
+10F00,267C0000BA96,"moveal #47766,%a3",Load arithmetic
+10F06,4E93,jsr %a3@,Load arithmetic
+10F08,3C00,"movew %d0,%d6",Load arithmetic
+10F0A,3B46515A,"movew %d6,R4517C",Load arithmetic
+10F44,3B7900FFF2B451CA,"movew 0xfff2b4,R451EC",Load arithmetic
+10F4C,322D51C8,"movew R451EA,%d1",Load arithmetic
+10F50,D26D51CA,"addw R451EC,%d1",Load arithmetic
+10F54,E249,"lsrw #1,%d1",Load arithmetic
+10F56,3B4151C6,"movew %d1,R451E8",Load arithmetic
+10F5A,3F2DC8BE,"movew F3C8E0,%sp@-",Load arithmetic
+10F5E,3F2D51C6,"movew R451E8,%sp@-",Load arithmetic
+10F62,4EB90000BBAE,jsr 0xbbae,Load arithmetic
+10F68,45ED514A,"lea R4516C,%a2",Load Load arithmetic
+10F6C,3480,"movew %d0,%a2@",Load Load arithmetic
+10F6E,3F2DC8C0,"movew F3C8E2,%sp@-",Load Load arithmetic
+10F72,3F12,"movew %a2@,%sp@-",Load Load arithmetic
+10F74,4EB90000BC14,jsr 0xbc14,Load Load arithmetic
+10F7A,3480,"movew %d0,%a2@",Load Load arithmetic
+10F7C,3212,"movew %a2@,%d1",Load Load arithmetic
+10F7E,926D51DC,"subw R451FE,%d1",Load Load arithmetic
+10F82,3B415164,"movew %d1,R45186",Load Load arithmetic
+10F86,3B5251DC,"movew %a2@,R451FE",Load Load arithmetic
+10F8A,4EB900011266,jsr 0x11266,Load Load arithmetic
+10F90,4EB900011916,jsr 0x11916,Load Load arithmetic
+10F96,3F2D514E,"movew R45170,%sp@-",Load Load arithmetic
+10F9A,4EB900007AA6,jsr 0x7aa6,Load Load arithmetic
+11062,3F11,"movew %a1@,%sp@-",Load arithmetic
+11064,4EB900007A8C,jsr 0x7a8c,Load arithmetic
+1106A,3F2DC8C6,"movew F3C8E8,%sp@-",Load arithmetic
+1106E,3F3C0064,"movew #100,%sp@-",Load arithmetic
+11072,3F11,"movew %a1@,%sp@-",Load Load arithmetic
+11074,4E93,jsr %a3@,Load Load arithmetic
+11076,3400,"movew %d0,%d2",Load Load arithmetic
+11078,4442,negw %d2,Load Load arithmetic
+1107A,3F02,"movew %d2,%sp@-",Load Load arithmetic
+1107C,3F2D514E,"movew R45170,%sp@-",Load Load arithmetic
+11080,4EB90000BC26,jsr 0xbc26,Load Load arithmetic
+11086,3400,"movew %d0,%d2",Load Load arithmetic
+11088,3F3C03E8,"movew #1000,%sp@-",Load Load arithmetic
+1108C,3F2DC8C8,"movew F3C8EA,%sp@-",Load Load arithmetic
+11090,3F02,"movew %d2,%sp@-",Load Load arithmetic
+11092,4E93,jsr %a3@,Load Load arithmetic
+11094,3A00,"movew %d0,%d5",Load Load arithmetic
+11096,3F3C0018,"movew #24,%sp@-",Load Load arithmetic
+1109A,3F2D55EC,"movew R4560E,%sp@-",Load Load arithmetic
+1109E,3F2D55F6,"movew R45618,%sp@-",Load Load arithmetic
+110A2,486DC908,pea F3C92A,Load Load arithmetic
+110A6,4EB90000B9E2,jsr 0xb9e2,Load Load arithmetic
+110AC,3400,"movew %d0,%d2",Load Load arithmetic
+110AE,3F3C2710,"movew #10000,%sp@-",Load Load arithmetic
+110B2,3F02,"movew %d2,%sp@-",Load Load arithmetic
+110B4,3F05,"movew %d5,%sp@-",Load Load arithmetic
+110B6,4E93,jsr %a3@,Load Load arithmetic
+110B8,3A00,"movew %d0,%d5",Load Load arithmetic
+110BA,3F3C0018,"movew #24,%sp@-",Load Load arithmetic
+110BE,3F2D55EC,"movew R4560E,%sp@-",Load Load arithmetic
+110C2,3F2D55F6,"movew R45618,%sp@-",Load Load arithmetic
+110C6,486DCB48,pea F3CB6A,Load Load arithmetic
+110CA,4EB90000B9E2,jsr 0xb9e2,Load Load arithmetic
+110D0,3400,"movew %d0,%d2",Load Load arithmetic
+110D2,3F3C03E8,"movew #1000,%sp@-",Load Load arithmetic
+110D6,3F2D51CE,"movew R451F0,%sp@-",Load Load arithmetic
+110DA,3F02,"movew %d2,%sp@-",Load Load arithmetic
+110DC,4E93,jsr %a3@,Load Load arithmetic
+110DE,3400,"movew %d0,%d2",Load Load arithmetic
+110E0,3F3C7530,"movew #30000,%sp@-",Load Load arithmetic
+110E4,3F02,"movew %d2,%sp@-",Load Load arithmetic
+110E6,3F05,"movew %d5,%sp@-",Load Load arithmetic
+110E8,4E93,jsr %a3@,Load Load arithmetic
+110EA,322D513E,"movew R45160,%d1",Load Load arithmetic
+110EE,926DC8CA,"subw F3C8EC,%d1",Load Load arithmetic
+110F2,3401,"movew %d1,%d2",Load Load arithmetic
+110F4,C4C0,"muluw %d0,%d2",Load Load arithmetic
+110F6,4442,negw %d2,Load Load arithmetic
+110F8,3F02,"movew %d2,%sp@-",Load Load arithmetic
+110FA,3F05,"movew %d5,%sp@-",Load Load arithmetic
+110FC,4EB90000BC26,jsr 0xbc26,Load Load arithmetic
+11102,3400,"movew %d0,%d2",Load Load arithmetic
+11104,3F3C2710,"movew #10000,%sp@-",Load Load arithmetic
+11108,3F2D51E0,"movew R45202,%sp@-",Load Load arithmetic
+1110C,3F02,"movew %d2,%sp@-",Load Load arithmetic
+1110E,4E93,jsr %a3@,Load Load arithmetic
+11110,3A00,"movew %d0,%d5",Load Load arithmetic
+11112,0C457530,"cmpiw #30000,%d5",Load Load arithmetic
+11116,DEFC0042,"addaw #66,%sp",Load Load arithmetic
+1111A,6304,blss 0x11120,Load Load arithmetic
+1111C,3A3C7530,"movew #30000,%d5",Load Load arithmetic
+11120,342DC8CE,"movew F3C8F0,%d2",Load Load arithmetic
+11124,C4EDC8CC,"muluw F3C8EE,%d2",Load Load arithmetic
+11128,43ED516A,"lea R4518C,%a1",Load Load arithmetic
+1112C,3B51516E,"movew %a1@,R45190",Load Load arithmetic
+11130,3285,"movew %d5,%a1@",Load Load arithmetic
+11132,3211,"movew %a1@,%d1",Load Load arithmetic
+11134,926D516E,"subw R45190,%d1",Load Load arithmetic
+11138,3B41516C,"movew %d1,R4518E",Load Load arithmetic
+1113C,3F11,"movew %a1@,%sp@-",Load Load arithmetic
+1113E,4EB9000079E8,jsr 0x79e8,Load Load arithmetic
+11144,3F3C2710,"movew #10000,%sp@-",Load Load arithmetic
+11148,3F02,"movew %d2,%sp@-",Load Load arithmetic
+1114A,3F11,"movew %a1@,%sp@-",Load Load arithmetic
+1114C,4E93,jsr %a3@,Load Load arithmetic
+1114E,3400,"movew %d0,%d2",Load Load arithmetic
+11150,45ED5166,"lea R45188,%a2",Load Load arithmetic
+11154,9052,"subw %a2@,%d0",Load Load arithmetic
+11156,3B405168,"movew %d0,R4518A",Load Load arithmetic
+1115A,3482,"movew %d2,%a2@",Load Load arithmetic
+1115C,2F3C00989680,"movel #10000000,%sp@-",Load Load arithmetic
+11162,322DC8D0,"movew F3C8F2,%d1",Load Load arithmetic
+11166,C2ED521A,"muluw R4523C,%d1",Load Load arithmetic
+1116A,703C,"moveq #60,%d0",Load Load arithmetic
+1116C,4C001801,"mulsl %d0,%d1",Load Load arithmetic
+11170,2F01,"movel %d1,%sp@-",Load Load arithmetic
+11172,4280,clrl %d0,Load Load arithmetic
+11174,3012,"movew %a2@,%d0",Load Load arithmetic
+11176,2F00,"movel %d0,%sp@-",Load Load arithmetic
+11178,4EB90000BAE0,jsr 0xbae0,Load Load arithmetic
+1117E,2400,"movel %d0,%d2",Load Load arithmetic
+11180,0C8200003E80,"cmpil #16000,%d2",Load Load arithmetic
+11186,DEFC0014,"addaw #20,%sp",Load Load arithmetic
+1118A,6F08,bles 0x11194,Load Load arithmetic
+1118C,3B7C3E80517A,"movew #16000,R4519C",Load Load arithmetic
+11192,6004,bras 0x11198,Load Load arithmetic
+11194,3B42517A,"movew %d2,R4519C",Load Load arithmetic
+11198,3F2D55EE,"movew R45610,%sp@-",Load Load arithmetic
+11234,43ED514A,"lea R4516C,%a1",Load arithmetic
+11238,3280,"movew %d0,%a1@",Load arithmetic
+1123A,3F2DC8C0,"movew F3C8E2,%sp@-",Load arithmetic
+1123E,3F11,"movew %a1@,%sp@-",Load arithmetic
+11240,4EB90000BC14,jsr 0xbc14,Load arithmetic
+11246,3280,"movew %d0,%a1@",Load arithmetic
+11248,4EB900011266,jsr 0x11266,Load arithmetic
+1124E,3B6D5150514E,"movew R45172,R45170",Load arithmetic
+11254,4A2D53B8,tstb R453DA,Load arithmetic
+11258,508F,"addql #8,%sp",Load arithmetic
+1125A,6606,bnes 0x11262,Load arithmetic
+11550,4A2DE0A0,tstb F3E0C2,Inputs
+11554,677A,beqs 0x115d0,Inputs
+11556,4A2DE09C,tstb F3E0BE,Inputs
+1155A,6678,bnes 0x115d4,Inputs
+1155C,3F3C0079,"movew #121,%sp@-",Inputs
+11670,4A2D5192,tstb R451B4,Inputs
+11674,6636,bnes 0x116ac,Inputs
+11676,4284,clrl %d4,Inputs
+11678,182D5122,"moveb R45144,%d4",Inputs
+1167C,C9FC000A,"mulsw #10,%d4",Inputs
+11680,3B44517E,"movew %d4,R451A0",Inputs
+11684,362DD390,"movew F3D3B2,%d3",Inputs
+11688,342DD38C,"movew F3D3AE,%d2",Inputs
+1168C,3203,"movew %d3,%d1",Inputs
+1168E,D242,"addw %d2,%d1",Inputs
+11690,B841,"cmpw %d1,%d4",Inputs
+11692,6308,blss 0x1169c,Inputs
+11694,1B7C00015187,"moveb #1,R451A9",Inputs
+1169A,600C,bras 0x116a8,Inputs
+1169C,3203,"movew %d3,%d1",Inputs
+1169E,9242,"subw %d2,%d1",Inputs
+116A0,B841,"cmpw %d1,%d4",Inputs
+116A2,6204,bhis 0x116a8,Inputs
+116A4,422D5187,clrb R451A9,Inputs
+116A8,4EBAFE46,jsr %pc@(0x114f0),Inputs
+116AC,6000FF62,braw 0x11610,Inputs
+11754,48E70900,"moveml %d4/%d7,%sp@-",Monitor
+11758,49ED51BD,"lea R451DF,%a4",Monitor
+1175C,4A14,tstb %a4@,Monitor
+1175E,6742,beqs 0x117a2,Monitor
+11760,3E2D521A,"movew R4523C,%d7",Monitor
+11764,BE6DD3A4,"cmpw F3D3C6,%d7",Monitor
+11768,640A,bccs 0x11774,Monitor
+1176A,4214,clrb %a4@,Monitor
+1176C,3B6D51805184,"movew R451A2,R451A6",Monitor
+11772,6050,bras 0x117c4,Monitor
+11774,322D5180,"movew R451A2,%d1",Monitor
+11778,3801,"movew %d1,%d4",Monitor
+1177A,4240,clrw %d0,Monitor
+1177C,49ED520C,"lea R4522E,%a4",Monitor
+11780,D854,"addw %a4@,%d4",Monitor
+11782,3E00,"movew %d0,%d7",Monitor
+11784,5247,"addqw #1,%d7",Monitor
+11786,38F57320520C,"movew %a5@(520c,%d7:w:2),%a4@+",Monitor
+1178C,5240,"addqw #1,%d0",Monitor
+1178E,0C400003,"cmpiw #3,%d0",Monitor
+11792,65EC,bcss 0x11780,Monitor
+11794,3B415210,"movew %d1,R45232",Monitor
+11798,3E04,"movew %d4,%d7",Monitor
+1179A,E44F,"lsrw #2,%d7",Monitor
+1179C,3B475184,"movew %d7,R451A6",Monitor
+117A0,6022,bras 0x117c4,Monitor
+117A2,3E2D521A,"movew R4523C,%d7",Monitor
+117A6,BE6DD3A6,"cmpw F3D3C8,%d7",Monitor
+117AA,6312,blss 0x117be,Monitor
+117AC,18BC0001,"moveb #1,%a4@",Monitor
+117B0,322D5180,"movew R451A2,%d1",Monitor
+117B4,41ED520C,"lea R4522E,%a0",Monitor
+117B8,30C1,"movew %d1,%a0@+",Monitor
+117BA,30C1,"movew %d1,%a0@+",Monitor
+117BC,30C1,"movew %d1,%a0@+",Monitor
+117BE,3B6D51805184,"movew R451A2,R451A6",Monitor
+117C4,4CDF0090,"moveml %sp@+,%d4/%d7",Monitor
+117C8,4E75,rts,Monitor
+11E60,43ED5150,"lea R45172,%a1",Load arithmetic
+11E64,3211,"movew %a1@,%d1",Load arithmetic
+11E66,926D514E,"subw R45170,%d1",Load arithmetic
+11E6A,3B415162,"movew %d1,R45184",Load arithmetic
+11E6E,3B51514E,"movew %a1@,R45170",Load arithmetic
+11E72,3B51515C,"movew %a1@,R4517E",Load arithmetic
+1205A,4281,clrl %d1,Inputs
+1205C,082D00075134,"btst #7,R45156",Inputs
+12062,56C1,sne %d1,Inputs
+12064,4401,negb %d1,Inputs
+12066,1B41511E,"moveb %d1,R45140",Inputs
+1206A,4E75,rts,Inputs
+1206C,4281,clrl %d1,Inputs
+1206E,082D00055135,"btst #5,R45157",Inputs
+12074,56C1,sne %d1,Inputs
+12076,4401,negb %d1,Inputs
+12078,1B415120,"moveb %d1,R45142",Inputs
+1207C,102D5136,"moveb R45158,%d0",Inputs
+12080,02000001,"andib #1,%d0",Inputs
+12084,1B405121,"moveb %d0,R45143",Inputs
+12088,4E75,rts,Inputs
+1208A,4281,clrl %d1,Inputs
+1208C,122D5137,"moveb R45159,%d1",Inputs
+12090,4280,clrl %d0,Inputs
+12092,08010007,"btst #7,%d1",Inputs
+12096,56C0,sne %d0,Inputs
+12098,4400,negb %d0,Inputs
+1209A,1B405123,"moveb %d0,R45145",Inputs
+1209E,4280,clrl %d0,Inputs
+120A0,08010003,"btst #3,%d1",Inputs
+120A4,56C0,sne %d0,Inputs
+120A6,4400,negb %d0,Inputs
+120A8,1B405124,"moveb %d0,R45146",Inputs
+120AC,4E75,rts,Inputs
+121CA,47EDC3F0,"lea F3C412,%a3",Inputs
+121CE,45F900FFF130,"lea 0xfff130,%a2",Inputs
+121D4,601C,bras 0x121f2,Inputs
+121D6,4252,clrw %a2@,Inputs
+121D8,3213,"movew %a3@,%d1",Inputs
+121DA,EB49,"lslw #5,%d1",Inputs
+121DC,35410002,"movew %d1,%a2@(2)",Inputs
+121E0,00520040,"oriw #64,%a2@",Inputs
+121E4,5203,"addqb #1,%d3",Inputs
+121E6,D6FC0050,"addaw #80,%a3",Inputs
+121EA,D4FC0010,"addaw #16,%a2",Inputs
+121EE,D442,"addw %d2,%d2",Inputs
+121F0,5242,"addqw #1,%d2",Inputs
+121F2,0C53FFFF,"cmpiw #-1,%a3@",Inputs
+121F6,66DE,bnes 0x121d6,Inputs
+12550,E98A,"lsll #4,%d2",Inputs
+12552,4A7029B000FFF100,"tstw @(fff100,%d2:l)",Inputs
+1255A,43F029B000FFF100,"lea @(fff100,%d2:l),%a1",Inputs
+12562,2D690006FFF2,"movel %a1@(6),%fp@(-14)",Inputs
+12568,2D69000AFFF6,"movel %a1@(10),%fp@(-10)",Inputs
+1256E,43EEFFF2,"lea %fp@(-14),%a1",Inputs
+12572,4280,clrl %d0,Inputs
+12574,1003,"moveb %d3,%d0",Inputs
+12576,5740,"subqw #3,%d0",Inputs
+12578,C1FC0050,"mulsw #80,%d0",Inputs
+1257C,49F50920C3F0,"lea %a5@(ffffffffffffc3f0,%d0:l),%a4",Inputs
+12582,2D4CFFFC,"movel %a4,%fp@(-4)",Inputs
+12586,47EC001A,"lea %a4@(26),%a3",Inputs
+1258A,602C,bras 0x125b8,Inputs
+1258C,6016,bras 0x125a4,Inputs
+1258E,1499,"moveb %a1@+,%a2@",Inputs
+12590,6024,bras 0x125b6,Inputs
+12592,14D9,"moveb %a1@+,%a2@+",Inputs
+12594,1499,"moveb %a1@+,%a2@",Inputs
+12596,601E,bras 0x125b6,Inputs
+12598,14D9,"moveb %a1@+,%a2@+",Inputs
+1259A,14D9,"moveb %a1@+,%a2@+",Inputs
+1259C,14D9,"moveb %a1@+,%a2@+",Inputs
+1259E,1499,"moveb %a1@+,%a2@",Inputs
+125A0,6014,bras 0x125b6,Inputs
+125A2,6012,bras 0x125b6,Inputs
+125A4,322B0004,"movew %a3@(4),%d1",Inputs
+125A8,5341,"subqw #1,%d1",Inputs
+125AA,67E2,beqs 0x1258e,Inputs
+125AC,5341,"subqw #1,%d1",Inputs
+125AE,67E2,beqs 0x12592,Inputs
+125B0,5541,"subqw #2,%d1",Inputs
+125B2,67E4,beqs 0x12598,Inputs
+125B4,60EC,bras 0x125a2,Inputs
+125B6,5C4B,"addqw #6,%a3",Inputs
+125B8,2453,"moveal %a3@,%a2",Inputs
+125BA,220A,"movel %a2,%d1",Inputs
+125BC,66CE,bnes 0x1258c,Inputs
+125BE,4EB90000B53A,jsr 0xb53a,Inputs
+125C4,6004,bras 0x125ca,Inputs
+125C6,60000056,braw 0x1261e,Inputs
+125CA,286EFFFC,"moveal %fp@(-4),%a4",Inputs
+125CE,206C000E,"moveal %a4@(14),%a0",Inputs
+125D2,2080,"movel %d0,%a0@",Inputs
+125D4,4EB90000B53A,jsr 0xb53a,Inputs
+125DA,2B4050E8,"movel %d0,R4510A",Inputs
+125DE,286EFFFC,"moveal %fp@(-4),%a4",Inputs
+125E2,226C0016,"moveal %a4@(22),%a1",Inputs
+125E6,2209,"movel %a1,%d1",Inputs
+125E8,6702,beqs 0x125ec,Inputs
+125EA,4E91,jsr %a1@,Inputs
+125EC,286EFFFC,"moveal %fp@(-4),%a4",Inputs
+126B8,1B7C0001511E,"moveb #1,R45140",Inputs
+126BE,426D511C,clrw R4513E,Inputs
+126C2,603E,bras 0x12702,Inputs
+126C4,1B7C00015121,"moveb #1,R45143",Inputs
+126CA,422D5122,clrb R45144,Inputs
+126CE,6032,bras 0x12702,Inputs
+126D0,1B7C00015123,"moveb #1,R45145",Inputs
+126D6,422D5124,clrb R45146,Inputs
+126DA,6026,bras 0x12702,Inputs
+126DC,6024,bras 0x12702,Inputs
+126DE,3211,"movew %a1@,%d1",Inputs
+126E0,6008,bras 0x126ea,Inputs
+126E2,6000003C,braw 0x12720,Inputs
+126E6,60000026,braw 0x1270e,Inputs
+126EA,044100E5,"subiw #229,%d1",Inputs
+126EE,67C8,beqs 0x126b8,Inputs
+126F0,0441000B,"subiw #11,%d1",Inputs
+126F4,67CE,beqs 0x126c4,Inputs
+126F6,5541,"subqw #2,%d1",Inputs
+126F8,67D6,beqs 0x126d0,Inputs
+126FA,60E0,bras 0x126dc,Inputs
+126FC,28690012,"moveal %a1@(18),%a4",Inputs
+12700,4214,clrb %a4@,Inputs
+12702,D2FC0050,"addaw #80,%a1",Inputs
+17B60,3F2DB4A8,"movew F3B4CA,%sp@-",Fan
+17B64,1A2D561C,"moveb R4563E,%d5",Fan
+17B68,6712,beqs 0x17b7c,Fan
+17B6A,0C050004,"cmpib #4,%d5",Fan
+17B6E,670C,beqs 0x17b7c,Fan
+17B70,0C050002,"cmpib #2,%d5",Fan
+17B74,6706,beqs 0x17b7c,Fan
+17B76,302DB4A6,"movew F3B4C8,%d0",Fan
+17B7A,6004,bras 0x17b80,Fan
+17B7C,302DB4A4,"movew F3B4C6,%d0",Fan
+17B80,3F00,"movew %d0,%sp@-",Fan
+17B82,3F06,"movew %d6,%sp@-",Fan
+17B84,4EB900004120,jsr 0x4120,Fan
+17B8A,1480,"moveb %d0,%a2@",Fan
+17B8C,43ED4EA3,"lea R44EC5,%a1",Fan
+17B90,4281,clrl %d1,Fan
+17B92,1211,"moveb %a1@,%d1",Fan
+17B94,3F01,"movew %d1,%sp@-",Fan
+17B96,3F2DB4AE,"movew F3B4D0,%sp@-",Fan
+17B9A,1A2D561C,"moveb R4563E,%d5",Fan
+17B9E,6712,beqs 0x17bb2,Fan
+17BA0,0C050004,"cmpib #4,%d5",Fan
+17BA4,670C,beqs 0x17bb2,Fan
+17BA6,0C050002,"cmpib #2,%d5",Fan
+17BAA,6706,beqs 0x17bb2,Fan
+17BAC,302DB4AC,"movew F3B4CE,%d0",Fan
+17BB0,6004,bras 0x17bb6,Fan
+17BB2,302DB4AA,"movew F3B4CC,%d0",Fan
+17BB6,3F00,"movew %d0,%sp@-",Fan
+17BB8,3F06,"movew %d6,%sp@-",Fan
+17BBA,4EB900004120,jsr 0x4120,Fan
+17CC2,4EB90000B39C,jsr 0xb39c,Fan
+17CC8,548F,"addql #2,%sp",Fan
+17CCA,4A03,tstb %d3,Fan
+17CCC,6718,beqs 0x17ce6,Fan
+17CCE,4281,clrl %d1,Fan
+17CD0,4A2D4E9B,tstb R44EBD,Fan
+17CD4,56C1,sne %d1,Fan
+17CD6,4401,negb %d1,Fan
+17CD8,024100FF,"andiw #255,%d1",Fan
+17CDC,3F01,"movew %d1,%sp@-",Fan
+17CDE,4EB90000B3B4,jsr 0xb3b4,Fan
+17CE4,548F,"addql #2,%sp",Fan
+17CE6,4CDF0E7C,"moveml %sp@+,%d2-%d6/%a1-%a3",Fan
+187A4,4E75,rts,Voltage
+187A6,48E72060,"moveml %d2/%a1-%a2,%sp@-",Voltage
+187AA,49ED4DF2,"lea R44E14,%a4",Time Voltage
+187AE,2B4C4DF6,"movel %a4,R44E18",Time Voltage
+187B2,4282,clrl %d2,Time Voltage
+187B4,45EC0008,"lea %a4@(8),%a2",Time Voltage
+187B8,43EC000C,"lea %a4@(12),%a1",Time Voltage
+187BC,3F2D55F4,"movew R45616,%sp@-",Time Voltage
+187C0,486DB2CA,pea F3B2EC,Time Voltage
+187C4,4EB90000B9C6,jsr 0xb9c6,Time Voltage
+187CA,286D4DF6,"moveal R44E18,%a4",Time Voltage
+187CE,39802800,"movew %d0,%a4@(0,%d2:l)",Time Voltage
+187D2,425A,clrw %a2@+,Time Voltage
+187D4,5482,"addql #2,%d2",Time Voltage
+187D6,B5C9,"cmpal %a1,%a2",Time Voltage
+187D8,5C8F,"addql #6,%sp",Time Voltage
+187DA,65E0,bcss 0x187bc,Time Voltage
+187DC,4CDF0604,"moveml %sp@+,%d2/%a1-%a2",Voltage
+187E0,4E75,rts,Voltage
+187E2,286DE392,"moveal F3E3B4,%a4",Voltage
+187E6,323900FFFFA8,"movew 0xffffa8,%d1",Voltage
+187EC,926C0006,"subw %a4@(6),%d1",Voltage
+187F0,C2FC00A0,"muluw #160,%d1",Voltage
+187F4,4C7C1001000000C8,"divull #200,%d1,%d1",Voltage
+187FC,3B414DFA,"movew %d1,R44E1C",Voltage
+18800,4E75,rts,Voltage
+18802,286DE39A,"moveal F3E3BC,%a4",Voltage
+18806,323900FFFFC8,"movew 0xffffc8,%d1",Voltage
+1880C,926C0006,"subw %a4@(6),%d1",Voltage
+18810,C2FC00A0,"muluw #160,%d1",Voltage
+18814,4C7C1001000000C8,"divull #200,%d1,%d1",Voltage
+1881C,3B414DFC,"movew %d1,R44E1E",Voltage
+18820,4E75,rts,Voltage
+18822,48E73C40,"moveml %d2-%d5/%a1,%sp@-",Voltage
+18826,4281,clrl %d1,Voltage
+18828,122F0019,"moveb %sp@(25),%d1",Voltage
+1882C,14351120E36E,"moveb %a5@(ffffffffffffe36e,%d1:w),%d2",Voltage
+18832,4283,clrl %d3,Voltage
+18834,1602,"moveb %d2,%d3",Voltage
+18836,38353B204DFA,"movew %a5@(4dfa,%d3:l:2),%d4",Voltage
+1883C,671E,beqs 0x1885c,Voltage
+1883E,0C6D0001561E,"cmpiw #1,R45640",Voltage
+18844,6716,beqs 0x1885c,Voltage
+18846,322D517C,"movew R4519E,%d1",Voltage
+1884A,B26DB2C8,"cmpw F3B2EA,%d1",Voltage
+1884E,650C,bcss 0x1885c,Voltage
+18850,4A35392046F4,"tstb %a5@(46f4,%d3:l)",Voltage
+18856,6604,bnes 0x1885c,Voltage
+18858,7A01,"moveq #1,%d5",Voltage
+1885A,6002,bras 0x1885e,Voltage
+1885C,4285,clrl %d5,Voltage
+1885E,227C0000BBAE,"moveal #48046,%a1",Voltage
+18864,4A05,tstb %d5,Voltage
+18866,6628,bnes 0x18890,Voltage
+18868,3F2D55F4,"movew R45616,%sp@-",Voltage
+1886C,486DB2CA,pea F3B2EC,Voltage
+18870,4EB90000B9C6,jsr 0xb9c6,Voltage
+18876,3A00,"movew %d0,%d5",Voltage
+18878,0C6D0001561E,"cmpiw #1,R45640",Voltage
+1887E,5C8F,"addql #6,%sp",Voltage
+18880,664C,bnes 0x188ce,Voltage
+18882,3F2DB2EA,"movew F3B30C,%sp@-",Voltage
+18886,3F05,"movew %d5,%sp@-",Voltage
+18888,4E91,jsr %a1@,Voltage
+1888A,3A00,"movew %d0,%d5",Voltage
+1888C,588F,"addql #4,%sp",Voltage
+1888E,603E,bras 0x188ce,Voltage
+18890,4281,clrl %d1,Voltage
+18892,1202,"moveb %d2,%d1",Voltage
+18894,1A351120B2C4,"moveb %a5@(ffffffffffffb2c4,%d1:w),%d5",Voltage
+1889A,3F04,"movew %d4,%sp@-",Voltage
+1889C,4281,clrl %d1,Voltage
+1889E,1205,"moveb %d5,%d1",Voltage
+188A0,3F01,"movew %d1,%sp@-",Voltage
+188A2,4EB900013DD4,jsr 0x13dd4,Voltage
+188A8,3800,"movew %d0,%d4",Voltage
+188AA,3F2DB2EC,"movew F3B30E,%sp@-",Voltage
+188AE,3F04,"movew %d4,%sp@-",Voltage
+188B0,4E91,jsr %a1@,Voltage
+188B2,3800,"movew %d0,%d4",Voltage
+188B4,3F2D4DFE,"movew R44E20,%sp@-",Voltage
+188B8,3F04,"movew %d4,%sp@-",Voltage
+188BA,4E91,jsr %a1@,Voltage
+188BC,3800,"movew %d0,%d4",Voltage
+188BE,3F2DB2EE,"movew F3B310,%sp@-",Voltage
+188C2,3F04,"movew %d4,%sp@-",Voltage
+188C4,4E91,jsr %a1@,Voltage
+188C6,3800,"movew %d0,%d4",Voltage
+188C8,3A04,"movew %d4,%d5",Voltage
+188CA,DEFC0010,"addaw #16,%sp",Voltage
+188CE,382DB310,"movew F3B332,%d4",Voltage
+188D2,BA44,"cmpw %d4,%d5",Voltage
+188D4,6302,blss 0x188d8,Voltage
+188D6,3A04,"movew %d4,%d5",Voltage
+188D8,286D4DF6,"moveal R44E18,%a4",Voltage
+188E6,3F2D55F4,"movew R45616,%sp@-",Time
+188EA,486DB2F0,pea F3B312,Time
+188EE,4EB90000B9C6,jsr 0xb9c6,Time
+188F4,3B404DFE,"movew %d0,R44E20",Time
+188F8,5C8F,"addql #6,%sp",Time
+188FA,4E75,rts,Time
+1A238,426D4CC6,clrw R44CE8,Monitor
+1A23C,5211,"addqb #1,%a1@",Monitor
+1A23E,0C110028,"cmpib #40,%a1@",Monitor
+1A242,6004,bras 0x1a248,Monitor
+1A244,6000020C,braw 0x1a452,Monitor
+1A248,6672,bnes 0x1a2bc,Monitor
+1A24A,1B7C00014C05,"moveb #1,R44C27",Monitor
+1A250,4211,clrb %a1@,Monitor
+1A252,4203,clrb %d3,Monitor
+1A254,222D4CAE,"movel R44CD0,%d1",Monitor
+1A258,4C7C100100000190,"divull #400,%d1,%d1",Monitor
+1A260,3B414D50,"movew %d1,R44D72",Monitor
+1A264,202D4CB2,"movel R44CD4,%d0",Monitor
+1A268,4C7C000000000190,"divull #400,%d0,%d0",Monitor
+1A270,3B404D52,"movew %d0,R44D74",Monitor
+1A274,42AD4CAE,clrl R44CD0,Monitor
+1A278,42AD4CB2,clrl R44CD4,Monitor
+1A27C,3F3C0004,"movew #4,%sp@-",Monitor
+1A280,3F2D4D50,"movew R44D72,%sp@-",Monitor
+1A284,486DB0B2,pea F3B0D4,Monitor
+1A288,4EB90000B984,jsr 0xb984,Monitor
+1A28E,3400,"movew %d0,%d2",Monitor
+1A290,3F3C0004,"movew #4,%sp@-",Monitor
+1A294,3F2D4D52,"movew R44D74,%sp@-",Monitor
+1A298,486DB0BC,pea F3B0DE,Monitor
+1A29C,4EB90000B984,jsr 0xb984,Monitor
+1A2A2,3800,"movew %d0,%d4",Monitor
+1A2A4,3F3C000A,"movew #10,%sp@-",Monitor
+1A2A8,3F02,"movew %d2,%sp@-",Monitor
+1A2AA,3F04,"movew %d4,%sp@-",Monitor
+1A2AC,486DB048,pea F3B06A,Monitor
+1A2B0,4EB90000B9E2,jsr 0xb9e2,Monitor
+1A2B6,3400,"movew %d0,%d2",Monitor
+1A2B8,4281,clrl %d1,Monitor
+1A2BA,6004,bras 0x1a2c0,Monitor
+1A2BC,60000192,braw 0x1a450,Monitor
+1E658,18BC0041,"moveb #65,%a4@",OBD
+1E65C,2869007A,"moveal %a1@(122),%a4",OBD
+1E660,52A9007A,"addql #1,%a1@(122)",OBD
+1E664,1883,"moveb %d3,%a4@",OBD
+1E666,267C0001FA22,"moveal #129570,%a3",OBD
+1E66C,607A,bras 0x1e6e8,OBD
+1E66E,2869007A,"moveal %a1@(122),%a4",OBD
+1E672,52A9007A,"addql #1,%a1@(122)",OBD
+1E676,18ADA438,"moveb F3A45A,%a4@",OBD
+1E67A,2869007A,"moveal %a1@(122),%a4",OBD
+1E67E,52A9007A,"addql #1,%a1@(122)",OBD
+1E682,18ADA439,"moveb F3A45B,%a4@",OBD
+1E686,2869007A,"moveal %a1@(122),%a4",OBD
+1E68A,52A9007A,"addql #1,%a1@(122)",OBD
+1E68E,18ADA43A,"moveb F3A45C,%a4@",OBD
+1E692,2869007A,"moveal %a1@(122),%a4",OBD
+1E696,52A9007A,"addql #1,%a1@(122)",OBD
+1E69A,18ADA43B,"moveb F3A45D,%a4@",OBD
+1E69E,607A,bras 0x1e71a,OBD
+1E788,2869007A,"moveal %a1@(122),%a4",OBD
+1E78C,52A9007A,"addql #1,%a1@(122)",OBD
+1E790,18AD46DE,"moveb R44700,%a4@",OBD
+1E794,2869007A,"moveal %a1@(122),%a4",OBD
+1E798,52A9007A,"addql #1,%a1@(122)",OBD
+1E79C,4214,clrb %a4@,OBD
+1E79E,6000FF7A,braw 0x1e71a,OBD
+1E7A2,2869007A,"moveal %a1@(122),%a4",OBD
+1E7A6,52A9007A,"addql #1,%a1@(122)",OBD
+1E7AA,18AD46DF,"moveb R44701,%a4@",OBD
+1E7AE,6000FF6A,braw 0x1e71a,OBD
+1E7B2,2F0A,"movel %a2,%sp@-",OBD
+1E7B4,4287,clrl %d7,OBD
+1E7B6,1E2D5190,"moveb R451B2,%d7",OBD
+1E7BA,3F07,"movew %d7,%sp@-",OBD
+1E7BC,2F09,"movel %a1,%sp@-",OBD
+1E7BE,4E93,jsr %a3@,OBD
+1E7C0,4A00,tstb %d0,OBD
+1E7C2,DEFC000A,"addaw #10,%sp",OBD
+1E7C6,660E,bnes 0x1e7d6,OBD
+1E7C8,3F2D5144,"movew R45166,%sp@-",OBD
+1E7CC,2F09,"movel %a1,%sp@-",OBD
+1E7CE,4EB90001F998,jsr 0x1f998,OBD
+1E7D4,5C8F,"addql #6,%sp",OBD
+1E7D6,6000FF42,braw 0x1e71a,OBD
+1E7DA,3F2DB63C,"movew F3B65E,%sp@-",OBD
+1E7DE,3F2DB63A,"movew F3B65C,%sp@-",OBD
+1E7E2,286D54BC,"moveal R454DE,%a4",OBD
+1E7E6,206C0014,"moveal %a4@(20),%a0",OBD
+1E7EA,3F10,"movew %a0@,%sp@-",OBD
+1E7EC,2F09,"movel %a1,%sp@-",OBD
+1E7EE,4EB90001F8C8,jsr 0x1f8c8,OBD
+1E7F4,DEFC000A,"addaw #10,%sp",OBD
+1E7F8,6000FF20,braw 0x1e71a,OBD
+1E7FC,3F2D80D0,"movew F380F2,%sp@-",OBD
+1E800,3F2D80CE,"movew F380F0,%sp@-",OBD
+1E804,286D54BC,"moveal R454DE,%a4",OBD
+1E808,206C0018,"moveal %a4@(24),%a0",OBD
+1E80C,3F10,"movew %a0@,%sp@-",OBD
+1E80E,2F09,"movel %a1,%sp@-",OBD
+1E810,4EB90001F8C8,jsr 0x1f8c8,OBD
+1E816,DEFC000A,"addaw #10,%sp",OBD
+1E81A,6000FEFE,braw 0x1e71a,OBD
+1E81E,2F0A,"movel %a2,%sp@-",OBD
+1E820,4287,clrl %d7,OBD
+1E822,1E2D518D,"moveb R451AF,%d7",OBD
+1E826,3F07,"movew %d7,%sp@-",OBD
+1E828,2F09,"movel %a1,%sp@-",OBD
+1E82A,4E93,jsr %a3@,OBD
+1E82C,4A00,tstb %d0,OBD
+1E82E,DEFC000A,"addaw #10,%sp",OBD
+1E832,660E,bnes 0x1e842,OBD
+1E834,3F2D514A,"movew R4516C,%sp@-",OBD
+1E838,2F09,"movel %a1,%sp@-",OBD
+1E83A,4EB90001F916,jsr 0x1f916,OBD
+1E840,5C8F,"addql #6,%sp",OBD
+1E842,6000FED6,braw 0x1e71a,OBD
+1E846,2F0A,"movel %a2,%sp@-",OBD
+1E848,4287,clrl %d7,OBD
+1E84A,1E2D5242,"moveb R45264,%d7",OBD
+1E84E,3F07,"movew %d7,%sp@-",OBD
+1E850,2F09,"movel %a1,%sp@-",OBD
+1E852,4E93,jsr %a3@,OBD
+1E854,4A00,tstb %d0,OBD
+1E856,DEFC000A,"addaw #10,%sp",OBD
+1E85A,660E,bnes 0x1e86a,OBD
+1E85C,3F2D521A,"movew R4523C,%sp@-",OBD Time
+1E860,2F09,"movel %a1,%sp@-",OBD Time
+1E862,4EB90001F950,jsr 0x1f950,OBD Time
+1E868,5C8F,"addql #6,%sp",OBD
+1E86A,6000FEAE,braw 0x1e71a,OBD
+1E86E,2F0A,"movel %a2,%sp@-",OBD
+1E870,4287,clrl %d7,OBD
+1E872,1E2D5243,"moveb R45265,%d7",OBD
+1E876,3F07,"movew %d7,%sp@-",OBD
+1E878,2F09,"movel %a1,%sp@-",OBD
+1E87A,4E93,jsr %a3@,OBD
+1E87C,4A00,tstb %d0,OBD
+1E87E,DEFC000A,"addaw #10,%sp",OBD
+1E882,660E,bnes 0x1e892,OBD
+1E884,3F2D5220,"movew R45242,%sp@-",OBD
+1E888,2F09,"movel %a1,%sp@-",OBD
+1E88A,4EB90001F998,jsr 0x1f998,OBD
+1E890,5C8F,"addql #6,%sp",OBD
+1E892,6000FE86,braw 0x1e71a,OBD
+1E896,3F3C0280,"movew #640,%sp@-",OBD
+1E89A,3F2D489A,"movew R448BC,%sp@-",OBD
+1E89E,4EB90000BC50,jsr 0xbc50,OBD
+1E8A4,48C0,extl %d0,OBD
+1E8A6,81FC0005,"divsw #5,%d0",OBD
+1E8AA,588F,"addql #4,%sp",OBD
+1E8AC,3F00,"movew %d0,%sp@-",OBD
+1E8AE,2F09,"movel %a1,%sp@-",OBD
+1E8B0,4EB90001F9C4,jsr 0x1f9c4,OBD
+1E8B6,5C8F,"addql #6,%sp",OBD
+1E8B8,6000FE60,braw 0x1e71a,OBD
+1E8BC,2F0A,"movel %a2,%sp@-",OBD
+1E8BE,4287,clrl %d7,OBD
+1E8C0,1E2D518E,"moveb R451B0,%d7",OBD
+1E8C4,3F07,"movew %d7,%sp@-",OBD
+1E8C6,2F09,"movel %a1,%sp@-",OBD
+1E8C8,4E93,jsr %a3@,OBD
+1E8CA,4A00,tstb %d0,OBD
+1E8CC,DEFC000A,"addaw #10,%sp",OBD
+1E8D0,660E,bnes 0x1e8e0,OBD
+1E8D2,3F2D513E,"movew R45160,%sp@-",OBD
+1E8D6,2F09,"movel %a1,%sp@-",OBD
+1E8D8,4EB90001F998,jsr 0x1f998,OBD
+1E8DE,5C8F,"addql #6,%sp",OBD
+1E8E0,6000FE38,braw 0x1e71a,OBD
+1E8E4,2F0A,"movel %a2,%sp@-",OBD
+1E8E6,4287,clrl %d7,OBD
+1E8E8,1E2D518C,"moveb R451AE,%d7",OBD
+1E8EC,3F07,"movew %d7,%sp@-",OBD
+1E8EE,2F09,"movel %a1,%sp@-",OBD
+1E8F0,4E93,jsr %a3@,OBD
+1E8F2,4A00,tstb %d0,OBD
+1E8F4,DEFC000A,"addaw #10,%sp",OBD
+1E8F8,6626,bnes 0x1e920,OBD
+1E8FA,3E2D5176,"movew R45198,%d7",OBD TPS
+1E8FE,9E6D5174,"subw R45196,%d7",OBD TPS
+1E902,3F07,"movew %d7,%sp@-",OBD TPS
+1E904,3F3C00FF,"movew #255,%sp@-",OBD TPS
+1E908,3F2D5170,"movew R45192,%sp@-",OBD TPS
+1E90C,4EB90000BA96,jsr 0xba96,OBD TPS
+1E912,5C8F,"addql #6,%sp",OBD
+1E914,3F00,"movew %d0,%sp@-",OBD
+1E916,2F09,"movel %a1,%sp@-",OBD
+1E918,4EB90001F998,jsr 0x1f998,OBD
+1E91E,5C8F,"addql #6,%sp",OBD
+1E920,6000FDF8,braw 0x1e71a,OBD
+1E924,2869007A,"moveal %a1@(122),%a4",OBD
+1E928,52A9007A,"addql #1,%a1@(122)",OBD
+1E92C,18BC0003,"moveb #3,%a4@",OBD
+1E930,6000FDE8,braw 0x1e71a,OBD
+1E934,2F0A,"movel %a2,%sp@-",OBD
+1E936,4287,clrl %d7,OBD
+1E938,1E2D5193,"moveb R451B5,%d7",OBD
+1E93C,3F07,"movew %d7,%sp@-",OBD
+1E93E,2F09,"movel %a1,%sp@-",OBD
+1E940,4E93,jsr %a3@,OBD
+1E942,4A00,tstb %d0,OBD
+1E944,DEFC000A,"addaw #10,%sp",OBD
+1E948,662A,bnes 0x1e974,OBD
+1E94A,3F2D5180,"movew R451A2,%sp@-",OBD
+1E94E,2F09,"movel %a1,%sp@-",OBD
+1E950,4EB90001F9EE,jsr 0x1f9ee,OBD
+1E956,3F2DB63C,"movew F3B65E,%sp@-",OBD
+1E95A,3F2DB63A,"movew F3B65C,%sp@-",OBD
+1E95E,286D54BC,"moveal R454DE,%a4",OBD
+1E962,206C0014,"moveal %a4@(20),%a0",OBD
+1E966,3F10,"movew %a0@,%sp@-",OBD
+1E968,2F09,"movel %a1,%sp@-",OBD
+1E96A,4EB90001F8C8,jsr 0x1f8c8,OBD
+1E970,DEFC0010,"addaw #16,%sp",OBD
+1E974,6000FDA4,braw 0x1e71a,OBD
+1E978,2F0A,"movel %a2,%sp@-",OBD
+1E97A,4287,clrl %d7,OBD
+1E97C,1E2D5194,"moveb R451B6,%d7",OBD
+1E980,3F07,"movew %d7,%sp@-",OBD
+1E982,2F09,"movel %a1,%sp@-",OBD
+1E984,4E93,jsr %a3@,OBD
+1E986,4A00,tstb %d0,OBD
+1E988,DEFC000A,"addaw #10,%sp",OBD
+1E98C,662A,bnes 0x1e9b8,OBD
+1E98E,3F2D5182,"movew R451A4,%sp@-",OBD
+1E992,2F09,"movel %a1,%sp@-",OBD
+1E994,4EB90001F9EE,jsr 0x1f9ee,OBD
+1E99A,3F2D80F0,"movew F38112,%sp@-",OBD
+1E99E,3F2D80EE,"movew F38110,%sp@-",OBD
+1E9A2,286D54BC,"moveal R454DE,%a4",OBD
+1E9A6,206C0054,"moveal %a4@(84),%a0",OBD
+1E9AA,3F10,"movew %a0@,%sp@-",OBD
+1E9AC,2F09,"movel %a1,%sp@-",OBD
+1E9AE,4EB90001F8C8,jsr 0x1f8c8,OBD
+1E9B4,DEFC0010,"addaw #16,%sp",OBD
+1E9B8,6000FD60,braw 0x1e71a,OBD
+1E9BC,2869007A,"moveal %a1@(122),%a4",OBD
+1E9C0,52A9007A,"addql #1,%a1@(122)",OBD
+1E9C4,18BC0006,"moveb #6,%a4@",OBD
+1E9C8,6000FD50,braw 0x1e71a,OBD
+1E9CC,2869007A,"moveal %a1@(122),%a4",OBD
+1E9D0,52A9007A,"addql #1,%a1@(122)",OBD
+1E9D4,18ADA43E,"moveb F3A460,%a4@",OBD
+1E9D8,2869007A,"moveal %a1@(122),%a4",OBD
+1E9DC,52A9007A,"addql #1,%a1@(122)",OBD
+1E9E0,4214,clrb %a4@,OBD
+1E9E2,2869007A,"moveal %a1@(122),%a4",OBD
+1E9E6,52A9007A,"addql #1,%a1@(122)",OBD
+1E9EA,4214,clrb %a4@,OBD
+1E9EC,2869007A,"moveal %a1@(122),%a4",OBD
+1E9F0,52A9007A,"addql #1,%a1@(122)",OBD
+1E9F4,4214,clrb %a4@,OBD
+1E9F6,6000FD22,braw 0x1e71a,OBD
+1E9FA,4A2DA43F,tstb F3A461,OBD
+1E9FE,6706,beqs 0x1ea06,OBD
+1EA00,242D5B0E,"movel R45B30,%d2",OBD
+1EA04,6004,bras 0x1ea0a,OBD
+1EA06,242D5B0A,"movel R45B2C,%d2",OBD
+1EA0A,0C820000FFFF,"cmpil #65535,%d2",OBD
+1EA10,6308,blss 0x1ea1a,OBD
+1EA12,3D7CFFFFFFFE,"movew #-1,%fp@(-2)",OBD
+1EA18,6004,bras 0x1ea1e,OBD
+1EA1A,3D42FFFE,"movew %d2,%fp@(-2)",OBD
+1EA1E,2869007A,"moveal %a1@(122),%a4",OBD
+1EA22,52A9007A,"addql #1,%a1@(122)",OBD
+1EA26,18AEFFFE,"moveb %fp@(-2),%a4@",OBD
+1EA2A,2869007A,"moveal %a1@(122),%a4",OBD
+1EA2E,52A9007A,"addql #1,%a1@(122)",OBD
+1EA32,18AEFFFF,"moveb %fp@(-1),%a4@",OBD
+1EA36,6000FCE2,braw 0x1e71a,OBD
+1EA50,4287,clrl %d7,OBD
+1EA52,1E03,"moveb %d3,%d7",OBD
+1EA54,0C470021,"cmpiw #33,%d7",OBD
+1EA58,62E0,bhis 0x1ea3a,OBD
+1EA5A,3C3B7206,"movew %pc@(0x1ea62,%d7:w:2),%d6",OBD
+1EA5E,4EFB6002,"jmp %pc@(0x1ea62,%d6:w)",OBD
+1EF28,6644,bnes 0x1ef6e,Monitor
+1EF2A,0C020001,"cmpib #1,%d2",Monitor
+1EF2E,6704,beqs 0x1ef34,Monitor
+1EF30,4A02,tstb %d2,Monitor
+1EF32,6610,bnes 0x1ef44,Monitor
+1EF34,4281,clrl %d1,Monitor
+1EF36,1206,"moveb %d6,%d1",Monitor
+1EF38,47F51320A516,"lea %a5@(ffffffffffffa516,%d1:w:2),%a3",Monitor
+1EF3E,43EDA576,"lea F3A598,%a1",Monitor
+1EF42,600E,bras 0x1ef52,Monitor
+1EF44,4281,clrl %d1,Monitor
+1EF46,1206,"moveb %d6,%d1",Monitor
+1EF48,47F51320A478,"lea %a5@(ffffffffffffa478,%d1:w:2),%a3",Monitor
+1EF4E,43EDA4D8,"lea F3A4FA,%a1",Monitor
+1EF52,0C060064,"cmpib #100,%d6",Monitor
+1EF56,646A,bccs 0x1efc2,Monitor
+1EF58,4281,clrl %d1,Monitor
+1EF5A,1202,"moveb %d2,%d1",Monitor
+1EF5C,3F01,"movew %d1,%sp@-",Monitor
+1EF5E,4280,clrl %d0,Monitor
+1EF60,1006,"moveb %d6,%d0",Monitor
+1F8C8,48E73000,"moveml %d2-%d3,%sp@-",OBD
+1F8CC,362F0014,"movew %sp@(20),%d3",OBD
+1F8D0,3203,"movew %d3,%d1",OBD
+1F8D2,926F0012,"subw %sp@(18),%d1",OBD
+1F8D6,3F01,"movew %d1,%sp@-",OBD
+1F8D8,3F3C0100,"movew #256,%sp@-",OBD
+1F8DC,3203,"movew %d3,%d1",OBD
+1F8DE,926F0014,"subw %sp@(20),%d1",OBD
+1F8E2,3F01,"movew %d1,%sp@-",OBD
+1F8E4,4EB90000BA96,jsr 0xba96,OBD
+1F8EA,3400,"movew %d0,%d2",OBD
+1F8EC,0C4200FF,"cmpiw #255,%d2",OBD
+1F8F0,5C8F,"addql #6,%sp",OBD
+1F8F2,6306,blss 0x1f8fa,OBD
+1F8F4,343C00FF,"movew #255,%d2",OBD
+1F8F8,6008,bras 0x1f902,OBD
+1F8FA,B66F0010,"cmpw %sp@(16),%d3",OBD
+1F8FE,6402,bccs 0x1f902,OBD
+1F900,4242,clrw %d2,OBD
+1F902,286F000C,"moveal %sp@(12),%a4",OBD
+1F906,206C007A,"moveal %a4@(122),%a0",OBD
+1F90A,52AC007A,"addql #1,%a4@(122)",OBD
+1F90E,1082,"moveb %d2,%a0@",OBD
+1F910,4CDF000C,"moveml %sp@+,%d2-%d3",OBD
+1F914,4E75,rts,OBD
+1F916,4E56FFFE,"linkw %fp,#-2",OBD
+1F91A,3F3C000A,"movew #10,%sp@-",OBD
+1F91E,3F2E000C,"movew %fp@(12),%sp@-",OBD
+1F922,4EB90000BCB0,jsr 0xbcb0,OBD
+1F928,3D40FFFE,"movew %d0,%fp@(-2)",OBD
+1F92C,4A2EFFFE,tstb %fp@(-2),OBD
+1F930,588F,"addql #4,%sp",OBD
+1F932,6706,beqs 0x1f93a,OBD
+1F934,323C00FF,"movew #255,%d1",OBD
+1F938,6004,bras 0x1f93e,OBD
+1F93A,122EFFFF,"moveb %fp@(-1),%d1",OBD
+1F93E,286E0008,"moveal %fp@(8),%a4",OBD
+1F942,206C007A,"moveal %a4@(122),%a0",OBD
+1F946,52AC007A,"addql #1,%a4@(122)",OBD
+1F94A,1081,"moveb %d1,%a0@",OBD
+1F94C,4E5E,unlk %fp,OBD
+1F94E,4E75,rts,OBD
+1F950,4E56FFFE,"linkw %fp,#-2",OBD Time
+1F954,3D6E000CFFFE,"movew %fp@(12),%fp@(-2)",OBD Time
+1F95A,0C6E3FFFFFFE,"cmpiw #16383,%fp@(-2)",OBD Time
+1F960,6308,blss 0x1f96a,OBD Time
+1F962,3D7CFFFFFFFE,"movew #-1,%fp@(-2)",OBD Time
+1F968,600A,bras 0x1f974,OBD Time
+1F96A,322EFFFE,"movew %fp@(-2),%d1",OBD Time
+1F96E,E549,"lslw #2,%d1",OBD Time
+1F970,3D41FFFE,"movew %d1,%fp@(-2)",OBD Time
+1F974,286E0008,"moveal %fp@(8),%a4",OBD Time
+1F978,206C007A,"moveal %a4@(122),%a0",OBD Time
+1F97C,52AC007A,"addql #1,%a4@(122)",OBD
+1F980,10AEFFFE,"moveb %fp@(-2),%a0@",OBD
+1F984,286E0008,"moveal %fp@(8),%a4",OBD
+1F988,206C007A,"moveal %a4@(122),%a0",OBD
+1F98C,52AC007A,"addql #1,%a4@(122)",OBD
+1F990,10AEFFFF,"moveb %fp@(-1),%a0@",OBD
+1F994,4E5E,unlk %fp,OBD
+1F996,4E75,rts,OBD
+1F998,4E56FFFE,"linkw %fp,#-2",OBD
+1F99C,3D6E000CFFFE,"movew %fp@(12),%fp@(-2)",OBD
+1F9A2,4A2EFFFE,tstb %fp@(-2),OBD
+1F9A6,6706,beqs 0x1f9ae,OBD
+1F9A8,323C00FF,"movew #255,%d1",OBD
+1F9AC,6004,bras 0x1f9b2,OBD
+1F9AE,122EFFFF,"moveb %fp@(-1),%d1",OBD
+1F9B2,286E0008,"moveal %fp@(8),%a4",OBD
+1F9B6,206C007A,"moveal %a4@(122),%a0",OBD
+1F9BA,52AC007A,"addql #1,%a4@(122)",OBD
+1F9BE,1081,"moveb %d1,%a0@",OBD
+1F9C0,4E5E,unlk %fp,OBD
+1F9C2,4E75,rts,OBD
+1F9C4,322F0008,"movew %sp@(8),%d1",OBD
+1F9C8,4A41,tstw %d1,OBD
+1F9CA,6C04,bges 0x1f9d0,OBD
+1F9CC,4201,clrb %d1,OBD
+1F9CE,600E,bras 0x1f9de,OBD
+1F9D0,0C4100FF,"cmpiw #255,%d1",OBD
+1F9D4,6F06,bles 0x1f9dc,OBD
+1F9D6,123C00FF,"moveb #-1,%d1",OBD
+1F9DA,6002,bras 0x1f9de,OBD
+1F9DC,4E71,nop,OBD
+1F9DE,286F0004,"moveal %sp@(4),%a4",OBD
+1F9E2,206C007A,"moveal %a4@(122),%a0",OBD
+1F9E6,52AC007A,"addql #1,%a4@(122)",OBD
+1F9EA,1081,"moveb %d1,%a0@",OBD
+1F9EC,4E75,rts,OBD
+1F9EE,4E56FFFE,"linkw %fp,#-2",OBD
+1F9F2,4281,clrl %d1,OBD
+1F9F4,322E000C,"movew %fp@(12),%d1",OBD
+1F9F8,82FC0005,"divuw #5,%d1",OBD
+1F9FC,3D41FFFE,"movew %d1,%fp@(-2)",OBD
+20806,3F2D55F4,"movew R45616,%sp@-",Time
+2080A,486DA1DC,pea F3A1FE,Time
+2080E,4EB90000B9C6,jsr 0xb9c6,Time
+20814,3B404918,"movew %d0,R4493A",Time
+20866,2F02,"movel %d2,%sp@-",Time
+20868,4281,clrl %d1,Time
+2086A,322D491C,"movew R4493E,%d1",Time
+2086E,2F01,"movel %d1,%sp@-",Time
+20870,2F03,"movel %d3,%sp@-",Time
+20872,4E91,jsr %a1@,Time
+20874,2600,"movel %d0,%d3",Time
+20876,2F02,"movel %d2,%sp@-",Time
+20878,286D54BC,"moveal R454DE,%a4",Time
+2087C,206C00A0,"moveal %a4@(160),%a0",Time
+20880,4281,clrl %d1,Time
+20882,3210,"movew %a0@,%d1",Time
+20884,2F01,"movel %d1,%sp@-",Time
+20886,2F03,"movel %d3,%sp@-",Time
+20888,4E91,jsr %a1@,Time
+2088A,2600,"movel %d0,%d3",Time
+2088C,342D491A,"movew R4493C,%d2",Time
+20890,48C2,extl %d2,Time
+20892,2802,"movel %d2,%d4",Time
+20894,D883,"addl %d3,%d4",Time
+20896,4A84,tstl %d4,Time
+20898,DEFC0018,"addaw #24,%sp",Time
+2089C,6F02,bles 0x208a0,Time
+2089E,6002,bras 0x208a2,Time
+208A0,4284,clrl %d4,Time
+208A2,43ED4913,"lea R44935,%a1",Time
+208A6,4211,clrb %a1@,Time
+208A8,605A,bras 0x20904,Time
+208AA,4284,clrl %d4,Time
+208AC,12BC0001,"moveb #1,%a1@",Time
+208B0,6076,bras 0x20928,Time
+208B2,4A2F0019,tstb %sp@(25),Time
+208B6,660A,bnes 0x208c2,Time
+208B8,4281,clrl %d1,Time
+208BA,322DA1A0,"movew F3A1C2,%d1",Time
+208BE,B881,"cmpl %d1,%d4",Time
+208C0,6206,bhis 0x208c8,Time
+208C2,4284,clrl %d4,Time
+208C4,12BC0001,"moveb #1,%a1@",Time
+208C8,605E,bras 0x20928,Time
+208CA,4A2F0019,tstb %sp@(25),Time
+208CE,6712,beqs 0x208e2,Time
+208D0,B682,"cmpl %d2,%d3",Time
+208D2,6F0A,bles 0x208de,Time
+208D4,4281,clrl %d1,Time
+208D6,322DA1A4,"movew F3A1C6,%d1",Time
+208DA,B881,"cmpl %d1,%d4",Time
+208DC,6224,bhis 0x20902,Time
+208DE,4284,clrl %d4,Time
+208E0,6020,bras 0x20902,Time
+208E2,0C2D000148CC,"cmpib #1,R448EE",Time
+208E8,6606,bnes 0x208f0,Time
+208EA,362DA1A2,"movew F3A1C4,%d3",Time
+208EE,6004,bras 0x208f4,Time
+208F0,362DA19E,"movew F3A1C0,%d3",Time
+208F4,4282,clrl %d2,Time
+208F6,3403,"movew %d3,%d2",Time
+208F8,B882,"cmpl %d2,%d4",Time
+208FA,6206,bhis 0x20902,Time
+208FC,2802,"movel %d2,%d4",Time
+208FE,12BC0001,"moveb #1,%a1@",Time
+20902,6024,bras 0x20928,Time
+20904,322D561E,"movew R45640,%d1",Time
+20908,04410200,"subiw #512,%d1",Time
+2090C,67A4,beqs 0x208b2,Time
+2090E,04410200,"subiw #512,%d1",Time
+20912,6796,beqs 0x208aa,Time
+20914,04410400,"subiw #1024,%d1",Time
+20918,6798,beqs 0x208b2,Time
+2091A,04410800,"subiw #2048,%d1",Time
+2091E,6792,beqs 0x208b2,Time
+20920,04411000,"subiw #4096,%d1",Time
+20924,678C,beqs 0x208b2,Time
+20926,60A2,bras 0x208ca,Time
+20928,4A84,tstl %d4,Time
+2092A,6708,beqs 0x20934,Time
+2092C,4281,clrl %d1,Time
+2092E,322D4918,"movew R4493A,%d1",Time
+20932,D881,"addl %d1,%d4",Time
+20934,2004,"movel %d4,%d0",Time
+20936,4CDF021C,"moveml %sp@+,%d2-%d4/%a1",Time
+2093C,3F3C0018,"movew #24,%sp@-",Fuel
+20940,3F2D55EE,"movew R45610,%sp@-",Fuel
+20944,3F2D55E8,"movew R4560A,%sp@-",Fuel
+20948,486DA228,pea F3A24A,Fuel
+2094C,4EB90000B9E2,jsr 0xb9e2,Fuel
+20952,DEFC000A,"addaw #10,%sp",Fuel
+21124,47ED48F8,"lea R4491A,%a3",Speed
+21128,0C2D00015237,"cmpib #1,R45259",Speed
+2112E,665A,bnes 0x2118a,Speed
+21130,4A2D4932,tstb R44954,Speed
+21134,6754,beqs 0x2118a,Speed
+21136,3211,"movew %a1@,%d1",Speed
+21138,E049,"lsrw #8,%d1",Speed
+2113A,4280,clrl %d0,Speed
+2113C,3001,"movew %d1,%d0",Speed
+2113E,2F00,"movel %d0,%sp@-",Speed
+21140,2F2D492C,"movel R4494E,%sp@-",Speed
+21144,4EB90000B572,jsr 0xb572,Speed
+2114A,4A00,tstb %d0,Speed
+2114C,508F,"addql #8,%sp",Speed
+2114E,673A,beqs 0x2118a,Speed
+21150,4EB90000B560,jsr 0xb560,Speed
+21156,2B40492C,"movel %d0,R4494E",Speed
+2115A,3211,"movew %a1@,%d1",Speed
+2115C,024100FF,"andiw #255,%d1",Speed
+21160,D26D4924,"addw R44946,%d1",Speed
+21164,3281,"movew %d1,%a1@",Speed
+21166,4282,clrl %d2,Speed
+21226,343C0168,"movew #360,%d2",Time
+2122A,4A2D53C9,tstb R453EB,Time
+2122E,6724,beqs 0x21254,Time
+21230,4A2D48FA,tstb R4491C,Time
+21234,661E,bnes 0x21254,Time
+21236,6004,bras 0x2123c,Time
+21238,60000586,braw 0x217c0,Time
+2123C,B451,"cmpw %a1@,%d2",Time
+2123E,6406,bccs 0x21246,Time
+21240,323CFE98,"movew #-360,%d1",Time
+21244,6002,bras 0x21248,Time
+21246,3202,"movew %d2,%d1",Time
+21248,D351,"addw %d1,%a1@",Time
+2124A,3B5148EA,"movew %a1@,R4490C",Time
+2124E,16BC0004,"moveb #4,%a3@",Time
+21252,6018,bras 0x2126c,Time
+21254,4A13,tstb %a3@,Time
+21256,6714,beqs 0x2126c,Time
+21258,5313,"subqb #1,%a3@",Time
+2125A,B451,"cmpw %a1@,%d2",Time
+2125C,6406,bccs 0x21264,Time
+2125E,323CFE98,"movew #-360,%d1",Time
+21262,6002,bras 0x21266,Time
+21264,3202,"movew %d2,%d1",Time
+21266,D351,"addw %d1,%a1@",Time
+21268,3B5148EA,"movew %a1@,R4490C",Time
+2126C,47ED48EA,"lea R4490C,%a3",Time
+21270,4284,clrl %d4,Time
+21272,3811,"movew %a1@,%d4",Time
+21274,4281,clrl %d1,Time
+21276,3213,"movew %a3@,%d1",Time
+21278,9881,"subl %d1,%d4",Time
+21312,4267,clrw %sp@-,Time
+21314,4281,clrl %d1,Time
+21316,322D48DA,"movew R448FC,%d1",Time
+2131A,2F01,"movel %d1,%sp@-",Time
+2131C,4EBAF500,jsr %pc@(0x2081e),Time
+21320,2800,"movel %d0,%d4",Time
+21322,2B44490E,"movel %d4,R44930",Time
+21326,1412,"moveb %a2@,%d2",Time
+21328,4281,clrl %d1,Time
+2132A,1202,"moveb %d2,%d1",Time
+2132C,1BAD4913192048EC,"moveb R44935,%a5@(48ec,%d1:l)",Time
+21334,3E3CFFFF,"movew #-1,%d7",Time
+21338,0C840000FFFF,"cmpil #65535,%d4",Time
+2133E,5C8F,"addql #6,%sp",Time
+21340,6506,bcss 0x21348,Time
+21342,3B4748E8,"movew %d7,R4490A",Time
+21346,6004,bras 0x2134c,Time
+21348,3B4448E8,"movew %d4,R4490A",Time
+2134C,0C8400006665,"cmpil #26213,%d4",Time
+21352,6278,bhis 0x213cc,Time
+213CC,60000318,braw 0x216e6,Time
+2142E,242D490E,"movel R44930,%d2",Time
+21432,4C3C2002000000C8,"mulul #200,%d2",Time
+2143A,4C7C2002000000A0,"divull #160,%d2,%d2",Time
+21442,0C8200007FFF,"cmpil #32767,%d2",Time
+21448,6308,blss 0x21452,Time
+2144A,223C00007FFF,"movel #32767,%d1",Time
+21450,6002,bras 0x21454,Time
+21452,2202,"movel %d2,%d1",Time
+21454,33410002,"movew %d1,%a1@(2)",Time
+2151E,3F3C0064,"movew #100,%sp@-",Fuel
+21522,3F13,"movew %a3@,%sp@-",Fuel
+21524,6004,bras 0x2152a,Fuel
+21526,60000022,braw 0x2154a,Fuel
+2152A,4EB90000B586,jsr 0xb586,Fuel
+21530,33400004,"movew %d0,%a1@(4)",Fuel
+216E6,4285,clrl %d5,Time
+216E8,1A02,"moveb %d2,%d5",Time
+216EA,2204,"movel %d4,%d1",Time
+216EC,0681FFFF999B,"addil #-26213,%d1",Time
+216F2,2B8155204954,"movel %d1,%a5@(4954,%d5:w:4)",Time
+216F8,1BBC000151204935,"moveb #1,%a5@(4935,%d5:w)",Time
+21700,263555204954,"movel %a5@(4954,%d5:w:4),%d3",Time
+21706,4C3C3803000000B4,"mulsl #180,%d3",Time
+2170E,4280,clrl %d0,Time
+21710,302D5216,"movew R45238,%d0",Time
+21714,4C403803,"divsll %d0,%d3,%d3",Time
+21718,D653,"addw %a3@,%d3",Time
+2171A,0C43021C,"cmpiw #540,%d3",Time
+2171E,6304,blss 0x21724,Time
+21720,363C021C,"movew #540,%d3",Time
+21724,18355120E36E,"moveb %a5@(ffffffffffffe36e,%d5:w),%d4",Time
+21780,337CFFFE0002,"movew #-2,%a1@(2)",Time
+21786,4281,clrl %d1,Time
+21788,1212,"moveb %a2@,%d1",Time
+2178A,4280,clrl %d0,Time
+2178C,1035112056A0,"moveb %a5@(56a0,%d1:w),%d0",Time
+21792,3F00,"movew %d0,%sp@-",Time
+21794,3F3C0064,"movew #100,%sp@-",Time
+21798,3F03,"movew %d3,%sp@-",Time
+2179A,4EB90000B586,jsr 0xb586,Time
+217A0,33400004,"movew %d0,%a1@(4)",Time
+21D7A,48E73040,"moveml %d2-%d3/%a1,%sp@-",Speed
+21D7E,4243,clrw %d3,Speed
+21D80,43ED5237,"lea R45259,%a1",Speed
+21D84,0C110001,"cmpib #1,%a1@",Speed
+21D88,665A,bnes 0x21de4,Speed
+21D8A,342DA3DA,"movew F3A3FC,%d2",Speed
+21D8E,6732,beqs 0x21dc2,Speed
+21D90,362D521E,"movew R45240,%d3",Speed
+21D94,966D5230,"subw R45252,%d3",Speed
+21D98,4A43,tstw %d3,Speed
+21D9A,6C02,bges 0x21d9e,Speed
+21D9C,4243,clrw %d3,Speed
+21D9E,3203,"movew %d3,%d1",Speed
+21DA0,02810000FFFF,"andil #65535,%d1",Speed
+21DA6,82C2,"divuw %d2,%d1",Speed
+21DA8,3401,"movew %d1,%d2",Speed
+21DAA,0C420005,"cmpiw #5,%d2",Speed
+21DAE,6404,bccs 0x21db4,Speed
+21DB0,3002,"movew %d2,%d0",Speed
+21DB2,6002,bras 0x21db6,Speed
+21DB4,7005,"moveq #5,%d0",Speed
+21DB6,4281,clrl %d1,Speed
+21DB8,3200,"movew %d0,%d1",Speed
+21DBA,36351B20A3CE,"movew %a5@(ffffffffffffa3ce,%d1:l:2),%d3",Speed
+21DC0,6068,bras 0x21e2a,Speed
+21DC2,322D521E,"movew R45240,%d1",Speed
+21DC6,B26D5230,"cmpw R45252,%d1",Speed
+21DCA,6214,bhis 0x21de0,Speed
+21DCC,2F2DA3DC,"movel F3A3FE,%sp@-",Speed
+21DD0,2F2D4928,"movel R4494A,%sp@-",Speed
+21DD4,4EB90000B54C,jsr 0xb54c,Speed
+21DDA,4A00,tstb %d0,Speed
+21DDC,508F,"addql #8,%sp",Speed
+21DDE,6702,beqs 0x21de2,Speed
+21DE0,7664,"moveq #100,%d3",Speed
+21DE2,6046,bras 0x21e2a,Speed
+21DE4,4EB90000B53A,jsr 0xb53a,Speed
+21DEA,2B404928,"movel %d0,R4494A",Speed
+21DEE,0C2D000853B7,"cmpib #8,R453D9",Speed
+21DF4,661A,bnes 0x21e10,Speed
+21DF6,322D5220,"movew R45242,%d1",Speed
+21DFA,B26DD4D6,"cmpw F3D4F8,%d1",Speed
+21DFE,6410,bccs 0x21e10,Speed
+21E00,302D521E,"movew R45240,%d0",Speed
+21E04,B06DA3CA,"cmpw F3A3EC,%d0",Speed
+21E08,6306,blss 0x21e10,Speed
+21E0A,362DA3C8,"movew F3A3EA,%d3",Speed
+21E0E,601A,bras 0x21e2a,Speed
+21E10,4A2D46E8,tstb R4470A,Speed
+21E14,6714,beqs 0x21e2a,Speed
+21E16,0C2D00015186,"cmpib #1,R451A8",Speed
+21E1C,660C,bnes 0x21e2a,Speed
+21E1E,322D521E,"movew R45240,%d1",Speed
+21E22,B26DA3CC,"cmpw F3A3EE,%d1",Speed
+21E26,6302,blss 0x21e2a,Speed
+21E28,7664,"moveq #100,%d3",Speed
+21E2A,0C110001,"cmpib #1,%a1@",Speed
+21E2E,670E,beqs 0x21e3e,Speed
+21E30,0C2D000853B7,"cmpib #8,R453D9",Speed
+21E36,6706,beqs 0x21e3e,Speed
+21E38,4A2D46E8,tstb R4470A,Speed
+21E3C,6722,beqs 0x21e60,Speed
+21E3E,4A43,tstw %d3,Speed
+21E40,671E,beqs 0x21e60,Speed
+21E42,3F03,"movew %d3,%sp@-",Speed
+21E44,3F3C0100,"movew #256,%sp@-",Speed
+21E48,3F3C0064,"movew #100,%sp@-",Speed
+21E4C,4EB90000BA96,jsr 0xba96,Speed
+21E52,3B404924,"movew %d0,R44946",Speed
+21E56,1B7C00014932,"moveb #1,R44954",Speed
+21E5C,5C8F,"addql #6,%sp",Speed
+21E5E,6008,bras 0x21e68,Speed
+21E60,426D4924,clrw R44946,Speed
+21E64,422D4932,clrb R44954,Speed
+21E68,3B434930,"movew %d3,R44952",Speed
+21E6C,4CDF020C,"moveml %sp@+,%d2-%d3/%a1",Speed
+22526,3B6F002048B0,"movew %sp@(32),R448D2",Timing
+2252C,3B6F002248B2,"movew %sp@(34),R448D4",Timing
+22532,3B6F002448B4,"movew %sp@(36),R448D6",Timing
+22594,4EB900022D22,jsr 0x22d22,Timing
+2259A,2851,"moveal %a1@,%a4",Timing
+2259C,39803A00,"movew %d0,%a4@(0,%d3:l:2)",Timing
+225A0,24754520E392,"moveal %a5@(ffffffffffffe392,%d4:w:4),%a2",Time
+225A6,286D4DF6,"moveal R44E18,%a4",Time
+225AA,32342A00,"movew %a4@(0,%d2:l:2),%d1",Time
+225AE,C2FC00C8,"muluw #200,%d1",Time
+225B2,4C7C1001000000A0,"divull #160,%d1,%d1",Time
+225BA,2401,"movel %d1,%d2",Time
+225BC,0C8200007FFF,"cmpil #32767,%d2",Time
+225C2,588F,"addql #4,%sp",Time
+225C4,6308,blss 0x225ce,Time
+225C6,223C00007FFF,"movel #32767,%d1",Time
+225CC,6002,bras 0x225d0,Time
+225CE,2202,"movel %d2,%d1",Time
+225D0,35410002,"movew %d1,%a2@(2)",Time
+225D4,4281,clrl %d1,Time
+225D6,12354120569C,"moveb %a5@(569c,%d4:w),%d1",Time
+225DC,3F01,"movew %d1,%sp@-",Time
+225DE,3F3C000A,"movew #10,%sp@-",Time
+225E2,2851,"moveal %a1@,%a4",Time
+225E4,3F343A00,"movew %a4@(0,%d3:l:2),%sp@-",Time
+225E8,4EB90000B586,jsr 0xb586,Time
+225EE,35400004,"movew %d0,%a2@(4)",Time
+22EAC,3F2D47E2,"movew R44804,%sp@-",Timing
+22EB0,4E91,jsr %a1@,Timing
+22EB2,3800,"movew %d0,%d4",Timing
+22EB4,4EB900024832,jsr 0x24832,Timing
+22EBA,6004,bras 0x22ec0,Timing
+22EBC,600003E8,braw 0x232a6,Timing
+22F8C,343CFED4,"movew #-300,%d2",Timing
+22F90,B652,"cmpw %a2@,%d3",Timing
+22F92,6C04,bges 0x22f98,Timing
+22F94,3483,"movew %d3,%a2@",Timing
+22F96,6006,bras 0x22f9e,Timing
+22F98,B452,"cmpw %a2@,%d2",Timing
+22F9A,6F02,bles 0x22f9e,Timing
+22F9C,3482,"movew %d2,%a2@",Timing
+22F9E,3A12,"movew %a2@,%d5",Timing
+22FA0,4284,clrl %d4,Timing
+22FA2,182D4804,"moveb R44826,%d4",Timing
+22FA6,3B85432047C8,"movew %d5,%a5@(47c8,%d4:w:2)",Timing
+23342,4EB900023510,jsr 0x23510,Timing
+23348,3B40479C,"movew %d0,R447BE",Timing
+2334C,4A13,tstb %a3@,Timing
+2334E,665C,bnes 0x233ac,Timing
+23350,0C2D000153BA,"cmpib #1,R453DC",Timing
+233AC,3F2D479C,"movew R447BE,%sp@-",Timing
+233B0,4EB90002379E,jsr 0x2379e,Timing
+233B6,3B40479E,"movew %d0,R447C0",Timing
+233BA,3F2D479E,"movew R447C0,%sp@-",Timing
+233BE,4EB900023A56,jsr 0x23a56,Timing
+233C4,3400,"movew %d0,%d2",Timing
+233C6,3F02,"movew %d2,%sp@-",Timing
+233C8,4EB900023D7E,jsr 0x23d7e,Timing
+233CE,3400,"movew %d0,%d2",Timing
+233D0,3F2D9226,"movew F39248,%sp@-",Timing
+233D4,3F02,"movew %d2,%sp@-",Timing
+233D6,4EB900004198,jsr 0x4198,Timing
+233DC,3280,"movew %d0,%a1@",Timing
+23510,48E73F70,"moveml %d2-%d7/%a1-%a3,%sp@-",Timing
+23514,4A2D518A,tstb R451AC,Timing
+23518,675A,beqs 0x23574,Timing
+2351A,4A2D4F26,tstb R44F48,Timing
+2351E,6654,bnes 0x23574,Timing
+23520,4A2D8AAE,tstb F38AD0,Timing
+23524,6730,beqs 0x23556,Timing
+23526,3F3C0003,"movew #3,%sp@-",Timing
+2352A,3F2D516A,"movew R4518C,%sp@-",Timing
+2352E,486D8AAE,pea F38AD0,Timing
+23532,4EB90000B984,jsr 0xb984,Timing
+23538,3400,"movew %d0,%d2",Timing
+2353A,3F3C0008,"movew #8,%sp@-",Timing
+2353E,3F2D55EC,"movew R4560E,%sp@-",Timing
+23542,3F02,"movew %d2,%sp@-",Timing
+23544,486D8AB0,pea F38AD2,Timing
+23548,4EB90000BA30,jsr 0xba30,Timing
+2354E,3800,"movew %d0,%d4",Timing
+23550,DEFC0012,"addaw #18,%sp",Timing
+23554,6074,bras 0x235ca,Timing
+23556,3F3C0018,"movew #24,%sp@-",Timing
+2355A,3F2D55EC,"movew R4560E,%sp@-",Load Timing
+2355E,3F2D55E8,"movew R4560A,%sp@-",Load Timing
+23562,486D8866,pea F38888,Load Timing
+23566,4EB90000BA30,jsr 0xba30,Load Timing
+2356C,3800,"movew %d0,%d4",Timing
+2356E,DEFC000A,"addaw #10,%sp",Timing
+23572,6056,bras 0x235ca,Timing
+23574,227C0000BC50,"moveal #48208,%a1",Timing
+23612,3F2D55E8,"movew R4560A,%sp@-",Timing
+23616,486D8866,pea F38888,Timing
+2361A,4EB90000BA30,jsr 0xba30,Timing
+23620,3A00,"movew %d0,%d5",Timing
+23622,DEFC000A,"addaw #10,%sp",Timing
+23626,6002,bras 0x2362a,Timing
+23628,4245,clrw %d5,Timing
+2362A,45EDA0AE,"lea F3A0D0,%a2",Timing
+2362E,B452,"cmpw %a2@,%d2",Timing
+23630,6C78,bges 0x236aa,Timing
+23632,0C2D0001523B,"cmpib #1,R4525D",Timing
+23638,6606,bnes 0x23640,Timing
+2363A,47ED8B70,"lea F38B92,%a3",Timing
+2363E,6004,bras 0x23644,Timing
+23640,47ED8D20,"lea F38D42,%a3",Timing
+23644,0C6D004047DA,"cmpiw #64,R447FC",Timing
+2364A,6708,beqs 0x23654,Timing
+2364C,0C6D001047DA,"cmpiw #16,R447FC",Timing
+23652,6604,bnes 0x23658,Timing
+23654,7801,"moveq #1,%d4",Timing
+23656,6002,bras 0x2365a,Timing
+23658,4284,clrl %d4,Timing
+2365A,4A04,tstb %d4,Timing
+2365C,6706,beqs 0x23664,Timing
+2365E,322D54CA,"movew R454EC,%d1",Timing
+23662,6002,bras 0x23666,Timing
+23664,3203,"movew %d3,%d1",Timing
+23666,3601,"movew %d1,%d3",Timing
+23668,0C2D000153B6,"cmpib #1,R453D8",Timing
+2366E,660E,bnes 0x2367e,Timing
+23670,4A2DE094,tstb F3E0B6,Timing
+23674,6708,beqs 0x2367e,Timing
+23676,322DD79E,"movew F3D7C0,%d1",Timing
+2367A,4441,negw %d1,Timing
+2367C,6006,bras 0x23684,Timing
+2367E,322DD7BE,"movew F3D7E0,%d1",Timing
+23682,4441,negw %d1,Timing
+23684,3F01,"movew %d1,%sp@-",Timing
+23686,3F2D54C8,"movew R454EA,%sp@-",Timing
+2368A,4E91,jsr %a1@,Timing
+2368C,3E00,"movew %d0,%d7",Timing
+2368E,4447,negw %d7,Timing
+23690,3F07,"movew %d7,%sp@-",Timing
+23692,3F03,"movew %d3,%sp@-",Timing
+23694,4E91,jsr %a1@,Timing
+23696,3E00,"movew %d0,%d7",Timing
+23698,508F,"addql #8,%sp",Timing
+2369A,6C02,bges 0x2369e,Timing
+2369C,4247,clrw %d7,Timing
+2369E,3F3C0017,"movew #23,%sp@-",Timing
+236A2,3F07,"movew %d7,%sp@-",Timing
+236A4,486DA002,pea F3A024,Timing
+236A8,6004,bras 0x236ae,Timing
+236AA,60000082,braw 0x2372e,Timing
+236AE,4EB90000B984,jsr 0xb984,Timing
+23790,6302,blss 0x23794,Timing
+23792,3602,"movew %d2,%d3",Timing
+23794,9843,"subw %d3,%d4",Timing
+23796,3004,"movew %d4,%d0",Timing
+23798,4CDF0EFC,"moveml %sp@+,%d2-%d7/%a1-%a3",Timing
+2379C,4E75,rts,Timing
+25A1C,18FC00FF,"moveb #-1,%a4@+",Integrity
+25A20,51C9FFFA,"dbf %d1,0x25a1c",Integrity
+25A24,42AD4722,clrl R44744,Integrity
+25A28,426D4726,clrw R44748,Integrity
+25A2C,43ED4747,"lea R44769,%a1",Integrity
+25A30,0211007F,"andib #127,%a1@",Integrity
+26646,47ED82E0,"lea F38302,%a3",Monitor
+2664A,45ED838A,"lea F383AC,%a2",Monitor
+2664E,224B,"moveal %a3,%a1",Monitor
+26650,D6FC000A,"addaw #10,%a3",Monitor
+26654,28690006,"moveal %a1@(6),%a4",Monitor
+26658,1414,"moveb %a4@,%d2",Monitor
+2665A,0C0200FF,"cmpib #-1,%d2",Monitor
+2665E,6722,beqs 0x26682,Monitor
+26660,4281,clrl %d1,Monitor
+26662,1202,"moveb %d2,%d1",Monitor
+26664,3F01,"movew %d1,%sp@-",Monitor
+26666,4280,clrl %d0,Monitor
+26668,1011,"moveb %a1@,%d0",Monitor
+2666A,3F00,"movew %d0,%sp@-",Monitor
+2666C,4EB900027038,jsr 0x27038,Monitor
+26672,28690002,"moveal %a1@(2),%a4",Monitor
+26676,1880,"moveb %d0,%a4@",Monitor
+26678,20690006,"moveal %a1@(6),%a0",Monitor
+2667C,10BC00FF,"moveb #-1,%a0@",Monitor
+26680,588F,"addql #4,%sp",Monitor
+26682,B7CA,"cmpal %a2,%a3",Monitor
+26834,4A2D83B6,tstb F383D8,Integrity
+26838,674A,beqs 0x26884,Integrity
+2683A,7440,"moveq #64,%d2",Integrity
+2683C,45ED4722,"lea R44744,%a2",Integrity
+26840,43ED4726,"lea R44748,%a1",Integrity
+26844,2852,"moveal %a2@,%a4",Integrity
+26846,5292,"addql #1,%a2@",Integrity
+26848,4281,clrl %d1,Integrity
+2684A,1214,"moveb %a4@,%d1",Integrity
+2684C,D351,"addw %d1,%a1@",Integrity
+2684E,5342,"subqw #1,%d2",Integrity
+26850,66F2,bnes 0x26844,Integrity
+26852,0C920003FFFF,"cmpil #262143,%a2@",Integrity
+26858,632A,blss 0x26884,Integrity
+2685A,3211,"movew %a1@,%d1",Integrity
+2685C,B2790003FFB8,"cmpw F3FFB8,%d1",Integrity
+26862,6604,bnes 0x26868,Integrity
+26864,4202,clrb %d2,Integrity
+26866,6002,bras 0x2686a,Integrity
+26868,7422,"moveq #34,%d2",Integrity
+2686A,4281,clrl %d1,Integrity
+2686C,1202,"moveb %d2,%d1",Integrity
+2686E,3F01,"movew %d1,%sp@-",Integrity
+26870,3F3C0027,"movew #39,%sp@-",Integrity
+26874,4EB900027AA2,jsr 0x27aa2,Integrity
+2687A,1B4046F3,"moveb %d0,R44715",Integrity
+26BA0,362D517A,"movew R4519C,%d3",OBD
+26BA4,C6FC03F5,"muluw #1013,%d3",OBD
+26BA8,342D514C,"movew R4516E,%d2",OBD
+26BAC,C4EDBFBC,"muluw F3BFDE,%d2",OBD
+26BB0,2F02,"movel %d2,%sp@-",OBD
+26BB2,48780064,pea 0x64,OBD
+26BB6,2F03,"movel %d3,%sp@-",OBD
+26BB8,4EB90000BD06,jsr 0xbd06,OBD
+26BBE,3400,"movew %d0,%d2",OBD
+26BC0,0C420064,"cmpiw #100,%d2",OBD
+26BC4,DEFC000C,"addaw #12,%sp",OBD
+26BC8,6412,bccs 0x26bdc,OBD
+26BCA,C0FC00FF,"muluw #255,%d0",OBD
+26BCE,02800000FFFF,"andil #65535,%d0",OBD
+26BD4,80FC0064,"divuw #100,%d0",OBD
+26BD8,3400,"movew %d0,%d2",OBD
+26BDA,6004,bras 0x26be0,OBD
+26BDC,343C00FF,"movew #255,%d2",OBD
+26BE0,1B4246DF,"moveb %d2,R44701",OBD

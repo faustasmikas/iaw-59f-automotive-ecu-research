@@ -1,0 +1,7 @@
+# Bench studies
+
+[Bench59](Bench59/README.md) is a signal-source and logging prototype for a disconnected dummy-load bench. The example uses a Pico and Python. The sample CSVs contain generated data. They are unsuitable for calibration or pin verification. No working Fiat crank or cam waveform has been established here.
+
+Use the [loom worksheet](../wiring/README.md) first. Automotive inputs and inductive output stages need appropriate conditioning, isolation, loading and transient protection before any microcontroller or instrument is connected. Keep fuel and live ignition loads off the measurement bench.
+
+The [PCB fit review](board-notes/59F_board_fit.pdf) and [socket study](board-notes/59F_socket_study.pdf) are historical mechanical notes about a separate adapter. They do not establish ECU access or a tested interface. No third-party PCB firmware, drivers, programming utility or decompiled application is included.

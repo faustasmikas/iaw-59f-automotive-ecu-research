@@ -1,0 +1,6 @@
+PASS  243 views, 241 distinct blocks, 10784 view cells including reused data. All cell addresses, raw values, axis values and block hashes match. No unexpected intersections.
+INFO  52 distinct blocks have an output path annotation. These include provisional roles.
+PASS  234 XML tables and 83 constants. Sizes, positions, flags for signed tables and bounds match inventory. No overlapping XDF ranges. TunerPro runtime untested.
+PASS  346 helper dispatches, including 251 absolute JSR opcodes. Direct JSR counts cross-checked against complete binary. Register dispatch cannot prove all possible runtime targets.
+PASS  1186 fixed operand values checked against original bytes. This check does not verify physical meaning.
+INFO  Static checks only. No checksum, write, live ECU or on-engine verification.

@@ -1,0 +1,1 @@
+PASS 74592 stock grid cases, five RAM results per case. Unicorn M68020 executes the ROM segments with CPU32 TBLUW at exact breakpoints supplied by the script.

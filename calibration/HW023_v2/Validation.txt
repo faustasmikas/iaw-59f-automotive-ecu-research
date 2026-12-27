@@ -1,0 +1,15 @@
+ROM: 6a179092fa7844303f0c9ee012203fc7e147af6b4ffe667acb7f55e27a97af4b (262144 bytes)
+Stock sum of bytes modulo 65536 matches the ROM word at 0x3FFB8 (0x444C).
+grouped: 1387 entries, 47 groups, 0 linked coordinates, 23419 unique bytes, no overlaps.
+linked: 1455 entries, 52 groups, 291 linked coordinates, 24883 unique bytes, no overlaps.
+Unit display: 191 nonidentity Z equations and 95 scaled axes.
+units: 1387 entries, 47 groups, 0 linked coordinates, 23419 unique bytes, no overlaps.
+Catalog verified against 12508 cell records and 341 unit and identity rules.
+Fiat_sites 4180 instruction byte sequences matched.
+Fiat_paths 2804 instruction byte sequences matched.
+Verified survey partition, fixed operands, learned defaults, DTC codes, PID vectors, voltage curves and main map pairs.
+Ducati_paths 388 instruction byte sequences matched.
+Rechecked 247 Fiat blocks against the even offsets in the ST4s comparison region.
+Shared 250-byte lookup helper block and coincidental 4-byte match verified.
+All listed bytes match the stock file. All three variants use identical storage for every shared entry.
+PASS. This tests static data and structure only. It does not execute TunerPro or an ECU.

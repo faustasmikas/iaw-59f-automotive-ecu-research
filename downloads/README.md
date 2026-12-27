@@ -1,0 +1,19 @@
+# Download index
+
+Choose a ZIP below and use GitHub's download button. Extract each package in a separate directory. [SHA-256 list](SHA256SUMS.txt) covers each original ZIP byte for byte.
+
+| Package | Contents |
+|---|---|
+| [59F Lab 0.3](59F_Lab_0.3.zip) | Windows and Linux, sources, tests, KKL identification trial, local BIN and HEX comparison, ST10 reference documentation |
+| [59F Lab 0.2](59F_Lab_0.2.zip) | Windows and Linux, sources, tests, identification and offline file comparison |
+| [59F Lab 0.1](59F_Lab_0.1.zip) | Windows and Linux, sources, tests and a simulated memory exercise |
+| [59F-only firmware](IAW_59F_BIN.zip) | Eleven 59F references, including the earlier uploaded HW023 image |
+| [All firmware](IAW_Flash_BIN.zip) | All 22 reference files, including those in the smaller set. See the [manifest](../firmware/manifest.csv) |
+| [HW303 1812 study](IAW59F_M3_HW303_1812-0MZ_research.zip) | M3 1812 BIN, main and alternative XDFs, explorer, evidence, reference inputs and rebuild tools |
+| [HW303 checksum](HW303_checksum.zip) | Experimental local comparison only. No checksum correction or ECU writing |
+| [HW023 v2.1](HW023_VSS_v2_1.zip) | Three revised XDFs, speed signal report and isolated tests. Use alongside v2 |
+| [HW023 v2](HW023_3804ML4_v2.zip) | Main evidence package, browser explorer, grouped, linked and scaled definitions |
+| [HW023 first analysis](HW023_analysis.zip) | Earlier extraction, initial XDF, input audit and research scripts |
+| [Bench59](Bench59.zip) | Disconnected test setup, logger scripts, Pico example and synthetic data |
+
+Use the [matching 3804-ML4 reference](../firmware/Earlier_uploads/IAW59F_M3_HW023_3804-ML4_46820323.bin) for the HW023 studies. Supplemental [fuel level and overrun reports](../calibration/notes), [comparison tools](../analysis) and [wiring references](../wiring) are in the repository. The large GitHub source download includes both archives and their browseable data.

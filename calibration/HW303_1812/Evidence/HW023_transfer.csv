@@ -1,0 +1,1456 @@
+﻿hw023,earlier_label,old_format,old_rows,old_columns,result,hw303,label,format,rows,columns
+38022,Adaptive fuel correction gate,u8,1,1,Same values,44026,Adaptive fuel correction gate,u8,1,1
+38023,Coolant adaptation gate,u8,1,1,Same values,44027,Coolant adaptation gate,u8,1,1
+38024,Coolant adaptation threshold,u16,1,1,Same values,44028,Coolant adaptation threshold,u16,1,1
+38026,Fuel adaptation class codes,u8,8,8,Same values,4402A,Fuel adaptation class codes,u8,8,8
+38072,Fuel learning weights by class,u16,2,6,Same values,44076,Fuel learning weights by class,u16,2,6
+380AE,Fuel learning factor tolerance,u16,1,1,Same values,440B2,Fuel learning factor tolerance,u16,1,1
+380B0,Near cell learning weight,u16,1,1,Same values,440B4,Near cell learning weight,u16,1,1
+380B2,Outer cell learning weight,u16,1,1,Same values,440B6,Outer cell learning weight,u16,1,1
+380B4,Engine RPM - 8 points,u16,8,1,Same values,440B8,Engine RPM - 8 points,u16,8,1
+380C4,Selected MAP (raw) - 8 points,u16,8,1,Same values,440C8,Selected MAP (raw) - 8 points,u16,8,1
+380D4,Coolant (C + 40) - 9 points,u16,9,1,Same values,440D8,Coolant (C + 40) - 9 points,u16,9,1
+380E6,Fuel learning update timeout,u16,1,1,Same values,440EA,Fuel learning update timeout,u16,1,1
+380E8,Fuel learning entry delay,u16,1,1,Same values,440EC,Fuel learning entry delay,u16,1,1
+380EA,Fuel learning trim tolerance,u16,1,1,Same values,440EE,Fuel learning trim tolerance,u16,1,1
+380EC,Symmetric diagonal learning divisor,u16,1,1,Same values,440F0,Symmetric diagonal learning divisor,u16,1,1
+380EE,Asymmetric diagonal learning divisor,u16,1,1,Same values,440F2,Asymmetric diagonal learning divisor,u16,1,1
+380F0,Adaptive fuel multiplier floor,u16,1,1,Same values,440F4,Adaptive fuel multiplier floor,u16,1,1
+380F2,Adaptive fuel multiplier ceiling,u16,1,1,Same values,440F6,Adaptive fuel multiplier ceiling,u16,1,1
+380F4,Fuel learning hold time scale,u16,1,1,Same values,440F8,Fuel learning hold time scale,u16,1,1
+380F6,Fuel feedback entry event count,u16,1,1,Same values,440FA,Fuel feedback entry event count,u16,1,1
+380F8,Fuel learning event interval,u16,1,1,Same values,440FC,Fuel learning event interval,u16,1,1
+380FA,RPM midpoint margin,u16,1,1,Same values,440FE,RPM midpoint margin,u16,1,1
+380FC,Pressure midpoint margin,u16,1,1,Same values,44100,Pressure midpoint margin,u16,1,1
+380FE,Rear trim learning eligibility,u8,1,1,Same values,44102,Rear trim learning eligibility,u8,1,1
+380FF,Rear trim learning transfer option,u8,1,1,Same values,44103,Rear trim learning transfer option,u8,1,1
+38100,Rear trim first event interval,u16,1,1,Same values,44104,Rear trim first event interval,u16,1,1
+38102,Rear trim cell magnitude limit,u16,1,1,Same values,44106,Rear trim cell magnitude limit,u16,1,1
+38104,Rear trim RPM midpoint margin,u16,1,1,Same values,44108,Rear trim RPM midpoint margin,u16,1,1
+38106,Rear trim pressure midpoint margin,u16,1,1,Same values,4410A,Rear trim pressure midpoint margin,u16,1,1
+38108,Rear trim first time threshold,u16,1,1,Same values,4410C,Rear trim first time threshold,u16,1,1
+3810A,Rear trim second event interval,u16,1,1,Same values,4410E,Rear trim second event interval,u16,1,1
+3810C,Rear trim second elapsed window,u16,1,1,Same values,44110,Rear trim second elapsed window,u16,1,1
+3810E,Rear trim valid time threshold,u16,1,1,Same values,44112,Rear trim valid time threshold,u16,1,1
+38110,PID 15 trim lower clamp,u16,1,1,Same values,44114,PID 15 trim lower clamp,u16,1,1
+38112,PID 15 trim upper clamp,u16,1,1,Same values,44116,PID 15 trim upper clamp,u16,1,1
+38114,Adaptive trim deviation lower bound,s16,1,1,Same values,44118,Adaptive trim deviation lower bound,s16,1,1
+38116,Adaptive trim deviation upper bound,s16,1,1,Same values,4411A,Adaptive trim deviation upper bound,s16,1,1
+38118,Monitor 107 absolute limit,u16,1,1,Same values,4411C,Monitor 107 absolute limit,u16,1,1
+3811A,Monitor 107 event ratio,u16,1,1,Values differ,4411E,Monitor 107 event ratio,u16,1,1
+3811C,Monitor 107 delayed report count,u8,1,1,Same values,44120,Monitor 107 delayed report count,u8,1,1
+3811D,Monitor 107 sample minimum,u8,1,1,Values differ,44121,Monitor 107 sample minimum,u8,1,1
+3811E,Rear trim initial grid weight,u8,1,1,Same values,44122,Rear trim initial grid weight,u8,1,1
+3811F,Rear trim return step,u8,1,1,Same values,44123,Rear trim return step,u8,1,1
+383AC,Temporary temperature report interval,u32,1,1,Same values,442CA,Temporary temperature report interval,u32,1,1
+383BC,Coil high sample voltage condition,u16,1,1,Same values,442CE,Coil high sample voltage condition,u16,1,1
+383BE,Coil low sample voltage condition,u16,1,1,Same values,442D0,Coil low sample voltage condition,u16,1,1
+383C0,Coil feedback upper limit,u16,1,1,Same values,442D2,Coil feedback upper limit,u16,1,1
+383C2,Coil feedback lower limit,u16,1,1,Same values,442D4,Coil feedback lower limit,u16,1,1
+383C4,Output test qualification delay,u16,1,1,Same values,442D6,Output test qualification delay,u16,1,1
+383C6,Service actuator request word,u16,1,1,Same values,442D8,Service actuator request word,u16,1,1
+383C8,Coil output monitoring,u8,1,1,Same values,442DA,Coil output monitoring,u8,1,1
+383C9,Injector output status checks,u8,1,1,Same values,442DB,Injector output status checks,u8,1,1
+383CA,Purge valve output check,u8,1,1,Same values,442DC,Purge valve output check,u8,1,1
+383CB,First fan output check,u8,1,1,Same values,442DD,First fan output check,u8,1,1
+383CC,Second fan output check,u8,1,1,Same values,442DE,Second fan output check,u8,1,1
+383CD,MIL output status check,u8,1,1,Same values,442DF,MIL output status check,u8,1,1
+383CE,Idle control output check,u8,1,1,Same values,442E0,Idle control output check,u8,1,1
+383CF,P1664 output status option,u8,1,1,No accepted transfer,,,,,
+383D0,P1663 output status option,u8,1,1,No accepted transfer,,,,,
+383D2,Front heater status checks,u8,1,1,Same values,442E2,Front heater status checks,u8,1,1
+383D3,Rear heater status checks,u8,1,1,Same values,442E3,Rear heater status checks,u8,1,1
+383D4,Fuel pump relay output check,u8,1,1,Same values,442E4,Fuel pump relay output check,u8,1,1
+383D5,Auxiliary relay output check,u8,1,1,Same values,442E5,Auxiliary relay output check,u8,1,1
+383D6,Engine speed output check,u8,1,1,Same values,442E6,Engine speed output check,u8,1,1
+383DB,Temporary temperature status gate,u8,1,1,Same values,4A3BC,Temporary temperature status gate,u8,1,1
+383DC,Second fan status qualification,u8,1,1,Same values,442EC,Second fan status qualification,u8,1,1
+383DD,Heater output settling delay,u8,1,1,Same values,442ED,Heater output settling delay,u8,1,1
+383DE,Front heater upper feedback boundary,u16,1,1,Same values,442EE,Front heater upper feedback boundary,u16,1,1
+383E0,Front heater lower feedback boundary,u16,1,1,Same values,442F0,Front heater lower feedback boundary,u16,1,1
+383E2,Rear heater upper feedback boundary,u16,1,1,Same values,442F2,Rear heater upper feedback boundary,u16,1,1
+383E4,Rear heater lower feedback boundary,u16,1,1,Same values,442F4,Rear heater lower feedback boundary,u16,1,1
+383EC,Actuator test high coolant limit,u16,1,1,Same values,48000,Actuator test high coolant limit,u16,1,1
+383EE,Actuator test high throttle limit,u16,1,1,Same values,48002,Actuator test high throttle limit,u16,1,1
+383F0,Actuator test RPM stability limit,u16,1,1,Same values,48004,Actuator test RPM stability limit,u16,1,1
+383F2,Actuator test high RPM limit,u16,1,1,Same values,48006,Actuator test high RPM limit,u16,1,1
+383F4,Actuator test state 64 entry count,u16,1,1,Same values,48008,Actuator test state 64 entry count,u16,1,1
+383F6,Actuator test qualifying interval,u32,1,1,Same values,4800A,Actuator test qualifying interval,u32,1,1
+383FA,Idle actuator mode delay,u32,1,1,Values differ,4800E,Idle actuator mode delay,u32,1,1
+383FE,Idle actuator startup wait,u32,1,1,Same values,48012,Idle actuator startup wait,u32,1,1
+38402,Idle actuator mode 16 coolant limit,u16,1,1,Same values,48016,Idle actuator mode 16 coolant limit,u16,1,1
+38404,Idle actuator mode 16 ratio threshold,u32,1,1,Same values,48018,Idle actuator mode 16 ratio threshold,u32,1,1
+38408,Large negative actuator target,u16,1,1,Same values,4801C,Large negative actuator target,u16,1,1
+3840A,Small negative actuator target,u16,1,1,Values differ,4801E,Small negative actuator target,u16,1,1
+3840C,Idle actuator target minimum,u16,1,1,Same values,48020,Idle actuator target minimum,u16,1,1
+3840E,Idle actuator target maximum,u16,1,1,Same values,48022,Idle actuator target maximum,u16,1,1
+38410,Idle actuator fixed position,u16,1,1,Same values,48024,Idle actuator fixed position,u16,1,1
+38412,Actuator low voltage boundary,u16,1,1,Same values,48026,Actuator low voltage boundary,u16,1,1
+38414,Actuator mode 4 low voltage,u16,1,1,Same values,48028,Actuator mode 4 low voltage,u16,1,1
+38416,Actuator voltage recovery margin,u16,1,1,Same values,4802A,Actuator voltage recovery margin,u16,1,1
+38418,Actuator drive interval on transition,u16,1,1,Values differ,4802C,Actuator drive interval on transition,u16,1,1
+3841A,Idle actuator low position threshold,u16,1,1,Same values,4802E,Idle actuator low position threshold,u16,1,1
+3841C,Idle position check coolant minimum,u16,1,1,Same values,48030,Idle position check coolant minimum,u16,1,1
+3841E,Idle position error filter,u16,1,1,Same values,48032,Idle position error filter,u16,1,1
+38420,Idle position learning stability test,u16,1,1,Same values,48034,Idle position learning stability test,u16,1,1
+38422,Idle position check wait,u32,1,1,Same values,48036,Idle position check wait,u32,1,1
+38426,Idle position check repeat wait,u32,1,1,Same values,4803A,Idle position check repeat wait,u32,1,1
+3842A,Idle position learning time,u32,1,1,Same values,4803E,Idle position learning time,u32,1,1
+3842E,Actuator default drive interval,u16,1,1,Values differ,48042,Actuator default drive interval,u16,1,1
+38430,Actuator states 5 to 7 drive interval,u16,1,1,Same values,48044,Actuator states 5 to 7 drive interval,u16,1,1
+38432,Actuator selected drive interval,u16,1,1,Values differ,48046,Actuator selected drive interval,u16,1,1
+38434,P1505 idle actuator monitor gate,u8,1,1,Same values,48048,Idle error magnitude branch,u8,1,1
+38436,P1505 idle error magnitude,u16,1,1,"Similar field, HW303 reader unresolved",,,,,
+38438,Idle actuator request - 16 points,u16,16,1,Same values,4804C,Idle actuator request - 16 points,u16,16,1
+38458,Idle actuator position curve,u16,1,16,Same values,4806C,Idle actuator position curve,u16,1,16
+38478,Idle position check lower load,u16,1,24,Same values,4808C,Idle position check lower load,u16,1,24
+384A8,Idle position check upper load,u16,1,24,Same values,480BC,Idle position check upper load,u16,1,24
+384D8,Idle position check reference,u16,24,12,Same values,480EC,Idle position check reference,u16,24,12
+38718,Absolute RPM error - 16 points,u16,16,1,Same values,4832C,Absolute RPM error - 16 points,u16,16,1
+38738,Idle position error lower threshold,s16,1,16,Same values,4834C,Idle position error lower threshold,s16,1,16
+38758,Idle position error upper threshold,s16,1,16,Same values,4836C,Idle position error upper threshold,s16,1,16
+38778,Engine RPM - 8 points,u16,8,1,Same values,442FC,Engine RPM - 8 points,u16,8,1
+38788,Timing in modes 1 and 2,s16,8,16,Same values,4430C,Timing in modes 1 and 2,s16,8,16
+38888,Main spark advance,s16,24,12,Same values,4440C,Main spark advance by calculated load and RPM,s16,24,12
+38AC8,Calculated load (raw) - 4 points,u16,4,1,Same values,4464C,Calculated load (raw) - 4 points,u16,4,1
+38AD0,Alternate spark table gate,u8,1,1,Same values,44654,Alternate spark table gate,u8,1,1
+38AD2,Alternate spark advance,s16,24,4,Same values,44656,Alternate spark advance by calculated load and RPM,s16,24,4
+38B92,"Spark by derived speed, flag set",s16,1,24,Same values,44716,"Spark by derived speed, flag set",s16,1,24
+38BC2,Pressure and coolant spark correction,s16,16,12,Same values,44746,Pressure and coolant spark correction,s16,16,12
+38D42,"Spark by derived speed, other modes",s16,1,24,Same values,448C6,"Spark by derived speed, other modes",s16,1,24
+38D72,Intake air spark correction,s16,16,12,Values differ,448F6,Intake air spark correction,s16,16,12
+38EF2,Coolant spark correction,s16,16,12,Same values,44A76,Coolant spark correction,s16,16,12
+39072,Saved IAT (C + 40) - 3 points,u16,3,1,Same values,44BF6,Saved IAT (C + 40) - 3 points,u16,3,1
+39078,Hot intake air spark correction,s16,16,3,Same values,44BFC,Hot intake air spark correction,s16,16,3
+390D8,Hot intake correction entry,u16,1,1,Same values,44C5C,Hot intake correction entry,u16,1,1
+390DA,Hot intake correction release,u16,1,1,Same values,44C5E,Hot intake correction release,u16,1,1
+390DC,Early spark ceiling time window,u32,1,1,Same values,44C60,Early spark ceiling time window,u32,1,1
+390E0,Early spark ceiling coolant cutoff,u16,1,1,Same values,44C64,Early spark ceiling coolant cutoff,u16,1,1
+390E2,Spark ceiling RPM boundary,u16,1,1,Same values,44C66,Spark ceiling RPM boundary,u16,1,1
+390E4,Spark ceiling release delay,u32,1,1,Same values,44C68,Spark ceiling release delay,u32,1,1
+390E8,Spark ceiling throttle test,u16,1,1,Same values,44C6C,Spark ceiling throttle test,u16,1,1
+390EA,Spark ceiling in states 16 and 64,s16,1,16,Same values,44C6E,Spark ceiling in states 16 and 64,s16,1,16
+3910A,Spark ceiling after state change,s16,1,16,Same values,44C8E,Spark ceiling after state change,s16,1,16
+3912A,Spark ceiling response boundary,s16,1,1,Same values,44CAE,Spark ceiling response boundary,s16,1,1
+3912C,Spark ceiling downward step,s16,1,1,Same values,44CB0,Spark ceiling downward step,s16,1,1
+3912E,State 512 spark target by RPM,s16,1,24,Values differ,44CB2,State 512 spark target by RPM,s16,1,24
+3915E,Coolant term for spark addition,s16,1,16,Same values,44CE2,Coolant term for spark addition,s16,1,16
+3917E,Spark rise rate limit,u16,1,1,Same values,44D02,Spark rise rate limit,u16,1,1
+39180,Spark fall rate limit,u16,1,1,Same values,44D04,Spark fall rate limit,u16,1,1
+39182,"State 512 spark rate, flag set",u16,1,24,Same values,44D06,"State 512 spark rate, flag set",u16,1,24
+391B2,"Entry spark offset, flag set",s16,1,24,Same values,44D36,"Entry spark offset, flag set",s16,1,24
+391E2,"State 512 spark rate, flag clear",u16,1,24,Same values,44D66,"State 512 spark rate, flag clear",u16,1,24
+39212,"Entry spark offset, flag clear",s16,1,24,Same values,44D96,"Entry spark offset, flag clear",s16,1,24
+39242,Spark rise limit with flag 45649,u16,1,1,Same values,44DC6,"Spark rise limit, condition A",u16,1,1
+39244,Spark rise limit with flag 4564A,u16,1,1,Same values,44DC8,"Spark rise limit, condition B",u16,1,1
+39246,Default spark rise limit,u16,1,1,Same values,44DCA,Default spark rise limit,u16,1,1
+39248,Common main timing addition,s16,1,1,Same values,44DCC,Common main timing addition,s16,1,1
+3924A,Spark offset for channel 0,s16,1,1,Same values,44DCE,Spark offset for channel 0,s16,1,1
+3924C,Spark offset for channel 1,s16,1,1,Same values,44DD0,Spark offset for channel 1,s16,1,1
+3924E,Spark offset for channel 2,s16,1,1,Same values,44DD2,Spark offset for channel 2,s16,1,1
+39250,Spark offset for channel 3,s16,1,1,Same values,44DD4,Spark offset for channel 3,s16,1,1
+39252,Road speed (km/h) - 4 points,u16,4,1,No accepted transfer,,,,,
+3925A,Spark RPM reference by road speed,s16,1,4,No accepted transfer,,,,,
+39262,Negative RPM difference spark offset,s16,1,1,No accepted transfer,,,,,
+39264,Negative RPM correction floor,s16,1,1,No accepted transfer,,,,,
+39266,Negative RPM difference gain,s16,1,1,No accepted transfer,,,,,
+39268,"Spark offset hold, mode 2",u32,1,1,No accepted transfer,,,,,
+3926C,"Spark offset fade, mode 2",u32,1,1,No accepted transfer,,,,,
+39270,"Spark offset hold, mode 4",u32,1,1,No accepted transfer,,,,,
+39274,"Spark offset fade, mode 4",u32,1,1,No accepted transfer,,,,,
+39278,Cold ignition dispatch threshold,u16,1,1,Same values,44DD6,Cold ignition dispatch threshold,u16,1,1
+3927A,Spark window pair B threshold,u16,1,1,Same values,44DD8,Spark window pair B threshold,u16,1,1
+3927C,"Spark lower offset, pair A",s16,1,16,Values differ,44DDA,"Spark lower offset, pair A",s16,1,16
+3929C,"Spark upper offset, pair A",s16,1,16,Values differ,44DFA,"Spark upper offset, pair A",s16,1,16
+392BC,"Spark lower offset, pair B",s16,1,16,Values differ,44E1A,"Spark lower offset, pair B",s16,1,16
+392DC,"Spark upper offset, pair B",s16,1,16,Values differ,44E3A,"Spark upper offset, pair B",s16,1,16
+392FC,RPM minus reference - 16 points,s16,16,1,Same values,44E5A,RPM difference - signed 16 points,s16,16,1
+3931C,Pressure ceiling for spark upper offset,u16,1,8,Same values,44E7A,Pressure ceiling for spark upper offset,u16,1,8
+3932C,Ratio timing correction gate,u8,1,1,Same values,44E8A,Ratio timing correction gate,u8,1,1
+3932E,Timing transition minimum count,u16,1,1,Same values,44E8C,Timing transition minimum count,u16,1,1
+39330,Time since low throttle entry,u16,1,1,Same values,44E8E,Time since low throttle entry,u16,1,1
+39332,Timing transition throttle change test,s16,1,1,Same values,44E90,Timing transition throttle change test,s16,1,1
+39334,Coolant threshold for timing transition,u16,1,16,Same values,44E92,Coolant threshold for timing transition,u16,1,16
+39354,"Timing hold count, state 2",u16,6,24,Values differ,44EB2,"Timing hold count, state 2",u16,6,24
+39474,"Timing fade count, state 2",u16,6,8,Same values,44FD2,"Timing fade count, state 2",u16,6,8
+394D4,"Timing hold count, state 4",u16,6,24,Same values,45032,"Timing hold count, state 4",u16,6,24
+395F4,"Timing fade count, state 4",u16,6,8,Same values,45152,"Timing fade count, state 4",u16,6,8
+39654,"Timing hold count, states 16 and 128",u16,6,24,Values differ,451B2,"Timing hold count, states 16 and 128",u16,6,24
+39774,"Timing fade count, states 16 and 128",u16,6,8,Same values,452D2,"Timing fade count, states 16 and 128",u16,6,8
+397D4,Ignition correction factor by speed ratio,s32,1,6,Values differ,45332,Ignition correction factor by speed ratio,s32,1,6
+397EC,State 2 spark correction,s16,24,12,Values differ,4534A,State 2 spark correction,s16,24,12
+39A2C,State 4 spark correction,s16,6,24,Values differ,4558A,State 4 spark correction,s16,6,24
+39B4C,State 16 and 128 spark correction,s16,6,24,Values differ,456AA,State 16 and 128 spark correction,s16,6,24
+39C6C,Additional timing correction gate,u8,1,1,Same values,457CA,Additional timing correction gate,u8,1,1
+39C6D,Timing transition state 4 option,u8,1,1,Same values,457CB,Timing transition state 4 option,u8,1,1
+39C6E,Additional timing hold count,u16,1,1,Same values,457CC,Additional timing hold count,u16,1,1
+39C70,Additional timing fade count,u16,1,1,Same values,457CE,Additional timing fade count,u16,1,1
+39C72,Engine RPM - 10 points,u16,10,1,Same values,457D0,Engine RPM - 10 points,u16,10,1
+39C86,Additional timing gain by class,u16,6,10,Values differ,457E4,Additional timing gain by class,u16,6,10
+39CFE,Throttle threshold for timing transition,u16,1,16,Same values,4585C,Throttle threshold for timing transition,u16,1,16
+39D1E,Timing state 1 throttle change boundary,s16,1,1,Same values,4587C,Timing state 1 throttle change boundary,s16,1,1
+39D20,State 128 timing change lower bound,s16,1,1,Same values,4587E,State 128 timing change lower bound,s16,1,1
+39D22,High throttle change boundary,s16,1,1,Same values,45880,High throttle change boundary,s16,1,1
+39D24,State 128 timing change upper bound,s16,1,1,Same values,45882,State 128 timing change upper bound,s16,1,1
+39D26,Timing transition observation count,u16,1,1,Same values,45884,Timing transition observation count,u16,1,1
+39D28,Coolant gain for ratio timing,u16,1,16,Same values,45886,Coolant gain for ratio timing,u16,1,16
+39D48,Ratio timing lower clamp,s16,1,1,Same values,458A6,Ratio timing lower clamp,s16,1,1
+39D4A,Ratio timing upper clamp,s16,1,1,Same values,458A8,Ratio timing upper clamp,s16,1,1
+39D4C,State 8 ratio correction gain,u16,1,1,Same values,458AA,State 8 ratio correction gain,u16,1,1
+39D4E,Transition spark term by load and RPM,s16,24,12,No accepted transfer,,,,,
+39F8E,Startup spark entry time limit,u32,1,1,Same values,458AC,Startup spark entry time limit,u32,1,1
+39F92,Startup spark phase duration,u32,1,1,Same values,458B0,Startup spark phase duration,u32,1,1
+39F96,Startup blend time at low throttle,u32,1,1,Same values,458B4,Startup blend time at low throttle,u32,1,1
+39F9A,Startup blend time at other throttle,u32,1,1,Same values,458B8,Startup blend time at other throttle,u32,1,1
+39F9E,Startup spark blend interval,u32,1,1,Same values,458BC,Startup spark blend interval,u32,1,1
+39FA2,Throttle-weighted spark starting value,s16,1,24,Same values,458C0,Throttle-weighted spark starting value,s16,1,24
+39FD2,Startup ignition coolant lower boundary,u16,1,1,Same values,458F0,Startup ignition coolant lower boundary,u16,1,1
+39FD4,Startup ignition coolant upper boundary,u16,1,1,Same values,458F2,Startup ignition coolant upper boundary,u16,1,1
+39FD6,Minimum intake temperature for early spark,u16,1,1,Same values,458F4,Minimum intake temperature for early spark,u16,1,1
+39FD8,Startup spark auxiliary input option,u8,1,1,Same values,458F6,Startup spark auxiliary input option,u8,1,1
+39FDA,Received-input ignition retard limit,u16,1,1,Same values,458F8,Received-input ignition retard limit,u16,1,1
+39FDC,Received-input retard increment,u16,1,1,Same values,458FA,Received-input retard increment,u16,1,1
+39FDE,Received-input retard decrement,u16,1,1,Same values,458FC,Received-input retard decrement,u16,1,1
+39FE0,Auxiliary relay base timing offset,s16,1,1,Same values,458FE,Auxiliary relay base timing offset,s16,1,1
+39FE2,Auxiliary relay timing offset in state 4,s16,1,1,Same values,45900,Auxiliary relay timing offset in state 4,s16,1,1
+39FE4,Auxiliary relay timing return step,s16,1,1,Same values,45902,Auxiliary relay timing return step,s16,1,1
+39FE6,Speed correction decay interval,u16,1,1,Same values,45904,Speed correction decay interval,u16,1,1
+39FE8,Speed correction rise interval,u16,1,1,Same values,45906,Speed correction rise interval,u16,1,1
+39FEA,Upper speed correction endpoint,s16,1,1,Same values,45908,Upper speed correction endpoint,s16,1,1
+39FEC,Lower speed correction endpoint,s16,1,1,Same values,4590A,Lower speed correction endpoint,s16,1,1
+39FEE,Signed speed correction rise step,s16,1,1,Same values,4590C,Signed speed correction rise step,s16,1,1
+39FF0,Signed speed correction decay,s16,1,1,Same values,4590E,Signed speed correction decay,s16,1,1
+39FF2,Conditional spark addition,s16,1,1,Same values,45910,Conditional spark addition,s16,1,1
+39FF4,Adjusted RPM - 24 points,u16,24,1,Same values,45912,Adjusted RPM - 24 points,u16,24,1
+3A024,Reference pressure spark correction,s16,1,12,Same values,45942,Reference pressure spark correction,s16,1,12
+3A03C,Pre-blend timing reduction gain,u16,1,1,Same values,4595A,Pre-blend timing reduction gain,u16,1,1
+3A03E,Pre-blend reduction ceiling,u16,1,1,Same values,4595C,Pre-blend reduction ceiling,u16,1,1
+3A040,Post-blend timing reduction gain,u16,1,1,Same values,4595E,Post-blend timing reduction gain,u16,1,1
+3A042,Post-blend reduction ceiling,u16,1,1,Same values,45960,Post-blend reduction ceiling,u16,1,1
+3A044,Fixed timing reduction in mode 3,s16,1,1,Same values,45962,Fixed timing reduction in mode 3,s16,1,1
+3A046,Throttle ceiling during startup spark,u16,1,1,Same values,45964,Throttle ceiling during startup spark,u16,1,1
+3A048,Spark ceiling upward step,s16,1,1,Same values,45966,Spark ceiling upward step,s16,1,1
+3A04A,Load-based spark ceiling selector,u8,1,1,Structure changed,45968,Load-based spark ceiling selector,u16,1,1
+3A04C,Spark ceiling by load and RPM,s16,8,8,Same values,4596A,Spark ceiling by load and RPM,s16,8,8
+3A0CC,Conditional timing road speed limit,u16,1,1,Same values,459EA,Conditional timing road speed limit,u16,1,1
+3A0CE,Conditional timing input limit,u16,1,1,Same values,459EC,Conditional timing input limit,u16,1,1
+3A0D0,Spark blend denominator,u16,1,1,Same values,459EE,Spark blend denominator,u16,1,1
+3A0D2,Spark blend rise by RPM,s16,1,24,Same values,459F0,Spark blend rise by RPM,s16,1,24
+3A102,Spark blend fall by RPM,s16,1,24,Same values,45A20,Spark blend fall by RPM,s16,1,24
+3A132,RPM offset for spark blending,u16,1,1,Same values,45A50,RPM offset for spark blending,u16,1,1
+3A134,Throttle threshold for spark blending,u16,1,1,Same values,45A52,Throttle threshold for spark blending,u16,1,1
+3A136,Individual timing offset gate,u8,1,1,Same values,45A54,Individual timing offset gate,u8,1,1
+3A137,Optional state 32 spark correction,u8,1,1,Values differ,45A55,Optional state 32 spark correction,u8,1,1
+3A138,State 32 spark correction RPM ceiling,u16,1,1,Values differ,45A56,State 32 spark correction RPM ceiling,u16,1,1
+3A13A,State 32 spark correction load ceiling,u16,1,1,Values differ,45A58,State 32 spark correction load ceiling,u16,1,1
+3A13C,State 32 speed variation gain,s16,1,1,Values differ,45A5A,State 32 speed variation gain,s16,1,1
+3A13E,State 32 minimum timing correction,s16,1,1,Values differ,45A5C,State 32 minimum timing correction,s16,1,1
+3A140,State 32 maximum timing correction,s16,1,1,Values differ,45A5E,State 32 maximum timing correction,s16,1,1
+3A142,Road speed entry boundary for timing,u16,1,1,Same values,45A60,Road speed entry boundary for timing,u16,1,1
+3A144,Road speed timing hysteresis,u16,1,1,Same values,45A62,Road speed timing hysteresis,u16,1,1
+3A146,Road speed timing hold time,u32,1,1,Same values,45A64,Road speed timing hold time,u32,1,1
+3A14A,Startup spark road condition wait,u16,1,1,Same values,45A68,Startup spark road condition wait,u16,1,1
+3A14C,Startup spark road speed boundary,u16,1,1,Same values,45A6A,Startup spark road speed boundary,u16,1,1
+3A14E,State 128 timing RPM boundary,u16,1,1,Same values,45A6C,State 128 timing RPM boundary,u16,1,1
+3A150,State 128 change threshold,u16,1,1,Values differ,45A6E,State 128 change threshold,u16,1,1
+3A152,State 128 RPM lower bound,u16,1,1,Same values,45A70,State 128 RPM lower bound,u16,1,1
+3A154,State 128 RPM upper bound,u16,1,1,Same values,45A72,State 128 RPM upper bound,u16,1,1
+3A156,State 512 spark delay by RPM,u16,1,8,Same values,45A74,State 512 spark delay by RPM,u16,1,8
+3A166,Startup spark inhibit count,u16,1,1,Same values,45A84,Startup spark inhibit count,u16,1,1
+3A168,"Spark lower offset, special branch",s16,1,16,Same values,45A86,"Spark lower offset, special branch",s16,1,16
+3A188,"Spark upper offset, special branch",s16,1,16,Same values,45AA6,"Spark upper offset, special branch",s16,1,16
+3A1A8,Throttle event counter threshold,u16,1,1,Same values,45AC6,Throttle event counter threshold,u16,1,1
+3A1AA,Ignition sequence first interval,u16,1,1,Same values,4838C,Ignition sequence first interval,u16,1,1
+3A1AC,Ignition sequence second interval,u16,1,1,Same values,4838E,Ignition sequence second interval,u16,1,1
+3A1AE,Ignition startup angle,u16,1,1,Same values,48390,Ignition startup angle,u16,1,1
+3A1B0,Ignition sequence angle reference,u16,1,1,Same values,48392,Ignition sequence angle reference,u16,1,1
+3A1B2,Positive spark change limit,s16,1,1,Same values,48394,Positive spark change limit,s16,1,1
+3A1B4,Negative spark change limit,s16,1,1,Same values,48396,Negative spark change limit,s16,1,1
+3A1B6,Startup ignition coolant boundary,u16,1,1,Same values,48398,Startup ignition coolant boundary,u16,1,1
+3A1B8,Ignition speed estimate gain,s16,1,1,Structure changed,4839A,Ignition speed estimate gain by RPM difference,u16,1,16
+3A1BA,Ignition scheduling branch above 450 RPM,u8,1,1,Same values,483BA,Ignition scheduling mode selector,u8,1,1
+3A1BC,Fan final release delay,u32,1,1,Same values,483C4,Fan final release delay,u32,1,1
+3A1C0,Normal pulse floor,u16,1,1,Same values,483C8,Normal pulse floor,u16,1,1
+3A1C2,Transition pulse threshold,u16,1,1,Same values,483CA,Transition pulse threshold,u16,1,1
+3A1C4,Alternate pulse floor,u16,1,1,Same values,483CC,Alternate pulse floor,u16,1,1
+3A1C6,Alternate zero comparison,u16,1,1,Same values,483CE,Alternate zero comparison,u16,1,1
+3A1C8,Mode-dependent pulse gain,u16,1,1,Same values,483D0,Mode-dependent pulse gain,u16,1,1
+3A1CA,Pulse scheduling division input,u32,1,1,Structure changed,483D2,Pulse scheduling division input,u16,1,1
+3A1CE,Pressure difference (raw) - 12 points,u16,12,1,Same values,483D6,Pressure difference (raw) - 12 points,u16,12,1
+3A1E6,Pulse gain by pressure difference,u16,1,12,Same values,483EE,Pulse gain by pressure difference,u16,1,12
+3A1FE,Pulse addition by battery voltage,u16,1,16,Same values,48406,Pulse addition by battery voltage,u16,1,16
+3A21E,Pulse offset by pressure difference,s16,1,12,Same values,48426,Pulse offset by pressure difference,s16,1,12
+3A236,Auxiliary injection angle,u16,1,1,Same values,4843E,Auxiliary injection angle,u16,1,1
+3A238,Mode 2 phase by coolant snapshot,u16,1,9,Same values,48440,Mode 2 phase by coolant snapshot,u16,1,9
+3A24A,Injection phase by load and RPM,u16,16,12,Same values,48452,Injection phase by load and RPM,u16,16,12
+3A3CA,Pulse gain by battery voltage,u16,1,16,Same values,485D2,Pulse gain by battery voltage,u16,1,16
+3A3EA,Speed state 8 intervention level,u16,1,1,Same values,485F2,Speed state 8 intervention level,u16,1,1
+3A3EC,Filtered RPM threshold in speed state 8,u16,1,1,Same values,485F4,Filtered RPM threshold in speed state 8,u16,1,1
+3A3EE,Low throttle filtered RPM threshold,u16,1,1,Same values,485F6,Low throttle filtered RPM threshold,u16,1,1
+3A3F0,Intervention by excess RPM bin,u16,1,6,Same values,485F8,Intervention by excess RPM bin,u16,1,6
+3A3FC,Excess RPM bin width,u16,1,1,Same values,48604,Excess RPM bin width,u16,1,1
+3A3FE,Intervention timer threshold,u32,1,1,Same values,48606,Intervention timer threshold,u32,1,1
+3A402,Accumulated pulse threshold by coolant,u16,1,16,Same values,4860A,Accumulated pulse threshold by coolant,u16,1,16
+3A422,Coolant snapshot gain for pulse threshold,u16,1,9,Same values,4862A,Coolant snapshot gain for pulse threshold,u16,1,9
+3A434,Reported pulse accumulation divisor,u16,1,1,Same values,4863C,Reported pulse accumulation divisor,u16,1,1
+3A44E,Pulse accumulator decrement,u16,1,1,Same values,48656,Pulse accumulator decrement,u16,1,1
+3A450,Injection phase slew limit,u16,1,1,Same values,48658,Injection phase slew limit,u16,1,1
+3A452,Pulse scheduling window check,u8,1,1,Same values,4865A,Pulse scheduling window check,u8,1,1
+3A454,Pulse accumulator selection,u8,1,1,Same values,4865C,Pulse accumulator selection,u8,1,1
+3A45A,Mode 01 supported PID list,u8,1,4,Same values,48662,Mode 01 supported PID list,u8,1,4
+3A45E,Continuous monitor support bits,u8,1,1,Same values,48666,Continuous monitor support bits,u8,1,1
+3A45F,Additional monitor support bits,u8,1,1,Same values,48667,Additional monitor support bits,u8,1,1
+3A460,Mode 01 extended PID support,u8,1,1,Same values,48668,Mode 01 extended PID support,u8,1,1
+3A461,PID 21 distance source,u8,1,1,Same values,48669,PID 21 distance source,u8,1,1
+3A463,Trim diagnostic variant,u8,1,1,Same values,4866B,Trim diagnostic variant,u8,1,1
+3A5F6,Oxygen event count limit,u8,1,1,Same values,45AC8,Oxygen event count limit,u8,1,1
+3A5F7,State 1024 oxygen correction gate,u8,1,1,Same values,45AC9,State 1024 oxygen correction gate,u8,1,1
+3A5F8,Transition correction lower bound,s16,1,1,Same values,45ACA,Transition correction lower bound,s16,1,1
+3A5FA,Transition correction initial value,s16,1,1,Same values,45ACC,Transition correction initial value,s16,1,1
+3A5FC,Transition gain for nonnegative deviation,s16,1,1,Same values,45ACE,Transition gain for nonnegative deviation,s16,1,1
+3A5FE,Transition gain for negative deviation,s16,1,1,Same values,45AD0,Transition gain for negative deviation,s16,1,1
+3A600,Alternate negative transition gain,s16,1,1,Same values,45AD2,Alternate negative transition gain,s16,1,1
+3A602,Learned transition step,s16,1,1,Same values,45AD4,Learned transition step,s16,1,1
+3A604,Load rate gain for transition,u16,1,1,Same values,45AD6,Load rate gain for transition,u16,1,1
+3A606,Catalyst model lower blend limit,u16,1,1,Same values,45AD8,Catalyst model lower blend limit,u16,1,1
+3A608,Catalyst model upper blend limit,u16,1,1,Same values,45ADA,Catalyst model upper blend limit,u16,1,1
+3A60A,Rear oxygen transition threshold,u16,1,1,Same values,45ADC,Rear oxygen transition threshold,u16,1,1
+3A60C,Front O2 (mV domain) - 8 points,u16,8,1,Same values,45ADE,Front O2 (mV domain) - 8 points,u16,8,1
+3A61C,Transition response by front oxygen voltage,u16,1,8,Same values,45AEE,Transition response by front oxygen voltage,u16,1,8
+3A62C,Biased term (raw) - 4 points,u16,4,1,Same values,45AFE,Biased term (raw) - 4 points,u16,4,1
+3A634,Load rate (raw) - 8 points,u16,8,1,Same values,45B06,Load rate (raw) - 8 points,u16,8,1
+3A644,Extra feedback delay after transition,u16,8,4,Same values,45B16,Extra feedback delay after transition,u16,8,4
+3A684,Heater reference voltage,u16,1,1,Same values,486CC,Heater reference voltage,u16,1,1
+3A686,Heater feedback filter,u16,1,1,Same values,486CE,Heater feedback filter,u16,1,1
+3A688,Heater sequencing delay,u32,1,1,Same values,486D0,Heater sequencing delay,u32,1,1
+3A68C,Front heater feedback ceiling,u16,1,1,Same values,486D4,Front heater feedback ceiling,u16,1,1
+3A68E,Front heater ratio upper limit,u16,1,1,Same values,486D6,Front heater ratio upper limit,u16,1,1
+3A690,Front heater ratio lower limit,u16,1,1,Same values,486D8,Front heater ratio lower limit,u16,1,1
+3A692,Upstream heater first time threshold,u16,1,9,Same values,486DA,Upstream heater first time threshold,u16,1,9
+3A6A4,Upstream heater second time threshold,u16,1,9,Same values,486EC,Upstream heater second time threshold,u16,1,9
+3A6B6,Upstream heater third time threshold,u16,1,9,Same values,486FE,Upstream heater third time threshold,u16,1,9
+3A6C8,Upstream heater initial command,u16,1,1,Same values,48710,Upstream heater initial command,u16,1,1
+3A6CA,"Upstream heater command, state 9",u16,1,9,Same values,48712,"Upstream heater command, state 9",u16,1,9
+3A6DC,"Upstream heater command, state 10",u16,1,9,Same values,48724,"Upstream heater command, state 10",u16,1,9
+3A6EE,Upstream heater running command,u16,8,8,Same values,48736,Upstream heater running command,u16,8,8
+3A76E,Rear heater feedback ceiling,u16,1,1,Same values,487B6,Rear heater feedback ceiling,u16,1,1
+3A770,Rear heater ratio upper limit,u16,1,1,Same values,487B8,Rear heater ratio upper limit,u16,1,1
+3A772,Rear heater ratio lower limit,u16,1,1,Same values,487BA,Rear heater ratio lower limit,u16,1,1
+3A774,Downstream heater first time threshold,u16,1,9,Same values,487BC,Downstream heater first time threshold,u16,1,9
+3A786,Downstream heater second time threshold,u16,1,9,Same values,487CE,Downstream heater second time threshold,u16,1,9
+3A798,Downstream heater third time threshold,u16,1,9,Same values,487E0,Downstream heater third time threshold,u16,1,9
+3A7AA,Downstream heater initial command,u16,1,1,Same values,487F2,Downstream heater initial command,u16,1,1
+3A7AC,"Downstream heater command, state 9",u16,1,9,Same values,487F4,"Downstream heater command, state 9",u16,1,9
+3A7BE,"Downstream heater command, state 10",u16,1,9,Same values,48806,"Downstream heater command, state 10",u16,1,9
+3A7D0,Downstream heater running command,u16,8,8,Same values,48818,Downstream heater running command,u16,8,8
+3A850,Heater feedback test delay,u16,1,1,Same values,48898,Heater feedback test delay,u16,1,1
+3A852,Heater supply upper threshold,u16,1,1,Same values,4889A,Heater supply upper threshold,u16,1,1
+3A854,Alternate throttle report fixed value,u16,1,1,No accepted transfer,,,,,
+3A856,High coolant status threshold,u16,1,1,Same values,4A3BE,High coolant status threshold,u16,1,1
+3A858,High coolant status release margin,u16,1,1,Same values,4A3C0,High coolant status release margin,u16,1,1
+3A85A,High coolant status delay,u32,1,1,Same values,4A3C2,High coolant status delay,u32,1,1
+3A85E,Alternate coolant report threshold,u16,1,1,"Similar field, HW303 reader unresolved",,,,,
+3A860,Alternate coolant report release margin,u16,1,1,"Similar field, HW303 reader unresolved",,,,,
+3A862,Catalyst partial window minimum,u16,1,1,Same values,4889E,Catalyst partial window minimum,u16,1,1
+3A864,Catalyst second stage transition count,u16,1,1,Same values,488A0,Catalyst second stage transition count,u16,1,1
+3A866,Catalyst first stage transition count,u16,1,1,Same values,488A2,Catalyst first stage transition count,u16,1,1
+3A868,Catalyst monitor history coefficients,s16,2,2,Same values,488A4,Catalyst monitor history coefficients,s16,2,2
+3A870,Catalyst monitor current sample gain,s16,1,1,Same values,488AC,Catalyst monitor current sample gain,s16,1,1
+3A872,Catalyst test lower limit by bin,u16,6,5,Same values,488AE,Catalyst test lower limit by bin,u16,6,5
+3A8AE,Catalyst monitor model by load and RPM,u16,8,8,Same values,488EA,Catalyst monitor model by load and RPM,u16,8,8
+3A92E,Model transition wait,u32,1,1,Same values,4896A,Model transition wait,u32,1,1
+3A932,Alternate model target,u16,1,1,Same values,4896E,Alternate model target,u16,1,1
+3A934,Model rise load-rate gain,u16,1,1,Same values,48970,Model rise load-rate gain,u16,1,1
+3A936,Catalyst model filter coefficient,u16,1,1,Same values,48972,Catalyst model filter coefficient,u16,1,1
+3A938,Alternate model filter coefficient,u16,1,1,Same values,48974,Alternate model filter coefficient,u16,1,1
+3A93A,Catalyst rear signal minimum,u16,1,1,Same values,48976,Catalyst rear signal minimum,u16,1,1
+3A93C,Catalyst rear signal maximum,u16,1,1,Same values,48978,Catalyst rear signal maximum,u16,1,1
+3A93E,Catalyst downstream signal filter,u16,1,1,Same values,4897A,Catalyst downstream signal filter,u16,1,1
+3A940,Catalyst test threshold by bin,u16,6,5,Same values,4897C,Catalyst test threshold by bin,u16,6,5
+3A97C,Catalyst monitor gate,u8,1,1,Same values,489B8,Catalyst monitor gate,u8,1,1
+3A97D,Catalyst test by speed ratio class,u8,1,6,Same values,489B9,Catalyst test by speed ratio class,u8,1,6
+3A985,Catalyst upstream input selector,u8,1,1,Same values,489C1,Catalyst upstream input selector,u8,1,1
+3A986,Catalyst accumulation requirement,u16,1,1,Same values,489C2,Catalyst accumulation requirement,u16,1,1
+3A988,Catalyst sample minimum,u16,1,1,Same values,489C4,Catalyst sample minimum,u16,1,1
+3A98A,Catalyst secondary count minimum,u16,1,1,Same values,489C6,Catalyst secondary count minimum,u16,1,1
+3A98C,Catalyst event ratio threshold,u16,1,1,Same values,489C8,Catalyst event ratio threshold,u16,1,1
+3A98E,Catalyst model eligibility threshold,u16,1,1,Same values,489CA,Catalyst model eligibility threshold,u16,1,1
+3A990,Model rise multiplier,u16,1,1,Same values,489CC,Model rise multiplier,u16,1,1
+3A992,Calculated load (raw) - 8 points,u16,8,1,Same values,489CE,Calculated load (raw) - 8 points,u16,8,1
+3A9A2,Engine RPM - 8 points,u16,8,1,Same values,489DE,Engine RPM - 8 points,u16,8,1
+3A9B2,Catalyst trim change limit,u16,1,1,Same values,489EE,Catalyst trim change limit,u16,1,1
+3A9B4,Catalyst rate denominator selector,u8,1,1,Same values,489F0,Catalyst rate denominator selector,u8,1,1
+3A9B5,Catalyst signal accumulation method,u8,1,1,Same values,489F1,Catalyst signal accumulation method,u8,1,1
+3A9B6,"Oxygen activity test, idle term maximum",u16,1,1,Same values,489F2,"Oxygen activity test, idle term maximum",u16,1,1
+3A9B8,"Oxygen activity test, idle speed limit",u16,1,1,Values differ,489F4,"Oxygen activity test, idle speed limit",u16,1,1
+3A9BA,"Oxygen activity test, pressure tolerance",u16,1,1,Same values,489F6,"Oxygen activity test, pressure tolerance",u16,1,1
+3A9BC,P1171 upper trim dwell count,u16,1,1,Same values,489F8,P1171 upper trim dwell count,u16,1,1
+3A9BE,P1171 lower trim dwell count,u16,1,1,Same values,489FA,P1171 lower trim dwell count,u16,1,1
+3A9C0,P1171 observation window,u16,1,1,Same values,489FC,P1171 observation window,u16,1,1
+3A9C2,Oxygen activity accumulation length,u16,1,1,Same values,489FE,Oxygen activity accumulation length,u16,1,1
+3A9C4,P0170 low difference threshold,s32,1,1,Same values,48A00,P0170 low difference threshold,s32,1,1
+3A9C8,P0170 high difference threshold,s32,1,1,Same values,48A04,P0170 high difference threshold,s32,1,1
+3A9CC,P0170 low learned multiplier,u32,1,1,Same values,48A08,P0170 low learned multiplier,u32,1,1
+3A9D0,P0170 high learned multiplier,u32,1,1,Same values,48A0C,P0170 high learned multiplier,u32,1,1
+3A9D4,P0170 pressure coordinate lower bound,u16,1,1,Same values,48A10,P0170 pressure coordinate lower bound,u16,1,1
+3A9D6,P0170 pressure coordinate upper bound,u16,1,1,Same values,48A12,P0170 pressure coordinate upper bound,u16,1,1
+3A9D8,P0170 speed coordinate lower bound,u16,1,1,Same values,48A14,P0170 speed coordinate lower bound,u16,1,1
+3A9DA,P0170 speed coordinate upper bound,u16,1,1,Same values,48A16,P0170 speed coordinate upper bound,u16,1,1
+3A9DC,Minimum coolant for trim monitoring,u16,1,1,Same values,48A18,Minimum coolant for trim monitoring,u16,1,1
+3A9DE,Trim observation start delay,u16,1,1,Same values,48A1A,Trim observation start delay,u16,1,1
+3A9E0,Activity test state 64 duration,u16,1,1,Same values,48A1C,Activity test state 64 duration,u16,1,1
+3A9E2,Activity test sample delay,u16,1,1,Same values,48A1E,Activity test sample delay,u16,1,1
+3A9E4,Qualifying state 64 occurrences,u16,1,1,Same values,48A20,Qualifying state 64 occurrences,u16,1,1
+3A9E6,Oxygen activity accumulator boundary,s32,1,1,Same values,48A22,Oxygen activity accumulator boundary,s32,1,1
+3A9EA,P0170 averaging count,u8,1,1,Same values,48A26,P0170 averaging count,u8,1,1
+3A9EB,P0170 class 2 sample count,u8,1,1,Same values,48A27,P0170 class 2 sample count,u8,1,1
+3A9EC,Activity test repetition boundary,u8,1,1,Same values,48A28,Activity test repetition boundary,u8,1,1
+3A9ED,Trim monitor scheduling flag,u8,1,1,Same values,48A29,Trim monitor scheduling flag,u8,1,1
+3A9EE,First activity stability band,u16,1,1,Same values,48A2A,First activity stability band,u16,1,1
+3A9F0,Second activity stability band,u16,1,1,Same values,48A2C,Second activity stability band,u16,1,1
+3A9F2,Activity stability entry delay,u8,1,1,Same values,48A2E,Activity stability entry delay,u8,1,1
+3A9F3,Activity stability exit delay,u8,1,1,Same values,48A2F,Activity stability exit delay,u8,1,1
+3A9F4,Minimum intake temperature for activity test,u8,1,1,Same values,48A30,Minimum intake temperature for activity test,u8,1,1
+3A9F5,P1171 clamp result flag,u8,1,1,Same values,48A31,P1171 clamp result flag,u8,1,1
+3A9F6,P0170 threshold result flag,u8,1,1,Same values,48A32,P0170 threshold result flag,u8,1,1
+3A9F8,Lower clamp state 8 count,u16,1,1,Same values,48A34,Lower clamp state 8 count,u16,1,1
+3A9FA,Lower clamp state 8 window,u16,1,1,Same values,48A36,Lower clamp state 8 window,u16,1,1
+3AA04,Misfire state entry coolant minimum,u16,1,1,Same values,48A38,Misfire state entry coolant minimum,u16,1,1
+3AA06,Misfire state delay by coolant,u16,1,9,Same values,48A3A,Misfire state delay by coolant,u16,1,9
+3AA18,Misfire state restart count,u16,1,1,Same values,48A4C,Misfire state restart count,u16,1,1
+3AA1A,Misfire state count limit,u16,1,16,Same values,48A4E,Misfire state count limit,u16,1,16
+3AA3A,Misfire comparison term A,s16,16,12,Same values,48A6E,Misfire comparison term A,s16,16,12
+3ABBA,Misfire comparison term B,s16,16,12,Same values,48BEE,Misfire comparison term B,s16,16,12
+3AD3A,Misfire transition speed A,u16,1,1,Same values,48D6E,Misfire transition speed A,u16,1,1
+3AD3C,Misfire transition speed B,u16,1,1,Same values,48D70,Misfire transition speed B,u16,1,1
+3AD3E,Misfire state lower RPM,u16,1,1,Same values,48D72,Misfire state lower RPM,u16,1,1
+3AD40,Misfire state upper RPM,u16,1,1,Same values,48D74,Misfire state upper RPM,u16,1,1
+3AD42,First speed band interval limit,u16,1,1,Same values,48D76,First speed band interval limit,u16,1,1
+3AD44,Second speed band interval limit,u16,1,1,Same values,48D78,Second speed band interval limit,u16,1,1
+3AD46,Speed band acceptance count,u16,1,1,Same values,48D7A,Speed band acceptance count,u16,1,1
+3AD48,Speed band upper RPM,u16,1,1,Same values,48D7C,Speed band upper RPM,u16,1,1
+3AD4A,Speed band middle RPM,u16,1,1,Same values,48D7E,Speed band middle RPM,u16,1,1
+3AD4C,Speed band lower RPM,u16,1,1,Same values,48D80,Speed band lower RPM,u16,1,1
+3AD4E,Speed band count,u16,1,1,Same values,48D82,Speed band count,u16,1,1
+3AD50,Misfire scaled load boundary,u16,8,16,Same values,48D84,Misfire scaled load boundary,u16,8,16
+3AE50,Misfire load delay reload,u16,1,1,Same values,48E84,Misfire load delay reload,u16,1,1
+3AE52,Operating state exclusion countdown,u16,1,1,Same values,48E86,Operating state exclusion countdown,u16,1,1
+3AE54,Throttle settling countdown,u16,1,1,Same values,48E88,Throttle settling countdown,u16,1,1
+3AE56,Misfire observation entry delay,u16,1,1,Same values,48E8A,Misfire observation entry delay,u16,1,1
+3AE58,Misfire throttle change limit,u16,1,1,Same values,48E8C,Misfire throttle change limit,u16,1,1
+3AE5A,Throttle opening exclusion count,u16,1,1,Same values,48E8E,Throttle opening exclusion count,u16,1,1
+3AE5C,Throttle closing exclusion count,u16,1,1,Same values,48E90,Throttle closing exclusion count,u16,1,1
+3AE5E,Misfire window lower RPM,u16,1,1,Values differ,48E92,Misfire window lower RPM,u16,1,1
+3AE60,Misfire window upper RPM,u16,1,1,Same values,48E94,Misfire window upper RPM,u16,1,1
+3AE62,Misfire window coolant minimum,u16,1,1,Same values,48E96,Misfire window coolant minimum,u16,1,1
+3AE64,Misfire window coolant maximum,u16,1,1,Same values,48E98,Misfire window coolant maximum,u16,1,1
+3AE66,Misfire positive comparison weight,s32,1,1,Same values,48E9A,Misfire positive comparison weight,s32,1,1
+3AE6A,Misfire negative comparison weight,s32,1,1,Same values,48E9E,Misfire negative comparison weight,s32,1,1
+3AE6E,Misfire comparison coolant gain,u16,9,6,Same values,48EA2,Misfire comparison coolant gain,u16,9,6
+3AEDA,First misfire comparison speed limit,u16,1,1,Same values,48F0E,First misfire comparison speed limit,u16,1,1
+3AEDC,Second misfire comparison speed limit,u16,1,1,Same values,48F10,Second misfire comparison speed limit,u16,1,1
+3AEDE,Misfire operating state selection,u8,1,1,Same values,48F12,Misfire operating state selection,u8,1,1
+3AEDF,Extra misfire holdoff condition,u8,1,1,Same values,48F13,Extra misfire holdoff condition,u8,1,1
+3AEE0,Misfire holdoff speed boundary,u16,1,1,Same values,48F14,Misfire holdoff speed boundary,u16,1,1
+3AEE2,Misfire holdoff length,u16,1,1,Same values,48F16,Misfire holdoff length,u16,1,1
+3AEE4,Misfire signed comparison factor,u16,16,12,Same values,48F18,Misfire signed comparison factor,u16,16,12
+3B064,Misfire channel attribution threshold,u16,1,1,Same values,49098,Misfire channel attribution threshold,u16,1,1
+3B066,Misfire channel attribution multiplier,u16,1,1,Same values,4909A,Misfire channel attribution multiplier,u16,1,1
+3B068,Second misfire comparison multiplier,u16,1,1,Same values,4909C,Second misfire comparison multiplier,u16,1,1
+3B06A,Misfire count threshold by mean load and RPM,u16,5,5,Same values,4909E,Misfire count threshold by mean load and RPM,u16,5,5
+3B09C,Misfire eligibility and fuel branch flag,u8,1,1,Same values,490D0,Misfire eligibility and fuel branch flag,u8,1,1
+3B09D,Misfire entry stationary check,u8,1,1,Same values,490D1,Misfire entry stationary check,u8,1,1
+3B09E,Misfire ignition change threshold,s16,1,1,Same values,490D2,Misfire ignition change threshold,s16,1,1
+3B0A0,Misfire ratio state countdown,u16,1,1,Same values,490D4,Misfire ratio state countdown,u16,1,1
+3B0A2,Misfire speed flag countdown,u16,1,1,Same values,490D6,Misfire speed flag countdown,u16,1,1
+3B0A4,Misfire initial countdown,u16,1,16,Same values,490D8,Misfire initial countdown,u16,1,16
+3B0C4,Misfire idle transition countdown,u16,1,1,Same values,490F8,Misfire idle transition countdown,u16,1,1
+3B0C6,Misfire speed drop margin,u16,1,1,Same values,490FA,Misfire speed drop margin,u16,1,1
+3B0C8,Misfire speed drop delay,u16,1,1,Same values,490FC,Misfire speed drop delay,u16,1,1
+3B0CA,Mean RPM - 5 points,u16,5,1,Same values,490FE,Mean RPM - 5 points,u16,5,1
+3B0D4,Mean load (raw) - 5 points,u16,5,1,Same values,49108,Mean load (raw) - 5 points,u16,5,1
+3B0DE,Stationary check follow-up delay,u16,1,1,Same values,49112,Stationary check follow-up delay,u16,1,1
+3B0E0,Misfire calculation RPM split,u16,1,1,Same values,49114,Misfire calculation RPM split,u16,1,1
+3B0E2,Misfire comparison limit A,u16,9,6,Same values,49116,Misfire comparison limit A,u16,9,6
+3B14E,Misfire comparison limit B,u16,9,6,Same values,49182,Misfire comparison limit B,u16,9,6
+3B1BA,Saved load (raw) - 12 points,u16,12,1,Same values,491EE,Saved load (raw) - 12 points,u16,12,1
+3B1D2,Saved RPM - 16 points,u16,16,1,Same values,49206,Saved RPM - 16 points,u16,16,1
+3B1F2,Saved load (raw) - 6 points,u16,6,1,Same values,49226,Saved load (raw) - 6 points,u16,6,1
+3B1FE,Ignition history offset,u8,1,1,Same values,49232,Ignition history offset,u8,1,1
+3B1FF,Misfire history weight A,u8,1,1,Same values,49233,Misfire history weight A,u8,1,1
+3B200,Misfire history weight B,u8,1,1,Same values,49234,Misfire history weight B,u8,1,1
+3B202,Speed band sampling coolant minimum,u16,1,1,Same values,49236,Speed band sampling coolant minimum,u16,1,1
+3B204,Front oxygen test threshold by bin,u16,6,5,Same values,49238,Front oxygen test threshold by bin,u16,6,5
+3B240,Front oxygen upper test bound,s16,6,5,Same values,49274,Front oxygen upper test bound,s16,6,5
+3B27C,Front oxygen lower test bound,s16,6,5,Same values,492B0,Front oxygen lower test bound,s16,6,5
+3B2B8,Front oxygen interrupted window minimum,u16,1,1,Same values,492EC,Front oxygen interrupted window minimum,u16,1,1
+3B2BA,Front oxygen steady window boundary,u16,1,1,Same values,492EE,Front oxygen steady window boundary,u16,1,1
+3B2BC,Front oxygen sample minimum,u16,1,1,Same values,492F0,Front oxygen sample minimum,u16,1,1
+3B2BE,Front oxygen bin count minimum,u16,1,1,Same values,492F2,Front oxygen bin count minimum,u16,1,1
+3B2C0,Front oxygen event ratio threshold,u16,1,1,Same values,492F4,Front oxygen event ratio threshold,u16,1,1
+3B2C2,Front oxygen upper signal limit,u16,1,1,Same values,492F6,Front oxygen upper signal limit,u16,1,1
+3B2C4,Front oxygen lower signal limit,u16,1,1,Same values,492F8,Front oxygen lower signal limit,u16,1,1
+3B2C6,Front oxygen lower threshold test,u8,1,1,Same values,492FA,Front oxygen lower threshold test,u8,1,1
+3B2C7,Front oxygen signed band test,u8,1,1,Same values,492FB,Front oxygen signed band test,u8,1,1
+3B2C8,Front oxygen signal band test,u8,1,1,Same values,492FC,Front oxygen signal band test,u8,1,1
+3B2C9,Front oxygen monitor gate,u8,1,1,Same values,492FD,Front oxygen monitor gate,u8,1,1
+3B2CA,Front oxygen monitor input selector,u8,1,1,Same values,492FE,Front oxygen monitor input selector,u8,1,1
+3B2CB,Front oxygen difference deadband,u8,1,1,Same values,492FF,Front oxygen difference deadband,u8,1,1
+3B2CC,Oxygen test RPM stability limit,u16,1,1,Same values,49300,Oxygen test RPM stability limit,u16,1,1
+3B2CE,Oxygen test pressure stability limit,u16,1,1,Same values,49302,Oxygen test pressure stability limit,u16,1,1
+3B2D0,Front oxygen rate denominator selector,u8,1,1,Same values,49304,Front oxygen rate denominator selector,u8,1,1
+3B2D2,Rear oxygen state check,u8,1,1,Same values,49306,Rear oxygen state check,u8,1,1
+3B2D4,Rear oxygen transition allowance,u16,1,1,Same values,49308,Rear oxygen transition allowance,u16,1,1
+3B2D6,High rear signal reload A,u16,1,1,Same values,4930A,High rear signal reload A,u16,1,1
+3B2D8,Low rear signal reload A,u16,1,1,Same values,4930C,Low rear signal reload A,u16,1,1
+3B2DA,High rear signal reload B,u16,1,1,Same values,4930E,High rear signal reload B,u16,1,1
+3B2DC,Low rear signal reload B,u16,1,1,Same values,49310,Low rear signal reload B,u16,1,1
+3B2DE,Rear oxygen upper switching margin,u16,1,1,Same values,49312,Rear oxygen upper switching margin,u16,1,1
+3B2E0,Rear oxygen lower switching margin,u16,1,1,Same values,49314,Rear oxygen lower switching margin,u16,1,1
+3B2E2,Rear oxygen high persistence threshold,u16,1,1,Same values,49316,Rear oxygen high persistence threshold,u16,1,1
+3B2E4,Rear oxygen low persistence threshold,u16,1,1,Same values,49318,Rear oxygen low persistence threshold,u16,1,1
+3B2E6,Coil A feedback correction index,u8,1,1,Merged into channel selector vector,4AD56,Coil feedback correction indices,u8,1,2
+3B2E7,Coil B feedback correction index,u8,1,1,Merged into channel selector vector,4AD56,Coil feedback correction indices,u8,1,2
+3B2EA,Dwell feedback voltage floor,u16,1,1,Same values,4931A,Dwell feedback voltage floor,u16,1,1
+3B2EC,Base coil dwell by voltage,u16,1,16,Values differ,4931C,Base coil dwell by battery voltage,u16,1,16
+3B30C,State 1 dwell gain,u16,1,1,Same values,4933C,State 1 dwell gain,u16,1,1
+3B30E,Dwell feedback gain A,u16,1,1,Same values,4933E,Dwell feedback gain A,u16,1,1
+3B310,Dwell feedback gain B,u16,1,1,Same values,49340,Dwell feedback gain B,u16,1,1
+3B312,Dwell feedback gain by voltage,u16,1,16,Same values,49342,Dwell feedback gain by voltage,u16,1,16
+3B332,Coil dwell ceiling,u16,1,1,Same values,49362,Coil dwell ceiling,u16,1,1
+3B334,Relay condition maximum duration,u16,1,1,Values differ,45B56,Relay condition maximum duration,u16,1,1
+3B336,Relay state 2 delay,u16,1,1,Values differ,45B58,Relay state 2 delay,u16,1,1
+3B338,Relay state 17 delay,u16,1,1,Same values,45B5A,Relay state 17 delay,u16,1,1
+3B33A,Relay state 9 delay,u16,1,1,Values differ,45B5C,Relay state 9 delay,u16,1,1
+3B33C,Relay throttle change opening limit,u16,1,1,Same values,45B5E,Relay throttle change opening limit,u16,1,1
+3B33E,Relay throttle change threshold,s16,1,1,Values differ,45B60,Relay throttle change threshold,s16,1,1
+3B340,Relay throttle change RPM limit,u16,1,1,Values differ,45B62,Relay throttle change RPM limit,u16,1,1
+3B342,Engine RPM - 8 points,u16,8,1,Same values,45B64,Engine RPM - 8 points,u16,8,1
+3B352,Relay upper throttle threshold,u16,8,5,Values differ,45B74,Relay upper throttle threshold,u16,8,5
+3B3A2,Relay lower throttle threshold,u16,8,5,Same values,45BC4,Relay lower throttle threshold,u16,8,5
+3B3F2,Relay high RPM threshold,u16,1,1,Same values,45C14,Relay high RPM threshold,u16,1,1
+3B3F4,Relay high RPM release margin,u16,1,1,Same values,45C16,Relay high RPM release margin,u16,1,1
+3B3F6,Relay low RPM threshold,u16,1,1,Same values,45C18,Relay low RPM threshold,u16,1,1
+3B3F8,Relay low RPM margin,u16,1,1,Same values,45C1A,Relay low RPM margin,u16,1,1
+3B3FA,Relay high coolant threshold,u16,1,1,Same values,45C1C,Relay high coolant threshold,u16,1,1
+3B3FC,Relay coolant release margin,u16,1,1,Same values,45C1E,Relay coolant release margin,u16,1,1
+3B3FE,Relay state transition delays,u16,6,2,Same values,45C20,Relay state transition delays,u16,6,2
+3B416,Relay wait after state change,u16,1,1,Same values,45C38,Relay wait after state change,u16,1,1
+3B418,Relay second coolant limit,u16,1,1,Same values,45C3A,Relay second coolant limit,u16,1,1
+3B41A,Relay road speed limit,u8,1,1,Same values,45C3C,Relay road speed limit,u8,1,1
+3B41B,P1531 response to status 26,u8,1,1,Same values,45C3D,P1531 response to status 26,u8,1,1
+3B41C,P1531 response to status 28,u8,1,1,Same values,45C3E,P1531 response to status 28,u8,1,1
+3B41D,P1531 response to status 29,u8,1,1,Same values,45C3F,P1531 response to status 29,u8,1,1
+3B41E,Knock correction load threshold,u16,1,16,Same values,49364,Knock correction load threshold,u16,1,16
+3B43E,Knock correction coolant minimum,u16,1,1,Same values,49384,Knock correction coolant minimum,u16,1,1
+3B440,Second knock load threshold,u16,1,16,Same values,49386,Second knock load threshold,u16,1,16
+3B460,Second knock load release margin,u16,1,1,Same values,493A6,Second knock load release margin,u16,1,1
+3B462,Knock offset by channel at low RPM,u16,1,4,Same values,493A8,Knock offset by channel at low RPM,u16,1,4
+3B46A,Knock offset by channel at high RPM,u16,1,4,Same values,493B0,Knock offset by channel at high RPM,u16,1,4
+3B472,Knock channel (raw) - 16 points,u16,16,1,Same values,493B8,Knock channel (raw) - 16 points,u16,16,1
+3B492,Knock channel conversion,u16,1,16,Same values,493D8,Knock channel conversion,u16,1,16
+3B4B2,Knock background filter,u16,1,1,Same values,493F8,Knock background filter,u16,1,1
+3B4B4,High RPM knock offset selection,u16,1,1,Same values,493FA,High RPM knock offset selection,u16,1,1
+3B4B6,Low RPM knock offset selection,u16,1,1,Same values,493FC,Low RPM knock offset selection,u16,1,1
+3B4B8,Knock filter starting value,u16,1,1,Same values,493FE,Knock filter starting value,u16,1,1
+3B4BA,First fan timed hold,u32,1,1,Values differ,45C40,First fan timed hold,u32,1,1
+3B4BE,Fan input transition delays,u16,2,2,Same values,45C44,Fan input transition delays,u16,2,2
+3B4C6,"Fan 1 coolant threshold, modes 0 2 4",u16,1,1,Same values,45C4C,"Fan 1 coolant threshold, modes 0 2 4",u16,1,1
+3B4C8,"Fan 1 coolant threshold, other modes",u16,1,1,Values differ,45C4E,"Fan 1 coolant threshold, other modes",u16,1,1
+3B4CA,Fan 1 release margin,u16,1,1,Same values,45C50,Fan 1 release margin,u16,1,1
+3B4CC,"Fan 2 coolant threshold, modes 0 2 4",u16,1,1,Same values,45C52,"Fan 2 coolant threshold, modes 0 2 4",u16,1,1
+3B4CE,"Fan 2 coolant threshold, other modes",u16,1,1,Values differ,45C54,"Fan 2 coolant threshold, other modes",u16,1,1
+3B4D0,Fan 2 release margin,u16,1,1,Same values,45C56,Fan 2 release margin,u16,1,1
+3B4D2,Fan output transition delays,u16,2,2,Same values,45C58,Fan output transition delays,u16,2,2
+3B4DA,Temperature eligibility recheck interval,u8,1,1,Same values,45C60,Temperature eligibility recheck interval,u8,1,1
+3B4DB,Temperature state 4 first countdown,u8,1,1,Same values,45C61,Temperature state 4 first countdown,u8,1,1
+3B4DC,Temperature state 4 second countdown,u8,1,1,Same values,45C62,Temperature state 4 second countdown,u8,1,1
+3B4DD,Temperature state 6 reload count,u8,1,1,Same values,45C63,Temperature state 6 reload count,u8,1,1
+3B4DE,Weighted temperature - 8 points,u16,8,1,Same values,45C64,Weighted temperature - 8 points,u16,8,1
+3B4EE,Update count - 8 points,u16,8,1,Same values,45C74,Update count - 8 points,u16,8,1
+3B4FE,Temperature and counter factor,u16,8,8,Same values,45C84,Temperature and counter factor,u16,8,8
+3B57E,Initial temperature factor increase,u16,1,1,Same values,45D04,Initial temperature factor increase,u16,1,1
+3B580,Initial temperature factor decrease,u16,1,1,Same values,45D06,Initial temperature factor decrease,u16,1,1
+3B582,Factor increase on state change,u16,1,1,Same values,45D08,Factor increase on state change,u16,1,1
+3B584,Factor decrease on state change,u16,1,1,Same values,45D0A,Factor decrease on state change,u16,1,1
+3B586,Repeated temperature factor increase,u16,1,1,Same values,45D0C,Repeated temperature factor increase,u16,1,1
+3B588,Repeated temperature factor decrease,u16,1,1,Same values,45D0E,Repeated temperature factor decrease,u16,1,1
+3B58A,State 6 factor return step,u16,1,1,Same values,45D10,State 6 factor return step,u16,1,1
+3B58C,"Temperature blend gain, bank 0",u16,1,8,Same values,45D12,"Temperature blend gain, bank 0",u16,1,8
+3B59C,"Temperature blend gain, bank 1",u16,1,8,Same values,45D22,"Temperature blend gain, bank 1",u16,1,8
+3B5AC,"Temperature blend gain, bank 2",u16,1,8,Same values,45D32,"Temperature blend gain, bank 2",u16,1,8
+3B5BC,Coolant weight in temperature blend,u16,1,1,Same values,45D42,Coolant weight in temperature blend,u16,1,1
+3B5BE,Temperature bank recheck count,u16,1,1,Same values,45D44,Temperature bank recheck count,u16,1,1
+3B5C0,Supply threshold for temperature blend,u16,1,1,Same values,45D46,Supply threshold for temperature blend,u16,1,1
+3B5C2,Temperature bank intake boundary,u16,1,1,Same values,45D48,Temperature bank intake boundary,u16,1,1
+3B5C4,Intake threshold for temperature blend,u16,1,1,Same values,45D4A,Intake threshold for temperature blend,u16,1,1
+3B5C6,Temperature bank coolant boundary,u16,1,1,Same values,45D4C,Temperature bank coolant boundary,u16,1,1
+3B5C8,Coolant threshold for temperature blend,u16,1,1,Same values,45D4E,Coolant threshold for temperature blend,u16,1,1
+3B5CA,Default temperature factor gain,u16,1,1,Same values,45D50,Default temperature factor gain,u16,1,1
+3B5CC,Alternate temperature factor gain,u16,1,1,Same values,45D52,Alternate temperature factor gain,u16,1,1
+3B5CE,Temperature blend count cutoff,u16,1,1,Same values,45D54,Temperature blend count cutoff,u16,1,1
+3B5D0,Temperature blend state gate,u8,1,1,Same values,45D56,Temperature blend state gate,u8,1,1
+3B5D1,Temperature factor update interval,u8,1,1,Same values,45D57,Temperature factor update interval,u8,1,1
+3B5D2,Temperature blend entry threshold,u8,1,1,Same values,45D58,Temperature blend entry threshold,u8,1,1
+3B5D3,Minimum blended temperature,u8,1,1,Same values,45D59,Minimum blended temperature,u8,1,1
+3B5D4,Temperature blend drop threshold,u8,1,1,Same values,45D5A,Temperature blend drop threshold,u8,1,1
+3B5D6,Oxygen feedback startup count,u16,1,16,Same values,45D5C,Oxygen feedback startup count,u16,1,16
+3B5F6,Oxygen feedback initial wait,u16,1,16,Same values,45D7C,Oxygen feedback initial wait,u16,1,16
+3B616,Front oxygen transition count,u16,1,1,Same values,45D9C,Front oxygen transition count,u16,1,1
+3B618,High signal counter A,u16,1,1,Same values,45D9E,High signal counter A,u16,1,1
+3B61A,Low signal counter A,u16,1,1,Same values,45DA0,Low signal counter A,u16,1,1
+3B61C,High signal counter B,u16,1,1,Same values,45DA2,High signal counter B,u16,1,1
+3B61E,Low signal counter B,u16,1,1,Same values,45DA4,Low signal counter B,u16,1,1
+3B620,Upstream feedback transfer step,u16,1,1,Same values,45DA6,Upstream feedback transfer step,u16,1,1
+3B622,Upstream switching reference ceiling,u16,1,1,Same values,45DA8,Upstream switching reference ceiling,u16,1,1
+3B624,Upstream switching reference floor,u16,1,1,Same values,45DAA,Upstream switching reference floor,u16,1,1
+3B626,Upstream switching reference margin,u16,1,1,Same values,45DAC,Upstream switching reference margin,u16,1,1
+3B628,Switching reference position,u16,1,1,Same values,45DAE,Switching reference position,u16,1,1
+3B62A,Minimum load for oxygen feedback,u16,1,1,Same values,45DB0,Minimum load for oxygen feedback,u16,1,1
+3B62C,Feedback load ceiling by RPM,u16,1,16,Same values,45DB2,Feedback load ceiling by RPM,u16,1,16
+3B64C,Feedback RPM lower bound,u16,1,1,Same values,45DD2,Feedback RPM lower bound,u16,1,1
+3B64E,Feedback RPM upper bound,u16,1,1,Same values,45DD4,Feedback RPM upper bound,u16,1,1
+3B650,Conditional feedback coolant floor,u16,1,1,Same values,45DD6,Conditional feedback coolant floor,u16,1,1
+3B652,Feedback coolant comparison,u16,1,1,Same values,45DD8,Feedback coolant comparison,u16,1,1
+3B654,Conditional coolant floor in status 64,u16,1,1,Same values,45DDA,Conditional coolant floor in status 64,u16,1,1
+3B656,Feedback intake temperature floor,u16,1,1,Same values,45DDC,Feedback intake temperature floor,u16,1,1
+3B658,Feedback entry countdown,u16,1,1,Same values,45DDE,Feedback entry countdown,u16,1,1
+3B65A,Feedback count in status 64,u16,1,1,Same values,45DE0,Feedback count in status 64,u16,1,1
+3B65C,Upstream trim lower clamp,u16,1,1,Same values,45DE2,Upstream trim lower clamp,u16,1,1
+3B65E,Upstream trim upper clamp,u16,1,1,Same values,45DE4,Upstream trim upper clamp,u16,1,1
+3B660,Feedback step count,u16,8,8,Same values,45DE6,Feedback step count,u16,8,8
+3B6E0,Fixed downward trim step,u16,1,1,Values differ,45E66,Fixed downward trim step,u16,1,1
+3B6E2,Fixed upward trim step,u16,1,1,Values differ,45E68,Fixed upward trim step,u16,1,1
+3B6E4,Downward trim step,u16,8,8,Same values,45E6A,Downward trim step,u16,8,8
+3B764,Upward trim step,u16,8,8,Same values,45EEA,Upward trim step,u16,8,8
+3B7E4,Feedback step rescale,u16,1,1,Same values,45F6A,Feedback step rescale,u16,1,1
+3B7E6,Fixed switching adjustment,u16,1,1,Values differ,45F6C,Fixed switching adjustment,u16,1,1
+3B7E8,"Switching adjustment, lower crossing",u16,8,8,Same values,45F6E,"Switching adjustment, lower crossing",u16,8,8
+3B868,"Switching adjustment, upper crossing",u16,8,8,Same values,45FEE,"Switching adjustment, upper crossing",u16,8,8
+3B8E8,Trim difference contribution,u16,1,1,Same values,4606E,Trim difference contribution,u16,1,1
+3B8EA,Upstream trim smoothing,u16,1,1,Same values,46070,Upstream trim smoothing,u16,1,1
+3B8EC,High-load front signal smoothing,u16,1,1,Same values,46072,High-load front signal smoothing,u16,1,1
+3B8EE,Filtered trim lower limit,u16,1,1,Same values,46074,Filtered trim lower limit,u16,1,1
+3B8F0,Filtered trim upper limit,u16,1,1,Same values,46076,Filtered trim upper limit,u16,1,1
+3B8F2,Trim return step,u16,1,1,Same values,46078,Trim return step,u16,1,1
+3B8F4,Downward switching delay,u16,8,8,Values differ,4607A,Downward switching delay,u16,8,8
+3B974,Upward switching delay,u16,8,8,Same values,460FA,Upward switching delay,u16,8,8
+3B9F4,Feedback throttle blend ceiling,u16,1,1,Same values,4617A,Feedback throttle blend ceiling,u16,1,1
+3B9F6,Upstream control eligibility flag,u8,1,1,Same values,4617C,Upstream control eligibility flag,u8,1,1
+3B9F7,Alternate feedback entry path,u8,1,1,Same values,4617D,Alternate feedback entry path,u8,1,1
+3B9F8,Upstream feedback input selector,u8,1,1,Same values,4617E,Upstream feedback input selector,u8,1,1
+3B9FA,Alternate entry transition limit,u16,1,1,Same values,46180,Alternate entry transition limit,u16,1,1
+3B9FC,Alternate trim blend weight,u16,1,1,Same values,46182,Alternate trim blend weight,u16,1,1
+3B9FE,Alternate trim window width,u16,1,1,Same values,46184,Alternate trim window width,u16,1,1
+3BA00,Feedback window expansion step,u16,1,1,Same values,46186,Feedback window expansion step,u16,1,1
+3BA02,Trim window elapsed comparison,u32,1,1,Same values,46188,Trim window elapsed comparison,u32,1,1
+3BA06,Minimum dwell before oxygen switching,u16,1,1,Same values,4618C,Minimum dwell before oxygen switching,u16,1,1
+3BA08,Feedback correction gain,u16,1,1,Same values,4618E,Feedback correction gain,u16,1,1
+3BA0A,Trim delay dead band,s16,1,1,Same values,46190,Trim delay dead band,s16,1,1
+3BA0C,Trim delay correction,s16,1,12,Same values,46192,Trim delay correction,s16,1,12
+3BA24,Trim delta + 32768 - 12 points,u16,12,1,Same values,461AA,Trim delta + 32768 - 12 points,u16,12,1
+3BA3C,Engine RPM - 8 points,u16,8,1,Same values,461C2,Engine RPM - 8 points,u16,8,1
+3BA4C,Feedback counter limit by RPM band,u16,1,16,Same values,461D2,Feedback counter limit by RPM band,u16,1,16
+3BA6C,Feedback counter maximum,u16,1,1,Same values,461F2,Feedback counter maximum,u16,1,1
+3BA6E,High-load oxygen change boundary,s16,1,1,Same values,461F4,High-load oxygen change boundary,s16,1,1
+3BA70,Oxygen state 8 qualification delay,u32,1,1,Same values,461F6,Oxygen state 8 qualification delay,u32,1,1
+3BA74,High-load qualification delay,u32,1,1,Same values,461FA,High-load qualification delay,u32,1,1
+3BA78,High-load oxygen exit delay,u32,1,1,Same values,461FE,High-load oxygen exit delay,u32,1,1
+3BA7C,Extra transition trim subtraction,u16,1,1,Same values,46202,Extra transition trim subtraction,u16,1,1
+3BA7E,Rear feedback eligibility,u8,1,1,Same values,46204,Rear feedback eligibility,u8,1,1
+3BA80,Rear feedback event margin,u16,1,1,Same values,46206,Rear feedback event margin,u16,1,1
+3BA82,Rear feedback high load wait,u16,1,1,Same values,46208,Rear feedback high load wait,u16,1,1
+3BA84,Rear feedback second high load wait,u16,1,1,Same values,4620A,Rear feedback second high load wait,u16,1,1
+3BA86,Rear feedback state 1024 wait,u16,1,1,Same values,4620C,Rear feedback state 1024 wait,u16,1,1
+3BA88,Rear feedback state 32 wait,u16,1,1,Same values,4620E,Rear feedback state 32 wait,u16,1,1
+3BA8A,Rear oxygen reference interpolation,u16,1,1,Same values,46210,Rear oxygen reference interpolation,u16,1,1
+3BA8C,Rear oxygen reference dead band,u16,1,1,Same values,46212,Rear oxygen reference dead band,u16,1,1
+3BA8E,Rear oxygen reference lower limit,u16,1,1,Same values,46214,Rear oxygen reference lower limit,u16,1,1
+3BA90,Rear oxygen reference upper limit,u16,1,1,Same values,46216,Rear oxygen reference upper limit,u16,1,1
+3BA92,Rear oxygen endpoint step,u16,1,1,Same values,46218,Rear oxygen endpoint step,u16,1,1
+3BA94,Fuel factor (raw) - 8 points,u16,8,1,Same values,4621A,Fuel factor (raw) - 8 points,u16,8,1
+3BAA4,Downstream reference offset,s16,1,8,Same values,4622A,Downstream reference offset,s16,1,8
+3BAB4,Engine RPM - 8 points,u16,8,1,Same values,4623A,Engine RPM - 8 points,u16,8,1
+3BAC4,Selected MAP (raw) - 8 points,u16,8,1,Same values,4624A,Selected MAP (raw) - 8 points,u16,8,1
+3BAD4,Downstream feedback scaling,u16,8,8,Same values,4625A,Downstream feedback scaling,u16,8,8
+3BB54,Rear O2 (mV domain) - 8 points,u16,8,1,Same values,462DA,Rear O2 (mV domain) - 8 points,u16,8,1
+3BB64,Downstream response by sensor voltage,u16,1,8,Same values,462EA,Downstream response by sensor voltage,u16,1,8
+3BB74,Rear feedback inner response gain,s16,1,1,Same values,462FA,Rear feedback inner response gain,s16,1,1
+3BB76,Rear feedback outer response gain,s16,1,1,Same values,462FC,Rear feedback outer response gain,s16,1,1
+3BB78,Rear trim smoothing coefficient,u16,1,1,Same values,462FE,Rear trim smoothing coefficient,u16,1,1
+3BB7A,Rear feedback variation threshold,s16,1,1,No accepted transfer,,,,,
+3BB7C,Rear feedback variation factor,s32,1,1,No accepted transfer,,,,,
+3BB80,Rear oxygen error upper boundary,s8,1,1,Same values,46300,Rear oxygen error upper boundary,s8,1,1
+3BB81,Rear oxygen error lower boundary,s8,1,1,Same values,46301,Rear oxygen error lower boundary,s8,1,1
+3BB82,Rear response scale,s8,1,1,Same values,46302,Rear response scale,s8,1,1
+3BB83,Rear feedback outer branch option,u8,1,1,Same values,46303,Rear feedback outer branch option,u8,1,1
+3BB84,Rear feedback inner branch option,u8,1,1,Same values,46304,Rear feedback inner branch option,u8,1,1
+3BB85,Rear feedback wait step A,u8,1,1,Same values,46305,Rear feedback wait step A,u8,1,1
+3BB86,Rear feedback wait step B,u8,1,1,Same values,46306,Rear feedback wait step B,u8,1,1
+3BB87,Rear feedback wait step C,u8,1,1,Same values,46307,Rear feedback wait step C,u8,1,1
+3BB88,Rear feedback pressure minimum,u16,1,1,Values differ,46308,Rear feedback pressure minimum,u16,1,1
+3BB8A,Rear feedback pressure maximum,u16,1,1,Same values,4630A,Rear feedback pressure maximum,u16,1,1
+3BB8C,Rear feedback minimum RPM,u16,1,1,Same values,4630C,Rear feedback minimum RPM,u16,1,1
+3BB8E,Rear feedback maximum RPM,u16,1,1,Same values,4630E,Rear feedback maximum RPM,u16,1,1
+3BB90,Downstream feedback wait,u16,1,9,Same values,46310,Downstream feedback wait,u16,1,9
+3BBA2,Purge command by load and RPM,u16,16,8,Same values,46322,Purge command by load and RPM,u16,16,8
+3BCA2,Purge to idle actuator gain,u16,1,1,Same values,46422,Purge to idle actuator gain,u16,1,1
+3BCA4,Purge duty subtraction,u16,1,1,Same values,46424,Purge duty subtraction,u16,1,1
+3BCA6,Purge PWM request - 8 points,u16,8,1,Same values,46426,Purge PWM request - 8 points,u16,8,1
+3BCB6,Purge correction by pressure drop and duty,u16,8,16,Same values,46436,Purge correction by pressure drop and duty,u16,8,16
+3BDB6,Purge eligibility coolant minimum,u16,1,1,Same values,46536,Purge eligibility coolant minimum,u16,1,1
+3BDB8,Purge ramp first duty boundary,u16,1,1,Same values,46538,Purge ramp first duty boundary,u16,1,1
+3BDBA,Purge ramp second duty boundary,u16,1,1,Same values,4653A,Purge ramp second duty boundary,u16,1,1
+3BDBC,Purge initial ramp delay,u16,1,1,Same values,4653C,Purge initial ramp delay,u16,1,1
+3BDBE,Purge ramp delay below second boundary,u16,1,1,Same values,4653E,Purge ramp delay below second boundary,u16,1,1
+3BDC0,Purge ramp delay above second boundary,u16,1,1,Same values,46540,Purge ramp delay above second boundary,u16,1,1
+3BDC2,Purge initial ramp duration,u16,1,1,Same values,46542,Purge initial ramp duration,u16,1,1
+3BDC4,Purge ceiling in status 64,u16,1,1,Same values,46544,Purge ceiling in status 64,u16,1,1
+3BDC6,Purge reference duty,u16,1,1,Same values,46546,Purge reference duty,u16,1,1
+3BDC8,Purge decay interval,u16,1,1,Same values,46548,Purge decay interval,u16,1,1
+3BDCA,Pressure drop (raw) - 16 points,u16,16,1,Same values,4654A,Pressure drop (raw) - 16 points,u16,16,1
+3BDEA,Purge compensation return filter,u16,1,1,Same values,4656A,Purge compensation return filter,u16,1,1
+3BDEC,Purge fuel correction filter,u16,1,1,Same values,4656C,Purge fuel correction filter,u16,1,1
+3BDEE,Purge high-load compensation gain,u16,1,1,Same values,4656E,Purge high-load compensation gain,u16,1,1
+3BDF0,Purge initialization coolant boundary,u16,1,1,Same values,46570,Purge initialization coolant boundary,u16,1,1
+3BDF2,Purge adaptation interval,u16,1,1,Same values,46572,Purge adaptation interval,u16,1,1
+3BDF4,Purge trim upper inner threshold,u16,1,1,Same values,46574,Purge trim upper inner threshold,u16,1,1
+3BDF6,Purge trim lower inner threshold,u16,1,1,Same values,46576,Purge trim lower inner threshold,u16,1,1
+3BDF8,Purge trim upper outer threshold,u16,1,1,Same values,46578,Purge trim upper outer threshold,u16,1,1
+3BDFA,Purge trim lower outer threshold,u16,1,1,Same values,4657A,Purge trim lower outer threshold,u16,1,1
+3BDFC,Small purge adaptation step,u16,1,1,Same values,4657C,Small purge adaptation step,u16,1,1
+3BDFE,Purge command ceiling,u16,1,1,Same values,4657E,Purge command ceiling,u16,1,1
+3BE00,Purge target gain,u16,1,1,Same values,46580,Purge target gain,u16,1,1
+3BE02,Purge return floor,u16,1,1,Same values,46582,Purge return floor,u16,1,1
+3BE04,Purge decay step,u16,1,1,Same values,46584,Purge decay step,u16,1,1
+3BE06,Purge subtraction margin,u16,1,1,Same values,46586,Purge subtraction margin,u16,1,1
+3BE08,Purge rate selection threshold,u16,1,1,Same values,46588,Purge rate selection threshold,u16,1,1
+3BE0A,Purge rate above threshold,u16,1,1,Same values,4658A,Purge rate above threshold,u16,1,1
+3BE0C,Purge rate below threshold,u16,1,1,Same values,4658C,Purge rate below threshold,u16,1,1
+3BE0E,Purge four-channel delay,u16,1,1,Same values,4658E,Purge four-channel delay,u16,1,1
+3BE10,Purge correction size threshold,u16,1,1,Same values,46590,Purge correction size threshold,u16,1,1
+3BE12,Purge state selection,u8,1,1,Same values,46592,Purge state selection,u8,1,1
+3BFD4,"Diagnostic event count, branch A",u8,1,1,Same values,49400,"Diagnostic event count, branch A",u8,1,1
+3BFD5,Default diagnostic event count,u8,1,1,Same values,49401,Default diagnostic event count,u8,1,1
+3BFD6,Alternate diagnostic event count,u8,1,1,Same values,49402,Alternate diagnostic event count,u8,1,1
+3BFD7,Diagnostic event count with flag 4498D,u8,1,1,Values differ,49403,Conditional diagnostic event count,u8,1,1
+3BFD8,Normal recovery observation count,u8,1,1,Same values,49404,Normal recovery observation count,u8,1,1
+3BFD9,Alternate recovery observation count,u8,1,1,Values differ,49405,Alternate recovery observation count,u8,1,1
+3BFDA,Diagnostic indication toggle interval,u32,1,1,Same values,49406,Diagnostic indication toggle interval,u32,1,1
+3BFDE,OBD calculated load reference,u16,1,1,Same values,4940A,OBD calculated load reference,u16,1,1
+3BFE0,Warm-up coolant threshold,u16,1,1,Same values,4940C,Warm-up coolant threshold,u16,1,1
+3BFE2,Warm-up coolant rise requirement,u16,1,1,Same values,4940E,Warm-up coolant rise requirement,u16,1,1
+3BFE4,Conditional diagnostic status input,u8,1,1,Same values,49410,Conditional diagnostic status input,u8,1,1
+3BFE5,Diagnostic indication selection,u8,1,1,Same values,49411,Diagnostic indication selection,u8,1,1
+3BFE6,Two-stage indication control,u8,1,1,Same values,49412,Two-stage indication control,u8,1,1
+3BFE8,Two-stage indication interval,u16,1,1,Same values,49414,Two-stage indication interval,u16,1,1
+3C10C,Monitor initialization and result control,u8,1,1,Same values,49518,Monitor initialization and result control,u8,1,1
+3C10D,Monitor 1 event delay,u8,1,1,Same values,49519,Monitor 1 event delay,u8,1,1
+3C10E,Shared scaled load bin edges,u16,1,5,Same values,4951A,Shared scaled load bin edges,u16,1,5
+3C118,Shared engine speed bin edges,u16,1,4,Same values,49524,Shared engine speed bin edges,u16,1,4
+3C120,Purge term upper bound for monitoring,u16,1,1,Same values,4952C,Purge term upper bound for monitoring,u16,1,1
+3C122,Monitor coolant lower boundary,u16,1,1,Same values,4952E,Monitor coolant lower boundary,u16,1,1
+3C124,Monitor coolant upper boundary,u16,1,1,Same values,49530,Monitor coolant upper boundary,u16,1,1
+3C126,Shared monitor minimum road speed,u16,1,1,Same values,49532,Shared monitor minimum road speed,u16,1,1
+3C128,Shared monitor maximum road speed,u16,1,1,Same values,49534,Shared monitor maximum road speed,u16,1,1
+3C12A,Monitor record counter limit,u8,1,1,Same values,49536,Monitor record counter limit,u8,1,1
+3C12B,Cold monitor inhibition threshold,u8,1,1,Same values,49537,Cold monitor inhibition threshold,u8,1,1
+3C12C,Pressure reference monitor threshold,u16,1,1,Same values,49538,Pressure reference monitor threshold,u16,1,1
+3C190,CAN timeout reporting,u8,1,1,No accepted transfer,,,,,
+3C692,TPS ADC lower limit,u16,1,1,Same values,4954A,TPS ADC lower limit,u16,1,1
+3C694,TPS ADC upper limit,u16,1,1,Same values,4954C,TPS ADC upper limit,u16,1,1
+3C696,Substitute throttle by pressure and RPM,u16,16,8,Same values,4954E,Substitute throttle by pressure and RPM,u16,16,8
+3C796,Fixed throttle fallback,u16,1,1,Same values,4964E,Fixed throttle fallback,u16,1,1
+3C798,Throttle ADC gain,u16,1,1,Same values,49650,Throttle ADC gain,u16,1,1
+3C79A,Throttle first filter coefficient,u16,1,1,Same values,49652,Throttle first filter coefficient,u16,1,1
+3C79C,Throttle second filter coefficient,u16,1,1,Values differ,49654,Throttle second filter coefficient,u16,1,1
+3C79E,Throttle tracking RPM boundary,u16,1,1,Same values,49656,Throttle tracking RPM boundary,u16,1,1
+3C7A0,Throttle lower reference,u16,1,1,Same values,49658,Throttle lower reference,u16,1,1
+3C7A2,Throttle upper reference,u16,1,1,Same values,4965A,Throttle upper reference,u16,1,1
+3C7A4,Throttle reference tracking interval,u32,1,1,Same values,4965C,Throttle reference tracking interval,u32,1,1
+3C7A8,Throttle lower reference rise step,u16,1,1,Same values,49660,Throttle lower reference rise step,u16,1,1
+3C7AA,Throttle upper reference fall step,u16,1,1,Same values,49662,Throttle upper reference fall step,u16,1,1
+3C7AC,High throttle entry margin,u16,1,1,Same values,49664,High throttle entry margin,u16,1,1
+3C7AE,High throttle exit margin,u16,1,1,Same values,49666,High throttle exit margin,u16,1,1
+3C7B0,Exit low throttle state,u16,1,1,Same values,49668,Exit low throttle state,u16,1,1
+3C7B2,Enter low throttle state,u16,1,1,Same values,4966A,Enter low throttle state,u16,1,1
+3C7B4,Throttle blend divisor,u16,1,1,Same values,4966C,Throttle blend divisor,u16,1,1
+3C7B6,Upper throttle threshold by RPM,u16,1,24,Same values,4966E,Upper throttle threshold by RPM,u16,1,24
+3C7E6,Lower throttle threshold by RPM,u16,1,24,Same values,4969E,Lower throttle threshold by RPM,u16,1,24
+3C816,IAT ADC counts - 16 points,u16,16,1,Same values,496CE,IAT ADC counts - 16 points,u16,16,1
+3C836,Third ADC input - 16 points,u16,16,1,Same values,496EE,Third ADC input - 16 points,u16,16,1
+3C856,Coolant ADC counts - 16 points,u16,16,1,Same values,4970E,Coolant ADC counts - 16 points,u16,16,1
+3C876,Shared temperature conversion,u16,1,16,Same values,4972E,Temperature conversion - shared output,u16,1,16
+3C896,Intake air ADC lower limit,u16,1,1,Same values,4974E,Intake air ADC lower limit,u16,1,1
+3C898,Intake air ADC upper limit,u16,1,1,Same values,49750,Intake air ADC upper limit,u16,1,1
+3C89A,Intake air fallback,u16,1,1,Same values,49752,Intake air fallback,u16,1,1
+3C89C,Third temperature input low limit,u16,1,1,Same values,49754,Third temperature input low limit,u16,1,1
+3C89E,Third temperature input high limit,u16,1,1,Same values,49756,Third temperature input high limit,u16,1,1
+3C8A0,Third temperature fallback,u16,1,1,Same values,49758,Third temperature fallback,u16,1,1
+3C8A2,Coolant ADC upper boundary,u16,1,1,Same values,4975A,Coolant ADC upper boundary,u16,1,1
+3C8A4,Coolant ADC lower boundary,u16,1,1,Same values,4975C,Coolant ADC lower boundary,u16,1,1
+3C8A6,Coolant estimate offset,u16,1,1,Same values,4975E,Coolant estimate offset,u16,1,1
+3C8A8,Coolant fallback addition,u16,1,1,Same values,49760,Coolant fallback addition,u16,1,1
+3C8AA,Coolant estimate ceiling,u16,1,1,Same values,49762,Coolant estimate ceiling,u16,1,1
+3C8AC,Coolant estimate update interval,u32,1,1,Same values,49764,Coolant estimate update interval,u32,1,1
+3C8B0,Coolant ADC difference threshold,u16,1,1,Same values,49768,Coolant ADC difference threshold,u16,1,1
+3C8B2,Coolant ADC reference boundary,u16,1,1,Same values,4976A,Coolant ADC reference boundary,u16,1,1
+3C8B4,Coolant fallback selector,u16,1,1,Same values,4976C,Coolant fallback selector,u16,1,1
+3C8B6,Coolant fallback value,u16,1,1,Same values,4976E,Coolant fallback value,u16,1,1
+3C8B8,Coolant plausibility delay,u32,1,1,Same values,49770,Coolant plausibility delay,u32,1,1
+3C8BC,Coolant plausibility decrement,u16,1,1,Same values,49774,Coolant plausibility decrement,u16,1,1
+3C8BE,Coolant plausibility accumulator boundary,u16,1,1,Same values,49776,Coolant plausibility accumulator boundary,u16,1,1
+3C8C0,Supply ADC lower limit,u16,1,1,Same values,49778,Supply ADC lower limit,u16,1,1
+3C8C2,Supply ADC upper limit,u16,1,1,Same values,4977A,Supply ADC upper limit,u16,1,1
+3C8C4,Voltage fallback in modes 1 and 2,u16,1,1,Same values,4977C,Voltage fallback in modes 1 and 2,u16,1,1
+3C8C6,Voltage fallback in other modes,u16,1,1,Same values,4977E,Voltage fallback in other modes,u16,1,1
+3C8C8,Supply ADC conversion gain,u16,1,1,Same values,49780,Supply ADC conversion gain,u16,1,1
+3C8CA,"Supply filter, flag set",u16,1,1,Same values,49782,"Supply filter, flag set",u16,1,1
+3C8CC,"Supply filter, flag clear",u16,1,1,Same values,49784,"Supply filter, flag clear",u16,1,1
+3C8CE,MAP ADC lower limit,u16,1,1,Same values,49786,MAP ADC lower limit,u16,1,1
+3C8D0,MAP ADC upper limit,u16,1,1,Same values,49788,MAP ADC upper limit,u16,1,1
+3C8D2,MAP fault timer,u32,1,1,Same values,4978A,MAP fault timer,u32,1,1
+3C8D6,MAP plausibility throttle threshold,u16,1,1,Same values,4978E,MAP plausibility throttle threshold,u16,1,1
+3C8D8,MAP plausibility RPM threshold,u16,1,1,Same values,49790,MAP plausibility RPM threshold,u16,1,1
+3C8DA,Fixed pressure fallback,u16,1,1,Same values,49792,Fixed pressure fallback,u16,1,1
+3C8DC,MAP model discrepancy limit,u16,1,1,Same values,49794,MAP model discrepancy limit,u16,1,1
+3C8DE,Falling substitute pressure gain,u16,1,1,Same values,49796,Falling substitute pressure gain,u16,1,1
+3C8E0,MAP ADC gain,u16,1,1,Same values,49798,MAP ADC gain,u16,1,1
+3C8E2,MAP ADC offset,u16,1,1,Same values,4979A,MAP ADC offset,u16,1,1
+3C8E4,Initial pressure reference,u16,1,1,Same values,4979C,Initial pressure reference,u16,1,1
+3C8E6,Pressure reference update RPM bound,u16,1,1,Same values,4979E,Pressure reference update RPM bound,u16,1,1
+3C8E8,Pressure reference divisor,u16,1,1,Same values,497A0,Pressure reference divisor,u16,1,1
+3C8EA,Pressure to load gain,u16,1,1,Same values,497A2,Pressure to load gain,u16,1,1
+3C8EC,Intake temperature pivot,u16,1,1,Same values,497A4,Intake temperature pivot,u16,1,1
+3C8EE,Scaled load factor A,u16,1,1,Same values,497A6,Scaled load factor A,u16,1,1
+3C8F0,Scaled load factor B,u16,1,1,Same values,497A8,Scaled load factor B,u16,1,1
+3C8F2,Load rate multiplier,u16,1,1,Same values,497AA,Load rate multiplier,u16,1,1
+3C8F4,High-load release margin,u16,1,1,Same values,497AC,High-load release margin,u16,1,1
+3C8F6,Pressure reference minimum,u16,1,1,Same values,497AE,Pressure reference minimum,u16,1,1
+3C8F8,Pressure reference maximum,u16,1,1,Same values,497B0,Pressure reference maximum,u16,1,1
+3C8FA,Reference sample start in state 2,u16,1,1,Same values,497B2,Reference sample start in state 2,u16,1,1
+3C8FC,Reference update delay in state 2,u16,1,1,Same values,497B4,Reference update delay in state 2,u16,1,1
+3C8FE,Reference sample start in other states,u16,1,1,Same values,497B6,Reference sample start in other states,u16,1,1
+3C900,Reference update delay in other states,u16,1,1,Same values,497B8,Reference update delay in other states,u16,1,1
+3C902,Pressure model target for reference update,u16,1,1,Same values,497BA,Pressure model target for reference update,u16,1,1
+3C904,Reference update model allowance,u16,1,1,Same values,497BC,Reference update model allowance,u16,1,1
+3C906,Reference update coolant threshold,u16,1,1,Same values,497BE,Reference update coolant threshold,u16,1,1
+3C908,Reference update stability limit,u16,1,1,Same values,497C0,Reference update stability limit,u16,1,1
+3C90A,Corrected throttle - 16 points,u16,16,1,Same values,497C2,Corrected throttle - 16 points,u16,16,1
+3C92A,Load multiplier by pressure and RPM,u16,24,12,Same values,497E2,Load multiplier by pressure and RPM,u16,24,12
+3CB6A,Intake temperature sensitivity,u16,24,12,Same values,49A22,Intake temperature sensitivity,u16,24,12
+3CDAA,Intake temperature gain,u16,1,16,Same values,49C62,Intake temperature gain,u16,1,16
+3CDCA,Coolant multiplier for load,u16,16,12,Same values,49C82,Coolant multiplier for load,u16,16,12
+3CF4A,High-load state threshold,u16,1,16,Same values,49E02,High-load state threshold,u16,1,16
+3CF6A,Pressure error sum minimum,s32,1,1,Same values,49E22,Pressure error sum minimum,s32,1,1
+3CF6E,Pressure error sum maximum,s32,1,1,Same values,49E26,Pressure error sum maximum,s32,1,1
+3CF72,Pressure error change minimum,s16,1,1,Same values,49E2A,Pressure error change minimum,s16,1,1
+3CF74,Pressure error change maximum,s16,1,1,Same values,49E2C,Pressure error change maximum,s16,1,1
+3CF76,Substitute pressure model,u16,16,16,Same values,49E2E,Substitute pressure model,u16,16,16
+3D176,Throttle correction for pressure model,u16,8,16,Same values,4A02E,Throttle correction for pressure model,u16,8,16
+3D276,Model pressure offset by coolant,u16,1,16,Same values,4A12E,Model pressure offset by coolant,u16,1,16
+3D296,Coolant term in pressure substitute,u16,1,16,Same values,4A14E,Coolant term in pressure substitute,u16,1,16
+3D2B6,Model pressure divisor,u16,1,1,Same values,4A16E,Model pressure divisor,u16,1,1
+3D2B8,Pressure history coefficient,u16,1,1,Same values,4A170,Pressure history coefficient,u16,1,1
+3D2BA,Pressure delta + 10000 - 16 points,u16,16,1,Same values,4A172,Pressure delta + 10000 - 16 points,u16,16,1
+3D2DA,Second pressure filter weight,u16,1,16,Same values,4A192,Second pressure filter weight,u16,1,16
+3D2FA,First pressure filter weight,u16,1,16,Same values,4A1B2,First pressure filter weight,u16,1,16
+3D31A,Pressure error change gain,u16,1,16,Same values,4A1D2,Pressure error change gain,u16,1,16
+3D33A,Accumulated pressure error gain,u16,1,16,Same values,4A1F2,Accumulated pressure error gain,u16,1,16
+3D35A,Current pressure error gain,u16,1,16,Same values,4A212,Current pressure error gain,u16,1,16
+3D37A,Corrected pressure upper clamp,s16,1,1,Same values,4A232,Corrected pressure upper clamp,s16,1,1
+3D37C,Corrected pressure lower clamp,s16,1,1,Same values,4A234,Corrected pressure lower clamp,s16,1,1
+3D37E,Modelled pressure floor,u16,1,1,Same values,4A236,Modelled pressure floor,u16,1,1
+3D380,Pressure transition band A,u16,1,1,Same values,4A238,Pressure transition band A,u16,1,1
+3D382,Pressure transition band B,u16,1,1,Same values,4A23A,Pressure transition band B,u16,1,1
+3D384,Pressure model history weight,u16,1,16,Same values,4A23C,Pressure model history weight,u16,1,16
+3D3A4,Low MAP plausibility boundary,u16,1,1,Same values,4A25C,Low MAP plausibility boundary,u16,1,1
+3D3A6,Low MAP plausibility time,u32,1,1,Same values,4A25E,Low MAP plausibility time,u32,1,1
+3D3AA,Pressure transition threshold,u16,1,1,Same values,4A262,Pressure transition threshold,u16,1,1
+3D3AC,Pressure transition interval,u16,1,1,Same values,4A264,Pressure transition interval,u16,1,1
+3D3AE,Fuel level hysteresis half-width,u16,1,1,Same values,4A3AE,Fuel level hysteresis half-width,u16,1,1
+3D3B0,Fuel level switch comparison,u16,1,1,"Similar field, HW303 reader unresolved",,,,,
+3D3B2,Fuel level midpoint,u16,1,1,Same values,4A3B2,Fuel level midpoint,u16,1,1
+3D3B4,Fuel switch stability time,u16,1,1,Same values,4A3B4,Fuel switch stability time,u16,1,1
+3D3B6,Fuel switch initial test interval,u16,1,1,Same values,4A3B6,Fuel switch initial test interval,u16,1,1
+3D3B8,Fuel status startup interval,u16,1,1,Same values,4A3B8,Fuel status startup interval,u16,1,1
+3D3BA,Fuel switch change count,u16,1,1,Same values,4A3BA,Fuel switch change count,u16,1,1
+3D3BC,Upstream oxygen ADC gain,s16,1,1,Same values,4A266,Upstream oxygen ADC gain,s16,1,1
+3D3BE,Upstream oxygen ADC offset,s16,1,1,Same values,4A268,Upstream oxygen ADC offset,s16,1,1
+3D3C4,Shared oxygen ADC high threshold,u16,1,1,Same values,4A26E,Shared oxygen ADC high threshold,u16,1,1
+3D3C6,Upstream averaging release RPM,u16,1,1,Same values,4A270,Upstream averaging release RPM,u16,1,1
+3D3C8,Upstream averaging entry RPM,u16,1,1,Same values,4A272,Upstream averaging entry RPM,u16,1,1
+3D3CA,Downstream oxygen ADC gain,s16,1,1,Same values,4A274,Downstream oxygen ADC gain,s16,1,1
+3D3CC,Downstream oxygen ADC offset,s16,1,1,Same values,4A276,Downstream oxygen ADC offset,s16,1,1
+3D3D2,Pressure update mode byte,u8,1,1,Same values,4A27C,Pressure update mode byte,u8,1,1
+3D3D3,Pressure and actuator source selector,u8,1,1,Same values,4A27D,Pressure and actuator source selector,u8,1,1
+3D3D4,Throttle input range reporting,u8,1,1,Same values,4A27E,Throttle input range reporting,u8,1,1
+3D3D5,Intake temperature range reporting,u8,1,1,Same values,4A27F,Intake temperature range reporting,u8,1,1
+3D3D6,Third temperature input check,u8,1,1,Same values,4A280,Third temperature input check,u8,1,1
+3D3D7,Coolant input plausibility check,u8,1,1,Same values,4A281,Coolant input plausibility check,u8,1,1
+3D3D8,Battery input range reporting,u8,1,1,Same values,4A282,Battery input range reporting,u8,1,1
+3D3D9,MAP plausibility check,u8,1,1,Same values,4A283,MAP plausibility check,u8,1,1
+3D3DA,Stored pressure reference selection,u8,1,1,Same values,4A284,Stored pressure reference selection,u8,1,1
+3D3DB,Pressure correction branch,u8,1,1,Same values,4A285,Pressure correction branch,u8,1,1
+3D3DC,Fuel level status selection,u8,1,1,Same values,4A3AC,Fuel level status selection,u8,1,1
+3D3DD,Upstream signal diagnostic gate,u8,1,1,Same values,4A286,Upstream signal diagnostic gate,u8,1,1
+3D3DE,Downstream signal diagnostic gate,u8,1,1,Same values,4A287,Downstream signal diagnostic gate,u8,1,1
+3D3E4,Crank period filter coefficient,u16,1,1,Same values,4A288,Crank period filter coefficient,u16,1,1
+3D3E6,RPM smoothing coefficient,u16,1,1,Same values,4A28A,RPM smoothing coefficient,u16,1,1
+3D3E8,Speed variation filter coefficient,u16,1,1,Same values,4A28C,Speed variation filter coefficient,u16,1,1
+3D3EA,Speed variation gain,u16,1,1,Same values,4A28E,Speed variation gain,u16,1,1
+3D3EC,Short crank period boundary,u16,1,1,Same values,4A290,Short crank period boundary,u16,1,1
+3D3EE,Long crank period boundary,u16,1,1,Same values,4A292,Long crank period boundary,u16,1,1
+3D3F0,Crank startup event allowance,u8,1,1,Same values,4A294,Crank startup event allowance,u8,1,1
+3D3F2,Filtered RPM comparison margin,u16,1,1,Same values,4A296,Filtered RPM comparison margin,u16,1,1
+3D3F4,Crank check minimum interval,u32,1,1,Same values,4A298,Crank check minimum interval,u32,1,1
+3D3F8,Crank check maximum interval,u32,1,1,Same values,4A29C,Crank check maximum interval,u32,1,1
+3D3FC,Primary RPM threshold,u16,1,1,Same values,4A2A0,Rev limiter - primary RPM threshold,u16,1,1
+3D3FE,Secondary RPM threshold,u16,1,1,Same values,4A2A2,Rev limiter - secondary RPM threshold,u16,1,1
+3D400,RPM release margin,u16,1,1,Same values,4A2A4,Rev limiter - release margin,u16,1,1
+3D402,Low RPM output release,u16,1,1,Same values,4A2A6,Low RPM output release,u16,1,1
+3D404,Low RPM output activation,u16,1,1,Same values,4A2A8,Low RPM output activation,u16,1,1
+3D406,Crank timer recovery delay,u32,1,1,Same values,4A2AA,Crank timer recovery delay,u32,1,1
+3D40A,Speed ratio slew limit,u16,1,1,Same values,4A2AE,Speed ratio slew limit,u16,1,1
+3D40C,Speed ratio filter,u16,1,1,Same values,4A2B0,Speed ratio filter,u16,1,1
+3D40E,Speed ratio second filter,u16,1,1,Same values,4A2B2,Speed ratio second filter,u16,1,1
+3D410,Speed ratio third filter,u16,1,1,Same values,4A2B4,Speed ratio third filter,u16,1,1
+3D412,Ratio first to third tolerance,u16,1,1,Same values,4A2B6,Ratio first to third tolerance,u16,1,1
+3D414,Speed ratio class delay,u16,1,1,Same values,4A2B8,Speed ratio class delay,u16,1,1
+3D416,Ratio second to third tolerance,u16,1,1,Same values,4A2BA,Ratio second to third tolerance,u16,1,1
+3D418,Learned ratio merge tolerance,u16,1,1,Same values,4A2BC,Learned ratio merge tolerance,u16,1,1
+3D41A,Ratio third filter change limit,u16,1,1,Same values,4A2BE,Ratio third filter change limit,u16,1,1
+3D41C,Speed ratio initialization value,u16,1,1,Values differ,4A2C0,Speed ratio initialization value,u16,1,1
+3D41E,Maximum ratio observation weight,u16,1,1,Same values,4A2C2,Maximum ratio observation weight,u16,1,1
+3D420,Ratio learning delay,u16,1,1,Values differ,4A2C4,Ratio learning delay,u16,1,1
+3D422,Ratio learning change threshold,u16,1,1,Values differ,4A2C6,Ratio learning change threshold,u16,1,1
+3D424,Ratio instability threshold,u16,1,1,Same values,4A2C8,Ratio instability threshold,u16,1,1
+3D426,Speed ratio reference count,u16,1,1,Same values,4A2CA,Speed ratio reference count,u16,1,1
+3D428,Crank signal plausibility branch,u8,1,1,Same values,4A2CC,Crank signal plausibility branch,u8,1,1
+3D429,Road speed plausibility branch,u8,1,1,Same values,4A2CD,Road speed plausibility branch,u8,1,1
+3D42A,Crank check pressure event count,u16,1,1,Same values,4A2CE,Crank check pressure event count,u16,1,1
+3D42C,Crank check pressure difference,u16,1,1,Same values,4A2D0,Crank check pressure difference,u16,1,1
+3D42E,Crank check pressure change,u16,1,1,Same values,4A2D2,Crank check pressure change,u16,1,1
+3D430,Cam check status sequence,u8,1,1,Same values,4A2D4,Cam check status sequence,u8,1,1
+3D431,Shared event comparison byte,u8,1,1,Same values,4A2D5,Shared event comparison byte,u8,1,1
+3D432,Conditional pulse coolant boundary,u16,1,1,Same values,4A2D6,Conditional pulse coolant boundary,u16,1,1
+3D434,Conditional pulse fraction,u16,1,1,Same values,4A2D8,Conditional pulse fraction,u16,1,1
+3D436,Speed sample sum weights,u16,1,12,Same values,4A2DA,Speed sample sum weights,u16,1,12
+3D44E,Low road speed test upper RPM,u16,1,1,Same values,4A2F2,Low road speed test upper RPM,u16,1,1
+3D450,Low road speed test lower RPM,u16,1,1,Same values,4A2F4,Low road speed test lower RPM,u16,1,1
+3D452,Excessive road speed boundary,u16,1,1,Same values,4A2F6,Excessive road speed boundary,u16,1,1
+3D454,Low road speed boundary,u16,1,1,Same values,4A2F8,Low road speed boundary,u16,1,1
+3D456,Low speed test coolant threshold,u16,1,1,Same values,4A2FA,Low speed test coolant threshold,u16,1,1
+3D458,Low road speed fault delay,u32,1,1,Same values,4A2FC,Low road speed fault delay,u32,1,1
+3D45C,High road speed fault delay,u32,1,1,Same values,4A300,High road speed fault delay,u32,1,1
+3D460,High road speed recovery delay,u32,1,1,Same values,4A304,High road speed recovery delay,u32,1,1
+3D464,Low road speed recovery delay,u32,1,1,Same values,4A308,Low road speed recovery delay,u32,1,1
+3D468,Movement detection speed,u16,1,1,Same values,4A30C,Movement detection speed,u16,1,1
+3D46A,Overspeed diagnostic gate,u8,1,1,Same values,4A30E,Overspeed diagnostic gate,u8,1,1
+3D46C,P0219 overspeed threshold,u16,1,1,Same values,4A310,Overspeed diagnostic threshold (P0219),u16,1,1
+3D46E,P0219 counter reload,u16,1,1,Same values,4A312,P0219 counter reload,u16,1,1
+3D470,RPM change filter divisor,u16,1,1,Same values,4A314,RPM change filter divisor,u16,1,1
+3D472,Ratio parallel filter tolerance,u16,1,1,Values differ,4A316,Ratio parallel filter tolerance,u16,1,1
+3D474,Speed ratio parallel filter,u16,1,1,Same values,4A318,Speed ratio parallel filter,u16,1,1
+3D476,Parallel ratio change limit,u16,1,1,Values differ,4A31A,Parallel ratio change limit,u16,1,1
+3D478,Ratio learning delay weight,u16,1,1,Same values,4A31C,Ratio learning delay weight,u16,1,1
+3D47A,Speed ratio reference defaults,u16,1,7,Same values,4A31E,Speed ratio reference defaults,u16,1,7
+3D488,Speed ratio match tolerance,u16,1,1,Values differ,4A32C,Speed ratio match tolerance,u16,1,1
+3D48A,Crank timing setting for state 2,u16,1,1,"Similar field, HW303 reader unresolved",,,,,
+3D48C,Crank timing setting for state 1,u16,1,1,"Similar field, HW303 reader unresolved",,,,,
+3D492,Fixed ratio lower limit,u16,1,1,Same values,4A336,Fixed ratio lower limit,u16,1,1
+3D494,Fixed ratio upper limit,u16,1,1,Same values,4A338,Fixed ratio upper limit,u16,1,1
+3D496,Fixed ratio return limit,u16,1,1,Same values,4A33A,Fixed ratio return limit,u16,1,1
+3D498,First ratio margin,u16,1,1,Same values,4A33C,First ratio margin,u16,1,1
+3D49A,Last ratio upper margin,u16,1,1,Values differ,4A33E,Last ratio upper margin,u16,1,1
+3D49C,Last ratio return margin,u16,1,1,Values differ,4A340,Last ratio return margin,u16,1,1
+3D49E,Raw ratio change high threshold,u16,1,1,Values differ,4A342,Raw ratio change high threshold,u16,1,1
+3D4A0,Filtered ratio change high threshold,u16,1,1,Same values,4A344,Filtered ratio change high threshold,u16,1,1
+3D4A2,Raw ratio change low threshold,u16,1,1,Same values,4A346,Raw ratio change low threshold,u16,1,1
+3D4A4,Filtered ratio change low threshold,u16,1,1,Same values,4A348,Filtered ratio change low threshold,u16,1,1
+3D4A6,Ratio change input gain,u16,1,1,Same values,4A34A,Ratio change input gain,u16,1,1
+3D4A8,Ratio change history gain A,s16,1,1,Same values,4A34C,Ratio change history gain A,s16,1,1
+3D4AA,Ratio change history gain B,s16,1,1,Same values,4A34E,Ratio change history gain B,s16,1,1
+3D4AC,Ratio change smoothing gain,u16,1,1,Same values,4A350,Ratio change smoothing gain,u16,1,1
+3D4AE,Ratio state RPM proximity,u16,1,1,Same values,4A352,Ratio state RPM proximity,u16,1,1
+3D4B0,Ratio calculation method,u8,1,1,Same values,4A354,Ratio calculation method,u8,1,1
+3D4B1,Direct speed input jump filter,u8,1,1,Same values,4A355,Direct speed input jump filter,u8,1,1
+3D4B2,Road speed slew limit,u8,1,1,Same values,4A356,Road speed slew limit,u8,1,1
+3D4B3,Crank reference pattern selector,u8,1,1,No accepted transfer,,,,,
+3D4B4,Direct speed jump threshold,u8,1,1,Same values,4A358,Direct speed jump threshold,u8,1,1
+3D4B6,Direct speed jump hold time,u32,1,1,Same values,4A35A,Direct speed jump hold time,u32,1,1
+3D4BA,Four event channel sequence,u8,4,5,Different event record. See Fixed_records.csv.,,,,,
+3D4CE,Synchronization selection by event,u8,4,2,Same values,4B1AC,Synchronization selection by event,u8,4,2
+3D4D6,Port FFFA19 bit 5 startup poll limit,u32,1,1,Same values,4A35E,Input A startup poll limit,u32,1,1
+3D4DA,Port FFFA19 bit 5 sample interval,u32,1,1,Same values,4A362,Input A sample interval,u32,1,1
+3D4DE,Port FFFA19 bit 5 confirmation count,u16,1,1,Same values,4A366,Input A confirmation count,u16,1,1
+3D4E0,First RPM qualification delay,u32,1,1,Same values,4A368,First RPM qualification delay,u32,1,1
+3D4E4,Second RPM qualification delay,u32,1,1,Same values,4A36C,Second RPM qualification delay,u32,1,1
+3D4E8,Intake temperature qualification,u16,1,1,Same values,4A370,Intake temperature qualification,u16,1,1
+3D4EA,Coolant temperature qualification,u16,1,1,Same values,4A372,Coolant temperature qualification,u16,1,1
+3D4EC,First calculated load floor,u16,1,1,Same values,4A374,First calculated load floor,u16,1,1
+3D4EE,Second calculated load floor,u16,1,1,Same values,4A376,Second calculated load floor,u16,1,1
+3D4F0,First sustained RPM threshold,u16,1,1,Same values,4A378,First sustained RPM threshold,u16,1,1
+3D4F2,Second sustained RPM threshold,u16,1,1,Same values,4A37A,Second sustained RPM threshold,u16,1,1
+3D4F4,Sustained condition count ceiling,u16,1,1,Same values,4A37C,Sustained condition count ceiling,u16,1,1
+3D4F6,P0700 input timeout,u16,1,1,No accepted transfer,,,,,
+3D4F8,Road speed comparison for intervention,u16,1,1,Same values,4A37E,Road speed comparison for intervention,u16,1,1
+3D4FA,P0705 input confirmation interval,u16,1,1,No accepted transfer,,,,,
+3D4FC,Port FFFA19 bit 3 transition delay,u32,1,1,Same values,4A380,Input B transition delay,u32,1,1
+3D500,Port FFFA19 bit 3 state 1 duration,u32,1,1,Same values,4A384,Input B state 1 duration,u32,1,1
+3D504,Input word bit 7 debounce,u32,1,1,Same values,4A388,Input word bit 7 debounce,u32,1,1
+3D508,Steering switch debounce time,u32,1,1,Same values,4A38C,Steering switch debounce time,u32,1,1
+3D50C,Steering input status delay,u32,1,1,Same values,4A390,Steering input status delay,u32,1,1
+3D510,Port FFF448 bit 7 debounce,u32,1,1,Same values,4A394,Input C debounce,u32,1,1
+3D514,Port FFF448 bit 7 input selector,u8,1,1,Same values,4A398,Input C selector,u8,1,1
+3D515,Input word bit 5 cross-check,u8,1,1,Same values,4A399,Input word bit 5 cross-check,u8,1,1
+3D516,Input word bit 4 debounce,u32,1,1,Same values,4A39A,Input word bit 4 debounce,u32,1,1
+3D51A,Input word bit 5 debounce,u32,1,1,Same values,4A39E,Input word bit 5 debounce,u32,1,1
+3D51E,Conditional crank phase change,u8,1,1,Same values,4A3A2,Conditional crank phase change,u8,1,1
+3D51F,P0700 status reporting,u8,1,1,No accepted transfer,,,,,
+3D520,P0705 switch check,u8,1,1,No accepted transfer,,,,,
+3D521,Power steering input monitor,u8,1,1,Same values,4A3A3,Power steering input monitor,u8,1,1
+3D522,Cam signal plausibility check,u8,1,1,Same values,4A3A4,Cam signal plausibility check,u8,1,1
+3D523,P0705 discrepancy limit,u8,1,1,No accepted transfer,,,,,
+3D524,Input bits 2 and 3 debounce,u32,1,1,Same values,4A3A6,Input bits 2 and 3 debounce,u32,1,1
+3D528,P1514 input debounce,u16,1,1,No accepted transfer,,,,,
+3D52A,P1514 first state delay,u16,1,1,No accepted transfer,,,,,
+3D52C,P1514 second state delay,u16,1,1,No accepted transfer,,,,,
+3D52E,P1514 mode A,u8,1,1,No accepted transfer,,,,,
+3D52F,P1514 mode B,u8,1,1,No accepted transfer,,,,,
+3D530,Port FFFA19 bit 3 state control,u8,1,1,Same values,4A3AA,Discrete input state control,u8,1,1
+3D531,Steering switch polarity,u8,1,1,Same values,4A3AB,Steering switch polarity,u8,1,1
+3D532,Startup polling delay multiplier,u16,1,1,No accepted transfer,,,,,
+3D5A4,Knock spark correction floor,s16,1,16,Same values,4A42A,Knock spark correction floor,s16,1,16
+3D5C4,Alternate knock spark correction,s16,1,16,Same values,4A44A,Alternate knock spark correction,s16,1,16
+3D5E4,Knock internal scaling divisor,u16,1,1,Same values,4A46A,Knock internal scaling divisor,u16,1,1
+3D5E6,"Positive correction limit, channel 0",s16,1,16,Same values,4A46C,"Positive correction limit, channel 0",s16,1,16
+3D606,"Positive correction limit, channel 1",s16,1,16,Same values,4A48C,"Positive correction limit, channel 1",s16,1,16
+3D626,"Positive correction limit, channel 2",s16,1,16,Same values,4A4AC,"Positive correction limit, channel 2",s16,1,16
+3D646,"Positive correction limit, channel 3",s16,1,16,Same values,4A4CC,"Positive correction limit, channel 3",s16,1,16
+3D666,Knock accumulator floor reference,s16,1,1,Same values,4A4EC,Knock accumulator floor reference,s16,1,1
+3D668,Knock decrement cap reference,u16,1,1,Same values,4A4EE,Knock decrement cap reference,u16,1,1
+3D66A,Knock excess gain by RPM,u16,1,16,Same values,4A4F0,Knock excess gain by RPM,u16,1,16
+3D68A,Knock recovery increment,u16,1,1,Same values,4A510,Knock recovery increment,u16,1,1
+3D68C,Positive accumulator reduction,u16,1,1,Same values,4A512,Positive accumulator reduction,u16,1,1
+3D68E,Inactive knock return step,s16,1,1,Same values,4A514,Inactive knock return step,s16,1,1
+3D690,Calculated load (raw) - 3 points,u16,3,1,Same values,4A516,Calculated load (raw) - 3 points,u16,3,1
+3D696,Engine RPM - 4 points,u16,4,1,Same values,4A51C,Engine RPM - 4 points,u16,4,1
+3D69E,Positive adaptation step gain,u16,1,1,Same values,4A524,Positive adaptation step gain,u16,1,1
+3D6A0,Negative adaptation step gain,u16,1,1,Same values,4A526,Negative adaptation step gain,u16,1,1
+3D6A2,Knock adaptation upper clamp,s16,1,1,Same values,4A528,Knock adaptation upper clamp,s16,1,1
+3D6A4,Knock adaptation lower clamp,s16,1,1,Same values,4A52A,Knock adaptation lower clamp,s16,1,1
+3D6A6,Knock learning stability limit,s16,1,1,Same values,4A52C,Knock learning stability limit,s16,1,1
+3D6A8,Knock learning RPM half-widths,u16,1,4,Same values,4A52E,Knock learning RPM half-widths,u16,1,4
+3D6B0,Knock learning load half-widths,u16,1,3,Same values,4A536,Knock learning load half-widths,u16,1,3
+3D6B6,Positive knock adaptation reference,s16,1,4,Same values,4A53C,Positive knock adaptation reference,s16,1,4
+3D6BE,Negative knock adaptation reference,s16,1,4,Same values,4A544,Negative knock adaptation reference,s16,1,4
+3D6C6,Channel correction calculation gate,u8,1,1,Same values,4A54C,Channel correction calculation gate,u8,1,1
+3D6C8,Knock adaptation update gate,u8,1,1,Same values,4A54E,Knock adaptation update gate,u8,1,1
+3D6C9,Knock live term selector,u8,1,1,Same values,4A54F,Knock live term selector,u8,1,1
+3D6CA,Knock learned term selector,u8,1,1,Same values,4A550,Knock learned term selector,u8,1,1
+3D6CC,Knock sampling window offset,u16,1,16,Same values,4A552,Knock sampling window offset,u16,1,16
+3D6EC,Knock sampling window width,u16,1,16,Same values,4A572,Knock sampling window width,u16,1,16
+3D70C,Knock sampling window limit,u16,1,1,Same values,4A592,Knock sampling window limit,u16,1,1
+3D70E,"First knock configuration, command 1",u16,1,1,Values differ,4A594,"First knock configuration, command 1",u16,1,1
+3D710,"First knock configuration, command 2",u16,1,1,Values differ,4A596,"First knock configuration, command 2",u16,1,1
+3D712,"Second knock configuration, command 1",u16,1,1,Values differ,4A598,"Second knock configuration, command 1",u16,1,1
+3D714,"Second knock configuration, command 2",u16,1,1,Values differ,4A59A,"Second knock configuration, command 2",u16,1,1
+3D716,"First knock configuration, command 3",u16,1,1,Same values,4A59C,"First knock configuration, command 3",u16,1,1
+3D718,"Second knock configuration, command 3",u16,1,1,Same values,4A59E,"Second knock configuration, command 3",u16,1,1
+3D71A,Knock input diagnostic minimum,u16,1,1,Values differ,4A5A0,Knock input diagnostic minimum,u16,1,1
+3D71C,P0325 signal sum threshold,u16,1,1,Same values,4A5A2,P0325 signal sum threshold,u16,1,1
+3D71E,P0325 test speed threshold,u16,1,1,Same values,4A5A4,P0325 test speed threshold,u16,1,1
+3D720,P0325 test load threshold,u16,1,1,Same values,4A5A6,P0325 test load threshold,u16,1,1
+3D722,P0325 sample window count,u8,1,1,Same values,4A5A8,P0325 sample window count,u8,1,1
+3D724,P0325 result reporting,u8,1,1,Same values,4A5AA,P0325 result reporting,u8,1,1
+3D725,P1325 result reporting,u8,1,1,Same values,4A5AB,P1325 result reporting,u8,1,1
+3D726,Knock interface timer period argument,u16,1,1,Values differ,4A5AC,Knock interface timer period argument,u16,1,1
+3D728,Knock reference sample cap,u16,1,1,Same values,4A5AE,Knock reference sample cap,u16,1,1
+3D72A,Knock reference subtraction,u16,1,1,Same values,4A5B0,Knock reference subtraction,u16,1,1
+3D72C,Knock input repeatability limit,u16,1,1,Same values,4A5B2,Knock input repeatability limit,u16,1,1
+3D73A,RPM above reference - 12 points,u16,12,1,Same values,46596,RPM above reference - 12 points,u16,12,1
+3D752,Absolute RPM error - 8 points,u16,8,1,Same values,465AE,Absolute RPM error - 8 points,u16,8,1
+3D762,Initial idle RPM addition,u16,1,16,Same values,465BE,Initial idle RPM addition,u16,1,16
+3D782,Base idle air request by coolant,u16,1,16,Values differ,465DE,Base idle air request by coolant,u16,1,16
+3D7A2,Alternate idle RPM by coolant,u16,1,16,No accepted transfer,,,,,
+3D7C2,Normal idle RPM by coolant,u16,1,16,Values differ,465FE,Normal idle RPM by coolant,u16,1,16
+3D7E2,Idle feedback lower clamp,s16,1,9,Same values,4661E,Idle feedback lower clamp,s16,1,9
+3D7F4,Idle feedback upper clamp,s16,1,9,Same values,46630,Idle feedback upper clamp,s16,1,9
+3D806,Idle transition gain by coolant,u16,1,9,Same values,46642,Idle transition gain by coolant,u16,1,9
+3D818,Idle transition decay by coolant,u16,1,9,Same values,46654,Idle transition decay by coolant,u16,1,9
+3D82A,Idle decay gain by RPM excess,u16,1,12,Values differ,46666,Idle decay gain by RPM excess,u16,1,12
+3D842,Idle RPM addition decay,u16,1,16,Same values,4667E,Idle RPM addition decay,u16,1,16
+3D862,Idle pressure reference by coolant,u16,1,9,Same values,4669E,Idle pressure reference by coolant,u16,1,9
+3D874,Coolant gain on idle additions,u16,1,9,Same values,466B0,Coolant gain on idle additions,u16,1,9
+3D886,Alternate idle pressure addition,u16,1,9,No accepted transfer,,,,,
+3D898,Idle pressure error gain,u16,1,16,Same values,466C2,Idle pressure error gain,u16,1,16
+3D8B8,Alternate transition upper bound,u16,12,5,No accepted transfer,,,,,
+3D930,Alternate transition threshold,u16,1,12,No accepted transfer,,,,,
+3D948,Alternate transition lower bound,u16,12,5,No accepted transfer,,,,,
+3D9C0,Normal transition upper bound,u16,12,5,Values differ,466E2,Normal transition upper bound,u16,12,5
+3DA38,Normal transition threshold,u16,1,12,Same values,4675A,Normal transition threshold,u16,1,12
+3DA50,Normal transition lower bound,u16,12,5,Values differ,46772,Normal transition lower bound,u16,12,5
+3DAC8,Throttle to idle transition gain,u16,12,5,Values differ,467EA,Throttle to idle transition gain,u16,12,5
+3DB40,"Idle feedback limit, nonnegative RPM error",u16,1,8,Same values,46862,"Idle feedback limit, nonnegative RPM error",u16,1,8
+3DB50,"Idle feedback limit, negative RPM error",u16,1,8,Same values,46872,"Idle feedback limit, negative RPM error",u16,1,8
+3DB68,Idle feedback coefficients by mode,s16,3,4,Structure changed,46882,Idle feedback coefficients by mode,s16,5,4
+3DB88,Idle feedback right shift,u16,1,1,Same values,468AA,Idle feedback right shift,u16,1,1
+3DB8A,Alternate idle feedback right shift,u16,1,1,No accepted transfer,,,,,
+3DB8C,Timing-related idle air addition,s16,1,16,Same values,468AC,Timing-related idle air addition,s16,1,16
+3DBAC,Alternate timing-related idle addition,s16,1,16,No accepted transfer,,,,,
+3DBCC,Auxiliary air addition by RPM excess,u16,1,12,Values differ,468CC,Auxiliary air addition by RPM excess,u16,1,12
+3DBE4,Fixed idle air offset,u16,1,1,Same values,468E4,Fixed idle air offset,u16,1,1
+3DBE6,Fixed idle reference addition,u16,1,1,Same values,468E6,Fixed idle reference addition,u16,1,1
+3DBE8,Below-target idle delay,u16,1,1,Same values,468E8,Below-target idle delay,u16,1,1
+3DBEA,State 4 idle feedback offset,u16,1,1,Same values,468EA,State 4 idle feedback offset,u16,1,1
+3DBEC,State 4 upward tracking step,u16,1,1,Same values,468EC,State 4 upward tracking step,u16,1,1
+3DBEE,State 4 downward tracking step,u16,1,1,Same values,468EE,State 4 downward tracking step,u16,1,1
+3DBF0,Idle feedback clamp coolant split,u16,1,1,Same values,468F0,Idle feedback clamp coolant split,u16,1,1
+3DBF2,Cold idle feedback upper clamp,s16,1,1,Same values,468F2,Cold idle feedback upper clamp,s16,1,1
+3DBF4,Normal idle feedback upper clamp,s16,1,1,Same values,468F4,Normal idle feedback upper clamp,s16,1,1
+3DBF6,Cold idle feedback lower clamp,s16,1,1,Same values,468F6,Cold idle feedback lower clamp,s16,1,1
+3DBF8,Normal idle feedback lower clamp,s16,1,1,Same values,468F8,Normal idle feedback lower clamp,s16,1,1
+3DBFA,Idle voltage reference,u16,1,1,Same values,468FA,Idle voltage reference,u16,1,1
+3DBFC,Low-voltage idle coolant threshold,u16,1,1,Same values,468FC,Low-voltage idle coolant threshold,u16,1,1
+3DBFE,Voltage accumulator threshold,u16,1,1,Same values,468FE,Voltage accumulator threshold,u16,1,1
+3DC00,Saved RPM - 8 points,u16,8,1,Same values,46900,Saved RPM - 8 points,u16,8,1
+3DC10,Low-voltage accumulation step A,u16,1,1,Same values,46910,Low-voltage accumulation step A,u16,1,1
+3DC12,Low-voltage release step A,u16,1,1,Same values,46912,Low-voltage release step A,u16,1,1
+3DC14,Voltage error weight A,u16,1,1,Same values,46914,Voltage error weight A,u16,1,1
+3DC16,Low-voltage accumulation step B,u16,1,1,Same values,46916,Low-voltage accumulation step B,u16,1,1
+3DC18,Low-voltage release step B,u16,1,1,Same values,46918,Low-voltage release step B,u16,1,1
+3DC1A,Voltage error weight B,u16,1,1,Same values,4691A,Voltage error weight B,u16,1,1
+3DC1C,Low-voltage release count,u16,1,1,Same values,4691C,Low-voltage release count,u16,1,1
+3DC1E,Voltage accumulator - 16 points,u16,16,1,Same values,4691E,Voltage accumulator - 16 points,u16,16,1
+3DC3E,Idle RPM floor by voltage accumulator,u16,1,16,Same values,4693E,Idle RPM floor by voltage accumulator,u16,1,16
+3DC5E,Idle air addition by voltage accumulator,u16,1,16,Same values,4695E,Idle air addition by voltage accumulator,u16,1,16
+3DC7E,Low-voltage speed reference minimum,u16,1,1,Same values,4697E,Low-voltage speed reference minimum,u16,1,1
+3DC80,Auxiliary relay idle RPM addition,u16,1,1,Values differ,46980,Auxiliary relay idle RPM addition,u16,1,1
+3DC82,Idle addition hot coolant gate,u16,1,1,Same values,46982,Idle addition hot coolant gate,u16,1,1
+3DC84,Idle addition count split,u16,1,1,Same values,46984,Idle addition count split,u16,1,1
+3DC86,Hot idle floor above count split,u16,1,1,Same values,46986,Hot idle floor above count split,u16,1,1
+3DC88,Hot idle floor below count split,u16,1,1,Same values,46988,Hot idle floor below count split,u16,1,1
+3DC8A,Pressure correction update interval,u16,1,1,Values differ,4698A,Pressure correction update interval,u16,1,1
+3DC8C,Pressure correction count deadband,s16,1,1,Values differ,4698C,Pressure correction count deadband,s16,1,1
+3DC8E,Pressure correction step,u16,1,1,Values differ,4698E,Pressure correction step,u16,1,1
+3DC90,Auxiliary relay pressure addition,u16,1,1,Same values,46990,Auxiliary relay pressure addition,u16,1,1
+3DC92,Idle pressure change threshold,s16,1,1,Same values,46992,Idle pressure change threshold,s16,1,1
+3DC94,Idle pressure count RPM band,u16,1,1,Same values,46994,Idle pressure count RPM band,u16,1,1
+3DC96,Learned idle term A starting value,s16,1,1,Same values,46996,Learned idle term A starting value,s16,1,1
+3DC98,Idle learning coolant minimum,u16,1,1,Same values,46998,Idle learning coolant minimum,u16,1,1
+3DC9A,Idle learning RPM error bound,u16,1,1,Same values,4699A,Idle learning RPM error bound,u16,1,1
+3DC9C,Idle learning update interval,u16,1,1,Same values,4699C,Idle learning update interval,u16,1,1
+3DC9E,Idle learning step,u16,1,1,Same values,4699E,Idle learning step,u16,1,1
+3DCA0,Stationary idle term B maximum,s16,1,1,Same values,469A0,Stationary idle term B maximum,s16,1,1
+3DCA2,Stationary idle term A maximum,s16,1,1,Same values,469A2,Stationary idle term A maximum,s16,1,1
+3DCA4,Stationary idle term B minimum,s16,1,1,Same values,469A4,Stationary idle term B minimum,s16,1,1
+3DCA6,Stationary idle term A minimum,s16,1,1,Same values,469A6,Stationary idle term A minimum,s16,1,1
+3DCA8,Idle transition throttle offset,u16,1,1,Same values,469A8,Idle transition throttle offset,u16,1,1
+3DCAA,Idle transition output offset,s16,1,1,Same values,469AA,Idle transition output offset,s16,1,1
+3DCAC,Falling RPM trigger,s16,1,1,Same values,469AC,Falling RPM trigger,s16,1,1
+3DCAE,Falling RPM reference offset,s16,1,1,Same values,469AE,Falling RPM reference offset,s16,1,1
+3DCB0,Falling RPM feedback override,s16,1,1,Same values,469B0,Falling RPM feedback override,s16,1,1
+3DCB2,Actuator request lower clamp,u16,1,1,Same values,469B2,Actuator request lower clamp,u16,1,1
+3DCB4,Idle target rise limit,u16,1,1,Same values,469B4,Idle target rise limit,u16,1,1
+3DCB6,Idle target fall limit,u16,1,1,Same values,469B6,Idle target fall limit,u16,1,1
+3DCB8,Idle air addition from input 453DE,u16,1,1,Same values,469B8,Idle air addition from discrete input,u16,1,1
+3DCBA,CAN idle adjustment maximum,u16,1,1,Same values,469BA,CAN idle adjustment maximum,u16,1,1
+3DCBC,CAN idle adjustment rise step,u16,1,1,Same values,469BC,CAN idle adjustment rise step,u16,1,1
+3DCBE,CAN idle adjustment fall step,u16,1,1,Same values,469BE,CAN idle adjustment fall step,u16,1,1
+3DCC0,Alternate idle amount by coolant,u16,1,9,No accepted transfer,,,,,
+3DCD2,Alternate idle amount filter,u16,1,1,Same values,469C0,Alternate idle amount filter,u16,1,1
+3DCD4,Idle RPM addition by state and coolant,s16,9,5,Values differ,469C2,Idle RPM addition by state and coolant,s16,9,5
+3DD2E,Idle reference filtering,u16,1,1,Same values,46A1C,Idle reference filtering,u16,1,1
+3DD30,First fan idle air addition,u16,1,1,Same values,46A1E,First fan idle air addition,u16,1,1
+3DD32,Second fan idle air addition,u16,1,1,Same values,46A20,Second fan idle air addition,u16,1,1
+3DD34,First fan idle RPM contribution,u16,1,1,Same values,46A22,First fan idle RPM contribution,u16,1,1
+3DD36,Second fan idle RPM contribution,u16,1,1,Same values,46A24,Second fan idle RPM contribution,u16,1,1
+3DD38,Hot idle state coolant threshold,u16,1,1,Same values,46A26,Hot idle state coolant threshold,u16,1,1
+3DD3A,Hot idle state intake threshold,u16,1,1,Same values,46A28,Hot idle state intake threshold,u16,1,1
+3DD3C,Hot idle state exit delay,u32,1,1,Same values,46A2A,Hot idle state exit delay,u32,1,1
+3DD40,Hot idle addition rise step,u16,1,1,Same values,46A2E,Hot idle addition rise step,u16,1,1
+3DD42,Hot idle addition return step,u16,1,1,Same values,46A30,Hot idle addition return step,u16,1,1
+3DD44,Hot idle addition ceiling,u16,1,1,Same values,46A32,Hot idle addition ceiling,u16,1,1
+3DD46,Steering idle state temperature threshold,u16,1,1,Same values,46A34,Steering idle state temperature threshold,u16,1,1
+3DD48,Steering idle state speed limit,u16,1,1,Same values,46A36,Steering idle state speed limit,u16,1,1
+3DD4A,Steering idle return delay,u32,1,1,Same values,46A38,Steering idle return delay,u32,1,1
+3DD4E,"Idle RPM increment, selector 1",u16,1,1,Same values,46A3C,"Idle RPM increment, selector 1",u16,1,1
+3DD50,"Idle RPM decrement, selector 2",u16,1,1,Same values,46A3E,"Idle RPM decrement, selector 2",u16,1,1
+3DD52,Idle RPM increment ceiling,u16,1,1,Same values,46A40,Idle RPM increment ceiling,u16,1,1
+3DD54,Idle air gain on selector RPM increment,u16,1,1,Same values,46A42,Idle air gain on selector RPM increment,u16,1,1
+3DD56,Idle air increment limit,u16,1,1,Same values,46A44,Idle air increment limit,u16,1,1
+3DD58,"Idle RPM addition, selector 3",u16,1,1,Same values,46A46,"Idle RPM addition, selector 3",u16,1,1
+3DD5A,Idle air increment for selector 3,u16,1,1,Same values,46A48,Idle air increment for selector 3,u16,1,1
+3DD5C,Idle target offset on flag 4564C,u16,1,1,Same values,46A4A,"Idle target offset, conditional",u16,1,1
+3DD5E,Idle reference update order,u8,1,1,Same values,46A4C,Idle reference update order,u8,1,1
+3DD5F,Timing-related weighting selector,u8,1,1,Same values,46A4D,Timing-related weighting selector,u8,1,1
+3DD60,Idle transition bound multiplier,u16,1,1,Same values,46A4E,Idle transition bound multiplier,u16,1,1
+3DD62,Idle pressure scaling selection,u8,1,1,Same values,46A50,Idle pressure scaling selection,u8,1,1
+3DD63,Idle mode 1 status override,u8,1,1,Same values,46A51,Idle mode 1 status override,u8,1,1
+3DD64,Idle pressure request filter,u16,1,1,Same values,46A52,Idle pressure request filter,u16,1,1
+3DD66,"Idle coefficient gain, nonnegative RPM error",u16,1,8,Same values,46A54,"Idle coefficient gain, nonnegative RPM error",u16,1,8
+3DD76,"Idle coefficient gain, negative RPM error",u16,1,8,Same values,46A64,"Idle coefficient gain, negative RPM error",u16,1,8
+3DD86,Idle coefficient 2 weighting,u8,1,1,Same values,46A74,Idle coefficient 2 weighting,u8,1,1
+3DD87,Idle coefficient 3 weighting,u8,1,1,Same values,46A75,Idle coefficient 3 weighting,u8,1,1
+3DD88,Idle coefficient 4 weighting,u8,1,1,Same values,46A76,Idle coefficient 4 weighting,u8,1,1
+3DD89,Low-voltage accumulation selector,u8,1,1,Same values,46A77,Low-voltage accumulation selector,u8,1,1
+3DD8A,Small idle feedback gain,u16,1,1,Same values,46A78,Small idle feedback gain,u16,1,1
+3DD8C,Idle feedback gain boundary,u16,1,1,Same values,46A7A,Idle feedback gain boundary,u16,1,1
+3DD8E,Idle feedback output factor,u16,1,1,Same values,46A7C,Idle feedback output factor,u16,1,1
+3DD90,Speed change threshold for reference path,s16,1,1,Same values,46A7E,Speed change threshold for reference path,s16,1,1
+3DD92,Learned idle term gain,u16,1,12,Same values,46A80,Learned idle term gain,u16,1,12
+3DDAA,Idle addition hold after state 1024,u16,1,12,No accepted transfer,,,,,
+3DDC2,Idle addition recovery duration,u16,1,12,No accepted transfer,,,,,
+3DDDA,Low reference pressure threshold,u16,1,1,Same values,46A98,Low reference pressure threshold,u16,1,1
+3DDDC,Low pressure idle air gain,u16,1,1,Same values,46A9A,Low pressure idle air gain,u16,1,1
+3DDDE,Idle transition rising filter,u16,1,1,Same values,46A9C,Idle transition rising filter,u16,1,1
+3DDE0,Idle transition falling filter,u16,1,1,Same values,46A9E,Idle transition falling filter,u16,1,1
+3DDE2,Moving idle term A maximum,s16,1,1,Same values,46AA0,Moving idle term A maximum,s16,1,1
+3DDE4,Moving idle term A minimum,s16,1,1,Same values,46AA2,Moving idle term A minimum,s16,1,1
+3DDE6,Moving idle term B maximum,s16,1,1,Same values,46AA4,Moving idle term B maximum,s16,1,1
+3DDE8,Moving idle term B minimum,s16,1,1,Same values,46AA6,Moving idle term B minimum,s16,1,1
+3DDEA,Idle term B positive decay,u16,1,1,Same values,46AA8,Idle term B positive decay,u16,1,1
+3DDEC,Idle term A positive decay,u16,1,1,Same values,46AAA,Idle term A positive decay,u16,1,1
+3DDEE,Intake temperature idle air gain,u16,1,16,Same values,46AAC,Intake temperature idle air gain,u16,1,16
+3DE0E,Alternate idle pressure filter,u16,1,1,Same values,46ACC,Alternate idle pressure filter,u16,1,1
+3DE10,Signed idle addition rise limit,u16,1,1,Same values,46ACE,Signed idle addition rise limit,u16,1,1
+3DE12,Signed idle addition fall limit,u16,1,1,Same values,46AD0,Signed idle addition fall limit,u16,1,1
+3DE14,Idle RPM contribution rise limit,u16,1,1,Same values,46AD2,Idle RPM contribution rise limit,u16,1,1
+3DE16,Idle RPM contribution fall limit,u16,1,1,Same values,46AD4,Idle RPM contribution fall limit,u16,1,1
+3DE18,Minimum idle addition by state and coolant,s16,9,5,Same values,46AD6,Minimum idle addition by state and coolant,s16,9,5
+3DE72,Idle pressure addition gain,u16,1,1,Same values,46B30,Idle pressure addition gain,u16,1,1
+3DE74,Idle reference filter history weight,u16,1,1,Same values,46B32,Idle reference filter history weight,u16,1,1
+3DE76,Idle error filter history weight,u16,1,1,Same values,46B34,Idle error filter history weight,u16,1,1
+3DE78,Idle reference filter input gain,u16,1,1,Same values,46B36,Idle reference filter input gain,u16,1,1
+3DE7A,Idle error filter input gain,u16,1,1,Same values,46B38,Idle error filter input gain,u16,1,1
+3DE7C,Idle ramp speed change tolerance,u16,1,1,Same values,46B3A,Idle ramp speed change tolerance,u16,1,1
+3DE7E,Idle ramp controller tolerance,u16,1,1,Same values,46B3C,Idle ramp controller tolerance,u16,1,1
+3DE80,Idle ramp term change tolerance,u16,1,1,Same values,46B3E,Idle ramp term change tolerance,u16,1,1
+3DE82,Idle ramp coolant threshold,u16,1,1,Same values,46B40,Idle ramp coolant threshold,u16,1,1
+3DE84,Idle ramp target tolerance,u16,1,1,Same values,46B42,Idle ramp target tolerance,u16,1,1
+3DE86,Idle feedback ramp duration,u16,1,1,Same values,46B44,Idle feedback ramp duration,u16,1,1
+3DE88,Idle feedback initial ramp wait,u16,1,1,Same values,46B46,Idle feedback initial ramp wait,u16,1,1
+3DE8A,Idle feedback ramp maximum,u16,1,1,Same values,46B48,Idle feedback ramp maximum,u16,1,1
+3DE8C,Idle request lower boundary,u16,1,1,Same values,46B4A,Idle request lower boundary,u16,1,1
+3DE8E,Idle ramp signed amplitude,s16,1,1,Same values,46B4C,Idle ramp signed amplitude,s16,1,1
+3DE90,Idle reference qualification count,u16,1,1,Same values,46B4E,Idle reference qualification count,u16,1,1
+3DE92,Transition filter internal limiting,u8,1,1,Same values,46B50,Transition filter internal limiting,u8,1,1
+3DE93,Idle feedback ramp road speed limit,u8,1,1,Same values,46B51,Idle feedback ramp road speed limit,u8,1,1
+3DE94,Low-voltage idle filter,u16,1,1,Same values,46B52,Low-voltage idle filter,u16,1,1
+3DE96,Idle transition release margin,u16,1,1,Same values,46B54,Idle transition release margin,u16,1,1
+3DE98,Temperature-state idle addition,u16,1,1,Same values,46B56,Temperature-state idle addition,u16,1,1
+3DE9A,Rolling idle coolant threshold,u16,1,1,Same values,46B58,Rolling idle coolant threshold,u16,1,1
+3DE9C,Rolling idle trigger count,u16,1,1,Same values,46B5A,Rolling idle trigger count,u16,1,1
+3DE9E,Rolling idle first increment,u16,1,1,Same values,46B5C,Rolling idle first increment,u16,1,1
+3DEA0,Rolling idle first decrement,u16,1,1,Same values,46B5E,Rolling idle first decrement,u16,1,1
+3DEA2,Rolling idle first ceiling,u16,1,1,Same values,46B60,Rolling idle first ceiling,u16,1,1
+3DEA4,Rolling idle second increment,u16,1,1,Same values,46B62,Rolling idle second increment,u16,1,1
+3DEA6,Rolling idle second decrement,u16,1,1,Same values,46B64,Rolling idle second decrement,u16,1,1
+3DEA8,Rolling idle second ceiling,u16,1,1,Same values,46B66,Rolling idle second ceiling,u16,1,1
+3DEAA,Rolling idle compensation gain,u16,1,1,Same values,46B68,Rolling idle compensation gain,u16,1,1
+3DEAC,Road speed (km/h) - 8 points,u16,8,1,Same values,46B6A,Road speed (km/h) - 8 points,u16,8,1
+3DEBC,Rolling idle pressure threshold,u16,1,8,Same values,46B7A,Rolling idle pressure threshold,u16,1,8
+3DECC,Road speed threshold by state,u16,1,5,Same values,46B8A,Road speed threshold by state,u16,1,5
+3DED6,Rolling idle correction gate,u8,1,1,Same values,46B94,Rolling idle correction gate,u8,1,1
+3DED8,Rolling pressure threshold fallback,u16,1,1,Same values,46B96,Rolling pressure threshold fallback,u16,1,1
+3DEDA,Normal idle command ceiling,u16,1,1,Same values,46B98,Normal idle command ceiling,u16,1,1
+3DEDC,Normal idle speed ceiling,u16,1,1,Same values,46B9A,Normal idle speed ceiling,u16,1,1
+3DEDE,Override idle command ceiling,u16,1,1,Same values,46B9C,Override idle command ceiling,u16,1,1
+3DEE0,Override idle speed ceiling,u16,1,1,Same values,46B9E,Override idle speed ceiling,u16,1,1
+3DEE2,State transition pulse ramp interval,u32,1,1,Same values,4A5BE,State transition pulse ramp interval,u32,1,1
+3DEE6,Transition wait in state 2 or after 16,u32,1,1,Same values,4A5C2,Transition wait in state 2 or after 16,u32,1,1
+3DEEA,State 8 alternate wait,u32,1,1,Same values,4A5C6,State 8 alternate wait,u32,1,1
+3DEF0,Oxygen response timeout,u16,1,1,Same values,4A5CC,Oxygen response timeout,u16,1,1
+3DEF2,First test fuel divisor factor,u16,1,1,Same values,4A5CE,First test fuel divisor factor,u16,1,1
+3DEF4,Second test fuel divisor factor,u16,1,1,Same values,4A5D0,Second test fuel divisor factor,u16,1,1
+3DEF6,Test idle air override,u16,1,1,Same values,4A5D2,Test idle air override,u16,1,1
+3DEF8,Test pressure override,u16,1,1,Same values,4A5D4,Test pressure override,u16,1,1
+3DEFA,Test idle RPM override,u16,1,1,Same values,4A5D6,Test idle RPM override,u16,1,1
+3DEFC,Oxygen response request mask,u8,1,1,Same values,4A5D8,Oxygen response request mask,u8,1,1
+3DEFE,TPS (raw counts) - 16 points,u16,16,1,Same values,4A5DA,TPS (raw counts) - 16 points,u16,16,1
+3DF1E,Calculated load (raw) - 12 points,u16,12,1,Same values,4A5FA,Calculated load - 12 points,u16,12,1
+3DF36,Calculated load (raw) - 8 points,u16,8,1,Same values,4A612,Calculated load (raw) - 8 points,u16,8,1
+3DF46,Engine RPM - 24 points,u16,24,1,Same values,4A622,Engine RPM - 24 points,u16,24,1
+3DF76,Engine RPM - 16 points,u16,16,1,Same values,4A652,Engine RPM - 16 points,u16,16,1
+3DF96,Engine RPM - 8 points,u16,8,1,Same values,4A672,Engine RPM - 8 points,u16,8,1
+3DFA6,Engine RPM - 16 points,u16,16,1,Same values,4A682,Engine RPM - 16 points,u16,16,1
+3DFC6,Battery (0.1 V) - 16 points,u16,16,1,Same values,4A6A2,Battery (0.1 V) - 16 points,u16,16,1
+3DFE6,Selected MAP (raw) - 12 points,u16,12,1,Same values,4A6C2,Selected MAP (raw) - 12 points,u16,12,1
+3DFFE,Selected MAP (raw) - 8 points,u16,8,1,Same values,4A6DA,Selected MAP (raw) - 8 points,u16,8,1
+3E00E,Pressure reference - 12 points,u16,12,1,Same values,4A6EA,Pressure reference - 12 points,u16,12,1
+3E026,IAT (C + 40) - 16 points,u16,16,1,Same values,4A702,IAT (C + 40) - 16 points,u16,16,1
+3E046,IAT (C + 40) - 8 points,u16,8,1,Same values,4A722,IAT (C + 40) - 8 points,u16,8,1
+3E056,Coolant (C + 40) - 16 points,u16,16,1,Same values,4A732,Coolant (C + 40) - 16 points,u16,16,1
+3E076,Coolant (C + 40) - 9 points,u16,9,1,Same values,4A752,Coolant (C + 40) - 9 points,u16,9,1
+3E088,Saved coolant (C + 40) - 9 points,u16,9,1,Same values,4A764,Saved coolant (C + 40) - 9 points,u16,9,1
+3E09A,Operating state - 5 points,u16,5,1,Same values,4A776,Operating state - 5 points,u16,5,1
+3E0A4,Idle actuator position - 8 points,u16,8,1,Same values,4A780,Idle actuator position - 8 points,u16,8,1
+3E0B4,Vehicle speed conversion factor,u16,1,1,Same values,4A790,Vehicle speed conversion factor,u16,1,1
+3E0B6,Speed ratio and idle mode selector,u8,1,1,No accepted transfer,,,,,
+3E0B7,Vehicle speed processing configuration,u8,1,1,Same values,4A792,Vehicle speed processing configuration,u8,1,1
+3E0B9,Power steering input configuration,u8,1,1,Same values,4A794,Power steering input configuration,u8,1,1
+3E0BA,Upstream oxygen channel configuration,u8,1,1,Same values,4A795,Upstream oxygen channel configuration,u8,1,1
+3E0BB,Downstream oxygen channel configuration,u8,1,1,Same values,4A796,Downstream oxygen channel configuration,u8,1,1
+3E0BC,Upstream heater configuration,u8,1,1,Same values,4A797,Upstream heater configuration,u8,1,1
+3E0BD,Downstream heater configuration,u8,1,1,Same values,4A798,Downstream heater configuration,u8,1,1
+3E0BE,CAN initialization and input source,u8,1,1,Same values,4A799,CAN and input source configuration,u8,1,1
+3E0BF,Cam input configuration,u8,1,1,Same values,4A79A,Cam input configuration,u8,1,1
+3E0C2,Fuel level input configuration,u8,1,1,Same values,4A79C,Fuel level input configuration,u8,1,1
+3E0C4,Event update speed A,u16,1,1,Same values,4A79E,Event update speed A,u16,1,1
+3E0C6,Spark update speed on event 3,u16,1,1,Same values,4A7A0,Spark update speed on event 3,u16,1,1
+3E0C8,Fuel update speed on events 1 and 2,u16,1,1,Same values,4A7A2,Fuel update speed on events 1 and 2,u16,1,1
+3E0CA,Fuel update speed on event 3,u16,1,1,Same values,4A7A4,Fuel update speed on event 3,u16,1,1
+3E0CC,Common RPM event limit,u16,1,1,Same values,4A7A6,Common RPM event limit,u16,1,1
+3E0CE,Auxiliary update speed on events 1 and 2,u16,1,1,Same values,4A7A8,Auxiliary update speed on events 1 and 2,u16,1,1
+3E0D0,Auxiliary update speed on event 3,u16,1,1,Same values,4A7AA,Auxiliary update speed on event 3,u16,1,1
+3E0D2,Filtered RPM - 16 points,u16,16,1,Same values,4A7AC,Filtered RPM - 16 points,u16,16,1
+3E0F2,Opening throttle counter preload,u16,1,1,Same values,4A7CC,Opening throttle counter preload,u16,1,1
+3E0F4,Rising load margin by coolant,u16,1,16,Same values,4A7CE,Rising load margin by coolant,u16,1,16
+3E114,Falling load margin by coolant,u16,1,16,Same values,4A7EE,Falling load margin by coolant,u16,1,16
+3E134,Opening throttle change threshold,u16,1,16,Same values,4A80E,Opening throttle change threshold,u16,1,16
+3E154,Closing throttle counter preload,u16,1,1,Same values,4A82E,Closing throttle counter preload,u16,1,1
+3E156,Closing throttle change threshold,u16,1,16,Same values,4A830,Closing throttle change threshold,u16,1,16
+3E176,Coolant-based transition delay,u16,1,16,Same values,4A850,Coolant-based transition delay,u16,1,16
+3E196,Positive speed variation filter seed,u16,1,1,Same values,4A870,Positive speed variation filter seed,u16,1,1
+3E198,Speed variation filter input limit,s16,1,1,Same values,4A872,Speed variation filter input limit,s16,1,1
+3E19A,Positive variation completion boundary,u16,1,1,Same values,4A874,Positive variation completion boundary,u16,1,1
+3E19C,Positive speed variation smoothing,u16,1,1,Same values,4A876,Positive speed variation smoothing,u16,1,1
+3E19E,Negative speed variation filter seed,s16,1,1,Same values,4A878,Negative speed variation filter seed,s16,1,1
+3E1A0,Negative variation completion boundary,s16,1,1,Same values,4A87A,Negative variation completion boundary,s16,1,1
+3E1A2,Negative speed variation smoothing,u16,1,1,Same values,4A87C,Negative speed variation smoothing,u16,1,1
+3E1A4,Initial transition delay by coolant,u16,1,9,Same values,4A87E,Initial transition delay by coolant,u16,1,9
+3E1B6,Startup RPM persistence boundary,u16,1,1,Same values,4A890,Startup RPM persistence boundary,u16,1,1
+3E1B8,Startup RPM persistence interval,u16,1,1,Same values,4A892,Startup RPM persistence interval,u16,1,1
+3E1BA,Low load entry threshold,u16,1,1,Same values,4A894,Low load entry threshold,u16,1,1
+3E1BC,Alternate transition load limit,u16,1,1,Same values,4A896,Alternate transition load limit,u16,1,1
+3E1BE,Low throttle delay by RPM,u16,1,16,Values differ,4A898,Low throttle delay by RPM,u16,1,16
+3E1DE,Low load entry delay,u16,1,1,Same values,4A8B8,Low load entry delay,u16,1,1
+3E1E0,"State 512 entry RPM offset, request 2",u16,9,5,Same values,4A8BA,Low throttle - state 512 entry RPM offset 2,u16,9,5
+3E23A,"State 512 entry RPM offset, request 1",u16,9,5,Same values,4A914,Low throttle - state 512 entry RPM offset 1,u16,9,5
+3E294,Entry intake air threshold,u16,1,1,Same values,4A96E,Entry intake air threshold,u16,1,1
+3E296,Entry coolant threshold,u16,1,9,Same values,4A970,Entry coolant threshold,u16,1,9
+3E2A8,"State 512 delay, request 1",u16,1,1,Same values,4A982,"State 512 delay, request 1",u16,1,1
+3E2AA,"State 512 delay, request 2",u16,1,1,Same values,4A984,"State 512 delay, request 2",u16,1,1
+3E2AC,Alternate transition RPM offset,u16,9,5,Same values,4A986,Alternate transition RPM offset,u16,9,5
+3E306,Low throttle transition RPM offset,u16,9,5,Values differ,4A9E0,Low throttle transition RPM offset,u16,9,5
+3E360,Change threshold for transition timer,s16,1,1,Same values,4AA3A,Change threshold for transition timer,s16,1,1
+3E362,State 2048 transition duration,u16,1,1,Values differ,4AA3C,State 2048 transition duration,u16,1,1
+3E364,State 8192 transition duration,u16,1,1,Same values,4AA3E,State 8192 transition duration,u16,1,1
+3E366,State 4096 transition duration,u16,1,1,Same values,4AA40,State 4096 transition duration,u16,1,1
+3E368,State comparison RPM margin,u16,1,1,Same values,4AA42,State comparison RPM margin,u16,1,1
+3E36A,Alternative state comparison RPM,u16,1,1,Same values,4AA44,Alternative state comparison RPM,u16,1,1
+3E36C,Shared RPM comparison offset,u16,1,1,Same values,4AA46,Shared RPM comparison offset,u16,1,1
+3E36E,Speed boundary for leaving state 4,u16,1,1,Same values,4AA48,Speed boundary for leaving state 4,u16,1,1
+3E370,Falling load RPM margin,u16,1,1,Same values,4AA4A,Falling load RPM margin,u16,1,1
+3E372,Additional transition RPM margin,u16,1,1,Same values,4AA4C,Additional transition RPM margin,u16,1,1
+3E374,State 512 to 4096 interval,u16,1,1,Same values,4AA4E,State 512 to 4096 interval,u16,1,1
+3E376,State 512 to 8192 interval,u16,1,1,Same values,4AA50,State 512 to 8192 interval,u16,1,1
+3E378,Entry inhibit count,u16,1,1,Same values,4AA52,Entry inhibit count,u16,1,1
+3E37A,State 2048 to 4096 interval,u16,1,1,Same values,4AA54,State 2048 to 4096 interval,u16,1,1
+3E37C,State 2048 to 8192 interval,u16,1,1,Same values,4AA56,State 2048 to 8192 interval,u16,1,1
+3E37E,State 4096 to 8192 interval,u16,1,1,Same values,4AA58,State 4096 to 8192 interval,u16,1,1
+3E380,Rolling condition upper entry speed,u16,1,1,Same values,4AA5A,Rolling condition upper entry speed,u16,1,1
+3E382,Rolling condition upper hold speed,u16,1,1,Same values,4AA5C,Rolling condition upper hold speed,u16,1,1
+3E384,Rolling condition entry RPM offset,u16,1,1,Same values,4AA5E,Rolling condition entry RPM offset,u16,1,1
+3E386,Rolling condition hold RPM offset,u16,1,1,Same values,4AA60,Rolling condition hold RPM offset,u16,1,1
+3E388,Conditional reference RPM increase,u16,1,1,Same values,4AA62,Conditional reference RPM increase,u16,1,1
+3E38A,Transition timer count,u16,1,1,Same values,4AA64,Transition timer count,u16,1,1
+3E38C,Rolling condition lower entry speed,u16,1,1,Same values,4AA66,Rolling condition lower entry speed,u16,1,1
+3E38E,High throttle startup branch,u8,1,1,Same values,4AA68,High throttle startup branch,u8,1,1
+3E390,Ignition pair index by event channel,u8,1,4,Same values,4B21C,Coil pair index by event channel,u8,1,4
+3E3EC,Main fuel divisor by load and RPM,u16,24,12,Same values,46BA0,Main fuel divisor by calculated load and RPM,u16,24,12
+3E62C,Fuel coolant correction threshold,u16,1,1,Same values,46DE0,Fuel coolant correction threshold,u16,1,1
+3E62E,Coolant and load fuel multiplier,u16,16,12,Same values,46DE2,Coolant and load fuel multiplier,u16,16,12
+3E7AE,Initial fuel factor by coolant,u16,1,16,Same values,46F62,Initial fuel factor by coolant,u16,1,16
+3E7CE,Initial fuel factor increment,u16,1,16,Same values,46F82,Initial fuel factor increment,u16,1,16
+3E7EE,Fuel factor recovery below breakpoint,u16,1,16,Same values,46FA2,Fuel factor recovery below breakpoint,u16,1,16
+3E80E,Fuel factor completion threshold,u16,1,1,Same values,46FC2,Fuel factor completion threshold,u16,1,1
+3E810,Fuel factor recovery above breakpoint,u16,1,16,Same values,46FC4,Fuel factor recovery above breakpoint,u16,1,16
+3E830,Fuel factor update interval,u16,1,1,Same values,46FE4,Fuel factor update interval,u16,1,1
+3E832,Fuel factor recovery breakpoint,u16,1,16,Same values,46FE6,Fuel factor recovery breakpoint,u16,1,16
+3E852,Fuel factor time limit target,u16,1,16,Same values,47006,Fuel factor time limit target,u16,1,16
+3E872,Initial fuel event count,u16,1,9,Same values,47026,Initial fuel event count,u16,1,9
+3E884,Throttle-blended divisor ceiling,u16,1,24,Same values,47038,Throttle-blended divisor ceiling,u16,1,24
+3E8B4,Intake air fuel multiplier,u16,1,16,Same values,47068,Intake air fuel multiplier,u16,1,16
+3E8D4,Intake timing to fuel gain reference,u16,1,1,Same values,47088,Intake timing to fuel gain reference,u16,1,1
+3E8D6,Final fuel divisor multiplier,u16,1,1,Same values,4708A,Final fuel divisor multiplier,u16,1,1
+3E8D8,Spark ceiling to fuel gain,u16,1,1,Same values,4708C,Spark ceiling to fuel gain,u16,1,1
+3E8DA,Mode 2 unity divisor gate,u8,1,1,Same values,4708E,Mode 2 unity divisor gate,u8,1,1
+3E8DB,Four-channel correction selector,u8,1,1,Same values,4708F,Four-channel correction selector,u8,1,1
+3E8DC,Load threshold for fuel corrections,u16,1,16,Same values,47090,Load threshold for fuel corrections,u16,1,16
+3E8FC,Intake timing sum offset,s16,1,1,Same values,470B0,Intake timing sum offset,s16,1,1
+3E8FE,Intake timing to fuel gate,u8,1,1,Same values,470B2,Intake timing to fuel gate,u8,1,1
+3E8FF,Paired pulse calculation gate,u8,1,1,Same values,470B3,Paired pulse calculation gate,u8,1,1
+3E900,Pair A starting surface,u16,16,8,Same values,470B4,Pair A starting surface,u16,16,8
+3EA00,Pair B starting surface,u16,16,8,Same values,471B4,Pair B starting surface,u16,16,8
+3EB00,Pair A second surface,u16,16,8,Same values,472B4,Pair A second surface,u16,16,8
+3EC00,Pair B second surface,u16,16,8,Same values,473B4,Pair B second surface,u16,16,8
+3ED00,Pair A coolant weight,u16,1,16,Same values,474B4,Pair A coolant weight,u16,1,16
+3ED20,Pair B coolant weight,u16,1,16,Same values,474D4,Pair B coolant weight,u16,1,16
+3ED40,Pair A subtraction gain,s16,1,1,Same values,474F4,Pair A subtraction gain,s16,1,1
+3ED42,Pair B subtraction gain,s16,1,1,Same values,474F6,Pair B subtraction gain,s16,1,1
+3ED44,Pair A ramp length,u16,1,1,Same values,474F8,Pair A ramp length,u16,1,1
+3ED46,Pair A upper limit,u16,1,1,Same values,474FA,Pair A upper limit,u16,1,1
+3ED48,Pair A initial zero count,u16,1,9,Same values,474FC,Pair A initial zero count,u16,1,9
+3ED5A,Transient RPM multiplier gate,u8,1,1,Same values,4750E,Transient RPM multiplier gate,u8,1,1
+3ED5B,Pair A state condition selector,u8,1,1,Same values,4750F,Pair A state condition selector,u8,1,1
+3ED5C,Signed pulse difference boundary,s32,1,1,Same values,47510,Signed pulse difference boundary,s32,1,1
+3ED60,Pair A short-term RPM gain,u16,1,16,Same values,47514,Pair A short-term RPM gain,u16,1,16
+3ED80,Pair B short-term RPM gain,u16,1,16,Same values,47534,Pair B short-term RPM gain,u16,1,16
+3EDA0,Initial paired gain excess,u16,1,1,Same values,47554,Initial paired gain excess,u16,1,1
+3EDA2,Paired gain decay step,u16,1,1,Same values,47556,Paired gain decay step,u16,1,1
+3EDA4,"Pulse reduction initial factor, request 2",u16,1,1,Same values,47558,"Pulse reduction initial factor, request 2",u16,1,1
+3EDA6,Pulse reduction first channel delay,u16,1,1,Same values,4755A,Pulse reduction first channel delay,u16,1,1
+3EDA8,Pulse reduction following delay,u16,1,1,Same values,4755C,Pulse reduction following delay,u16,1,1
+3EDAA,"Pulse reduction decay, request 2",u16,1,1,Same values,4755E,"Pulse reduction decay, request 2",u16,1,1
+3EDAC,"Pulse reduction lower boundary, request 2",u16,1,1,Same values,47560,"Pulse reduction lower boundary, request 2",u16,1,1
+3EDAE,"Pulse reduction initial factor, other path",u16,1,1,Same values,47562,"Pulse reduction initial factor, other path",u16,1,1
+3EDB0,"Channel delay, flag set",u16,1,8,Same values,47564,"Channel delay, flag set",u16,1,8
+3EDC0,"Shared delay, flag set",u16,1,8,Values differ,47574,"Shared delay, flag set",u16,1,8
+3EDD0,"Channel delay, flag clear",u16,1,8,Values differ,47584,"Channel delay, flag clear",u16,1,8
+3EDE0,"Shared delay, flag clear",u16,1,8,Values differ,47594,"Shared delay, flag clear",u16,1,8
+3EDF0,"Pulse reduction decay, other path",u16,1,1,Same values,475A4,"Pulse reduction decay, other path",u16,1,1
+3EDF2,"Pulse reduction lower boundary, other path",u16,1,1,Same values,475A6,"Pulse reduction lower boundary, other path",u16,1,1
+3EDF4,State 2048 first channel delay,u16,1,1,Same values,475A8,State 2048 first channel delay,u16,1,1
+3EDF6,State 2048 following delay,u16,1,1,Values differ,475AA,State 2048 following delay,u16,1,1
+3EDF8,State 2048 recovery factor,u16,1,1,Same values,475AC,State 2048 recovery factor,u16,1,1
+3EDFA,State 2048 recovery end threshold,u16,1,1,Same values,475AE,State 2048 recovery end threshold,u16,1,1
+3EDFC,State 4096 initial pulse offset,s16,1,1,Same values,475B0,State 4096 initial pulse offset,s16,1,1
+3EDFE,State 4096 first channel delay,u16,1,1,Same values,475B2,State 4096 first channel delay,u16,1,1
+3EE00,State 4096 following delay,u16,1,1,Same values,475B4,State 4096 following delay,u16,1,1
+3EE02,State 4096 recovery factor,u16,1,1,Same values,475B6,State 4096 recovery factor,u16,1,1
+3EE04,State 4096 recovery end threshold,u16,1,1,Same values,475B8,State 4096 recovery end threshold,u16,1,1
+3EE06,State 8192 initial pulse offset,s16,1,1,Same values,475BA,State 8192 initial pulse offset,s16,1,1
+3EE08,State 8192 first channel delay,u16,1,1,Same values,475BC,State 8192 first channel delay,u16,1,1
+3EE0A,State 8192 following delay,u16,1,1,Same values,475BE,State 8192 following delay,u16,1,1
+3EE0C,State 8192 recovery factor,u16,1,1,Same values,475C0,State 8192 recovery factor,u16,1,1
+3EE0E,State 8192 recovery end threshold,u16,1,1,Same values,475C2,State 8192 recovery end threshold,u16,1,1
+3EE10,Mode 1 pulse by coolant,u16,1,16,Same values,475C4,Mode 1 pulse by coolant,u16,1,16
+3EE30,Mode 1 pulse pressure correction,u16,1,12,Same values,475E4,Mode 1 pulse pressure correction,u16,1,12
+3EE48,Pulse denominator constant,u16,1,1,Same values,475FC,Pulse denominator constant,u16,1,1
+3EE4A,Speed state 2 factor start,u16,1,1,Same values,475FE,Speed state 2 factor start,u16,1,1
+3EE4C,Speed state 2 factor end,u16,1,1,Same values,47600,Speed state 2 factor end,u16,1,1
+3EE4E,Pulse divisor upward step reference,u16,1,1,Same values,47602,Pulse divisor upward step reference,u16,1,1
+3EE50,Pulse divisor downward step reference,u16,1,1,Same values,47604,Pulse divisor downward step reference,u16,1,1
+3EE52,Upward factor counter reload,u16,1,1,Same values,47606,Upward factor counter reload,u16,1,1
+3EE54,Downward factor counter reload,u16,1,1,Same values,47608,Downward factor counter reload,u16,1,1
+3EE56,Paired subtraction correction gate,u8,1,1,Same values,4760A,Paired subtraction correction gate,u8,1,1
+3EE57,Optional pulse-zero routine gate,u8,1,1,Same values,4760B,Optional pulse-zero routine gate,u8,1,1
+3EE58,Optional low throttle wait,u32,1,1,Same values,4760C,Optional low throttle wait,u32,1,1
+3EE5C,Optional pulse-zero RPM threshold,u16,1,1,Same values,47610,Optional pulse-zero RPM threshold,u16,1,1
+3EE5E,Optional pulse-zero release margin,u16,1,1,Same values,47612,Optional pulse-zero release margin,u16,1,1
+3EE60,Optional pressure filter coefficient,u16,1,1,Same values,47614,Optional pressure filter coefficient,u16,1,1
+3EE62,Optional pressure and RPM divisor,u16,1,1,Same values,47616,Optional pressure and RPM divisor,u16,1,1
+3EE64,Optional pulse-zero initial wait,u16,1,16,Same values,47618,Optional pulse-zero initial wait,u16,1,16
+3EE84,Optional pulse-zero threshold by RPM,u16,1,24,Same values,47638,Optional pulse-zero threshold by RPM,u16,1,24
+3EEB4,Initial fuel blend weight,u16,1,16,Same values,47668,Initial fuel blend weight,u16,1,16
+3EED4,Initial fuel blend ceiling,u16,1,1,Same values,47688,Initial fuel blend ceiling,u16,1,1
+3EED6,Conditional fuel divisor multiplier,u16,1,1,Same values,4768A,Conditional fuel divisor multiplier,u16,1,1
+3EED8,Pressure change + 10000 - 16 points,u16,16,1,Same values,4768C,Pressure change + 10000 - 16 points,u16,16,1
+3EEF8,Pulse denominator by pressure change,u16,1,16,Same values,476AC,Pulse denominator by pressure change,u16,1,16
+3EF18,Pulse denominator filter,u16,1,1,Same values,476CC,Pulse denominator filter,u16,1,1
+3EF1A,Mode 8 fixed fuel divisor,u16,1,1,Same values,476CE,Mode 8 fixed fuel divisor,u16,1,1
+3EF1E,Mean knock term + 32767 - 8 points,u16,8,1,Same values,476D2,Mean knock term + 32767 - 8 points,u16,8,1
+3EF2E,Fuel factor by mean channel correction,s16,1,8,Same values,476E2,Fuel factor by mean channel correction,s16,1,8
+3EF3E,Fuel factor elapsed count,u8,1,1,Same values,476F2,Fuel factor elapsed count,u8,1,1

@@ -1,0 +1,8 @@
+﻿file_default,last_byte,ram,interpretation,format,x,x_signal,columns,y,y_signal,rows,initial_raw,copy_source,copy_target,copy_site,interpolation_site,sha256
+00AA4,00B33,E310,Coolant-dependent learned multiplier,u16,440C8,Selected MAP (raw) - 8 points,8,440D8,Coolant (C + 40) - 9 points,9,40000,00A64,E2D0,1543C,15386,07dde8009ec513acc0147a24b03470543555bdd70f3441e2f81a113fa483295b
+00B34,00BB3,E3A0,Learned fuel multiplier,u16,440C8,Selected MAP (raw) - 8 points,8,440B8,Engine RPM - 8 points,8,40000,00A64,E2D0,1543C,1535E,ccafda74e66105f2bbc7a9f2e37b77d0719fdb4dc1759beef31de45e64aa95d2
+00BB6,00C35,E422,Rear feedback correction,s16,4624A,Selected MAP (raw) - 8 points,8,4623A,Engine RPM - 8 points,8,0,00BB6,E422,15584 15C74,155C2 157B8 159E0,38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca
+00CDC,00CF3,E75E,"Knock correction, channel 0",s16,4A516,Calculated load (raw) - 3 points,3,4A51C,Engine RPM - 4 points,4,0,00CDC,E75E,33D4C,33F88,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0
+00CF4,00D0B,E776,"Knock correction, channel 1",s16,4A516,Calculated load (raw) - 3 points,3,4A51C,Engine RPM - 4 points,4,0,00CDC,E75E,33D4C,33F88,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0
+00D0C,00D23,E78E,"Knock correction, channel 2",s16,4A516,Calculated load (raw) - 3 points,3,4A51C,Engine RPM - 4 points,4,0,00CDC,E75E,33D4C,33F88,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0
+00D24,00D3B,E7A6,"Knock correction, channel 3",s16,4A516,Calculated load (raw) - 3 points,3,4A51C,Engine RPM - 4 points,4,0,00CDC,E75E,33D4C,33F88,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0

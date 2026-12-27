@@ -1,0 +1,7 @@
+# The release manifests cover exact bytes, including CSV line endings.
+* -text
+*.zip binary
+*.pdf binary
+*.bin binary
+*.html diff
+*.xdf diff

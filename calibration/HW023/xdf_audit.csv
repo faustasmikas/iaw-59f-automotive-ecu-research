@@ -1,0 +1,433 @@
+﻿source,title,offset,x,y,bits,flag_bit0,observed_region,traced_X_by_Y,extent_check_only,role
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3D752_8pt,3D752,1,8,16,0,axis_3D752,8x1 u16,extent matches,"Magnitude input | 09738/0A2B0 sign fold, inputs differ"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3DEAC_8pt,3DEAC,1,8,16,0,axis_3DEAC,8x1 u16,extent matches,Vehicle speed km/h | R45242 PID 0D
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3D690_3pt,3D690,1,3,16,0,axis_3D690,3x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3D696_4pt,3D696,1,4,16,0,axis_3D696,4x1 u16,extent matches,RPM | R4523C (PID 0C)
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3C816_16pt,3C816,1,16,16,0,axis_3C816,16x1 u16,extent matches,IAT ADC raw | R451CA from 0xFFF2BC via 10902/1094A
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3C836_16pt,3C836,1,16,16,0,axis_3C836,16x1 u16,extent matches,"R451CC | 10C52, feeds R4516A"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3BDCA_16pt,3BDCA,1,16,16,0,axis_3BDCA,16x1 u16,extent matches,R44FB2 | 156EC
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3BCA6_8pt,3BCA6,1,8,16,0,axis_3BCA6,8x1 u16,extent matches,R44FD4 | 15700
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3B4EE_8pt,3B4EE,1,8,16,0,axis_3B4EE,8x1 u16,extent matches,R44EDE counter | 1747E/17482/17908
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3B1F2_6pt,3B1F2,1,6,16,0,axis_3B1F2,6x1 u16,extent matches,"Stored calculated load | frame -30 pointer, 1A0F8 from R4518C"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3B0CA_5pt,3B0CA,1,5,16,0,axis_3B0CA,5x1 u16,extent matches,R44D72 | R44CD0 /400 at 1A254
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3B0D4_5pt,3B0D4,1,5,16,0,axis_3B0D4,5x1 u16,extent matches,R44D74 | R44CD4 /400 at 1A264
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x39252_4pt,39252,1,4,16,0,axis_39252,4x1 u16,extent matches,Vehicle speed km/h | R45242 PID 0D
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x38AC8_4pt,38AC8,1,4,16,0,axis_38AC8,4x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x38438_16pt,38438,1,16,16,0,axis_38438,16x1 u16,extent matches,R458B0 | 25256
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x38718_16pt,38718,1,16,16,0,axis_38718,16x1 u16,extent matches,Speed difference transformed | 255EA-2560E
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x38778_8pt,38778,1,8,16,0,axis_38778,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x39C72_10pt,39C72,1,10,16,0,axis_39C72,10x1 u16,extent matches,RPM | D2 from 23E34
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x39FF4_24pt,39FF4,1,24,16,0,axis_39FF4,24x1 u16,extent matches,"Derived speed term | D7 from 2365E-2369E, not a direct R4523C lookup"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3A1CE_12pt,3A1CE,1,12,16,0,axis_3A1CE,12x1 u16,extent matches,"Pressure difference | R4498A, 2074E-207B8"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3B1BA_12pt,3B1BA,1,12,16,0,axis_3B1BA,12x1 u16,extent matches,"Stored calculated load | frame -30 pointer, 1A0F8 from R4518C"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3E076_9pt,3E076,1,9,16,0,axis_3E076,9x1 u16,extent matches,"ECT degC | R45166 or its R45168 snapshot via 07B2E / 07B4A, raw minus 40"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3EF1E_8pt,3EF1E,1,8,16,0,axis_3EF1E,8x1 u16,extent matches,Mean plus 32767 | 05DF4-05E04
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3D73A_12pt,3D73A,1,12,16,0,axis_3D73A,12x1 u16,extent matches,"RPM difference | R45524, saturating R4523C minus R454EA at 08244-08254"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3DC00_8pt,3DC00,1,8,16,0,axis_3DC00,8x1 u16,extent matches,RPM snapshot | R45590 via 08228-08240
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3B492_15pt,3B492,1,15,16,0,table_3B492,16x1 u16,size conflict,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3B4DE_8pt,3B4DE,1,8,16,0,axis_3B4DE,8x1 u16,extent matches,"R44ED5 byte | 174E2-174E4, 1754C"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3BB54_8pt,3BB54,1,8,16,0,axis_3BB54,8x1 u16,extent matches,O2 B1S2 mV domain | R44F96 from R451A4 at 16204 (PID 15)
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3BA24_12pt,3BA24,1,12,16,0,axis_3BA24,12x1 u16,extent matches,Biased input | 16F24/16F5A
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3BA3C_8pt,3BA3C,1,8,16,0,axis_3BA3C,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3C856_16pt,3C856,1,16,16,0,axis_3C856,16x1 u16,extent matches,"ECT ADC raw | R451BE via 10A5A, feeds R45166"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3D2BA_16pt,3D2BA,1,16,16,0,axis_3D2BA,16x1 u16,extent matches,Pressure path delta +10000 | R4517A minus R451F6 via 11A68-11A86
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3EED8_16pt,3EED8,1,16,16,0,axis_3EED8,16x1 u16,extent matches,R45184 +10000 or constant 10000 | 04BF6/05D60
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3DC1E_16pt,3DC1E,1,16,16,0,axis_3DC1E,16x1 u16,extent matches,R4555A-derived | 08E00-08E5A
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3BAB4_8pt,3BAB4,1,8,16,0,axis_3BAB4,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3A992_8pt,3A992,1,8,16,0,axis_3A992,8x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3A9A2_8pt,3A9A2,1,8,16,0,axis_3A9A2,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x3C90A_16pt,3C90A,1,16,16,0,axis_3C90A,16x1 u16,extent matches,R4522C | 3D176 result plus R451BC via 10E86-10E96
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,AXIS_LEGEND_0x39072_3pt,39072,1,3,16,0,axis_39072,3x1 u16,extent matches,"IAT snapshot degC | R447F6 via 232D8/23A88, raw minus 40"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS fault threshold (word) - probable,3D468,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS-related scale divisor (word) - probable,3E0B4,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Byte flag near VSS logic - unverified,3E0B6,1,1,16,0,fixed operand,,fixed access at start or overlapping,"Speed ratio path zero test | 0F670, 0FB10, 0FCFC with other consumers"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Byte flag near VSS logic - unverified,3E0BE,1,1,16,0,fixed operand,,fixed access at start or overlapping,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Idle target: threshold (=3) - probable,3DBF0,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Idle target fallback A (5888) - probable,3DBF2,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"Idle target fallback B (2000, above threshold) - probable",3DBF4,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"Idle target fallback C (signed -300, below threshold) - probable",3DBF6,1,1,16,1,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,TPS/rpm gating threshold (80) - unverified,3DBFC,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Idle correction band low (80) - probable,3DDE2,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Idle correction band high (signed -190) - probable,3DDE4,1,1,16,1,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Idle correction band low 2 (30) - probable,3DDE6,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Idle correction band high 2 (signed -40) - probable,3DDE8,1,1,16,1,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Fan/thermostat threshold A (0) - unverified,3BDC4,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Fan/thermostat threshold B (60) - unverified,3BDC6,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Fan hysteresis constant A (3000) - unverified,3BE00,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Fan hysteresis constant B (1000) - unverified,3BDFE,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Fan threshold C (200) - unverified,3BE08,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Fan fallback C-hi (1) - unverified,3BE0A,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Fan fallback C-lo (2) - unverified,3BE0C,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS-routine rate threshold A (70) - unverified,3D41A,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS-routine rate threshold B (180) - unverified,3D412,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS-routine rate threshold C (50) - unverified,3D476,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS-routine rate threshold D (60) - unverified,3D472,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS-routine rate threshold E (160) - unverified,3D424,1,1,16,0,fixed operand,,fixed access width matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,VSS-routine rate threshold F (250) - unverified,3D488,1,1,16,0,fixed operand,,fixed access width matches,Relative speed ratio deviation threshold in thousandths | 0FB38-0FB4E
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Sensor linearization chain - RAM 0x45608-0x4561E (12 curves) - probable,45608,1,1,16,0,unresolved,,unchecked,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,OVERREV_RETARD: 4pt curve vs RPM_RAW (6000-9000) - probable,38AD0,4,1,16,1,fixed operand,,fixed access at start or overlapping,Alternate spark surface gate byte | 23520 zero selects 38888 within this branch
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TPS_LINEARIZATION_CAND: 16pt curve, axis 0-1000 (TPS%% x10?) - unverified",38458,16,1,16,0,table_38458,16x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"DISABLED_FEATURE_A: 16pt curve, axis 0-2000, all-zero output - probable",38738,16,1,16,0,table_38738,16x1 s16,extent matches / signed flag differs,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"DISABLED_FEATURE_B: 8pt curve, flat output (100) - probable",38788,8,1,16,0,table_38788,16x8 s16,size conflict / signed flag differs,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"IGN_ADV_BASE_1D: 10pt curve vs RPM_RAW (900-4900), peak-shaped - probable",39C86,10,1,16,0,table_39C86,10x6 u16,size conflict,Six RPM curves | 243BA-243DC. Only X interpolated. No verified base advance label.
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,HIGH_RPM_STEP: 24pt fine-resolution curve vs RPM_RAW (700-6600) - probable,3A024,24,1,16,0,table_3A024,12x1 s16,size conflict / signed flag differs,"Pressure reference curve | 236F4, stock zeros"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TPS_IDLE_DIP: 12pt curve, axis 0-700 (same range as the earlier TPS/MAP axis) - unverified",3A1E6,12,1,16,0,table_3A1E6,12x1 u16,extent matches,"Pressure difference pulse multiplier | R44940 at 207D6, scaled by four over 1000 at 2082A-20842."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,CRANK_ENRICHMENT_CAND: chained curve ending near-zero except at very low rpm - probable,3B1D2,12,1,16,0,axis_3B1D2,16x1 u16,size conflict,"Stored RPM | frame -26 pointer, 192B0/1A0F0"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,ZONE_CLASSIFIER: chain ending in a 5-zone discrete index - unverified,3E088,9,1,16,0,axis_3E088,9x1 u16,extent matches,"ECT snapshot degC | R45168 from R45166 at 108DE, raw minus 40"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,ACCEL_DECEL_SELECT: 8pt curve straddling signed zero - probable,3EF2E,8,1,16,0,table_3EF2E,8x1 s16,extent matches / signed flag differs,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,IGN_ADV_vs_RPMTICKS: 12pt curve vs RAM 0x45524 (rpm converted to timer-tick domain) - probable,3D752,12,1,16,0,axis_3D752,8x1 u16,size conflict,"Magnitude input | 09738/0A2B0 sign fold, inputs differ"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"MODE_SELECT constant-bank chooser: 8pt curve, selects between two sets of 3 calibration constants - probable",3DC10,8,1,16,0,fixed operand,,fixed access at start or overlapping,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,PERCYL_TRIM_A: 16pt curve indexed by CURRENT_CYLINDER (byte RAM 0x453D1) - probable,3B4B0,15,1,16,0,table_3B492,,starts inside block,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"PERCYL_TRIM_B: paired 8x8 2D table, per-cylinder context - probable",3B4FE,8,1,16,0,table_3B4FE,8x8 u16,size conflict,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"PERCYL_TRIM_C: 2D table via 0x3BAD4, per-cylinder context - unverified",3BB64,8,1,16,0,table_3BB64,8x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,KNOCK_CAND_AMPLITUDE: 8-12pt curve vs a SIGNED amplitude value - probable,3BA3C,12,1,16,0,axis_3BA3C,8x1 u16,size conflict,RPM | R4523C (PID 0C)
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"KNOCK_CAND_AMPLITUDE_2: companion 8pt curve, same subsystem - probable",3BA4C,8,1,16,0,table_3BA4C,16x1 u16,size conflict,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"IGNCORR chain, stage 3 of 3: feeds RAM 0x45166 (clamped) - probable",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,IDLE_ERROR_CORR_A: 16pt curve vs (RAM 0x4517A - RAM 0x451F6 + 10000) - probable,3D2DA,16,1,16,0,table_3D2DA,16x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,IDLE_ERROR_CORR_B: 16pt curve vs (RAM 0x45184 + 10000) - probable,3EEF8,16,1,16,0,table_3EEF8,16x1 u16,extent matches,Filtered denominator factor | 04C0E through R45730 to 04C3A. Also used at 05D76.
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"IGN_DWELL_vs_RPM: 16pt curve, axis RPM_RAW-like (500-48000) - probable",3DC3E,16,1,16,0,table_3DC3E,16x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,Reused temperature breakpoints (SENSOR chain tie-in): 8pt curve - probable,3BAC4,8,1,16,0,axis_3BAC4,8x1 u16,extent matches,"Selected pressure R45170 | PID 0B source or substitute, raw"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"Ignition/timing correction candidate: 16x16, axes RAM 0x45610 x RAM 0x4561A - probable",3C696,16,16,16,0,table_3C696,8x16 u16,size conflict,"Throttle signal path | 1045A-104D2 10540-10558 105D4-107B4, R45192. Selected pressure x RPM."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"FUEL or IGNITION candidate: 8x8 map, axes RAM 0x4518C x RPM - probable",3A8AE,8,8,16,0,table_3A8AE,8x8 u16,extent matches,Calculated load x RPM | 1AD62-1AE92 to R44B3E. Used in blending at 1C078-1C0C4. Pulse duration unproven.
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"FUEL or IGNITION candidate: 16x16 map, axes TPS-like x RAM 0x45610 - probable",3CF76,16,16,16,0,table_3CF76,16x16 u16,extent matches,"Substitute pressure path | 10EF4 onward, feeds R4517A path."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"DFCO-candidate: engage curve vs sensor @0x45614 (temp-like, 3pt) - probable",3B41E,3,1,16,0,table_3B41E,16x1 u16,size conflict,Load threshold versus RPM | 17DD0-17E30 compares against R4518C. Event unresolved.
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,DFCO-candidate: resume curve vs sensor @0x45614 (3pt) - UNVERIFIED,3B440,3,1,16,0,table_3B440,16x1 u16,size conflict,Load threshold versus RPM | 17DD0-17E30 compares against R4518C. Event unresolved.
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,DFCO-candidate: hysteresis constant (500) - probable,3B460,1,1,16,0,fixed operand,,fixed access width matches,Load threshold subtraction | 17E20-17E28
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,DFCO-candidate: load/TPS gate threshold (100) - unverified,3B43E,1,1,16,0,fixed operand,,fixed access width matches,"ECT threshold, raw minus 40 degC | 17DE6-17DEE"
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3EEF8 (axis 0x3EED8, 16 pts)",3EEF8,16,1,16,0,table_3EEF8,16x1 u16,extent matches,Filtered denominator factor | 04C0E through R45730 to 04C3A. Also used at 05D76.
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3EF2E (axis 0x3EF1E, 8 pts)",3EF2E,8,1,16,0,table_3EF2E,8x1 s16,extent matches / signed flag differs,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3DD92 (axis 0x3D73A, 12 pts)",3DD92,12,1,16,0,table_3DD92,12x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3D782 (axis 0x3D73A, 12 pts)",3D782,12,1,16,0,table_3D782,16x1 u16,size conflict,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3DC3E (axis 0x3DC1E, 16 pts)",3DC3E,16,1,16,0,table_3DC3E,16x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3DD66 (axis 0x3D752, 8 pts)",3DD66,8,1,16,0,table_3DD66,8x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3DEBC (axis 0x3DEAC, 8 pts)",3DEBC,8,1,16,0,table_3DEBC,8x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3D69E (axis 0x3D690, 3 pts)",3D69E,3,1,16,0,fixed operand,,fixed access at start or overlapping,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3D5A4 (axis 0x3D696, 4 pts)",3D5A4,4,1,16,1,table_3D5A4,16x1 s16,size conflict,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3C876 (axis 0x3C816, 16 pts)",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3C876 (axis 0x3C856, 16 pts)",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3C876 (axis 0x3C836, 16 pts)",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,TRACED 2D @0x3CF76 (X axis known; Y axis unknown — intentionally zero),3CF76,16,16,16,0,table_3CF76,16x16 u16,extent matches,"Substitute pressure path | 10EF4 onward, feeds R4517A path."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 2D @0x3BCB6 (axes 0x3BDCA x16, 0x3BCA6 x8)",3BCB6,16,8,16,0,table_3BCB6,16x8 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3BB64 (axis 0x3BB54, 8 pts)",3BB64,8,1,16,0,table_3BB64,8x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3BA0C (axis 0x3BA24, 12 pts)",3BA0C,12,1,16,1,table_3BA0C,12x1 s16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 2D @0x3B4FE (axes 0x3B4DE x8, 0x3B4EE x8)",3B4FE,8,8,16,0,table_3B4FE,8x8 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 2D @0x3AE6E (axes 0x3B1BA x12, 0x3B1F2 x6)",3AE6E,12,6,16,0,table_3AE6E,6x9 u16,size conflict,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 2D @0x3B06A (axes 0x3B0CA x5, 0x3B0D4 x5)",3B06A,5,5,16,0,table_3B06A,5x5 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 2D @0x3A8AE (axes 0x3A992 x8, 0x3A9A2 x8)",3A8AE,8,8,16,0,table_3A8AE,8x8 u16,extent matches,Calculated load x RPM | 1AD62-1AE92 to R44B3E. Used in blending at 1C078-1C0C4. Pulse duration unproven.
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3A1E6 (axis 0x3A1CE, 12 pts)",3A1E6,12,1,16,0,table_3A1E6,12x1 u16,extent matches,"Pressure difference pulse multiplier | R44940 at 207D6, scaled by four over 1000 at 2082A-20842."
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x3925A (axis 0x39252, 4 pts)",3925A,4,1,16,0,table_3925A,4x1 s16,extent matches / signed flag differs,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x38458 (axis 0x38438, 16 pts)",38458,16,1,16,0,table_38458,16x1 u16,extent matches,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,"TRACED 1D @0x38738 (axis 0x38718, 16 pts)",38738,16,1,16,0,table_38738,16x1 s16,extent matches / signed flag differs,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,68k initial supervisor stack pointer (vector @ 0x000000),00000,1,1,32,0,unresolved,,unchecked,
+Fiat_IAW59F_HW023_3804ML4_traced_research_v5_CPU32_candidate_axis2_zero.xdf,68k reset program counter (vector @ 0x000004),00004,1,1,32,0,unresolved,,unchecked,
+Punto_59F_all_tables_unverified (1).xdf,"ID: ECU string 3804ML4 (ASCII, 12 bytes)",3FF9D,1,1,8,0,unresolved,,unchecked,
+Punto_59F_all_tables_unverified (1).xdf,6000 value at 0x38418 (NOT the rev limiter per code trace),38418,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_all_tables_unverified (1).xdf,Rev limiter: Return Fueling rpm (by analogy with 59M/5AM XDFs) - likely,3D3FC,1,1,16,0,fixed operand,,fixed access width matches,Primary RPM threshold | R45250 at 0E756 and 0F054
+Punto_59F_all_tables_unverified (1).xdf,Rev limiter: MaxRPM / fuel shutoff (by analogy with 59M/5AM XDFs) - likely,3D3FE,1,1,16,0,fixed operand,,fixed access width matches,Secondary RPM threshold | R45252 at 0E75C and 0F05C
+Punto_59F_all_tables_unverified (1).xdf,Rev limiter hysteresis (rpm) - probable,3D400,1,1,16,0,fixed operand,,fixed access width matches,"Release margin in RPM | R45254 at 0E762, subtracted 0F098"
+Punto_59F_all_tables_unverified (1).xdf,rpm_low_flag high threshold (400) - probable,3D404,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_all_tables_unverified (1).xdf,rpm_low_flag low threshold (200) - probable,3D402,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_all_tables_unverified (1).xdf,Rev limiter cut pattern vs overspeed (6 steps) - probable,3A3F0,6,1,16,0,table_3A3F0,6x1 u16,extent matches,Excess RPM bin values | Stock bypass via 3A3FC. Nonzero result may feed R44946 at 21E4C-21E52.
+Punto_59F_all_tables_unverified (1).xdf,RAW Byte block (scalars/small tables) @0x38120,38120,16,18,8,0,block_38120,,unchecked,
+Punto_59F_all_tables_unverified (1).xdf,RAW Byte-pair block @0x38240,38240,16,12,8,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,RAW Scalar words block (includes 6000 @0x38418) @0x38400,38400,16,4,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x380B4 8x2 [750..750],380B4,8,2,16,0,axis_380B4,8x1 u16,size conflict,RPM | R4523C (PID 0C)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x380D4 (10) [40..11000],380D4,10,1,16,0,axis_380D4,9x1 u16,size conflict,"ECT degC | R45166, raw minus 40"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x38438 (16) [0..1000],38438,16,1,16,0,axis_38438,16x1 u16,extent matches,R458B0 | 25256
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x38458 (17) [5..1000],38458,17,1,16,0,table_38458,16x1 u16,size conflict,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x38718 (16) [0..2000],38718,16,1,16,0,axis_38718,16x1 u16,extent matches,Speed difference transformed | 255EA-2560E
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x38776 (9) [0..600],38776,9,1,16,0,table_38758,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x388E6 (8) [20..230],388E6,8,1,16,0,table_38888,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x388FE (7) [30..270],388FE,7,1,16,0,table_38888,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x38BA0 (17) [120..346],38BA0,17,1,16,0,table_38B92,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x38D46 (22) [100..346],38D46,22,1,16,0,table_38D42,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x39250 (9) [0..3000],39250,9,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3930C (8) [0..350],3930C,8,1,16,0,axis_392FC,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x39C70 (11) [75..4900],39C70,11,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x39D06 (8) [30..160],39D06,8,1,16,0,table_39CFE,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x39D32 (9) [224..1000],39D32,9,1,16,0,table_39D28,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x39FB4 (7) [20..80],39FB4,7,1,16,0,table_39FA2,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x39FF2 (25) [0..6600],39FF2,25,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A1CE (12) [0..700],3A1CE,12,1,16,0,axis_3A1CE,12x1 u16,extent matches,"Pressure difference | R4498A, 2074E-207B8"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A1EE (7) [464..511],3A1EE,7,1,16,0,table_3A1E6,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A354 (7) [150..190],3A354,7,1,16,0,table_3A24A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A36C (10) [140..218],3A36C,10,1,16,0,table_3A24A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A384 (9) [100..240],3A384,9,1,16,0,table_3A24A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A39A (10) [95..250],3A39A,10,1,16,0,table_3A24A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A3B2 (9) [85..280],3A3B2,9,1,16,0,table_3A24A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A4B8 (7) [513..1285],3A4B8,7,1,16,0,unresolved,,unchecked,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3A4FA 6x2 [0..772],3A4FA,6,2,16,0,unresolved,,unchecked,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A556 (7) [513..1285],3A556,7,1,16,0,unresolved,,unchecked,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3A598 6x2 [0..772],3A598,6,2,16,0,unresolved,,unchecked,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A60C (8) [0..900],3A60C,8,1,16,0,axis_3A60C,8x1 u16,extent matches,O2 B1S1 mV domain | R451A2 (PID 14)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A634 (8) [0..3500],3A634,8,1,16,0,axis_3A634,8x1 u16,extent matches,"R4519C | 11178-11194, enters PID 04 calculation"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A8AC (9) [90..660],3A8AC,9,1,16,0,table_3A872,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3A8BE 8x4 [540..900],3A8BE,8,4,16,0,table_3A8AE,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A8FE (7) [710..914],3A8FE,7,1,16,0,table_3A8AE,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A98E (10) [340..8000],3A98E,10,1,16,0,fixed operand,,fixed access at start or overlapping,R44B3E comparison | 1AFF4
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3A9A2 (8) [700..4000],3A9A2,8,1,16,0,axis_3A9A2,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3AF04 (6) [77..101],3AF04,6,1,16,0,table_3AEE4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3AFCC (6) [104..149],3AFCC,6,1,16,0,table_3AEE4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3AFE4 (6) [130..170],3AFE4,6,1,16,0,table_3AEE4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B0C8 (6) [8..4500],3B0C8,6,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B1B8 (13) [130..11000],3B1B8,13,1,16,0,table_3B14E,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B1D2 (16) [750..4500],3B1D2,16,1,16,0,axis_3B1D2,16x1 u16,extent matches,"Stored RPM | frame -26 pointer, 192B0/1A0F0"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B1F2 (6) [3000..13000],3B1F2,6,1,16,0,axis_3B1F2,6x1 u16,extent matches,"Stored calculated load | frame -30 pointer, 1A0F8 from R4518C"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B342 (8) [1000..5000],3B342,8,1,16,0,axis_3B342,8x1 u16,extent matches,RPM | 17EB6 D7 from R4523C
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B472 (16) [16..3673],3B472,16,1,16,0,axis_3B472,16x1 u16,extent matches,Indexed RAM words | A5+0x5496+2*D4
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B498 (13) [755..3673],3B498,13,1,16,0,table_3B492,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B4DE (8) [10..80],3B4DE,8,1,16,0,axis_3B4DE,8x1 u16,extent matches,"R44ED5 byte | 174E2-174E4, 1754C"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B4EE (9) [10..1000],3B4EE,9,1,16,0,axis_3B4EE,8x1 u16,size conflict,R44EDE counter | 1747E/17482/17908
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B6E2 (8) [38..120],3B6E2,8,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B6F4 (7) [72..120],3B6F4,7,1,16,0,table_3B6E4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3B704 8x2 [64..168],3B704,8,2,16,0,table_3B6E4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3B734 8x3 [48..168],3B734,8,3,16,0,table_3B6E4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B764 (7) [44..124],3B764,7,1,16,0,table_3B764,8x8 u16,size conflict,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B774 (7) [72..120],3B774,7,1,16,0,table_3B764,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3B784 8x2 [56..160],3B784,8,2,16,0,table_3B764,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3B7B4 8x2 [38..168],3B7B4,8,2,16,0,table_3B764,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3B7D4 (10) [40..1000],3B7D4,10,1,16,0,table_3B764,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BA24 (12) [31768..33768],3BA24,12,1,16,0,axis_3BA24,12x1 u16,extent matches,Biased input | 16F24/16F5A
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BA3C (8) [850..4500],3BA3C,8,1,16,0,axis_3BA3C,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BA92 (9) [2..1008],3BA92,9,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3BAB2 9x2 [170..1300],3BAB2,9,2,16,0,table_3BAA4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BB54 (9) [0..3000],3BB54,9,1,16,0,axis_3BB54,8x1 u16,size conflict,O2 B1S2 mV domain | R44F96 from R451A4 at 16204 (PID 15)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BB84 (6) [0..4000],3BB84,6,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3BBD2 8x8 [0..1000],3BBD2,8,8,16,0,table_3BBA2,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BCA6 (8) [30..1000],3BCA6,8,1,16,0,axis_3BCA6,8x1 u16,extent matches,R44FD4 | 15700
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BD36 (10) [0..129],3BD36,10,1,16,0,table_3BCB6,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BD56 (8) [0..183],3BD56,8,1,16,0,table_3BCB6,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BD76 (10) [0..220],3BD76,10,1,16,0,table_3BCB6,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BD96 (10) [0..240],3BD96,10,1,16,0,table_3BCB6,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3BDC8 (17) [22..800],3BDC8,17,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3C10C (6) [259..8400],3C10C,6,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3C698 (7) [1..800],3C698,7,1,16,0,table_3C696,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3C6A8 (7) [1..800],3C6A8,7,1,16,0,table_3C696,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3C6B8 (7) [1..800],3C6B8,7,1,16,0,table_3C696,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3C6C6 8x13 [1..800],3C6C6,8,13,16,0,table_3C696,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3C816 16x3 [45..988],3C816,16,3,16,0,axis_3C816,16x1 u16,size conflict,IAT ADC raw | R451CA from 0xFFF2BC via 10902/1094A
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3C90A (17) [0..13000],3C90A,17,1,16,0,axis_3C90A,16x1 u16,size conflict,R4522C | 3D176 result plus R451BC via 10E86-10E96
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3C9DE (7) [10322..12900],3C9DE,7,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CA26 (7) [10498..12608],3CA26,7,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CA3C (8) [10382..12550],3CA3C,8,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CA54 (8) [10318..12500],3CA54,8,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CA6A (9) [10278..12168],3CA6A,9,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CA82 (9) [10235..12000],3CA82,9,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CA9E (7) [10194..11526],3CA9E,7,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CAB6 (7) [9875..11242],3CAB6,7,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CACE (7) [9636..11128],3CACE,7,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CAE6 (7) [9612..10900],3CAE6,7,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CAFE (7) [9162..10382],3CAFE,7,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CB14 (8) [8904..10164],3CB14,8,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CB2C (8) [8476..10147],3CB2C,8,1,16,0,table_3C92A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CBC8 (6) [15..81],3CBC8,6,1,16,0,table_3CB6A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CDBA (14) [1000..12650],3CDBA,14,1,16,0,table_3CDAA,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3CDE2 12x10 [10350..10656],3CDE2,12,10,16,0,table_3CDCA,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CEDE (6) [10016..10276],3CEDE,6,1,16,0,table_3CDCA,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CF76 (13) [224..1020],3CF76,13,1,16,0,table_3CF76,16x16 u16,size conflict,"Substitute pressure path | 10EF4 onward, feeds R4517A path."
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CF96 (13) [195..1020],3CF96,13,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CFB6 (14) [173..1020],3CFB6,14,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CFD6 (15) [159..1020],3CFD6,15,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3CFF6 (15) [145..1020],3CFF6,15,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D016 (15) [140..1018],3D016,15,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D036 (15) [135..1015],3D036,15,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D056 (15) [132..1012],3D056,15,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D076 (16) [132..1008],3D076,16,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D096 (14) [132..1000],3D096,14,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3D0B6 16x3 [132..1000],3D0B6,16,3,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D11E (12) [180..998],3D11E,12,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D13E (12) [192..995],3D13E,12,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D15C (13) [240..993],3D15C,13,1,16,0,table_3CF76,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D2B8 (17) [700..10500],3D2B8,17,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D670 (7) [7..22],3D670,7,1,16,0,table_3D66A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D73A (12) [0..3840],3D73A,12,1,16,0,axis_3D73A,12x1 u16,extent matches,"RPM difference | R45524, saturating R4523C minus R454EA at 08244-08254"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D752 (9) [10..500],3D752,9,1,16,0,axis_3D752,8x1 u16,size conflict,"Magnitude input | 09738/0A2B0 sign fold, inputs differ"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D82C (6) [50..2000],3D82C,6,1,16,0,table_3D82A,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D896 (6) [0..1000],3D896,6,1,16,0,table_3D886,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3D934 (10) [0..150],3D934,10,1,16,0,table_3D930,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DA38 (12) [40..760],3DA38,12,1,16,0,table_3DA38,12x1 u16,extent matches,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DB44 (6) [90..200],3DB44,6,1,16,0,table_3DB40,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DBCA (8) [0..250],3DBCA,8,1,16,0,table_3DBAC,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DC00 (8) [650..880],3DC00,8,1,16,0,axis_3DC00,8x1 u16,extent matches,RPM snapshot | R45590 via 08228-08240
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DC1C (17) [30..48000],3DC1C,17,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3DEAC 8x2 [0..7],3DEAC,8,2,16,0,axis_3DEAC,8x1 u16,size conflict,Vehicle speed km/h | R45242 PID 0D
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DEFE (28) [0..9000],3DEFE,28,1,16,0,axis_3DEFE,16x1 u16,size conflict,"Throttle position R45192 | 10546/10620, normalized for PID 11 only afterwards"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DF36 (8) [1800..9500],3DF36,8,1,16,0,axis_3DF36,8x1 u16,extent matches,Calculated load signal R4518C | 11128-1113E (units open)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DF46 (24) [650..6600],3DF46,24,1,16,0,axis_3DF46,24x1 u16,extent matches,RPM | R4523C via EF00 > 7A1A (PID 0C)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DF76 (16) [700..6200],3DF76,16,1,16,0,axis_3DF76,16x1 u16,extent matches,RPM | R4523C via EF00 > 7A1A (PID 0C)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DF96 (8) [1500..4200],3DF96,8,1,16,0,axis_3DF96,8x1 u16,extent matches,RPM | R4523C via EF00 > 7A1A (PID 0C)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DFA6 (16) [500..6500],3DFA6,16,1,16,0,axis_3DFA6,16x1 u16,extent matches,RPM | R4523C via EF00 > 7A1A (PID 0C)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DFC6 (28) [60..1000],3DFC6,28,1,16,0,axis_3DFC6,16x1 u16,size conflict,R4519E | 10D18/10D60 (source 0xFFF2B8 or fallback)
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3DFFE (8) [200..1020],3DFFE,8,1,16,0,axis_3DFFE,8x1 u16,extent matches,"Selected pressure R45170 | 10F96-10F9A, PID 0B source or substitute via 11346-11364 and 11E60-11E6E"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E00E (12) [768..1024],3E00E,12,1,16,0,axis_3E00E,12x1 u16,extent matches,"Pressure reference R4516E | 11064/11454, raw (absolute source not proven)"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E026 (16) [0..150],3E026,16,1,16,0,axis_3E026,16x1 u16,extent matches,"IAT degC | R45160 via 109A6/109AE (PID 0F), raw minus 40"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E046 (8) [0..140],3E046,8,1,16,0,axis_3E046,8x1 u16,extent matches,"IAT degC | R45160 via 109A6/109AE (PID 0F), raw minus 40"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E056 (16) [10..150],3E056,16,1,16,0,axis_3E056,16x1 u16,extent matches,"ECT degC | R45166 via 10AFC (PID 05), raw minus 40"
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3E076 9x2 [10..165],3E076,9,2,16,0,axis_3E076,9x1 u16,size conflict,"ECT degC | R45166 or its R45168 snapshot via 07B2E / 07B4A, raw minus 40"
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E0A4 (9) [0..16000],3E0A4,9,1,16,0,axis_3E0A4,8x1 u16,size conflict,Selected R458B4 or R458B6 | 10E52-10E64
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E0D2 (16) [700..6000],3E0D2,16,1,16,0,axis_3E0D2,16x1 u16,extent matches,Filtered RPM | R45240 via EF34
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E134 (9) [0..8],3E134,9,1,16,0,table_3E134,16x1 u16,size conflict,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E158 (7) [2..8],3E158,7,1,16,0,table_3E156,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E7B6 (10) [250..700],3E7B6,10,1,16,0,table_3E7AE,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E7F6 (13) [12..995],3E7F6,13,1,16,0,table_3E7EE,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E820 (8) [16..32],3E820,8,1,16,0,table_3E810,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E830 (18) [5..1000],3E830,18,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E882 (8) [1..911],3E882,8,1,16,0,table_3E872,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E920 (7) [813..1000],3E920,7,1,16,0,table_3E900,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E934 (6) [813..1100],3E934,6,1,16,0,table_3E900,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3E940 8x7 [813..2656],3E940,8,7,16,0,table_3E900,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3E9B0 (6) [2000..2640],3E9B0,6,1,16,0,table_3E900,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EA64 (6) [2800..6000],3EA64,6,1,16,0,table_3EA00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,MAP? @0x3EA70 8x2 [2600..7000],3EA70,8,2,16,0,table_3EA00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EA90 (7) [3000..6000],3EA90,7,1,16,0,table_3EA00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EB02 (6) [6200..7911],3EB02,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EB12 (6) [6200..7911],3EB12,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EB22 (6) [6200..7911],3EB22,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EB32 (6) [6200..7911],3EB32,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EB40 (6) [5680..7400],3EB40,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EB9E (6) [3680..4760],3EB9E,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EBBE (6) [2720..3760],3EBBE,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EBDE (6) [1840..3200],3EBDE,6,1,16,0,table_3EB00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EC50 (7) [3400..6485],3EC50,7,1,16,0,table_3EC00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EC80 (8) [3600..8800],3EC80,8,1,16,0,table_3EC00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EC90 (7) [3800..7000],3EC90,7,1,16,0,table_3EC00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3ECA0 (6) [4000..6200],3ECA0,6,1,16,0,table_3EC00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3ECB0 (6) [4200..5200],3ECB0,6,1,16,0,table_3EC00,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EE2E (10) [200..1000],3EE2E,10,1,16,0,table_3EE10,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EE62 (17) [120..16000],3EE62,17,1,16,0,fixed operand,,fixed access at start or overlapping,Filter and scaling words | 05CBC / 05CD2
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EE84 (24) [1000..24000],3EE84,24,1,16,0,table_3EE84,24x1 u16,extent matches,RPM-indexed command-zero comparison | 05CFC-05D0C sets R457BD conditionally. Gate 3EE57 zero.
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EEC2 (6) [500..800],3EEC2,6,1,16,0,table_3EEB4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EED2 (19) [800..10600],3EED2,19,1,16,0,table_3EEB4,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EF06 (9) [1000..1600],3EF06,9,1,16,0,table_3EEF8,,starts inside block,
+Punto_59F_all_tables_unverified (1).xdf,CURVE/AXIS @0x3EF1C (9) [0..32767],3EF1C,9,1,16,0,unresolved,,unchecked,
+Punto_59F_redline_prep (1).xdf,AXIS_LEGEND_0x3A992_8pt,3A992,1,8,16,0,axis_3A992,8x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Punto_59F_redline_prep (1).xdf,AXIS_LEGEND_0x3A9A2_8pt,3A9A2,1,8,16,0,axis_3A9A2,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_redline_prep (1).xdf,AXIS_LEGEND_0x39C72_10pt,39C72,1,10,16,0,axis_39C72,10x1 u16,extent matches,RPM | D2 from 23E34
+Punto_59F_redline_prep (1).xdf,AXIS_LEGEND_0x39FF4_24pt,39FF4,1,24,16,0,axis_39FF4,24x1 u16,extent matches,"Derived speed term | D7 from 2365E-2369E, not a direct R4523C lookup"
+Punto_59F_redline_prep (1).xdf,AXIS_LEGEND_0x38AC8_4pt,38AC8,1,4,16,0,axis_38AC8,4x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Punto_59F_redline_prep (1).xdf,REVLIM_STAGE1 (rpm) - first cut threshold,3D3FC,1,1,16,0,fixed operand,,fixed access width matches,Primary RPM threshold | R45250 at 0E756 and 0F054
+Punto_59F_redline_prep (1).xdf,REVLIM_STAGE2 (rpm) - second/hard cut threshold,3D3FE,1,1,16,0,fixed operand,,fixed access width matches,Secondary RPM threshold | R45252 at 0E75C and 0F05C
+Punto_59F_redline_prep (1).xdf,REVLIM_HYSTERESIS (rpm) - release-below amount,3D400,1,1,16,0,fixed operand,,fixed access width matches,"Release margin in RPM | R45254 at 0E762, subtracted 0F098"
+Punto_59F_redline_prep (1).xdf,FUELMAP_TABLE - CHECK BEFORE RAISING REDLINE: rpm axis stops at 4000,3A8AE,8,8,16,0,table_3A8AE,8x8 u16,extent matches,Calculated load x RPM | 1AD62-1AE92 to R44B3E. Used in blending at 1C078-1C0C4. Pulse duration unproven.
+Punto_59F_redline_prep (1).xdf,IGN_ADV_BASE_1D - CHECK BEFORE RAISING REDLINE: rpm axis stops at 4900,39C86,10,1,16,0,table_39C86,10x6 u16,size conflict,Six RPM curves | 243BA-243DC. Only X interpolated. No verified base advance label.
+Punto_59F_redline_prep (1).xdf,HIGH_RPM_STEP - already covers past current redline (up to 6600),3A024,24,1,16,0,table_3A024,12x1 s16,size conflict / signed flag differs,"Pressure reference curve | 236F4, stock zeros"
+Punto_59F_redline_prep (1).xdf,OVERREV_RETARD - already covers well past current redline (up to 9000),38AD0,4,1,16,0,fixed operand,,fixed access at start or overlapping,Alternate spark surface gate byte | 23520 zero selects 38888 within this branch
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3D752_8pt,3D752,1,8,16,0,axis_3D752,8x1 u16,extent matches,"Magnitude input | 09738/0A2B0 sign fold, inputs differ"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3DEAC_8pt,3DEAC,1,8,16,0,axis_3DEAC,8x1 u16,extent matches,Vehicle speed km/h | R45242 PID 0D
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3D690_3pt,3D690,1,3,16,0,axis_3D690,3x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3D696_4pt,3D696,1,4,16,0,axis_3D696,4x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3C816_16pt,3C816,1,16,16,0,axis_3C816,16x1 u16,extent matches,IAT ADC raw | R451CA from 0xFFF2BC via 10902/1094A
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3C836_16pt,3C836,1,16,16,0,axis_3C836,16x1 u16,extent matches,"R451CC | 10C52, feeds R4516A"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3BDCA_16pt,3BDCA,1,16,16,0,axis_3BDCA,16x1 u16,extent matches,R44FB2 | 156EC
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3BCA6_8pt,3BCA6,1,8,16,0,axis_3BCA6,8x1 u16,extent matches,R44FD4 | 15700
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3B4EE_8pt,3B4EE,1,8,16,0,axis_3B4EE,8x1 u16,extent matches,R44EDE counter | 1747E/17482/17908
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3B1F2_6pt,3B1F2,1,6,16,0,axis_3B1F2,6x1 u16,extent matches,"Stored calculated load | frame -30 pointer, 1A0F8 from R4518C"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3B0CA_5pt,3B0CA,1,5,16,0,axis_3B0CA,5x1 u16,extent matches,R44D72 | R44CD0 /400 at 1A254
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3B0D4_5pt,3B0D4,1,5,16,0,axis_3B0D4,5x1 u16,extent matches,R44D74 | R44CD4 /400 at 1A264
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x39252_4pt,39252,1,4,16,0,axis_39252,4x1 u16,extent matches,Vehicle speed km/h | R45242 PID 0D
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x38AC8_4pt,38AC8,1,4,16,0,axis_38AC8,4x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x38438_16pt,38438,1,16,16,0,axis_38438,16x1 u16,extent matches,R458B0 | 25256
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x38718_16pt,38718,1,16,16,0,axis_38718,16x1 u16,extent matches,Speed difference transformed | 255EA-2560E
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x38778_8pt,38778,1,8,16,0,axis_38778,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x39C72_10pt,39C72,1,10,16,0,axis_39C72,10x1 u16,extent matches,RPM | D2 from 23E34
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x39FF4_24pt,39FF4,1,24,16,0,axis_39FF4,24x1 u16,extent matches,"Derived speed term | D7 from 2365E-2369E, not a direct R4523C lookup"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3A1CE_12pt,3A1CE,1,12,16,0,axis_3A1CE,12x1 u16,extent matches,"Pressure difference | R4498A, 2074E-207B8"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3B1BA_12pt,3B1BA,1,12,16,0,axis_3B1BA,12x1 u16,extent matches,"Stored calculated load | frame -30 pointer, 1A0F8 from R4518C"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3E076_9pt,3E076,1,9,16,0,axis_3E076,9x1 u16,extent matches,"ECT degC | R45166 or its R45168 snapshot via 07B2E / 07B4A, raw minus 40"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3EF1E_8pt,3EF1E,1,8,16,0,axis_3EF1E,8x1 u16,extent matches,Mean plus 32767 | 05DF4-05E04
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3D73A_12pt,3D73A,1,12,16,0,axis_3D73A,12x1 u16,extent matches,"RPM difference | R45524, saturating R4523C minus R454EA at 08244-08254"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3DC00_8pt,3DC00,1,8,16,0,axis_3DC00,8x1 u16,extent matches,RPM snapshot | R45590 via 08228-08240
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3B492_15pt,3B492,1,15,16,0,table_3B492,16x1 u16,size conflict,
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3B4DE_8pt,3B4DE,1,8,16,0,axis_3B4DE,8x1 u16,extent matches,"R44ED5 byte | 174E2-174E4, 1754C"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3BB54_8pt,3BB54,1,8,16,0,axis_3BB54,8x1 u16,extent matches,O2 B1S2 mV domain | R44F96 from R451A4 at 16204 (PID 15)
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3BA24_12pt,3BA24,1,12,16,0,axis_3BA24,12x1 u16,extent matches,Biased input | 16F24/16F5A
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3BA3C_8pt,3BA3C,1,8,16,0,axis_3BA3C,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3C856_16pt,3C856,1,16,16,0,axis_3C856,16x1 u16,extent matches,"ECT ADC raw | R451BE via 10A5A, feeds R45166"
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3D2BA_16pt,3D2BA,1,16,16,0,axis_3D2BA,16x1 u16,extent matches,Pressure path delta +10000 | R4517A minus R451F6 via 11A68-11A86
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3EED8_16pt,3EED8,1,16,16,0,axis_3EED8,16x1 u16,extent matches,R45184 +10000 or constant 10000 | 04BF6/05D60
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3DC1E_16pt,3DC1E,1,16,16,0,axis_3DC1E,16x1 u16,extent matches,R4555A-derived | 08E00-08E5A
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3BAB4_8pt,3BAB4,1,8,16,0,axis_3BAB4,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3A992_8pt,3A992,1,8,16,0,axis_3A992,8x1 u16,extent matches,Calculated load signal R4518C | same source as 3DF1E
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3A9A2_8pt,3A9A2,1,8,16,0,axis_3A9A2,8x1 u16,extent matches,RPM | R4523C (PID 0C)
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x3C90A_16pt,3C90A,1,16,16,0,axis_3C90A,16x1 u16,extent matches,R4522C | 3D176 result plus R451BC via 10E86-10E96
+Punto_59F_traced_lookups (10).xdf,AXIS_LEGEND_0x39072_3pt,39072,1,3,16,0,axis_39072,3x1 u16,extent matches,"IAT snapshot degC | R447F6 via 232D8/23A88, raw minus 40"
+Punto_59F_traced_lookups (10).xdf,VSS fault threshold (word) - probable,3D468,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,VSS-related scale divisor (word) - probable,3E0B4,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Byte flag near VSS logic - unverified,3E0B6,1,1,16,0,fixed operand,,fixed access at start or overlapping,"Speed ratio path zero test | 0F670, 0FB10, 0FCFC with other consumers"
+Punto_59F_traced_lookups (10).xdf,Byte flag near VSS logic - unverified,3E0BE,1,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_traced_lookups (10).xdf,Idle target: threshold (=3) - probable,3DBF0,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Idle target fallback A (5888) - probable,3DBF2,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,"Idle target fallback B (2000, above threshold) - probable",3DBF4,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,"Idle target fallback C (signed -300, below threshold) - probable",3DBF6,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,TPS/rpm gating threshold (80) - unverified,3DBFC,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Idle correction band low (80) - probable,3DDE2,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Idle correction band high (signed -190) - probable,3DDE4,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Idle correction band low 2 (30) - probable,3DDE6,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Idle correction band high 2 (signed -40) - probable,3DDE8,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Fan/thermostat threshold A (0) - unverified,3BDC4,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Fan/thermostat threshold B (60) - unverified,3BDC6,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Fan hysteresis constant A (3000) - unverified,3BE00,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Fan hysteresis constant B (1000) - unverified,3BDFE,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Fan threshold C (200) - unverified,3BE08,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Fan fallback C-hi (1) - unverified,3BE0A,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,Fan fallback C-lo (2) - unverified,3BE0C,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,VSS-routine rate threshold A (70) - unverified,3D41A,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,VSS-routine rate threshold B (180) - unverified,3D412,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,VSS-routine rate threshold C (50) - unverified,3D476,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,VSS-routine rate threshold D (60) - unverified,3D472,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,VSS-routine rate threshold E (160) - unverified,3D424,1,1,16,0,fixed operand,,fixed access width matches,
+Punto_59F_traced_lookups (10).xdf,VSS-routine rate threshold F (250) - unverified,3D488,1,1,16,0,fixed operand,,fixed access width matches,Relative speed ratio deviation threshold in thousandths | 0FB38-0FB4E
+Punto_59F_traced_lookups (10).xdf,Sensor linearization chain - RAM 0x45608-0x4561E (12 curves) - probable,45608,1,1,16,0,unresolved,,unchecked,
+Punto_59F_traced_lookups (10).xdf,OVERREV_RETARD: 4pt curve vs RPM_RAW (6000-9000) - probable,38AD0,4,1,16,1,fixed operand,,fixed access at start or overlapping,Alternate spark surface gate byte | 23520 zero selects 38888 within this branch
+Punto_59F_traced_lookups (10).xdf,"TPS_LINEARIZATION_CAND: 16pt curve, axis 0-1000 (TPS%% x10?) - unverified",38458,16,1,16,0,table_38458,16x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"DISABLED_FEATURE_A: 16pt curve, axis 0-2000, all-zero output - probable",38738,16,1,16,0,table_38738,16x1 s16,extent matches / signed flag differs,
+Punto_59F_traced_lookups (10).xdf,"DISABLED_FEATURE_B: 8pt curve, flat output (100) - probable",38788,8,1,16,0,table_38788,16x8 s16,size conflict / signed flag differs,
+Punto_59F_traced_lookups (10).xdf,"IGN_ADV_BASE_1D: 10pt curve vs RPM_RAW (900-4900), peak-shaped - probable",39C86,10,1,16,0,table_39C86,10x6 u16,size conflict,Six RPM curves | 243BA-243DC. Only X interpolated. No verified base advance label.
+Punto_59F_traced_lookups (10).xdf,HIGH_RPM_STEP: 24pt fine-resolution curve vs RPM_RAW (700-6600) - probable,3A024,24,1,16,0,table_3A024,12x1 s16,size conflict / signed flag differs,"Pressure reference curve | 236F4, stock zeros"
+Punto_59F_traced_lookups (10).xdf,"TPS_IDLE_DIP: 12pt curve, axis 0-700 (same range as the earlier TPS/MAP axis) - unverified",3A1E6,12,1,16,0,table_3A1E6,12x1 u16,extent matches,"Pressure difference pulse multiplier | R44940 at 207D6, scaled by four over 1000 at 2082A-20842."
+Punto_59F_traced_lookups (10).xdf,CRANK_ENRICHMENT_CAND: chained curve ending near-zero except at very low rpm - probable,3B1D2,12,1,16,0,axis_3B1D2,16x1 u16,size conflict,"Stored RPM | frame -26 pointer, 192B0/1A0F0"
+Punto_59F_traced_lookups (10).xdf,ZONE_CLASSIFIER: chain ending in a 5-zone discrete index - unverified,3E088,9,1,16,0,axis_3E088,9x1 u16,extent matches,"ECT snapshot degC | R45168 from R45166 at 108DE, raw minus 40"
+Punto_59F_traced_lookups (10).xdf,ACCEL_DECEL_SELECT: 8pt curve straddling signed zero - probable,3EF2E,8,1,16,0,table_3EF2E,8x1 s16,extent matches / signed flag differs,
+Punto_59F_traced_lookups (10).xdf,IGN_ADV_vs_RPMTICKS: 12pt curve vs RAM 0x45524 (rpm converted to timer-tick domain) - probable,3D752,12,1,16,0,axis_3D752,8x1 u16,size conflict,"Magnitude input | 09738/0A2B0 sign fold, inputs differ"
+Punto_59F_traced_lookups (10).xdf,"MODE_SELECT constant-bank chooser: 8pt curve, selects between two sets of 3 calibration constants - probable",3DC10,8,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_traced_lookups (10).xdf,PERCYL_TRIM_A: 16pt curve indexed by CURRENT_CYLINDER (byte RAM 0x453D1) - probable,3B4B0,15,1,16,0,table_3B492,,starts inside block,
+Punto_59F_traced_lookups (10).xdf,"PERCYL_TRIM_B: paired 8x8 2D table, per-cylinder context - probable",3B4FE,8,1,16,0,table_3B4FE,8x8 u16,size conflict,
+Punto_59F_traced_lookups (10).xdf,"PERCYL_TRIM_C: 2D table via 0x3BAD4, per-cylinder context - unverified",3BB64,8,1,16,0,table_3BB64,8x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,KNOCK_CAND_AMPLITUDE: 8-12pt curve vs a SIGNED amplitude value - probable,3BA3C,12,1,16,0,axis_3BA3C,8x1 u16,size conflict,RPM | R4523C (PID 0C)
+Punto_59F_traced_lookups (10).xdf,"KNOCK_CAND_AMPLITUDE_2: companion 8pt curve, same subsystem - probable",3BA4C,8,1,16,0,table_3BA4C,16x1 u16,size conflict,
+Punto_59F_traced_lookups (10).xdf,"IGNCORR chain, stage 3 of 3: feeds RAM 0x45166 (clamped) - probable",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Punto_59F_traced_lookups (10).xdf,IDLE_ERROR_CORR_A: 16pt curve vs (RAM 0x4517A - RAM 0x451F6 + 10000) - probable,3D2DA,16,1,16,0,table_3D2DA,16x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,IDLE_ERROR_CORR_B: 16pt curve vs (RAM 0x45184 + 10000) - probable,3EEF8,16,1,16,0,table_3EEF8,16x1 u16,extent matches,Filtered denominator factor | 04C0E through R45730 to 04C3A. Also used at 05D76.
+Punto_59F_traced_lookups (10).xdf,"IGN_DWELL_vs_RPM: 16pt curve, axis RPM_RAW-like (500-48000) - probable",3DC3E,16,1,16,0,table_3DC3E,16x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,Reused temperature breakpoints (SENSOR chain tie-in): 8pt curve - probable,3BAC4,8,1,16,0,axis_3BAC4,8x1 u16,extent matches,"Selected pressure R45170 | PID 0B source or substitute, raw"
+Punto_59F_traced_lookups (10).xdf,"Ignition/timing correction candidate: 16x16, axes RAM 0x45610 x RAM 0x4561A - probable",3C696,16,16,16,0,table_3C696,8x16 u16,size conflict,"Throttle signal path | 1045A-104D2 10540-10558 105D4-107B4, R45192. Selected pressure x RPM."
+Punto_59F_traced_lookups (10).xdf,"FUEL or IGNITION candidate: 8x8 map, axes RAM 0x4518C x RPM - probable",3A8AE,8,8,16,0,table_3A8AE,8x8 u16,extent matches,Calculated load x RPM | 1AD62-1AE92 to R44B3E. Used in blending at 1C078-1C0C4. Pulse duration unproven.
+Punto_59F_traced_lookups (10).xdf,"IGN_ADV_CORR_LOAD_SENSORA5: 16x16, axes LOAD_RAW(0x3C90A) x SENSOR_A5(0x45610) - probable, IGNITION side",3CF76,16,16,16,0,table_3CF76,16x16 u16,extent matches,"Substitute pressure path | 10EF4 onward, feeds R4517A path."
+Punto_59F_traced_lookups (10).xdf,"DFCO-candidate: engage curve vs sensor @0x45614 (temp-like, 3pt) - probable",3B41E,3,1,16,0,table_3B41E,16x1 u16,size conflict,Load threshold versus RPM | 17DD0-17E30 compares against R4518C. Event unresolved.
+Punto_59F_traced_lookups (10).xdf,DFCO-candidate: resume curve vs sensor @0x45614 (3pt) - UNVERIFIED,3B440,3,1,16,0,table_3B440,16x1 u16,size conflict,Load threshold versus RPM | 17DD0-17E30 compares against R4518C. Event unresolved.
+Punto_59F_traced_lookups (10).xdf,DFCO-candidate: hysteresis constant (500) - probable,3B460,1,1,16,0,fixed operand,,fixed access width matches,Load threshold subtraction | 17E20-17E28
+Punto_59F_traced_lookups (10).xdf,DFCO-candidate: load/TPS gate threshold (100) - unverified,3B43E,1,1,16,0,fixed operand,,fixed access width matches,"ECT threshold, raw minus 40 degC | 17DE6-17DEE"
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3EEF8 (axis 0x3EED8, 16 pts)",3EEF8,16,1,16,0,table_3EEF8,16x1 u16,extent matches,Filtered denominator factor | 04C0E through R45730 to 04C3A. Also used at 05D76.
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3EF2E (axis 0x3EF1E, 8 pts)",3EF2E,8,1,16,0,table_3EF2E,8x1 s16,extent matches / signed flag differs,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3DD92 (axis 0x3D73A, 12 pts)",3DD92,12,1,16,0,table_3DD92,12x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3D782 (axis 0x3D73A, 12 pts)",3D782,12,1,16,0,table_3D782,16x1 u16,size conflict,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3DC3E (axis 0x3DC1E, 16 pts)",3DC3E,16,1,16,0,table_3DC3E,16x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3DD66 (axis 0x3D752, 8 pts)",3DD66,8,1,16,0,table_3DD66,8x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3DEBC (axis 0x3DEAC, 8 pts)",3DEBC,8,1,16,0,table_3DEBC,8x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3D69E (axis 0x3D690, 3 pts)",3D69E,3,1,16,0,fixed operand,,fixed access at start or overlapping,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3D5A4 (axis 0x3D696, 4 pts)",3D5A4,4,1,16,0,table_3D5A4,16x1 s16,size conflict / signed flag differs,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3C876 (axis 0x3C816, 16 pts)",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3C876 (axis 0x3C856, 16 pts)",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3C876 (axis 0x3C836, 16 pts)",3C876,16,1,16,0,table_3C876,16x1 u16,extent matches,"Sensor conversion output | Same 16 words used by three input axes, including IAT and ECT."
+Punto_59F_traced_lookups (10).xdf,"TRACED 2D @0x3CF76 (axes 0x3C90A x16, 0x3C90A x16)",3CF76,16,16,16,0,table_3CF76,16x16 u16,extent matches,"Substitute pressure path | 10EF4 onward, feeds R4517A path."
+Punto_59F_traced_lookups (10).xdf,"TRACED 2D @0x3BCB6 (axes 0x3BDCA x16, 0x3BCA6 x8)",3BCB6,16,8,16,0,table_3BCB6,16x8 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3BB64 (axis 0x3BB54, 8 pts)",3BB64,8,1,16,0,table_3BB64,8x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3BA0C (axis 0x3BA24, 12 pts)",3BA0C,12,1,16,0,table_3BA0C,12x1 s16,extent matches / signed flag differs,
+Punto_59F_traced_lookups (10).xdf,"TRACED 2D @0x3B4FE (axes 0x3B4DE x8, 0x3B4EE x8)",3B4FE,8,8,16,0,table_3B4FE,8x8 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 2D @0x3AE6E (axes 0x3B1BA x12, 0x3B1F2 x6)",3AE6E,12,6,16,0,table_3AE6E,6x9 u16,size conflict,
+Punto_59F_traced_lookups (10).xdf,"TRACED 2D @0x3B06A (axes 0x3B0CA x5, 0x3B0D4 x5)",3B06A,5,5,16,0,table_3B06A,5x5 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 2D @0x3A8AE (axes 0x3A992 x8, 0x3A9A2 x8)",3A8AE,8,8,16,0,table_3A8AE,8x8 u16,extent matches,Calculated load x RPM | 1AD62-1AE92 to R44B3E. Used in blending at 1C078-1C0C4. Pulse duration unproven.
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3A1E6 (axis 0x3A1CE, 12 pts)",3A1E6,12,1,16,0,table_3A1E6,12x1 u16,extent matches,"Pressure difference pulse multiplier | R44940 at 207D6, scaled by four over 1000 at 2082A-20842."
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x3925A (axis 0x39252, 4 pts)",3925A,4,1,16,0,table_3925A,4x1 s16,extent matches / signed flag differs,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x38458 (axis 0x38438, 16 pts)",38458,16,1,16,0,table_38458,16x1 u16,extent matches,
+Punto_59F_traced_lookups (10).xdf,"TRACED 1D @0x38738 (axis 0x38718, 16 pts)",38738,16,1,16,0,table_38738,16x1 s16,extent matches / signed flag differs,

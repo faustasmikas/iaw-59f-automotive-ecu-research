@@ -1,0 +1,34 @@
+# Firmware reference library
+
+[All 22 BINs](../downloads/IAW_Flash_BIN.zip) · [59F subset](../downloads/IAW_59F_BIN.zip) · [Original manifest](manifest.csv) · [SHA-256 checks](SHA256SUMS.txt)
+
+Each file is a comparison input. No file is a verified read of the 1808-0MZ M3 donor. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
+
+The collection contains 17 distinct installer references, three mixed-ID working files and two earlier comparison images. Duplicate installer entries were consolidated by content. The original source member names remain in the manifest. The installer applications are excluded. Folders marked uncertain or mixed retain the identification ambiguity.
+
+| File | KiB | Use in this project |
+|---|---:|---|
+| [59FM2023_field_HW005_3804-MFP.bin](59F/256KiB_ID_uncertain/59FM2023_field_HW005_3804-MFP.bin) | 256 | Conflicting or incomplete hardware identity |
+| [59FM2024_HW_unknown_1702-MFL.bin](59F/256KiB_ID_uncertain/59FM2024_HW_unknown_1702-MFL.bin) | 256 | Conflicting or incomplete hardware identity |
+| [59FM3023_field_HW002_3804-ML4.bin](59F/256KiB_ID_uncertain/59FM3023_field_HW002_3804-ML4.bin) | 256 | Conflicting or incomplete hardware identity |
+| [59FM5005_field_HW003_3502-Y2P.bin](59F/256KiB_ID_uncertain/59FM5005_field_HW003_3502-Y2P.bin) | 256 | Conflicting or incomplete hardware identity |
+| [59FM7024_field_HW003_3804-763.bin](59F/256KiB_ID_uncertain/59FM7024_field_HW003_3804-763.bin) | 256 | Conflicting or incomplete hardware identity |
+| [IAW59F_M1_HW304_1808-06B_46820325.bin](59F/304KiB/IAW59F_M1_HW304_1808-06B_46820325.bin) | 304 | M1 control, different hardware |
+| [IAW59F_M2_HW303_1812-0F5_71740039.bin](59F/304KiB/IAW59F_M2_HW303_1812-0F5_71740039.bin) | 304 | 1812 variant comparison |
+| [IAW59F_M3_HW303_1812-0MZ_71736339.bin](59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin) | 304 | **HW303 study target, 1812** |
+| [IAW59F_M5_HW303_1812-0YZ_71736340.bin](59F/304KiB/IAW59F_M5_HW303_1812-0YZ_71736340.bin) | 304 | 1812 variant comparison |
+| [IAW59F_M7_HW303_1812-0YZ_71736340.bin](59F/304KiB/IAW59F_M7_HW303_1812-0YZ_71736340.bin) | 304 | 1812 variant comparison |
+| [IAW5AF_N8_HW306_19CC-W29_51793110.bin](5AF/IAW5AF_N8_HW306_19CC-W29_51793110.bin) | 304 | Family comparison |
+| [IAW5AF_P3_HW303_19BA-W34_55192305.bin](5AF/IAW5AF_P3_HW303_19BA-W34_55192305.bin) | 304 | Family comparison |
+| [IAW5AF_SP_HW607_20B8-W6F_55192636.bin](5AF/IAW5AF_SP_HW607_20B8-W6F_55192636.bin) | 304 | Family comparison |
+| [IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610P.bin](5AM/IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610P.bin) | 304 | Family comparison |
+| [IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610TOT.bin](5AM/IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610TOT.bin) | 304 | Family comparison |
+| [5AM610_ID_unconfirmed.bin](5AM/ID_unconfirmed/5AM610_ID_unconfirmed.bin) | 304 | Identity unconfirmed |
+| [5AM_ID_unconfirmed.bin](5AM/ID_unconfirmed/5AM_ID_unconfirmed.bin) | 304 | Identity unconfirmed |
+| [Ducati_ST4s_IAW59M_S09DC011.bin](Earlier_uploads/Ducati_ST4s_IAW59M_S09DC011.bin) | 256 | Motorcycle throttle-axis comparison |
+| [IAW59F_M3_HW023_3804-ML4_46820323.bin](Earlier_uploads/IAW59F_M3_HW023_3804-ML4_46820323.bin) | 256 | **HW023 study target, 3804** |
+| [mrtrasf_New500_update_mixed.bin](Mixed_ID/mrtrasf_New500_update_mixed.bin) | 304 | Working file with mixed identifiers |
+| [mrtrasf_Tuning2_mixed.bin](Mixed_ID/mrtrasf_Tuning2_mixed.bin) | 304 | Working file with mixed identifiers |
+| [mrtrasf_v55_mixed.bin](Mixed_ID/mrtrasf_v55_mixed.bin) | 304 | Working file with mixed identifiers |
+
+For local verification, run `sha256sum -c SHA256SUMS.txt` from this folder or use [the repository check](../docs/verification.md). The hashes verify file identity. They cannot establish provenance, compatibility or factory status.

@@ -1,0 +1,47 @@
+﻿base,record,first,last,raw,values,sites,description
+4B208,0,4B208,4B209,C0 0D,3520,321B8 3FC42 3FDFA,First four-channel reference vector
+4B208,1,4B20A,4B20B,00 0A,2560,321B8 3FC42 3FDFA,First four-channel reference vector
+4B208,2,4B20C,4B20D,80 02,640,321B8 3FC42 3FDFA,First four-channel reference vector
+4B208,3,4B20E,4B20F,40 06,1600,321B8 3FC42 3FDFA,First four-channel reference vector
+4B210,0,4B210,4B210,00,0,31C5E 31CC0,Channel index sequence
+4B210,1,4B211,4B211,01,1,31C5E 31CC0,Channel index sequence
+4B210,2,4B212,4B212,02,2,31C5E 31CC0,Channel index sequence
+4B210,3,4B213,4B213,03,3,31C5E 31CC0,Channel index sequence
+4B214,0,4B214,4B215,80 02,640,2C6FE 2D3AC,Second four-channel reference vector
+4B214,1,4B216,4B217,C0 0D,3520,2C6FE 2D3AC,Second four-channel reference vector
+4B214,2,4B218,4B219,40 06,1600,2C6FE 2D3AC,Second four-channel reference vector
+4B214,3,4B21A,4B21B,00 0A,2560,2C6FE 2D3AC,Second four-channel reference vector
+4B220,0,4B220,4B220,00,0,254FA 25598 2562E,Paired output index vector
+4B220,1,4B221,4B221,01,1,254FA 25598 2562E,Paired output index vector
+4B220,2,4B222,4B222,01,1,254FA 25598 2562E,Paired output index vector
+4B220,3,4B223,4B223,00,0,254FA 25598 2562E,Paired output index vector
+4B248,0,4B248,4B24D,14 00 01 03 02 00,20|0|1|3|2|0,332C6 332D6 332DE 332E6 332EE,"Event records. Column 0 is the event reference, columns 1 to 4 are channel selectors, column 5 has no confirmed read."
+4B248,1,4B24E,4B253,32 02 00 01 03 00,50|2|0|1|3|0,332C6 332D6 332DE 332E6 332EE,"Event records. Column 0 is the event reference, columns 1 to 4 are channel selectors, column 5 has no confirmed read."
+4B248,2,4B254,4B259,50 03 02 00 01 00,80|3|2|0|1|0,332C6 332D6 332DE 332E6 332EE,"Event records. Column 0 is the event reference, columns 1 to 4 are channel selectors, column 5 has no confirmed read."
+4B248,3,4B25A,4B25F,6E 01 03 02 00 00,110|1|3|2|0|0,332C6 332D6 332DE 332E6 332EE,"Event records. Column 0 is the event reference, columns 1 to 4 are channel selectors, column 5 has no confirmed read."
+4B260,0,4B260,4B263,05 00 01 00,5|0|1|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,1,4B264,4B267,0A 00 05 00,10|0|5|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,2,4B268,4B26B,14 00 02 00,20|0|2|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,3,4B26C,4B26F,1A 00 06 00,26|0|6|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,4,4B270,4B273,23 00 01 00,35|0|1|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,5,4B274,4B277,28 00 05 00,40|0|5|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,6,4B278,4B27B,32 00 02 00,50|0|2|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,7,4B27C,4B27F,38 00 06 00,56|0|6|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,8,4B280,4B283,3B 00 04 00,59|0|4|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,9,4B284,4B287,41 00 01 00,65|0|1|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,10,4B288,4B28B,46 00 05 00,70|0|5|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,11,4B28C,4B28F,50 00 02 00,80|0|2|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,12,4B290,4B293,56 00 06 00,86|0|6|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,13,4B294,4B297,5F 00 01 00,95|0|1|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,14,4B298,4B29B,64 00 05 00,100|0|5|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,15,4B29C,4B29F,6E 00 02 00,110|0|2|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,16,4B2A0,4B2A3,73 00 06 00,115|0|6|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B260,17,4B2A4,4B2A7,77 00 03 00,119|0|3|0,30308 3031E 30326 30364,"Event schedule. Little-endian position word at offset 0, event code at 2, final byte unassigned."
+4B2A8,0,4B2A8,4B2A8,00,0,33036,Index permutation for the next reference vector
+4B2A8,1,4B2A9,4B2A9,02,2,33036,Index permutation for the next reference vector
+4B2A8,2,4B2AA,4B2AA,03,3,33036,Index permutation for the next reference vector
+4B2A8,3,4B2AB,4B2AB,01,1,33036,Index permutation for the next reference vector
+4B2AC,0,4B2AC,4B2AC,14,20,33018 3303C 3304E 3305A,Event references used at startup. The routine also calculates differences relative to 60 and 120.
+4B2AC,1,4B2AD,4B2AD,6E,110,33018 3303C 3304E 3305A,Event references used at startup. The routine also calculates differences relative to 60 and 120.
+4B2AC,2,4B2AE,4B2AE,32,50,33018 3303C 3304E 3305A,Event references used at startup. The routine also calculates differences relative to 60 and 120.
+4B2AC,3,4B2AF,4B2AF,50,80,33018 3303C 3304E 3305A,Event references used at startup. The routine also calculates differences relative to 60 and 120.

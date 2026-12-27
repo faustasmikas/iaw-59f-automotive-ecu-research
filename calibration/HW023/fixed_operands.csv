@@ -1,0 +1,1187 @@
+﻿address,bytes,hex,unsigned,signed,classification,role,adjacent_compare,operations,pcs
+38022,1,0x01,1,1,byte zero test,,,tstb,28182 28BF4
+38023,1,0x00,0,0,byte zero test,,,tstb,283D4 28C66
+38024,2,0x0078,120,120,RAM comparison,,R45166 Coolant @283CE / R45166 Coolant @28440 / R45166 Coolant @28C5C,cmpw,283CE 28440 28C5C
+380AE,2,0x0014,20,20,fixed operand,,,movew,28346
+380B0,2,0x7530,30000,30000,fixed operand,,,movew,289C4
+380B2,2,0x4E20,20000,20000,fixed operand,,,movew,289BC
+380B4,2,0x02EE,750,750,axis_380B4,,,subw,2862E
+380C2,2,0x0DDE,3550,3550,axis_380B4,,,movew,2862A
+380C4,2,0x0109,265,265,axis_380C4,,,subw,28642
+380D2,2,0x02EE,750,750,axis_380C4,,,movew,2863E
+380E6,2,0x2AF8,11000,11000,fixed operand,,,movew,284A6 28568
+380E8,2,0x07D0,2000,2000,fixed operand,,,movew,28400 2844E
+380EA,2,0x07D0,2000,2000,fixed operand,,,movew,285A4
+380EC,2,0x373E,14142,14142,fixed operand,,,movew,28AC2
+380EE,2,0x2F0B,12043,12043,fixed operand,,,movew,28ADE
+380F0,2,0x7530,30000,30000,fixed operand,,,movew,1D7E2 1E800 1EC5E 28518 28688 28B50 28CB0
+380F2,2,0xC350,50000,-15536,comparison,,,cmpw movew,1D7DE 1E7FC 1EC5A 28526 28530 28698 28B62 28CBE
+380F4,2,0x0187,391,391,fixed operand,,,movew,2887E
+380F6,2,0x000A,10,10,fixed operand,,,movew,2837A
+380F8,2,0x0004,4,4,fixed operand,,,movew,284BE 28580
+380FA,2,0x0032,50,50,fixed operand,RPM midpoint margin | 281F4 and 28230,,movew,281F4 28230
+380FC,2,0x001E,30,30,fixed operand,Selected pressure midpoint margin | 28274,,movew,28274 282AA
+380FE,1,0x01,1,1,byte zero test,,,tstb,27C20
+380FF,1,0x01,1,1,byte zero test,,,tstb,27D58
+38100,2,0x000F,15,15,fixed operand,,,movew,27E88
+38102,2,0x00FA,250,250,fixed operand,,,movew,27FB8
+38104,2,0x0014,20,20,fixed operand,,,movew,27C88 27CC0
+38106,2,0x0032,50,50,fixed operand,,,movew,27D0A 27D42
+38108,2,0x000F,15,15,fixed operand,,,movew,27EB6
+3810A,2,0x000A,10,10,fixed operand,,,movew,27DDC
+3810C,2,0x001D,29,29,fixed operand,,,movew,27DFE
+3810E,2,0x0018,24,24,fixed operand,,,movew,27E1E
+38110,2,0x7530,30000,30000,fixed operand,PID 15 trim conversion parameter | 1E99A-1E9AE,,movew,1E99E 27F44
+38112,2,0xC350,50000,-15536,fixed operand,PID 15 trim conversion parameter | 1E99A-1E9AE,,movew,1E99A 27F50
+38114,2,0xFB50,64336,-1200,comparison,,,cmpw,27F60
+38116,2,0x04B0,1200,1200,comparison,,,cmpw,27F66
+38118,2,0x044C,1100,1100,comparison,,,cmpw,280FE
+3811A,2,0x1388,5000,5000,comparison,,,cmpw movew,27AE2 2813A
+3811C,1,0x01,1,1,comparison,,,cmpb,2814A
+3811D,1,0x0A,10,10,comparison,,,cmpb,2811C
+3811E,1,0x60,96,96,fixed operand,,,moveb,27FD8
+3811F,1,0x00,0,0,fixed operand,,,moveb,27AE8
+38240,1,0x01,1,1,byte zero test,,,tstb,26EDC 271B4 27236 272E2 2740A 274F6 27656
+38241,1,0x00,0,0,byte zero test,,,tstb,14B9A 27336 273B0 27464 2749A
+383AC,4,0x00001F40,8000,8000,fixed operand,,,movel,26D2A
+383B0,2,0x0000,0,0,fixed operand,,,movew,25AE8 25B48
+383B2,2,0x0000,0,0,fixed operand,,,movew,25AB2 25B2E
+383B4,2,0x0000,0,0,fixed operand,,,movew,25AFC
+383B6,2,0x0000,0,0,fixed operand,,,movew,25AB8
+383B8,2,0x0000,0,0,fixed operand,,,movew,25ABE
+383BA,2,0x0000,0,0,fixed operand,,,movew,25AC4
+383BC,2,0x0046,70,70,RAM comparison,,R4519E  @26AC2,cmpw,2694A 26A0C 26AC2
+383BE,2,0x0096,150,150,comparison,,,cmpw,26918 269DA
+383C0,2,0x1B58,7000,7000,comparison,,,cmpw,26944 26A06
+383C2,2,0x00FA,250,250,RAM comparison,,R44E1C  @26912 / R44E1E  @269D4,cmpw,26912 269D4
+383C4,2,0x0064,100,100,fixed operand,,,movew,26C90
+383C6,2,0x0020,32,32,fixed operand,,,movew,1FC50
+383C8,1,0x01,1,1,byte zero test,,,tstb,26908 269CA 26A8A
+383C9,1,0x01,1,1,byte zero test,,,tstb,25DBE
+383CA,1,0x01,1,1,byte zero test,,,tstb,25F64
+383CB,1,0x01,1,1,byte zero test,,,tstb,262BE
+383CC,1,0x01,1,1,byte zero test,,,tstb,26274
+383CD,1,0x00,0,0,byte zero test,,,tstb,2608C
+383CE,1,0x01,1,1,byte zero test,,,tstb,260F4
+383CF,1,0x00,0,0,byte zero test,,,tstb,26316
+383D0,1,0x00,0,0,byte zero test,,,tstb,262FC
+383D2,1,0x01,1,1,byte zero test,,,tstb,1BC80 1BE88 264B4
+383D3,1,0x01,1,1,byte zero test,,,tstb,1BD56 1BEDE 26598
+383D4,1,0x01,1,1,byte zero test,,,tstb,2624A 26B18
+383D5,1,0x01,1,1,byte zero test,,,tstb,25FCC
+383D6,1,0x00,0,0,byte zero test,,,tstb,262DE
+383D7,1,0x01,1,1,byte zero test,,,tstb,26B7C 26D78
+383D8,1,0x01,1,1,byte zero test,,,tstb,26834
+383D9,1,0x01,1,1,byte zero test,,,tstb,2688C
+383DA,1,0x01,1,1,byte zero test,,,tstb,268B8 26D54
+383DB,1,0x00,0,0,byte zero test,,,tstb,26D0E
+383DC,1,0x00,0,0,byte zero test,,,tstb,26288
+383DD,1,0x02,2,2,fixed operand,,,moveb,26492 26576
+383DE,2,0x02B8,696,696,comparison,,,cmpw,264D0 26502
+383E0,2,0x019A,410,410,comparison,,,cmpw,264EC 2651C
+383E2,2,0x02B8,696,696,comparison,,,cmpw,265B4 265E6
+383E4,2,0x019A,410,410,comparison,,,cmpw,265D0 26600
+383EC,2,0x0078,120,120,RAM comparison,,R45166 Coolant @2504A,cmpw,2504A
+383EE,2,0x02BC,700,700,RAM comparison,,R45192 Throttle position @25054,cmpw,25054
+383F0,2,0x0010,16,16,comparison,,,cmpw,25064
+383F2,2,0x0FA0,4000,4000,RAM comparison,,R4523C RPM @25070,cmpw,25070
+383F4,2,0x0014,20,20,RAM comparison,,R44786  @2507A,cmpw,2507A
+383F6,4,0x00007530,30000,30000,fixed operand,,,movel,25080
+383FA,4,0x00000064,100,100,fixed operand,,,movel,24F78
+383FE,4,0x00000096,150,150,fixed operand,,,movel,252A6
+38402,2,0x0000,0,0,RAM comparison,,R45166 Coolant @250B6,cmpw,250B6
+38404,4,0x00001388,5000,5000,comparison,,,cmpl,250D8
+38408,2,0x00FF,255,255,fixed operand,,,movew,252FA
+3840A,2,0x0014,20,20,fixed operand,,,movew,252EC 25308
+3840C,2,0x0000,0,0,fixed operand,,,movew,25276
+3840E,2,0x00D2,210,210,fixed operand,,,movew,2528A
+38410,2,0x00B0,176,176,fixed operand,,,movew,25326
+38412,2,0x0050,80,80,RAM comparison,,R4519E  @253D8,cmpw movew,253D8 2541E
+38414,2,0x005A,90,90,RAM comparison,,R4519E  @253F2,cmpw movew,253F2 25434
+38416,2,0x000A,10,10,fixed operand,,,addw,25422 25438
+38418,2,0x1770,6000,6000,fixed operand,,,movew,2549A
+3841A,2,0x0008,8,8,comparison,,,cmpw,25470
+3841C,2,0x00A0,160,160,RAM comparison,,R45166 Coolant @25516,cmpw,25516
+3841E,2,0x03E8,1000,1000,fixed operand,,,movew,255B4
+38420,2,0x0000,0,0,comparison,,,cmpw,256B4
+38422,4,0x00007530,30000,30000,fixed operand,,,movel,2554A
+38426,4,0x00000FA0,4000,4000,fixed operand,,,movel,255CC
+3842A,4,0x00004E20,20000,20000,fixed operand,,,movel,256BC
+3842E,2,0x0EA6,3750,3750,fixed operand,,,movew,24ECC 24EFC 254A8
+38430,2,0x0EA6,3750,3750,fixed operand,,,movew,254AE
+38432,2,0x0EA6,3750,3750,fixed operand,,,movew,254A2
+38434,1,0x00,0,0,byte zero test,,,tstb,25660
+38436,2,0x0028,40,40,comparison,,,cmpw,25672
+38AD0,1,0x00,0,0,byte zero test,Alternate spark surface gate byte | 23520 zero selects 38888 within this branch,,tstb,23520
+390D8,2,0x0054,84,84,comparison,,,cmpw,23AAA
+390DA,2,0x0052,82,82,comparison,,,cmpw,23AEA
+390DC,4,0x00038270,230000,230000,comparison,,,cmpl,23470
+390E0,2,0x0028,40,40,comparison,,,cmpw,2347A
+390E2,2,0x0C1C,3100,3100,RAM comparison,,R4523C RPM @23C0E,cmpw,23C0E
+390E4,4,0x000005DC,1500,1500,fixed operand,,,movel,23C32
+390E8,2,0x00FA,250,250,RAM comparison,,R45192 Throttle position @23C22 / R45192 Throttle position @23C4A,cmpw,23C22 23C4A
+3912A,2,0x0000,0,0,RAM comparison,,R45246  @23BD2,cmpw,23BD2
+3912C,2,0x0005,5,5,fixed operand,,,movew,23BD8
+3917E,2,0x01F4,500,500,fixed operand,,,movew,234A4
+39180,2,0x2710,10000,10000,fixed operand,,,movew,234A0 23D82
+39242,2,0x012C,300,300,fixed operand,,,movew,23D8C
+39244,2,0x012C,300,300,fixed operand,,,movew,23D98
+39246,2,0x012C,300,300,fixed operand,,,movew,23D9E
+39248,2,0x0000,0,0,fixed operand,,,movew,232F0 23326 233D0 234B2
+3924A,2,0x0000,0,0,fixed operand,,,movew,22FBA 23000
+3924C,2,0x0000,0,0,fixed operand,,,movew,22FEC 23074
+3924E,2,0x0000,0,0,fixed operand,,,movew,22FCE 2301E
+39250,2,0x0000,0,0,fixed operand,,,movew,2303C 2305A
+3925A,2,0x0708,1800,1800,table_3925A,,,movew,247B0
+39262,2,0x0000,0,0,fixed operand,,,movew,247CC
+39264,2,0x0000,0,0,fixed operand,,,movew,247D8
+39266,2,0x0000,0,0,fixed operand,,,movew,247BC
+39268,4,0x000003E8,1000,1000,fixed operand,,,movel,2460C
+3926C,4,0x000003E8,1000,1000,fixed operand,,,movel,2462A 24644
+39270,4,0x000003E8,1000,1000,fixed operand,,,movel,246A8
+39274,4,0x000003E8,1000,1000,fixed operand,,,movel,246C6 246E0
+39278,2,0x001E,30,30,RAM comparison,,R45166 Coolant @230CE,cmpw,230CE
+3927A,2,0x001E,30,30,RAM comparison,,R447F4  @23198,cmpw,23198
+392FC,2,0xFE70,65136,-400,axis_392FC,,,movew subw,22D98 23122
+3932C,1,0x01,1,1,byte zero test,,,tstb,23F3C
+3932E,2,0x0058,88,88,fixed operand,,,movew,23F02
+39330,2,0x0001,1,1,fixed operand,,,movew,23F0E
+39332,2,0x0000,0,0,comparison,,,cmpw,23F42
+39C6C,1,0x01,1,1,byte zero test,,,tstb,24016 2409A 2410A 2418A 2425C 242D8 2433E 244EA
+39C6D,1,0x01,1,1,byte zero test,,,tstb,24284
+39C6E,2,0x0096,150,150,fixed operand,,,movew,2401C 240A4 2411A 24194 24262 242DE 24348
+39C70,2,0x004B,75,75,fixed operand,,,movew,24022 240B8 24120 2419A 24268 242E4 2434E 24522
+39D1E,2,0x0000,0,0,RAM comparison,,R44880  @241B2,cmpw,23F58 241B2
+39D20,2,0x0001,1,1,comparison,,,cmpw,2404E
+39D22,2,0x001E,30,30,RAM comparison,,R44880  @241C4 / R44880  @2427E,cmpw,23F7C 241C4 2427E
+39D24,2,0x000F,15,15,RAM comparison,,R44880  @242F6,cmpw,24048 242F6
+39D26,2,0x000D,13,13,fixed operand,,,movew,23F64 23FC6 24094 241CA
+39D48,2,0xFE0C,65036,-500,fixed operand,,,movew,2454A
+39D4A,2,0x0000,0,0,fixed operand,,,movew,24556
+39D4C,2,0x0384,900,900,fixed operand,,,movew,2456C
+39F8E,4,0x0000000A,10,10,comparison,,,cmpl,2338C 23430
+39F92,4,0x00038270,230000,230000,fixed operand,,,movel,237F2 23944
+39F96,4,0x000003E8,1000,1000,fixed operand,,,movel,2396E
+39F9A,4,0x000001F4,500,500,fixed operand,,,movel,23976
+39F9E,4,0x000001F4,500,500,fixed operand,,,movel,238B0
+39FA2,2,0x0014,20,20,table_39FA2,,,movew,24CDA
+39FD2,2,0x000A,10,10,comparison,,,cmpw,23370 23414
+39FD4,2,0x000B,11,11,comparison,,,cmpw,23378 2341C
+39FD6,2,0x000A,10,10,RAM comparison,,R447F6  @23382 / R447F6  @23426 / R447F6  @23484,cmpw,23382 23426 23484
+39FD8,1,0x01,1,1,byte zero test,,,tstb,23358 23406 237D0 23844
+39FDA,2,0x001E,30,30,fixed operand,,,movew,24878
+39FDC,2,0x000A,10,10,fixed operand,,,movew,24898
+39FDE,2,0x000A,10,10,fixed operand,,,movew,248AA
+39FE0,2,0x0000,0,0,fixed operand,,,movew,24862 24C72
+39FE2,2,0x0000,0,0,fixed operand,,,movew,24854
+39FE4,2,0x0005,5,5,fixed operand,,,movew,24C6A
+39FE6,2,0x0064,100,100,fixed operand,,,movew,24932
+39FE8,2,0x0064,100,100,fixed operand,,,movew,249DA 24A7A 24B18
+39FEA,2,0x0064,100,100,fixed operand,Speed delta path word | 248F2-248F6,,movew,248F6 249B2
+39FEC,2,0x0032,50,50,fixed operand,Speed delta path word | 248F2-248F6,,movew,248F2 2499E
+39FEE,2,0x0001,1,1,fixed operand,,,movew,249E0 24A80 24B1E
+39FF0,2,0xFFFE,65534,-2,fixed operand,Signed correction operand | 24938,,movew,24938
+39FF2,2,0x0000,0,0,fixed operand,,,movew,24CCE
+3A03C,2,0x0000,0,0,fixed operand,,,movew,2370E
+3A03E,2,0x0000,0,0,fixed operand,,,movew,2371E
+3A040,2,0x0000,0,0,fixed operand,Spark path factor | 23778-23786,,movew,23778
+3A042,2,0x0000,0,0,fixed operand,Spark path cap | 23788-23792,,movew,23788
+3A044,2,0x0000,0,0,fixed operand,Spark path subtraction | R454E3 equals 3 at 2376C-23794,,movew,23772
+3A046,2,0x0104,260,260,RAM comparison,,R45192 Throttle position @237EC / R45192 Throttle position @23988,cmpw,237EC 23988
+3A048,2,0x0000,0,0,fixed operand,,,movew,23BEC
+3A04A,1,0x00,0,0,byte zero test,,,moveb tstb,22F70 24E4C
+3A0CC,2,0x00FA,250,250,RAM comparison,,R45242 Vehicle speed km/h @24D8A / R45242 Vehicle speed km/h @24DF4,cmpw,24D8A 24DF4
+3A0CE,2,0x0000,0,0,RAM comparison,,R4527C  @24DEA,cmpw,24DEA
+3A0D0,2,0x1388,5000,5000,fixed operand,Spark blend denominator and endpoint | 2362A and 23730-2375C,,movew,235A4 235FC
+3A132,2,0x1770,6000,6000,fixed operand,RPM offset added to R454EA | 2357A-23588,,addw,23582
+3A134,2,0x000A,10,10,RAM comparison,Throttle comparison R45192 | 2359A-235A2,R45192 Throttle position @2359E,cmpw,2359E
+3A136,1,0x00,0,0,byte zero test,,,tstb,22FAC
+3A137,1,0x00,0,0,byte zero test,,,tstb,24588
+3A138,2,0x0000,0,0,RAM comparison,,R4523C RPM @2459A,cmpw,2459A
+3A13A,2,0x0001,1,1,RAM comparison,,"R4518C Calculated load, internal @245A4",cmpw,245A4
+3A13C,2,0x0000,0,0,fixed operand,,,movew,245B0
+3A13E,2,0x0000,0,0,fixed operand,,,movew,245CE
+3A140,2,0x0000,0,0,fixed operand,,,movew,245C2
+3A142,2,0x000D,13,13,comparison,,,cmpw movew,22DF4 23E8E 23EA8 23EB0 23EB8
+3A144,2,0x0009,9,9,fixed operand,,,movew,23E86
+3A146,4,0x00001388,5000,5000,fixed operand,,,movel,23EBE
+3A14A,2,0x03E8,1000,1000,fixed operand,,,movew,2382A
+3A14C,2,0x0064,100,100,RAM comparison,,R45242 Vehicle speed km/h @23814,cmpw,23814
+3A14E,2,0x0640,1600,1600,comparison,,,cmpw,24054
+3A150,2,0x00DC,220,220,comparison,,,cmpw,24134
+3A152,2,0x02BC,700,700,comparison,,,cmpw,2413C
+3A154,2,0x0640,1600,1600,comparison,,,cmpw,24142
+3A166,2,0x0000,0,0,fixed operand,,,movew,22DC0
+3A1A8,2,0x0001,1,1,comparison,,,cmpw,23E62 2403A
+3A1AE,2,0x0064,100,100,fixed operand,,,movew,222E0 222F6
+3A1B0,2,0x0078,120,120,fixed operand,,,movew,22BC8
+3A1B2,2,0x0005,5,5,fixed operand,,,movew,22D38
+3A1B4,2,0xFF38,65336,-200,comparison,,,cmpw movew,22D40 22D56
+3A1B6,2,0x001B,27,27,RAM comparison,,R45166 Coolant @222DA,cmpw,222DA
+3A1B8,2,0x0000,0,0,fixed operand,,,movew,222AC
+3A1BA,1,0x01,1,1,byte zero test,,,tstb,22798
+3A1BC,4,0x00000006,6,6,fixed operand,,,movel,2219C
+3A1C0,2,0x0258,600,600,fixed operand,Lower pulse bound | 208EA-208FE selected via R448EE,,movew,208F0
+3A1C2,2,0x012C,300,300,fixed operand,Pulse zero threshold | 208BA before the nonzero addition,,movew,208BA
+3A1C4,2,0x0258,600,600,fixed operand,Lower pulse bound | 208EA-208FE selected via R448EE,,movew,208EA
+3A1C6,2,0x0190,400,400,fixed operand,Alternate branch pulse comparison | 208D6,,movew,208D6
+3A1C8,2,0x044C,1100,1100,fixed operand,"Pulse multiplier numerator | 20856 when R453E1 equals one, denominator 1000",,movew,20856
+3A1CA,4,0x00003E80,16000,16000,fixed operand,,,movel,20A74
+3A236,2,0x005A,90,90,fixed operand,,,movew,21B02
+3A3EA,2,0x0064,100,100,fixed operand,,,movew,21E0A
+3A3EC,2,0x07D0,2000,2000,RAM comparison,Filtered RPM threshold with state 8 and low vehicle speed | 21E04,R45240 Filtered RPM @21E04,cmpw,21E04
+3A3EE,2,0x04B0,1200,1200,RAM comparison,Filtered RPM threshold with R4470A and R451A8 | 21E22,R45240 Filtered RPM @21E22,cmpw,21E22
+3A3FC,2,0x0000,0,0,fixed operand,Excess RPM bin width | zero skips 3A3F0 via 21D80-21DC2,,movew,21D8A
+3A3FE,4,0x000003E8,1000,1000,fixed operand,"Timer comparison argument | 21DCC-21DDE, time base unconfirmed",,movel,21DCC
+3A434,2,0x02EE,750,750,fixed operand,,,movew,21FEC
+3A44E,2,0x03E8,1000,1000,fixed operand,,,movew,2202A
+3A450,2,0x0168,360,360,fixed operand,"Phase slew limit | R4490C update 21286-212AE, conditional on R44955",,movew,21286
+3A452,1,0x01,1,1,byte zero test,,,tstb,21BF2
+3A454,1,0x00,0,0,byte zero test,,,tstb,22010
+3A456,2,0x01FF,511,511,fixed operand,,,movew,1F812
+3A458,2,0x01FF,511,511,fixed operand,,,movew,1F80A
+3A45A,1,0xBE,190,-66,fixed operand,,,moveb,1E5FA 1E676
+3A45B,1,0x3E,62,62,fixed operand,,,moveb,1E5F2 1E682
+3A45C,1,0xB8,184,-72,fixed operand,,,moveb,1E5EA 1E68E
+3A45D,1,0x11,17,17,fixed operand,,,moveb,1E5E2 1E69A
+3A45E,1,0x07,7,7,fixed operand,,,moveb,1E6DE
+3A45F,1,0x61,97,97,fixed operand,,,andb moveb,1E74E 1E778
+3A460,1,0x80,128,-128,fixed operand,,,moveb,1E61C 1E9D4
+3A461,1,0x01,1,1,byte zero test,,,tstb,1E9FA
+3A462,1,0x00,0,0,byte zero test,,,tstb,1DB16 1DBCC 1DC84
+3A463,1,0x00,0,0,byte zero test,,,moveb tstb,14E18 14E34 1509A 15128 1A6EE 1AA84 1AB20 1E06C 1E528 1EF98 1EFAA 1F014 20310 203B6
+3A48A,1,0xE0,224,-32,fixed operand,,,moveb,1D8A4
+3A48B,1,0x0E,14,14,fixed operand,,,moveb,1DA9E
+3A496,1,0xFF,255,-1,comparison,,,cmpib,1D720
+3A5BC,2,0x0170,368,368,comparison,,,cmpw,20326
+3A5C0,2,0x1170,4464,4464,comparison,,,cmpw,2033A
+3A5F6,1,0x32,50,50,fixed operand,,,moveb,1C130
+3A5F7,1,0x00,0,0,byte zero test,,,tstb,1BF8A
+3A5F8,2,0x0000,0,0,fixed operand,,,movew,1C0C6
+3A5FA,2,0x1A40,6720,6720,fixed operand,,,movew,1BFA2 1C0FC 1C200
+3A5FC,2,0x0064,100,100,fixed operand,,,movew,1C010
+3A5FE,2,0x00FA,250,250,fixed operand,,,movew,1C028
+3A600,2,0x00FA,250,250,fixed operand,,,movew,1C020
+3A602,2,0x0001,1,1,fixed operand,,,movew,1C106 1C11C
+3A604,2,0x4E20,20000,20000,fixed operand,,,movew,1C030
+3A606,2,0x008C,140,140,fixed operand,Lower and upper R44B3E blend limits | 1C078-1C0C4,,movew,1C07C
+3A608,2,0x00F0,240,240,fixed operand,Lower and upper R44B3E blend limits | 1C078-1C0C4,,movew,1C08E
+3A60A,2,0x00E6,230,230,comparison,,,cmpw,1C114
+3A686,2,0x012C,300,300,fixed operand,,,movew,1BC1E 1BCF4
+3A688,4,0x000003E8,1000,1000,fixed operand,,,movel,1BE6E 1BEC6
+3A68C,2,0x1388,5000,5000,comparison,,,cmpw,1BC86
+3A68E,2,0xC350,50000,-15536,comparison,,,cmpw,1BC9E
+3A690,2,0x0FA0,4000,4000,comparison,,,cmpw,1BC98
+3A6C8,2,0x0320,800,800,fixed operand,,,movew,1B7BE
+3A76E,2,0x1388,5000,5000,comparison,,,cmpw,1BD5C
+3A770,2,0xC350,50000,-15536,comparison,,,cmpw,1BD74
+3A772,2,0x0FA0,4000,4000,comparison,,,cmpw,1BD6E
+3A7AA,2,0x0320,800,800,fixed operand,,,movew,1B9E0
+3A850,2,0x7530,30000,30000,fixed operand,,,movew,1BC58 1BD2E
+3A854,2,0x03B6,950,950,fixed operand,,,movew,1B68C
+3A856,2,0x00A0,160,160,RAM comparison,,R45166 Coolant @1B644,cmpw,1B644 1B654
+3A858,2,0x000A,10,10,fixed operand,,,addw,1B650
+3A85A,4,0x00002710,10000,10000,fixed operand,,,movel,1B626
+3A85E,2,0x0078,120,120,RAM comparison,,R45166 Coolant @1B5A0,cmpw movew,1B5A0 1B5C2
+3A860,2,0x0000,0,0,fixed operand,,,movew,1B5BC
+3A862,2,0x006E,110,110,fixed operand,,,movew,1B2BC 1B2EC
+3A864,2,0x0002,2,2,fixed operand,,,movew,1B286
+3A866,2,0x0000,0,0,fixed operand,,,movew,1B26A
+3A870,2,0x1FA4,8100,8100,fixed operand,,,movew,1B1A0
+3A8AE,2,0x01C2,450,450,table_3A8AE,,,movew,1AD30 1ADBE
+3A92E,4,0x000007D0,2000,2000,fixed operand,,,movel,1AECC
+3A932,2,0x0078,120,120,fixed operand,,,movew,1ADF8 1AEE8
+3A934,2,0x0064,100,100,fixed operand,,,movew,1AE32
+3A936,2,0x011A,282,282,fixed operand,Filter argument for 3A8AE | 1AE82,,movew,1AE10 1AE82
+3A938,2,0x0001,1,1,fixed operand,,,movew,1ADFE 1AEEE
+3A93A,2,0x000A,10,10,comparison,,,cmpw,1B068
+3A93C,2,0x03DE,990,990,comparison,,,cmpw,1B06E
+3A93E,2,0x0014,20,20,fixed operand,,,movew,1AF7E
+3A97C,1,0x01,1,1,byte zero test,,,tstb,1AF52
+3A985,1,0x00,0,0,byte zero test,,,tstb,1AF58
+3A986,2,0x0096,150,150,fixed operand,,,movew,1B418
+3A988,2,0x0008,8,8,RAM comparison,,R44B36  @1B47E,cmpw,1B47E
+3A98A,2,0x0003,3,3,RAM comparison,,R44B96  @1B488,cmpw,1B488
+3A98C,2,0x1CE8,7400,7400,comparison,,,cmpw movew,1B4A2 1F5DE
+3A98D,1,0xE8,232,-24,fixed operand,,,moveb,1F5F6
+3A98E,2,0x0154,340,340,RAM comparison,R44B3E comparison | 1AFF4,R44B3E  @1AFF4,cmpw,1AFF4
+3A990,2,0x020C,524,524,fixed operand,,,movew,1AE2C
+3A9B2,2,0x07D0,2000,2000,comparison,,,cmpw,1B012
+3A9B4,1,0x00,0,0,byte zero test,,,tstb,1B3BE
+3A9B5,1,0x01,1,1,byte zero test,,,tstb,1B324
+3A9B6,2,0x2EE0,12000,12000,RAM comparison,,R454FC  @1A938,cmpw,1A938
+3A9B8,2,0x0320,800,800,RAM comparison,,R454EA  @1A92E,cmpw,1A92E
+3A9BA,2,0x0064,100,100,comparison,,,cmpw,1A94E
+3A9BC,2,0x04B0,1200,1200,RAM comparison,,R44BEA  @1A604,cmpw,1A604
+3A9BE,2,0x04B0,1200,1200,RAM comparison,,R44BE8  @1A674,cmpw,1A674
+3A9C0,2,0x07D0,2000,2000,comparison,,,cmpw,1A6AE
+3A9C2,2,0x0145,325,325,fixed operand,,,movew,1A9CA
+3A9C4,4,0xFFFFD8F0,4294957296,-10000,comparison,,,cmpl,1A710
+3A9C8,4,0x00002710,10000,10000,comparison,,,cmpl,1A730
+3A9CC,4,0x00007580,30080,30080,comparison,,,cmpl,1A768
+3A9D0,4,0x0000C300,49920,49920,comparison,,,cmpl,1A788
+3A9D4,2,0x047F,1151,1151,RAM comparison,,R445F8  @1A4F4,cmpw,1A4F4
+3A9D6,2,0x0701,1793,1793,comparison,,,cmpw,1A4FA
+3A9D8,2,0x0565,1381,1381,RAM comparison,,R445FA  @1A504,cmpw,1A504
+3A9DA,2,0x0701,1793,1793,RAM comparison,,R445FA  @1A50E,cmpw,1A50E
+3A9DC,2,0x0078,120,120,RAM comparison,,R45166 Coolant @1A5DA / R45166 Coolant @1A902 / R45166 Coolant @1AB4C,cmpw,1A5DA 1A902 1AB4C
+3A9DE,2,0x0096,150,150,fixed operand,,,movew,1A5C0 1ABE8
+3A9E0,2,0x0096,150,150,RAM comparison,,R44BF8  @1A800 / R44BF8  @1A8F8,cmpw,1A800 1A8F8
+3A9E2,2,0x000A,10,10,comparison,,,addw cmpw,1A992 1A9CE
+3A9E4,2,0x0003,3,3,RAM comparison,,R44BFA  @1A80E,cmpw,1A80E
+3A9E6,4,0x7D2B7500,2100000000,2100000000,comparison,,,cmpl,1A9F2
+3A9EA,1,0x02,2,2,comparison,,,cmpb moveb,1A52C 1A53E
+3A9EB,1,0x02,2,2,comparison,,,cmpb,1A586
+3A9EC,1,0x02,2,2,fixed operand,,,moveb,1A9DC
+3A9ED,1,0x01,1,1,byte zero test,,,tstb,1AAFC 1AB2C
+3A9EE,2,0x0032,50,50,comparison,,,cmpw,1A836
+3A9F0,2,0x0032,50,50,comparison,,,cmpw,1A892
+3A9F2,1,0x14,20,20,fixed operand,,,moveb,1A85C 1A8B8
+3A9F3,1,0x64,100,100,fixed operand,,,moveb,1A854 1A8B0
+3A9F4,1,0x3E,62,62,fixed operand,,,moveb,1A91A
+3A9F5,1,0x01,1,1,byte zero test,,,tstb,1A60A 1A67A
+3A9F6,1,0x01,1,1,byte zero test,,,tstb,1A722 1A742 1A772 1A792
+3A9F8,2,0x015E,350,350,comparison,,,cmpw,1A646
+3A9FA,2,0x0190,400,400,comparison,,,cmpw,1A6A2
+3A9FC,4,0x00044CE0,281824,281824,address operand,,,moveal,1A168 1A1A6 1A1F0 1A20E 1A480
+3AA00,4,0x00044CE4,281828,281828,address operand,,,moveal,1A1F8 1A2EC 1A344 1A360 1A488
+3AA04,2,0x0000,0,0,RAM comparison,,R45166 Coolant @19E46,cmpw,19E46
+3AA18,2,0x2EE0,12000,12000,RAM comparison,,R44C60  @1A062 / R44C60  @1A0A2,cmpw movew,1A062 1A084 1A0A2
+3AD3A,2,0x0258,600,600,comparison,,,cmpw,19FB6
+3AD3C,2,0x01F4,500,500,comparison,,,cmpw,19F8E
+3AD3E,2,0x028A,650,650,comparison,,,cmpw,19DE0
+3AD40,2,0x0DAC,3500,3500,comparison,,,cmpw,19DE8
+3AD42,2,0x00C8,200,200,comparison,,,cmpw,1951A
+3AD44,2,0x00C8,200,200,comparison,,,cmpw,1952A
+3AD46,2,0x0003,3,3,RAM comparison,,R44CEE  @19348,cmpw,19348
+3AD48,2,0x1194,4500,4500,fixed operand,,,movew,190BE 1930C
+3AD4A,2,0x0DAC,3500,3500,comparison,,,cmpw,19416
+3AD4C,2,0x09C4,2500,2500,comparison,,,cmpw movew subw,190C2 1931E 194B0
+3AD4E,2,0x0005,5,5,comparison,,,cmpw movew,190BA 19316 193C8 1965A 19666 196CE
+3AE50,2,0x0008,8,8,fixed operand,,,movew,19060 199F8
+3AE52,2,0x0004,4,4,fixed operand,,,movew,19074 19ADE
+3AE54,2,0x0018,24,24,fixed operand,,,movew,1906E 19A56
+3AE56,2,0x0010,16,16,fixed operand,,,movew,1907A 19D0A 19D30
+3AE58,2,0x0064,100,100,fixed operand,,,movew,19A0E
+3AE5A,2,0x0014,20,20,fixed operand,,,movew,19A20
+3AE5C,2,0x0014,20,20,fixed operand,,,movew,19A42
+3AE5E,2,0x02EE,750,750,comparison,,,cmpw,19A90
+3AE60,2,0x1194,4500,4500,comparison,,,cmpw,19A96
+3AE62,2,0x0020,32,32,comparison,,,cmpw,19A74
+3AE64,2,0x008C,140,140,comparison,,,cmpw,19A7A
+3AE66,4,0x00000032,50,50,fixed operand,,,movel,198F0 19954
+3AE6A,4,0xFFFFFFCE,4294967246,-50,fixed operand,,,movel,198FE 19962
+3AEDA,2,0x1770,6000,6000,comparison,,,cmpw,19D46
+3AEDC,2,0x0064,100,100,comparison,,,cmpw,19D52
+3AEDE,1,0x01,1,1,byte zero test,,,tstb,19E66 19E84
+3AEDF,1,0x01,1,1,byte zero test,,,tstb,19CE6
+3AEE0,2,0x1194,4500,4500,comparison,,,cmpw,19C60
+3AEE2,2,0x0064,100,100,fixed operand,,,movew,19C6A
+3B064,2,0x0050,80,80,fixed operand,,,movew,1A2E4
+3B066,2,0x0190,400,400,fixed operand,,,movew,1A3EA
+3B068,2,0x0055,85,85,fixed operand,,,muluw,1A3C6
+3B09C,1,0x01,1,1,byte zero test,,,tstb,04D32 04DBE 07864 19CAA
+3B09D,1,0x01,1,1,byte zero test,,,tstb,19E9A
+3B09E,2,0x0050,80,80,comparison,,,cmpw,19BB6
+3B0A0,2,0x000A,10,10,fixed operand,,,movew,19080 19B0E
+3B0A2,2,0x000A,10,10,fixed operand,,,movew,19086 19B2A
+3B0C4,2,0x0032,50,50,fixed operand,,,movew,1909E 19B68
+3B0C6,2,0x00FA,250,250,fixed operand,,,movew,19B7E
+3B0C8,2,0x0008,8,8,fixed operand,,,movew,190A4 19B8E
+3B0DE,2,0x01F4,500,500,fixed operand,,,movew,19EAE
+3B0E0,2,0x1324,4900,4900,comparison,,,cmpw,19786
+3B1FE,1,0x04,4,4,fixed operand,,,moveb,19BD6
+3B202,2,0x006E,110,110,comparison,,,cmpw,19356
+3B2B8,2,0x006E,110,110,fixed operand,,,movew,18E34
+3B2BA,2,0x012C,300,300,fixed operand,,,movew,18CB4 18E22
+3B2BC,2,0x0007,7,7,comparison,,,cmpw,18EC6
+3B2BE,2,0x0003,3,3,RAM comparison,,R44DD0  @18ED0,cmpw,18ED0
+3B2C0,2,0x15E0,5600,5600,fixed operand,,,movew,18EE8 1F572
+3B2C1,1,0xE0,224,-32,fixed operand,,,moveb,1F58A
+3B2C2,2,0x02D0,720,720,comparison,,,cmpw,18EA2
+3B2C4,2,0x0154,340,340,RAM comparison,,R44DEC  @18E9C,cmpw,18E9C
+3B2C6,1,0x01,1,1,byte zero test,,,tstb,18E6E
+3B2C7,1,0x01,1,1,byte zero test,,,tstb,18E88
+3B2C8,1,0x01,1,1,byte zero test,,,tstb,18EA8
+3B2C9,1,0x01,1,1,byte zero test,,,tstb,18C0A
+3B2CA,1,0x00,0,0,byte zero test,,,tstb,18CC6 18F40
+3B2CB,1,0x28,40,40,fixed operand,,,moveb,18CDC
+3B2CC,2,0x0014,20,20,comparison,,,cmpw,18C70
+3B2CE,2,0x001E,30,30,comparison,,,cmpw,18C8C
+3B2D0,1,0x00,0,0,byte zero test,,,tstb,18DA4
+3B2D2,1,0x01,1,1,byte zero test,,,tstb,189BE 18A0E 18AB2 18B34
+3B2D4,2,0x000A,10,10,fixed operand,,,movew,118C0 18ABE 18B40
+3B2D6,2,0x000A,10,10,fixed operand,,,movew,189B0 189C4 18A42 18A66
+3B2D8,2,0x000A,10,10,fixed operand,,,movew,18994 189FC 18A14 18AE6
+3B2DA,2,0x0258,600,600,fixed operand,,,movew,189B6 189CA 18A48 18A6C 18B22
+3B2DC,2,0x0320,800,800,fixed operand,,,movew,1899A 18A02 18A1A 18AA0 18AEC
+3B2DE,2,0x000A,10,10,fixed operand,,,addw,189A4 18A2A 18A58
+3B2E0,2,0x000A,10,10,fixed operand,,,subw,18988 189DA 18AD8
+3B2E2,2,0x0200,512,512,comparison,,,cmpw,18B04
+3B2E4,2,0x0200,512,512,comparison,,,cmpw,18A82
+3B2EA,2,0x0064,100,100,RAM comparison,,R4519E  @1884A,cmpw,1884A
+3B30C,2,0x03E8,1000,1000,fixed operand,,,movew,18882
+3B30E,2,0x0578,1400,1400,fixed operand,,,movew,188AA
+3B310,2,0x03E8,1000,1000,fixed operand,,,movew,188BE
+3B332,2,0x1B58,7000,7000,fixed operand,,,movew,188CE
+3B334,2,0x1388,5000,5000,fixed operand,,,movew,18086
+3B336,2,0x0005,5,5,fixed operand,,,movew,17FDC 18012
+3B338,2,0x0001,1,1,fixed operand,,,movew,17FB4
+3B33A,2,0x0BB8,3000,3000,fixed operand,,,movew,17FC8
+3B33C,2,0x0032,50,50,comparison,,,cmpw,17FAC
+3B33E,2,0x0001,1,1,comparison,,,cmpw,17FA0
+3B340,2,0x05DC,1500,1500,comparison,,,cmpw,17FA6
+3B3F2,2,0x1964,6500,6500,fixed operand,,,movew,17ED2
+3B3F4,2,0x0032,50,50,fixed operand,,,movew,17ECE
+3B3F6,2,0x028A,650,650,fixed operand,,,movew,17EF0
+3B3F8,2,0x0064,100,100,fixed operand,,,movew,17EEC
+3B3FA,2,0x009A,154,154,fixed operand,,,movew,17F08
+3B3FC,2,0x0004,4,4,fixed operand,,,movew,17F04
+3B416,2,0x1B58,7000,7000,fixed operand,,,movew,180B8
+3B418,2,0x00A0,160,160,RAM comparison,,R45166 Coolant @18108,cmpw,18108
+3B41A,1,0xFF,255,-1,fixed operand,,,moveb,18116
+3B41B,1,0x00,0,0,byte zero test,,,tstb,1818A
+3B41C,1,0x00,0,0,byte zero test,,,tstb,181A2
+3B41D,1,0x01,1,1,byte zero test,,,tstb,18196
+3B43E,2,0x0064,100,100,RAM comparison,"ECT threshold, raw minus 40 degC | 17DE6-17DEE",R45166 Coolant @17DEA,cmpw,17DEA
+3B460,2,0x01F4,500,500,fixed operand,Load threshold subtraction | 17E20-17E28,,subw,17E22
+3B462,2,0x0096,150,150,block_3B462,,,movew,17D14
+3B4B2,2,0x015E,350,350,fixed operand,,,movew,17D6C
+3B4B4,2,0x12C0,4800,4800,comparison,RPM comparison for indexed selection | 17D94-17DB6,,cmpw,17DB0
+3B4B6,2,0x125C,4700,4700,RAM comparison,RPM comparison for indexed selection | 17D94-17DB6,R4523C RPM @17D98,cmpw,17D98
+3B4B8,2,0x0800,2048,2048,fixed operand,,,movew,17CEE
+3B4BA,4,0x00002710,10000,10000,fixed operand,,,movel,17C04
+3B4C6,2,0x0089,137,137,fixed operand,,,movew,17B7C
+3B4C8,2,0x0089,137,137,fixed operand,,,movew,17B76
+3B4CA,2,0x0003,3,3,fixed operand,,,movew,17B60
+3B4CC,2,0x008D,141,141,fixed operand,,,movew,17BB2
+3B4CE,2,0x008D,141,141,fixed operand,,,movew,17BAC
+3B4D0,2,0x0003,3,3,fixed operand,,,movew,17B96
+3B4DA,1,0x0A,10,10,fixed operand,,,moveb,1746C 17540 1763E 17974
+3B4DB,1,0x64,100,100,fixed operand,,,moveb,175B6 176C6
+3B4DC,1,0xC8,200,-56,fixed operand,,,moveb,175BC 176CC 176DC
+3B4DD,1,0xFF,255,-1,fixed operand,,,moveb,178F4
+3B57E,2,0x000A,10,10,fixed operand,,,movew,1775E
+3B580,2,0x000A,10,10,fixed operand,,,movew,17744
+3B582,2,0x0064,100,100,fixed operand,,,movew,1784E
+3B584,2,0x0064,100,100,fixed operand,,,movew,17874
+3B586,2,0x0064,100,100,fixed operand,,,movew,1788E
+3B588,2,0x0064,100,100,fixed operand,,,movew,17838
+3B58A,2,0x0064,100,100,fixed operand,,,movew,178D0
+3B5BC,2,0x0064,100,100,fixed operand,,,movew,1793C
+3B5BE,2,0x2710,10000,10000,comparison,,,cmpw,174C0 1759E
+3B5C0,2,0x0064,100,100,RAM comparison,,R4519E  @1750E / R4519E  @1760C,cmpw,1750E 1760C
+3B5C2,2,0x0064,100,100,RAM comparison,,R45160 IAT @17492,cmpw,17492
+3B5C4,2,0x0028,40,40,RAM comparison,,R44ED2  @17530 / R44ED2  @1762E,cmpw,17530 1762E
+3B5C6,2,0x0064,100,100,comparison,,,cmpw,174A2 174D0
+3B5C8,2,0x0028,40,40,RAM comparison,,R44ED0  @17526 / R44ED0  @17624,cmpw,17526 17624
+3B5CA,2,0x03E8,1000,1000,fixed operand,,,movew,179B4
+3B5CC,2,0x03E8,1000,1000,fixed operand,,,movew,179A2
+3B5CE,2,0xFFFF,65535,-1,comparison,,,cmpw,17516 17614
+3B5D0,1,0x00,0,0,byte zero test,,,tstb,17430 177DA
+3B5D1,1,0x64,100,100,fixed operand,,,moveb,17724 178B4
+3B5D2,1,0x6E,110,110,comparison,,,cmpb,17590 176A2
+3B5D3,1,0x28,40,40,comparison,,,cmpb,1751C 1761A
+3B5D4,1,0x64,100,100,fixed operand,,,moveb,17502 17600
+3B616,2,0x0007,7,7,fixed operand,,,movew,11826 165F8 166A0
+3B618,2,0x000A,10,10,fixed operand,,,movew,164D2 1657E 166D2
+3B61A,2,0x0064,100,100,fixed operand,,,movew,164FE 1666E 1671C
+3B61C,2,0x012C,300,300,fixed operand,,,movew,164D8 16584 1663C 166D8
+3B61E,2,0x0028,40,40,fixed operand,,,movew,16504 16546 16674 16722
+3B622,2,0x01C7,455,455,fixed operand,,,movew,16472
+3B624,2,0x01BD,445,445,fixed operand,,,movew,16488
+3B626,2,0x0002,2,2,fixed operand,,,movew,16462
+3B628,2,0x01F4,500,500,fixed operand,,,movew,1643C
+3B62A,2,0x0064,100,100,comparison,,,cmpw,16828
+3B64C,2,0x0258,600,600,comparison,,,cmpw,16990
+3B64E,2,0x1B58,7000,7000,comparison,,,cmpw,167A6 16996
+3B650,2,0x0037,55,55,fixed operand,,,movew,167FE
+3B652,2,0x0037,55,55,comparison,,,cmpw,169D2
+3B654,2,0x0037,55,55,fixed operand,,,movew,167F8
+3B656,2,0x0014,20,20,RAM comparison,,R45160 IAT @169E0,cmpw,169E0
+3B658,2,0x0014,20,20,fixed operand,,,movew,16882 1696E 16A0C
+3B65A,2,0x0003,3,3,fixed operand,,,movew,16BDA
+3B65C,2,0x7530,30000,30000,RAM comparison,PID 14 trim conversion parameter | 1E956-1E96A,R44F3A  @1B058,cmpw movew,168F2 16A56 1715E 1722C 17248 1A632 1B058 1D7CE 1E7DE 1E95A 1EC44
+3B65E,2,0xC350,50000,-15536,RAM comparison,PID 14 trim conversion parameter | 1E956-1E96A,R44F3A  @1A5EE / R44F3A  @1B062,cmpw movew,168F8 1695E 16A5C 17170 171BA 17236 17254 1A5EE 1B062 1D7CA 1E7DA 1E956 1EC40
+3B6E0,2,0x0026,38,38,fixed operand,,,movew,16CF0 16E04
+3B6E2,2,0x0026,38,38,fixed operand,,,movew,16D4A 16DFC
+3B7E4,2,0x0208,520,520,fixed operand,,,movew,16E62
+3B7E6,2,0x03E8,1000,1000,fixed operand,,,movew,16E96
+3B8E8,2,0x0226,550,550,fixed operand,,,movew,170FC
+3B8EA,2,0x000F,15,15,fixed operand,,,movew,171CA
+3B8EC,2,0x0064,100,100,fixed operand,,,movew,17354
+3B8EE,2,0x7530,30000,30000,fixed operand,,,movew,171E4
+3B8F0,2,0xC350,50000,-15536,fixed operand,,,movew,171F2
+3B8F2,2,0x00C8,200,200,fixed operand,,,movew,16C78 16C8A 16CCC 16D70
+3B9F4,2,0x03DE,990,990,comparison,,,cmpw,169A4
+3B9F6,1,0x01,1,1,byte zero test,,,tstb,16810
+3B9F7,1,0x00,0,0,byte zero test,,,tstb,16888
+3B9F8,1,0x00,0,0,byte zero test,,,tstb,164A0
+3B9FA,2,0x0005,5,5,fixed operand,,,movew,168BC
+3B9FC,2,0x03E8,1000,1000,fixed operand,,,movew subw,16928 1693A
+3B9FE,2,0x0FA0,4000,4000,fixed operand,,,addw,16958
+3BA00,2,0x0028,40,40,fixed operand,,,movew,17242
+3BA02,4,0x0000EA60,60000,60000,fixed operand,,,movel,168DE 16A42
+3BA06,2,0x0007,7,7,RAM comparison,,R44F1A  @16554 / R44F1A  @1664A,movew,16550 16646
+3BA08,2,0x01F4,500,500,fixed operand,,,movew,16ED6
+3BA6C,2,0xFDE8,65000,-536,RAM comparison,,R44F2C  @167D0 / R44F2C  @169B8,cmpw,167D0 169B8
+3BA6E,2,0xFE0C,65036,-500,comparison,,,cmpw,17376
+3BA70,4,0x00001388,5000,5000,fixed operand,,,movel,172A6
+3BA74,4,0x00001388,5000,5000,fixed operand,,,movel,172EC
+3BA78,4,0x0000C350,50000,50000,fixed operand,,,movel,173B8
+3BA7C,2,0x0640,1600,1600,fixed operand,,,movew,17048
+3BA7E,1,0x01,1,1,byte zero test,,,tstb,16220
+3BA80,2,0x0002,2,2,fixed operand,,,movew,16278 1629C 162BA
+3BA82,2,0x0014,20,20,fixed operand,,,movew,1605C
+3BA84,2,0x002D,45,45,fixed operand,,,movew,1612A
+3BA86,2,0x0014,20,20,fixed operand,,,movew,1604A
+3BA88,2,0x002D,45,45,fixed operand,,,movew,16082
+3BA8A,2,0x0211,529,529,fixed operand,,,movew,15FBA
+3BA8C,2,0x0005,5,5,fixed operand,,,movew,15FF4
+3BA8E,2,0x01B8,440,440,comparison,,,cmpw,16014
+3BA90,2,0x01E0,480,480,comparison,,,cmpw,16002
+3BA92,2,0x0002,2,2,fixed operand,,,movew,160BE 16166
+3BB74,2,0x01F4,500,500,fixed operand,,,movew,15E2C
+3BB76,2,0xFE0C,65036,-500,fixed operand,,,movew,15E68
+3BB78,2,0x0005,5,5,fixed operand,,,movew,15F92
+3BB7A,2,0x03E8,1000,1000,fixed operand,,,movew,1636E
+3BB7C,4,0x000001F4,500,500,fixed operand,,,movel,16378
+3BB80,1,0x3C,60,60,fixed operand,,,moveb,15E04
+3BB81,1,0xC4,196,-60,fixed operand,,,moveb,15E12
+3BB82,1,0x3C,60,60,fixed operand,,,moveb,15DEA
+3BB83,1,0x01,1,1,byte zero test,,,tstb,15E5A
+3BB84,1,0x00,0,0,byte zero test,,,tstb,15E22
+3BB85,1,0x00,0,0,fixed operand,,,moveb,16332
+3BB86,1,0x01,1,1,fixed operand,,,moveb,1633C
+3BB87,1,0x02,2,2,fixed operand,,,moveb,16320
+3BCA2,2,0x0037,55,55,fixed operand,,,movew,1576C
+3BCA4,2,0x0021,33,33,fixed operand,,,movew,15758
+3BDB6,2,0x0055,85,85,RAM comparison,,R45166 Coolant @1585C,cmpw,1585C
+3BDB8,2,0x0064,100,100,comparison,,,cmpw,15796
+3BDBA,2,0x01C2,450,450,fixed operand,,,movew,157BA
+3BDBC,2,0x0001,1,1,comparison,,,cmpw,157A6
+3BDBE,2,0x000A,10,10,comparison,,,cmpw,157C2
+3BDC0,2,0x0008,8,8,comparison,,,cmpw,157CC
+3BDC2,2,0x014D,333,333,RAM comparison,,R44FAE  @157A0,cmpw,157A0
+3BDC4,2,0x0000,0,0,fixed operand,,,movew,155C2
+3BDC6,2,0x003C,60,60,fixed operand,,,movew,15546 15564 1566C 1567A 15C7E
+3BDC8,2,0x0016,22,22,fixed operand,,,movew,15932 15BF2
+3BDEA,2,0x0096,150,150,fixed operand,,,movew,1599A
+3BDEC,2,0x03DE,990,990,fixed operand,,,movew,15A06
+3BDEE,2,0x03E8,1000,1000,fixed operand,,,movew,159D2
+3BDF2,2,0x007D,125,125,fixed operand,,,movew,15494 15ACC
+3BDF4,2,0xA410,42000,-23536,comparison,,,cmpw,15A76
+3BDF6,2,0x9470,38000,-27536,comparison,,,cmpw,15A82
+3BDF8,2,0xABE0,44000,-21536,RAM comparison,,R44F38  @15A60,cmpw,15A60
+3BDFA,2,0x8CA0,36000,-29536,comparison,,,cmpw,15A8E
+3BDFC,2,0x0008,8,8,fixed operand,,,movew,15AE0 15AF6
+3BDFE,2,0x03E8,1000,1000,fixed operand,,,movew,155E2 15664
+3BE00,2,0x0BB8,3000,3000,fixed operand,,,movew,155D4
+3BE02,2,0x00C8,200,200,fixed operand,,,movew,15C04
+3BE04,2,0x0005,5,5,fixed operand,,,movew,15BF6
+3BE06,2,0x00FA,250,250,fixed operand,,,movew,15956
+3BE08,2,0x00C8,200,200,comparison,,,cmpw,1556C 1561E
+3BE0A,2,0x0001,1,1,fixed operand,,,movew,15572 15624
+3BE0C,2,0x0002,2,2,fixed operand,,,movew,15578 1562A
+3BE0E,2,0x0000,0,0,comparison,,,cmpw,15C46
+3BE10,2,0x0064,100,100,RAM comparison,,R44FB4  @15A6A / R44FB4  @15A98,cmpw,15A6A 15A98
+3BE12,1,0x00,0,0,comparison,,,cmpib,15824 158A2 15986
+3BF94,4,0x00045B98,285592,285592,block_3BE14,,,moveal,14990 14C80 14CCE 14D26
+3BFD4,1,0x01,1,1,fixed operand,,,moveb,14A6A
+3BFD5,1,0x03,3,3,fixed operand,,,moveb,14964 14A72
+3BFD6,1,0x0A,10,10,fixed operand,,,moveb,14956
+3BFD7,1,0x01,1,1,fixed operand,,,moveb,14970 14A7E
+3BFD8,1,0x03,3,3,fixed operand,,,moveb,14BD2
+3BFD9,1,0x01,1,1,fixed operand,,,moveb,14BCA
+3BFDA,4,0x000001F4,500,500,fixed operand,,,movel,14D6A
+3BFDE,2,0x06B0,1712,1712,fixed operand,,,muluw,26BAC
+3BFE0,2,0x006E,110,110,RAM comparison,,R45166 Coolant @1524E,cmpw,1524E
+3BFE2,2,0x0016,22,22,comparison,,,cmpw,15258
+3BFE4,1,0x00,0,0,byte zero test,,,tstb,15294
+3BFE5,1,0x00,0,0,byte zero test,,,tstb,14C92 14CE0 14D38 1D446
+3BFE6,1,0x00,0,0,byte zero test,,,tstb,1535A
+3BFE8,2,0x1F40,8000,8000,fixed operand,,,movew,1537A 153AC
+3C10C,1,0x01,1,1,byte zero test,,,tstb,13DFC 13ED6 14118
+3C10D,1,0x03,3,3,comparison,,,cmpb,14134
+3C120,2,0x0096,150,150,RAM comparison,,R44FD6  @140D8,cmpw,140D8
+3C122,2,0x0064,100,100,comparison,,,cmpw,140C8
+3C124,2,0x0096,150,150,comparison,,,cmpw,140CE
+3C126,2,0x0014,20,20,comparison,,,cmpw,18C42 1B030
+3C128,2,0x0082,130,130,comparison,,,cmpw,18C48 1B036
+3C12A,1,0x28,40,40,comparison,,,cmpb moveb,13FF4 27A8A
+3C12B,1,0x21,33,33,fixed operand,,,moveb,140EA
+3C12C,2,0x02EE,750,750,RAM comparison,,R4516E  @140F6,cmpw,140F6
+3C13C,2,0x01F4,500,500,RAM comparison,,R45192 Throttle position @13738 / R45192 Throttle position @1376A,cmpw,13738 1376A 13828
+3C13E,2,0x00C8,200,200,RAM comparison,,R45192 Throttle position @137F2 / R45192 Throttle position @13894,cmpw,137B4 137F2 13894
+3C140,2,0x1F40,8000,8000,fixed operand,,,movew,13772
+3C142,2,0x0FA0,4000,4000,fixed operand,,,movew,1386C 1396C 13994
+3C144,2,0x61A8,25000,25000,fixed operand,,,movew,13590
+3C146,2,0x0028,40,40,fixed operand,,,movew,12EFA 12FAC 132D8 13442
+3C190,1,0x01,1,1,byte zero test,,,tstb,1250A 12648
+3C1EC,4,0x00000031,49,49,block_3C192,,,movel,21FDC
+3C692,2,0x000C,12,12,fixed operand,,,movew,107CE
+3C694,2,0x03EB,1003,1003,fixed operand,,,movew,107CA
+3C796,2,0x01F4,500,500,fixed operand,Fixed throttle path value | 105F2,,movew,105F2
+3C798,2,0x0421,1057,1057,fixed operand,,,movew,104E0 1055C
+3C79A,2,0x03E8,1000,1000,fixed operand,,,movew,10570
+3C79C,2,0x02BC,700,700,fixed operand,,,movew,10584
+3C79E,2,0x012C,300,300,RAM comparison,,R4523C RPM @10634,cmpw,10634
+3C7A0,2,0x00D2,210,210,comparison,"Throttle lower reference initialization | R45196 via 104CC, used for PID 11 span",,cmpw movew,104CC 105F6 10822
+3C7A2,2,0x02BC,700,700,comparison,"Throttle upper reference initialization | R45198 via 104D2, used for PID 11 span",,cmpw movew,104D2 1053C 10878
+3C7A4,4,0x00057E40,360000,360000,fixed operand,,,movel,10828 1087E
+3C7A8,2,0x0004,4,4,fixed operand,,,movew,1083A
+3C7AA,2,0x0008,8,8,fixed operand,,,movew,10890
+3C7AC,2,0x0014,20,20,fixed operand,,,subw,1069E 106B0
+3C7AE,2,0x001E,30,30,fixed operand,,,subw,10668 1067A
+3C7B0,2,0x0010,16,16,comparison,Throttle state comparison | 10652 / 1068A,,cmpw,10652
+3C7B2,2,0x000C,12,12,comparison,Throttle state comparison | 10652 / 1068A,,cmpw,1068A
+3C7B4,2,0x015E,350,350,fixed operand,Throttle normalizing divisor | R4515E via 1078A-107B0,,movew,1078A
+3C896,2,0x000C,12,12,fixed operand,,,movew,10914
+3C898,2,0x03F8,1016,1016,fixed operand,,,movew,10910
+3C89A,2,0x0050,80,80,fixed operand,,,movew,1094E
+3C89C,2,0x000A,10,10,fixed operand,,,movew,10C00
+3C89E,2,0x03E8,1000,1000,fixed operand,,,movew,10BFC
+3C8A0,2,0x0028,40,40,fixed operand,,,movew,10C26
+3C8A2,2,0x03E8,1000,1000,comparison,,,cmpw movew,108C4 109F4
+3C8A4,2,0x000A,10,10,comparison,,,cmpw,109EA
+3C8A6,2,0x0005,5,5,fixed operand,,,addw movew,10B10 10B28 10B6A 10B92
+3C8A8,2,0x000F,15,15,fixed operand,,,addw movew,10A90 17ACE
+3C8AA,2,0x0064,100,100,RAM comparison,,R45164  @10B42 / R45164  @10BDE,movew,10B3E 10BDA 17AD2
+3C8AC,4,0x00004E20,20000,20000,fixed operand,,,movel,10B72 10BB2
+3C8B0,2,0x019A,410,410,fixed operand,,,addw,10A26
+3C8B2,2,0x039A,922,922,comparison,,,cmpw,10A30
+3C8B4,2,0x00A0,160,160,comparison,,,cmpw,10A7E
+3C8B6,2,0x0078,120,120,fixed operand,,,movew,10A84
+3C8B8,4,0x0001D4C0,120000,120000,comparison,,,cmpl,109C2
+3C8BC,2,0x053F,1343,1343,fixed operand,,,movew,109DE
+3C8BE,2,0x0171,369,369,fixed operand,,,movew,109CC
+3C8C0,2,0x00FE,254,254,fixed operand,,,movew,10D86
+3C8C2,2,0x02B1,689,689,fixed operand,,,movew,10D82
+3C8C4,2,0x0046,70,70,fixed operand,,,movew,10D30
+3C8C6,2,0x008C,140,140,fixed operand,,,movew,10D38
+3C8C8,2,0x00EC,236,236,fixed operand,,,movew,10C98 10CE6
+3C8CA,2,0x0384,900,900,fixed operand,,,movew,10CFC
+3C8CC,2,0x00C8,200,200,fixed operand,,,movew,10D02
+3C8CE,2,0x000C,12,12,RAM comparison,,R451E8  @112A4,cmpw,112A4
+3C8D0,2,0x03F8,1016,1016,RAM comparison,,R451E8  @11294,cmpw,11294
+3C8D2,4,0x00000BB8,3000,3000,fixed operand,,,movel,1130A
+3C8D6,2,0x00D2,210,210,fixed operand,,,movew,112AE
+3C8D8,2,0x07D0,2000,2000,RAM comparison,,R4523C RPM @112BE / R4523C RPM @112CC,cmpw,112BE 112CC
+3C8DA,2,0x0262,610,610,fixed operand,,,movew,11364
+3C8DC,2,0x02BC,700,700,comparison,,,cmpw,11304
+3C8DE,2,0x0050,80,80,fixed operand,,,movew,10F26
+3C8E0,2,0x03BC,956,956,fixed operand,MAP ADC gain numerator | R451E8 times word divided by 1000 at 10F5A-10F6C,,movew,10DD8 10F5A 11226
+3C8E2,2,0x0079,121,121,fixed operand,MAP conversion offset operand | via 0BC14 at 10F6E-10F7A,,movew,10DE8 10F6E 1123A
+3C8E4,2,0x03F2,1010,1010,fixed operand,Pressure reference initialization | R4516E at 102B8,,movew,10290 102B8
+3C8E6,2,0x0DAC,3500,3500,RAM comparison,,R4523C RPM @10FBE,cmpw,10FBE
+3C8E8,2,0x0424,1060,1060,fixed operand,Pressure reference divisor | 1106A-11080,,movew,1106A
+3C8EA,2,0x22C1,8897,8897,fixed operand,Load path gain numerator | 11088-11094 divided by 1000,,movew,1108C
+3C8EC,2,0x0050,80,80,fixed operand,IAT offset in load correction | 110EA-110F6 raw minus 40 degC,,subw,110EE
+3C8EE,2,0x002D,45,45,fixed operand,"R45188 gain factors | 11120-1115A, product divided by 10000",,muluw,11124
+3C8F0,2,0x0136,310,310,fixed operand,"R45188 gain factors | 11120-1115A, product divided by 10000",,movew,11120
+3C8F2,2,0x0004,4,4,fixed operand,"R4519C calculation multiplier | 11162-11178, multiplied by RPM and 60",,movew,11162
+3C8F4,2,0x0064,100,100,fixed operand,Load threshold release margin | 111DE-111E8 relative to 3CF4A,,subw,111E0
+3C8F6,2,0x0258,600,600,fixed operand,Pressure reference lower clamp | 1100A,,movew,1100A 1103C 11426
+3C8F8,2,0x040C,1036,1036,fixed operand,"Pressure reference upper clamp | 11002, also initializes R4517A",,movew,102BE 11002 11034 11208 11418
+3C8FA,2,0x0064,100,100,fixed operand,,,movew,113BA
+3C8FC,2,0x0096,150,150,fixed operand,,,movew,113BE
+3C8FE,2,0x4E20,20000,20000,fixed operand,,,movew,113C4
+3C900,2,0x0C1C,3100,3100,fixed operand,,,movew,113C8
+3C902,2,0x03FC,1020,1020,fixed operand,,,movew,10FD4 11056
+3C904,2,0x0005,5,5,fixed operand,,,subw,10FDA
+3C906,2,0x003C,60,60,RAM comparison,,R45166 Coolant @10FB4,cmpw,10FB4
+3C908,2,0x0002,2,2,RAM comparison,,R45186  @10FF4,cmpw,10FF4
+3CF6A,4,0xFFFFF060,4294963296,-4000,fixed operand,,,movel,11B42
+3CF6E,4,0x00000FA0,4000,4000,fixed operand,,,movel,11B34
+3CF72,2,0xF060,61536,-4000,fixed operand,,,movew,11B0E
+3CF74,2,0x0FA0,4000,4000,fixed operand,,,movew,11AFC
+3D2B6,2,0x03FC,1020,1020,fixed operand,,,movew,10ECC 10EF4 11962
+3D2B8,2,0x02BC,700,700,fixed operand,,,movew subw,11AB4 11BCE
+3D37A,2,0x0FA0,4000,4000,fixed operand,,,movew,11BA2
+3D37C,2,0xF060,61536,-4000,fixed operand,,,movew,11BB2
+3D37E,2,0x0064,100,100,fixed operand,,,movew,1198E
+3D380,2,0x0028,40,40,RAM comparison,,R4521E  @11D72,cmpw movew,11D58 11D72
+3D382,2,0x0064,100,100,comparison,,,cmpw movew,11E06 11E1A
+3D3A4,2,0x0000,0,0,RAM comparison,,R4516C MAP @1127A,cmpw,1127A
+3D3A6,4,0x000003E8,1000,1000,comparison,,,cmpl,11284
+3D3AA,2,0x0032,50,50,comparison,,,cmpw,11D50
+3D3AC,2,0x0003,3,3,fixed operand,,,movew,11D22
+3D3AE,2,0x0014,20,20,fixed operand,,,movew,11688
+3D3B0,2,0x0000,0,0,comparison,,,cmpw,11568
+3D3B2,2,0x00B4,180,180,fixed operand,,,movew,11684
+3D3B4,2,0x00C8,200,200,fixed operand,,,movew,1163C
+3D3B6,2,0x00C8,200,200,fixed operand,,,movew,1159E
+3D3B8,2,0x0FA0,4000,4000,fixed operand,,,movew,11502
+3D3BA,2,0x0008,8,8,comparison,,,cmpw,115B8
+3D3BC,2,0x1314,4884,4884,fixed operand,,,movew,116E6
+3D3BE,2,0x0000,0,0,fixed operand,,,movew,116E2
+3D3C4,2,0x03C3,963,963,comparison,,,cmpw movew,117FA 11890 1F208 1F262 1F396 1F408
+3D3C6,2,0x1B58,7000,7000,RAM comparison,O2 B1S1 four-sample average release below RPM | 11764,R4523C RPM @11764,cmpw,11764
+3D3C8,2,0x1F40,8000,8000,RAM comparison,O2 B1S1 four-sample average entry above RPM | 117A6,R4523C RPM @117A6,cmpw,117A6
+3D3CA,2,0x1314,4884,4884,fixed operand,,,movew,1172A
+3D3CC,2,0x0000,0,0,fixed operand,,,movew,11726
+3D3D2,1,0x01,1,1,fixed operand,,,moveb,11A12
+3D3D3,1,0x00,0,0,byte zero test,,,tstb,10E4C 11A08 11DE8
+3D3D4,1,0x01,1,1,fixed operand,,,moveb,107D4
+3D3D5,1,0x01,1,1,fixed operand,,,moveb,1091A
+3D3D6,1,0x00,0,0,fixed operand,,,moveb,10C06
+3D3D7,1,0x01,1,1,byte zero test,,,tstb,109E4
+3D3D8,1,0x01,1,1,fixed operand,,,moveb,10D8C
+3D3D9,1,0x01,1,1,byte zero test,,,tstb,11270
+3D3DA,1,0x01,1,1,byte zero test,,,tstb,102A8
+3D3DB,1,0x01,1,1,byte zero test,,,tstb,1194C
+3D3DC,1,0x01,1,1,byte zero test,,,moveb tstb,10304 1148C 114B2 114D0 114F6 1158C 1489C 14936
+3D3DD,1,0x01,1,1,byte zero test,,,tstb,117E0
+3D3DE,1,0x01,1,1,byte zero test,,,tstb,11870
+3D3E0,4,0x00045364,283492,283492,address operand,,,cmpal,0FF4C
+3D3E4,2,0x012C,300,300,fixed operand,,,movew,0EEB2
+3D3E6,2,0x00C8,200,200,fixed operand,,,movew,0EF1C
+3D3E8,2,0x000A,10,10,fixed operand,,,movew,0EFE8
+3D3EA,2,0x00AA,170,170,fixed operand,,,movew,0EFFC
+3D3EC,2,0x249F,9375,9375,comparison,,,cmpw,0ED76
+3D3EE,2,0x30D4,12500,12500,comparison,,,cmpw,0EDA2
+3D3F0,1,0x03,3,3,fixed operand,,,moveb,0ECCC
+3D3F2,2,0x0014,20,20,fixed operand,"Filtered RPM band half width | relative to R458B2, 0F020-0F044",,movew,0E768 0F024
+3D3F4,4,0x0000000F,15,15,comparison,,,cmpl,0F218 0F276
+3D3F8,4,0x000003E8,1000,1000,comparison,,,cmpl,0F21E 0F27E
+3D3FC,2,0x1964,6500,6500,fixed operand,Primary RPM threshold | R45250 at 0E756 and 0F054,,movew,0E756 0F054
+3D3FE,2,0x1982,6530,6530,fixed operand,Secondary RPM threshold | R45252 at 0E75C and 0F05C,,movew,0E75C 0F058
+3D400,2,0x0032,50,50,fixed operand,"Release margin in RPM | R45254 at 0E762, subtracted 0F098",,movew,0E762
+3D402,2,0x00C8,200,200,comparison,,,cmpw,0F168
+3D404,2,0x0190,400,400,RAM comparison,,R4523C RPM @0F15A,cmpw,0F15A
+3D406,4,0x0000012C,300,300,fixed operand,,,movel,0F0F2
+3D40A,2,0x0032,50,50,fixed operand,Speed ratio change limit | 0F6F6 and 0F70A,,movew,0F6F6 0F70A
+3D40C,2,0x00DC,220,220,fixed operand,Speed ratio filter coefficient | 0F71C,,movew,0F71C
+3D40E,2,0x00B4,180,180,fixed operand,,,movew,0F742
+3D410,2,0x007D,125,125,fixed operand,,,movew,0F760
+3D412,2,0x00B4,180,180,comparison,,,cmpw,0F7E0
+3D414,2,0x0032,50,50,fixed operand,Speed ratio class timer argument | 0FB66-0FB80,,movew,0FB66
+3D416,2,0x0064,100,100,comparison,,,cmpw,0F7B8
+3D418,2,0x0096,150,150,comparison,,,cmpw,0F8FC
+3D41A,2,0x0046,70,70,comparison,,,cmpw,0F7CA
+3D41C,2,0x0001,1,1,fixed operand,,,movew,0E69C 0F980 0FA08 0FA84
+3D41E,2,0x00FE,254,254,fixed operand,,,movew,0FA44 0FAB4
+3D420,2,0x09C4,2500,2500,fixed operand,,,movew,0F890
+3D422,2,0x0070,112,112,comparison,,,cmpw,0F960
+3D424,2,0x00A0,160,160,comparison,,,cmpw,0F82C
+3D426,2,0x0005,5,5,fixed operand,,,movew,0E88A 0E89A 0FBD2
+3D428,1,0x01,1,1,byte zero test,,,tstb,0F174
+3D429,1,0x01,1,1,byte zero test,,,tstb,0F4A8 0F5D0 0F5FA 100B2
+3D42A,2,0x0005,5,5,RAM comparison,,R452F4  @0F2E0,cmpw,0F2E0
+3D42C,2,0x0005,5,5,comparison,,,cmpw,0F1C0 0F264
+3D42E,2,0x0005,5,5,comparison,,,cmpw,0F210 0F258
+3D430,1,0x00,0,0,byte zero test,,,tstb,1913C 191DE 19DC0 1A050 1A092
+3D431,1,0x00,0,0,comparison,,,cmpb moveb,19E3C 19EDA 19FC6 21376
+3D432,2,0x0058,88,88,RAM comparison,,R45166 Coolant @21380,cmpw,21380
+3D434,2,0x029E,670,670,fixed operand,,,movew,213A4
+3D44E,2,0x0FA0,4000,4000,RAM comparison,,R4523C RPM @100F2,cmpw,100F2
+3D450,2,0x07D0,2000,2000,comparison,,,cmpw,100F8
+3D452,2,0x00D2,210,210,comparison,,,cmpw,100BA 1013C
+3D454,2,0x000A,10,10,comparison,,,cmpw,10106 10164
+3D456,2,0x0050,80,80,RAM comparison,,R45166 Coolant @100E8,cmpw,100E8
+3D458,4,0x000007D0,2000,2000,fixed operand,,,movel,1010C
+3D45C,4,0x000007D0,2000,2000,fixed operand,,,movel,100C0
+3D460,4,0x000007D0,2000,2000,fixed operand,,,movel,10142
+3D464,4,0x000007D0,2000,2000,fixed operand,,,movel,1016A
+3D468,2,0x0004,4,4,comparison,,,cmpw,0F42C 0F576
+3D46A,1,0x00,0,0,byte zero test,,,tstb,0FE86
+3D46C,2,0x19C8,6600,6600,RAM comparison,,R4523C RPM @0FE96,cmpw,0FE96
+3D46E,2,0x006E,110,110,fixed operand,,,movew,0E7DC 0FEA8
+3D470,2,0x0004,4,4,fixed operand,,,movew,0EF56
+3D472,2,0x003C,60,60,comparison,,,cmpw,0F810
+3D474,2,0x003C,60,60,fixed operand,,,movew,0F784
+3D476,2,0x0032,50,50,comparison,,,cmpw,0F7FA
+3D478,2,0x61A8,25000,25000,fixed operand,,,movew,0F884
+3D488,2,0x00FA,250,250,comparison,Relative speed ratio deviation threshold in thousandths | 0FB38-0FB4E,,cmpw,0FB48
+3D48A,2,0x0014,20,20,fixed operand,,,movew,0A984 0EB04
+3D48C,2,0x000F,15,15,fixed operand,,,movew,0EAD8
+3D492,2,0x00C8,200,200,fixed operand,,,movew,0FC08
+3D494,2,0x0640,1600,1600,fixed operand,,,movew,0FC0C
+3D496,2,0x062C,1580,1580,fixed operand,,,movew,0FC12
+3D498,2,0x006E,110,110,fixed operand,,,movew,0FBE0
+3D49A,2,0x003C,60,60,fixed operand,,,addw,0FBF4
+3D49C,2,0x001E,30,30,fixed operand,,,addw,0FBFE
+3D49E,2,0x0834,2100,2100,comparison,,,cmpw,0FD44
+3D4A0,2,0x044C,1100,1100,comparison,,,cmpw,0FD32
+3D4A2,2,0x0708,1800,1800,comparison,,,cmpw,0FD6C
+3D4A4,2,0x0064,100,100,comparison,,,cmpw,0FD5A
+3D4A6,2,0x279B,10139,10139,fixed operand,,,movew,0FC28
+3D4A8,2,0xFBB1,64433,-1103,fixed operand,,,mulsw,0FC3A
+3D4AA,2,0x0129,297,297,fixed operand,,,mulsw,0FC40
+3D4AC,2,0x00C8,200,200,fixed operand,,,movew,0FCBA
+3D4AE,2,0x00C8,200,200,comparison,,,cmpw,0FCA2
+3D4B0,1,0x00,0,0,byte zero test,,,tstb,0F52C 0F656
+3D4B1,1,0x01,1,1,byte zero test,,,tstb,101DE
+3D4B2,1,0x01,1,1,fixed operand,,,moveb,0FE46
+3D4B3,1,0x00,0,0,fixed operand,,,moveb,06500
+3D4B4,1,0x0A,10,10,fixed operand,,,moveb,10216
+3D4B6,4,0x0000012C,300,300,fixed operand,,,movel,10246
+3D4D6,4,0x0000012C,300,300,comparison,,,cmpl,0DBDE
+3D4DA,4,0x00000014,20,20,fixed operand,,,movel mulul,0DBF0 12D0E
+3D4DE,2,0x0006,6,6,comparison,,,cmpw movew,0DC44 12D0A
+3D4E0,4,0x000003E8,1000,1000,fixed operand,,,movel,0E282
+3D4E4,4,0x00001388,5000,5000,fixed operand,,,movel,0E2A0
+3D4E8,2,0x003C,60,60,RAM comparison,,R45160 IAT @0E2B8,cmpw,0E2B8
+3D4EA,2,0x003C,60,60,RAM comparison,,R45166 Coolant @0E2C2,cmpw,0E2C2
+3D4EC,2,0x0BB8,3000,3000,RAM comparison,,"R4518C Calculated load, internal @0E27C",cmpw,0E27C
+3D4EE,2,0x1B58,7000,7000,RAM comparison,,"R4518C Calculated load, internal @0E29A",cmpw,0E29A
+3D4F0,2,0x0898,2200,2200,RAM comparison,,R4523C RPM @0E254,cmpw,0E254
+3D4F2,2,0x0E10,3600,3600,RAM comparison,,R4523C RPM @0E268,cmpw,0E268
+3D4F4,2,0x00BE,190,190,fixed operand,,,movew,0E2CA
+3D4F6,2,0x05DC,1500,1500,fixed operand,,,movew,0DD5A
+3D4F8,2,0x0032,50,50,RAM comparison,"Vehicle speed comparison, km/h | 21DFA and 0DDB8",R45242 Vehicle speed km/h @0DDB8 / R45242 Vehicle speed km/h @21DFA,cmpw,0DDB8 21DFA
+3D4FA,2,0x00FA,250,250,fixed operand,,,movew,0DE60 0DE92
+3D4FC,4,0x00000BB8,3000,3000,fixed operand,,,movel,0E1A8 0E1F0
+3D500,4,0x00007530,30000,30000,fixed operand,,,movel,0E1CE 0E220
+3D504,4,0x000000FA,250,250,fixed operand,,,movel,0E320
+3D508,4,0x000000FA,250,250,fixed operand,,,movel,0E3C2
+3D50C,4,0x000000FA,250,250,comparison,,,cmpl,0E40E
+3D510,4,0x000000FA,250,250,fixed operand,,,movel,0E564
+3D514,1,0x01,1,1,byte zero test,,,moveb tstb,0E536 0E58C
+3D515,1,0x01,1,1,byte zero test,,,tstb,0E4C6 0E522
+3D516,4,0x000000FA,250,250,fixed operand,,,movel,0E4AE
+3D51A,4,0x000000FA,250,250,fixed operand,,,movel,0E4F4
+3D51E,1,0x01,1,1,byte zero test,,,tstb,0D7C6
+3D51F,1,0x00,0,0,byte zero test,,,tstb,0DDE6
+3D520,1,0x00,0,0,byte zero test,,,tstb,0DE82
+3D521,1,0x00,0,0,byte zero test,,,tstb,0E352 0E3E6
+3D522,1,0x01,1,1,byte zero test,,,tstb,0D8DC
+3D523,1,0x03,3,3,comparison,,,cmpb,0DED0
+3D524,4,0x000000FA,250,250,fixed operand,,,movel,0E63E
+3D528,2,0x00FA,250,250,fixed operand,,,movew,0DFC4
+3D52A,2,0x07D0,2000,2000,fixed operand,,,movew,0E058
+3D52C,2,0x0FA0,4000,4000,fixed operand,,,movew,0E0AA
+3D52E,1,0x00,0,0,byte zero test,,,tstb,0DF4A 0DF6C 0E0DA
+3D52F,1,0x00,0,0,byte zero test,,,tstb,0DF50 0E03A
+3D530,1,0x01,1,1,byte zero test,,,tstb,0E146
+3D531,1,0x00,0,0,byte zero test,,,tstb,0E3A2
+3D532,2,0x0014,20,20,fixed operand,,,muluw,0BB1A
+3D5E4,2,0x0005,5,5,fixed operand,,,movew,0C7C8 0C7DE 0C8BE 0C958 0CAFA
+3D666,2,0xFF9C,65436,-100,fixed operand,,,movew,0C7D0
+3D668,2,0x001E,30,30,fixed operand,,,movew,0C7E6
+3D68A,2,0x0014,20,20,fixed operand,,,movew,0C88E
+3D68C,2,0x0014,20,20,fixed operand,,,addw,0C8F8
+3D68E,2,0xFFFB,65531,-5,fixed operand,,,movew,0CAA8 0CAD2
+3D690,2,0x1388,5000,5000,axis_3D690,,,movew,0CC44
+3D696,2,0x05DC,1500,1500,axis_3D696,,,movew,0CC06
+3D69E,2,0x0005,5,5,fixed operand,,,movew,0CE58
+3D6A0,2,0x0005,5,5,fixed operand,,,movew,0CE7C
+3D6A2,2,0x0000,0,0,fixed operand,,,movew,0CEFE
+3D6A4,2,0xF060,61536,-4000,fixed operand,,,movew,0CF1C
+3D6A6,2,0x0037,55,55,comparison,,,cmpw,0CB54
+3D6A8,2,0x0190,400,400,fixed operand,,,movew,0CBFE
+3D6B0,2,0x01F4,500,500,fixed operand,,,movew,0CC3C
+3D6C6,1,0x01,1,1,byte zero test,,,tstb,0C808
+3D6C8,1,0x01,1,1,byte zero test,,,tstb,0CA1E
+3D6C9,1,0x01,1,1,byte zero test,,,tstb,0CA2A
+3D6CA,1,0x01,1,1,byte zero test,,,tstb,0CA3E
+3D70C,2,0x04B0,1200,1200,fixed operand,,,movew,0C16E
+3D70E,2,0x003F,63,63,fixed operand,,,movew,0BFA2
+3D710,2,0x0022,34,34,fixed operand,,,movew,0BFB2
+3D712,2,0x0031,49,49,fixed operand,,,movew,0C110
+3D714,2,0x0031,49,49,fixed operand,,,movew,0C120
+3D716,2,0x0001,1,1,fixed operand,,,movew,0BF8E
+3D718,2,0x0002,2,2,fixed operand,,,movew,0C0F6
+3D71A,2,0x019A,410,410,RAM comparison,,R454B8  @0C482,movew,0C47E
+3D71C,2,0x0BB8,3000,3000,comparison,,,cmpw,0C330
+3D71E,2,0x09C4,2500,2500,comparison,,,cmpw movew,0C2BA 0C2D2 0C360
+3D720,2,0x1770,6000,6000,RAM comparison,,"R4518C Calculated load, internal @0C2C4 / R4518C Calculated load, internal @0C2DE / R4518C Calculated load, internal @0C2F0 / R4518C Calculated load, internal @0C36C / R4518C Calculated load, internal @0C37E / R4518C Calculated load, internal @0C38C",cmpw,0C2C4 0C2DE 0C2F0 0C36C 0C37E 0C38C
+3D722,1,0x32,50,50,comparison,,,cmpb,0C310
+3D724,1,0x01,1,1,byte zero test,,,tstb,0C33E
+3D725,1,0x01,1,1,byte zero test,,,tstb,0C49C
+3D726,2,0x0113,275,275,fixed operand,,,movew,0BF22 0C4EC
+3D728,2,0x0133,307,307,fixed operand,,,movew,0C64A
+3D72A,2,0x0033,51,51,fixed operand,,,movew,0BD84 0C664
+3D72C,2,0x00CD,205,205,comparison,,,cmpw,0B762 0B7A6
+3D7C0,2,0x0320,800,800,table_3D7A2,,,movew,23676
+3D7E0,2,0x02EE,750,750,table_3D7C2,,R45590  @0A17A,cmpw movew,0A17A 2367E
+3DB88,2,0x0002,2,2,fixed operand,,,movew,09B0E
+3DB8A,2,0x0002,2,2,fixed operand,,,movew,09AF8
+3DBE4,2,0x0000,0,0,fixed operand,,,addw,092DC
+3DBE6,2,0x0000,0,0,fixed operand,,,movew,09CA2
+3DBE8,2,0x01F4,500,500,fixed operand,,,movew,0A162
+3DBEA,2,0x00D7,215,215,fixed operand,,,subw,08C1E 09604 0963E
+3DBEC,2,0x0002,2,2,fixed operand,,,movew,08C34
+3DBEE,2,0x000A,10,10,fixed operand,,,movew,08C48
+3DBF0,2,0x0003,3,3,RAM comparison,,R4558E  @08666,cmpw,08666
+3DBF2,2,0x1700,5888,5888,fixed operand,,,movew,0866C
+3DBF4,2,0x07D0,2000,2000,fixed operand,,,movew,0867A
+3DBF6,2,0xFED4,65236,-300,fixed operand,,,movew,08672
+3DBF8,2,0xFF92,65426,-110,fixed operand,,,movew,08680
+3DBFA,2,0x007C,124,124,fixed operand,,,movew,08C62
+3DBFC,2,0x0050,80,80,RAM comparison,,R45166 Coolant @08E36,cmpw,08E36
+3DBFE,2,0x9C40,40000,-25536,fixed operand,,,movew,08CF0 08D5E 08D8C 08DA4
+3DC10,2,0x0064,100,100,fixed operand,,,movew,08CB2
+3DC12,2,0x0064,100,100,fixed operand,,,movew,08CB6
+3DC14,2,0x001E,30,30,fixed operand,,,movew,08CAE
+3DC16,2,0x0064,100,100,fixed operand,,,movew,08CC0
+3DC18,2,0x0064,100,100,fixed operand,,,movew,08CC4
+3DC1A,2,0x001E,30,30,fixed operand,,,movew,08CBC
+3DC1C,2,0x001E,30,30,RAM comparison,,R45562  @08D56,cmpw,08D56
+3DC7E,2,0x03E8,1000,1000,fixed operand,,,movew,08C72
+3DC80,2,0x0064,100,100,RAM comparison,,R4552A  @09FCA,cmpw movew,08EF8 09FCA
+3DC82,2,0x00B4,180,180,RAM comparison,,R4558E  @08F00,cmpw,08F00
+3DC84,2,0x0BB8,3000,3000,comparison,,,cmpw,08F0C
+3DC86,2,0x00F8,248,248,fixed operand,,,movew,08F12
+3DC88,2,0x0088,136,136,fixed operand,,,movew,08F1E
+3DC8A,2,0x2710,10000,10000,fixed operand,,,movew,08FB4
+3DC8C,2,0x007F,127,127,fixed operand,,,movew,08FC2
+3DC8E,2,0x0004,4,4,fixed operand,,,movew,08FCA 08FEA
+3DC90,2,0x006E,110,110,fixed operand,,,movew,09054
+3DC92,2,0xFF6A,65386,-150,RAM comparison,,R4554A  @09490,cmpw,09490
+3DC94,2,0x0032,50,50,comparison,,,cmpw,09584
+3DC96,2,0x0000,0,0,fixed operand,,,movew,083A6 0846A
+3DC98,2,0x0078,120,120,RAM comparison,,R4558E  @087AA,cmpw,087AA
+3DC9A,2,0x0038,56,56,comparison,,,cmpw,087BE
+3DC9C,2,0x2710,10000,10000,fixed operand,,,movew,087E2
+3DC9E,2,0x0001,1,1,fixed operand,,,movew,08872 08890 088DA 088F4
+3DCA0,2,0x0050,80,80,fixed operand,,,movew,0884E
+3DCA2,2,0x00BE,190,190,fixed operand,,,movew,08846
+3DCA4,2,0xFFB0,65456,-80,fixed operand,,,movew,08852
+3DCA6,2,0xFF42,65346,-190,fixed operand,,,movew,0884A
+3DCA8,2,0x0005,5,5,fixed operand,,,movew,08AB2
+3DCAA,2,0x0000,0,0,fixed operand,,,movew,08B56
+3DCAC,2,0xFF9C,65436,-100,RAM comparison,,R45594  @0986C,cmpw,0986C
+3DCAE,2,0xFEA2,65186,-350,fixed operand,,,movew,09872
+3DCB0,2,0x00FA,250,250,fixed operand,,,movew,09850
+3DCB2,2,0x0000,0,0,fixed operand,,,movew,09BDC
+3DCB4,2,0x0001,1,1,fixed operand,,,movew,09F86
+3DCB6,2,0x0001,1,1,fixed operand,,,movew,09F82
+3DCB8,2,0x0000,0,0,fixed operand,,,movew,0A41C
+3DCBA,2,0x0028,40,40,fixed operand,,,movew,0A3E2
+3DCBC,2,0x0005,5,5,fixed operand,,,movew,0A3F2
+3DCBE,2,0x0014,20,20,fixed operand,,,movew,0A404
+3DCD2,2,0x01F4,500,500,fixed operand,,,movew,091DA 092C6
+3DD2E,2,0x01F4,500,500,fixed operand,,,movew,09D5A 0A26A
+3DD30,2,0x0023,35,35,fixed operand,,,movew,0A438
+3DD32,2,0x000F,15,15,fixed operand,,,movew,0A442
+3DD34,2,0x0000,0,0,fixed operand,,,movew,08F2E
+3DD36,2,0x0000,0,0,fixed operand,,,movew,08F3E
+3DD38,2,0x00A0,160,160,comparison,,,cmpw,0A462 0A496 0A4AE
+3DD3A,2,0x00A0,160,160,RAM comparison,,R45160 IAT @0A46C / R45160 IAT @0A4A0 / R45160 IAT @0A4B8,cmpw,0A46C 0A4A0 0A4B8
+3DD3C,4,0x00000000,0,0,fixed operand,,,movel,0A4CE
+3DD40,2,0x0000,0,0,fixed operand,,,movew,08F60
+3DD42,2,0x0000,0,0,fixed operand,,,movew,08F7E
+3DD44,2,0x03E8,1000,1000,fixed operand,,,movew,08F66
+3DD46,2,0x00A0,160,160,RAM comparison,,R4558E  @0A522,cmpw,0A522
+3DD48,2,0x0032,50,50,RAM comparison,,R45242 Vehicle speed km/h @0A518,cmpw,0A518
+3DD4A,4,0x00000000,0,0,fixed operand,,,movel,0A5A2 0A602
+3DD4E,2,0x0000,0,0,fixed operand,,,movew,09C4A
+3DD50,2,0x0000,0,0,fixed operand,,,movew,09C66
+3DD52,2,0x03E8,1000,1000,fixed operand,,,movew,09C50
+3DD54,2,0x0000,0,0,fixed operand,,,movew,0916E
+3DD56,2,0x0000,0,0,fixed operand,,,movew,0917A
+3DD58,2,0x0000,0,0,fixed operand,,,movew,09C7C
+3DD5A,2,0x0000,0,0,fixed operand,,,movew,09168
+3DD5C,2,0x0001,1,1,fixed operand,,,movew,0A002
+3DD5E,1,0x00,0,0,byte zero test,,,tstb,08624 09438
+3DD5F,1,0x01,1,1,byte zero test,,,tstb,086FC
+3DD60,2,0x01F4,500,500,fixed operand,,,movew,08A94 08AA2
+3DD62,1,0x01,1,1,byte zero test,,,tstb,094B4
+3DD63,1,0x01,1,1,byte zero test,,,tstb,098F2
+3DD64,2,0x0190,400,400,fixed operand,,,movew,094EC
+3DD86,1,0x00,0,0,byte zero test,,,tstb,0A30A
+3DD87,1,0x01,1,1,byte zero test,,,tstb,0A344
+3DD88,1,0x01,1,1,byte zero test,,,tstb,0A37E
+3DD89,1,0x01,1,1,byte zero test,,,cmpib tstb,08CD0 08D12 08D76
+3DD8A,2,0x02BC,700,700,fixed operand,,,movew,09ADE
+3DD8C,2,0x0032,50,50,comparison,,,cmpw,09AD8
+3DD8E,2,0x4000,16384,16384,fixed operand,,,movew,0979C
+3DD90,2,0x0C80,3200,3200,RAM comparison,,R45248  @0A062,cmpw,0A062
+3DDDA,2,0x03B6,950,950,fixed operand,,,movew,0931E
+3DDDC,2,0x03E8,1000,1000,fixed operand,,,movew,0933E
+3DDDE,2,0x0258,600,600,fixed operand,,,movew,08B0E
+3DDE0,2,0x03E8,1000,1000,fixed operand,,,movew,08AFA
+3DDE2,2,0x0050,80,80,comparison,,,cmpw movew,08806 08832
+3DDE4,2,0xFF42,65346,-190,comparison,,,cmpw movew,0880C 08836
+3DDE6,2,0x001E,30,30,comparison,,,cmpw movew,08822 0883A
+3DDE8,2,0xFFD8,65496,-40,comparison,,,cmpw movew,08828 0883E
+3DDEA,2,0x0000,0,0,fixed operand,,,movew,08980
+3DDEC,2,0x0000,0,0,fixed operand,,,movew,0895C
+3DE0E,2,0x03E8,1000,1000,fixed operand,,,movew,09516
+3DE10,2,0x0003,3,3,fixed operand,,,movew,09136
+3DE12,2,0x0064,100,100,fixed operand,,,movew,09132
+3DE14,2,0x0014,20,20,fixed operand,,,movew,09092
+3DE16,2,0x001E,30,30,fixed operand,,,movew,0908E
+3DE72,2,0x0000,0,0,fixed operand,,,movew,09020
+3DE74,2,0x05DC,1500,1500,fixed operand,,,movew,0A0B2
+3DE76,2,0x0190,400,400,fixed operand,,,movew,0A0DE
+3DE78,2,0x03E8,1000,1000,fixed operand,,,movew,0A0AC
+3DE7A,2,0x07D0,2000,2000,fixed operand,,,movew,0A0D6
+3DE7C,2,0x0096,150,150,comparison,,,cmpw,09DEC
+3DE7E,2,0x01F4,500,500,comparison,,,cmpw,09E08
+3DE80,2,0x012C,300,300,comparison,,,cmpw,09E2A
+3DE82,2,0x006E,110,110,RAM comparison,,R4558E  @09E36,cmpw,09E36
+3DE84,2,0x0064,100,100,comparison,,,cmpw,09DDE
+3DE86,2,0x03E8,1000,1000,fixed operand,,,movew,09E9C 09EE6
+3DE88,2,0x01F4,500,500,comparison,,,cmpw,09E74
+3DE8A,2,0x0000,0,0,fixed operand,,,movew,097D0
+3DE8C,2,0x00C8,200,200,fixed operand,,,movew,09D38 0A104
+3DE8E,2,0x0000,0,0,fixed operand,,,movew,097E2
+3DE90,2,0x0014,20,20,fixed operand,,,movew,0834E 084E4 093DC 0A046 0A0A0
+3DE92,1,0x00,0,0,byte zero test,,,tstb,08B22
+3DE93,1,0xFF,255,-1,fixed operand,,,moveb,09DB0
+3DE94,2,0x03E8,1000,1000,fixed operand,,,movew,08E78 08EA8
+3DE96,2,0x000A,10,10,fixed operand,,,movew,08A4C
+3DE98,2,0x000A,10,10,fixed operand,,,movew,09F48
+3DE9A,2,0x0078,120,120,RAM comparison,,R45166 Coolant @0A71A,cmpw,0A71A
+3DE9C,2,0x03E8,1000,1000,comparison,,,cmpw movew,0A796 0A7B6
+3DE9E,2,0x4E20,20000,20000,fixed operand,,,movew,0A7C2
+3DEA0,2,0x4E20,20000,20000,fixed operand,,,movew,0A7FC
+3DEA2,2,0x4E20,20000,20000,fixed operand,,,movew,0A7D0
+3DEA4,2,0x4E20,20000,20000,fixed operand,,,movew,0A7DC
+3DEA6,2,0x4E20,20000,20000,fixed operand,,,movew,0A80E
+3DEA8,2,0x4E20,20000,20000,fixed operand,,,movew,0A7EA
+3DEAA,2,0x07D0,2000,2000,fixed operand,,,movew,0936C
+3DED6,1,0x00,0,0,byte zero test,,,tstb,0A720
+3DED8,2,0x0000,0,0,fixed operand,,,movew,0A77A
+3DEE2,4,0x00007D00,32000,32000,fixed operand,,,movel,080A8
+3DEE6,4,0x00000BB8,3000,3000,fixed operand,,,movel,08048 08064
+3DEEA,4,0x000000C8,200,200,fixed operand,,,movel,08080
+3DEF0,2,0x7530,30000,30000,RAM comparison,,R45602  @07E8A,cmpw,07E8A
+3DEF2,2,0x0384,900,900,comparison,,,cmpw movew,07DD0 07F3E
+3DEF4,2,0x044C,1100,1100,fixed operand,,,movew,07E4A 07F5E
+3DEF6,2,0x012C,300,300,fixed operand,,,movew,07DF2
+3DEF8,2,0x012C,300,300,fixed operand,,,movew,07DEE
+3DEFA,2,0x07D0,2000,2000,fixed operand,,,movew,07DEA
+3DEFC,1,0x00,0,0,fixed operand,,,orb,07D6E
+3E0B4,2,0x3E80,16000,16000,fixed operand,,,movew,0F41C 0F47E 0F676 0FDDE
+3E0B6,1,0x00,0,0,byte zero test,"Speed ratio path zero test | 0F670, 0FB10, 0FCFC with other consumers",,tstb,0820A 0DB4E 0DF44 0F526 0F65C 0F670 0FB10 0FCFC 1B580 1B672 22F00 23670 24D06 262F6 2631C 26414 2643A
+3E0B7,1,0x01,1,1,byte zero test,,,tstb,0EA4A 0EA5E 23E7C 23EE4 24782
+3E0B9,1,0x00,0,0,byte zero test,,,tstb,0A528 0E35E 0E382
+3E0BA,1,0x01,1,1,byte zero test,,,moveb tstb,116CA 1B76A 1BC74 1BE8E 264BA 28190
+3E0BB,1,0x01,1,1,byte zero test,,,tstb,1170C 1A65E 1B77E 1BD4A 1BEEA 2659E
+3E0BC,1,0x01,1,1,byte zero test,,,tstb,1B6F0 1B770 1BC7A 1BE24 1BE82 1BF40 264C0
+3E0BD,1,0x01,1,1,byte zero test,,,tstb,1B70A 1B784 1BD50 1BE46 1BED8 1BF60 265A4
+3E0BE,1,0x01,1,1,byte zero test,,,moveb tstb,05F50 061D8 062DC 0A3DC 0AF4A 0B002 0B160 0D226 0DF3E 0E358 0E5E4 0EA50 0F3F2 102FA 1147A 11556 12DCE 131D6 13244 13346 1338A 13498 134A6 139F2 13BD8 1FCA2 2006E 24872
+3E0BF,1,0x01,1,1,byte zero test,,,tstb,0D7B0 0D7B6 0D8D6 19134 191D8 19DBA 1EF86 2037C 2039E
+3E0C2,1,0x01,1,1,byte zero test,,,tstb,11480 11550 14930
+3E0C4,2,0x0BB8,3000,3000,comparison,,,cmpw movew,07BCA 07C0C 07C68
+3E0C6,2,0x1194,4500,4500,comparison,,,cmpw,07C28
+3E0C8,2,0x125C,4700,4700,comparison,,,cmpw,07BBC 07C7A
+3E0CA,2,0x1644,5700,5700,comparison,,,cmpw,07C1A
+3E0CC,2,0x125C,4700,4700,comparison,,,cmpw,07B7A
+3E0CE,2,0x0FA0,4000,4000,fixed operand,,,movew,07BD6 07C92
+3E0D0,2,0x1644,5700,5700,fixed operand,,,movew,07C3A
+3E0F2,2,0x0001,1,1,fixed operand,,,movew,07402
+3E154,2,0x0001,1,1,fixed operand,,,movew,0747A
+3E196,2,0x0032,50,50,fixed operand,,,movew,074CA
+3E198,2,0x0032,50,50,fixed operand,,,movew,074DE 0753A
+3E19A,2,0x0004,4,4,comparison,,,cmpw,07500
+3E19C,2,0x0012,18,18,fixed operand,,,movew,074EC
+3E19E,2,0x0032,50,50,fixed operand,,,movew,07522
+3E1A0,2,0x000A,10,10,fixed operand,,,movew,0755C
+3E1A2,2,0x0012,18,18,fixed operand,,,movew,0754A
+3E1B6,2,0x03E8,1000,1000,RAM comparison,,R4523C RPM @0758E / R4523C RPM @075A8,cmpw,0758E 075A8
+3E1B8,2,0x0BB8,3000,3000,fixed operand,,,movew,075B4
+3E1BA,2,0x0000,0,0,RAM comparison,,"R4518C Calculated load, internal @0767E",cmpw,0767E
+3E1BC,2,0x4E20,20000,20000,RAM comparison,,"R4518C Calculated load, internal @077F4",cmpw,077F4
+3E1DE,2,0x0002,2,2,fixed operand,,,movew,0769A
+3E294,2,0x0028,40,40,fixed operand,"IAT state threshold | R45664 via 06D84, 07702 raw minus 40 degC",,movew,06D84
+3E2A8,2,0x0078,120,120,fixed operand,State 512 timing arguments | R456B6 via 0701C / 07030,,movew,0701C 070E6
+3E2AA,2,0x0032,50,50,fixed operand,State 512 timing arguments | R456B6 via 0701C / 07030,,movew,07030 070FA
+3E360,2,0xFFC9,65481,-55,RAM comparison,,R4524A  @077CC / R4524A  @078FC,cmpw,077CC 078FC
+3E362,2,0x001E,30,30,fixed operand,,,movew,071D0 0726A
+3E364,2,0x000C,12,12,fixed operand,,,movew,07258
+3E366,2,0x0003,3,3,fixed operand,,,movew,07236
+3E368,2,0x015E,350,350,fixed operand,,,addw movew,06DBA 06E60 0704A 07114 08C7A 08C86
+3E36A,2,0x1F40,8000,8000,fixed operand,,,movew,06DC6 06E6A 07056 0711E
+3E36C,2,0x0050,80,80,fixed operand,,,addw,06E8E 07142 08C80 08C8A
+3E36E,2,0x00C8,200,200,fixed operand,,,addw,06F26 06FBC
+3E370,2,0x012C,300,300,fixed operand,,,addw,06DEE 0707E
+3E372,2,0x0050,80,80,fixed operand,Additional RPM offset | 07824 and 078D0,,addw,07824 078D0
+3E374,2,0x0005,5,5,fixed operand,,,movew,0719C
+3E376,2,0x000A,10,10,fixed operand,,,movew,071BE
+3E378,2,0x0014,20,20,fixed operand,,,movew,06B18 06B38 071A0 0723A 072B8
+3E37A,2,0x0005,5,5,fixed operand,,,movew,072B2
+3E37C,2,0x000A,10,10,fixed operand,,,movew,072DA
+3E37E,2,0x000A,10,10,fixed operand,,,movew,07352
+3E380,2,0x0000,0,0,RAM comparison,,R45242 Vehicle speed km/h @06B56,cmpw,06B56
+3E382,2,0x0000,0,0,comparison,,,cmpw,06B84
+3E384,2,0x0000,0,0,fixed operand,,,addw,06B6E
+3E386,2,0x0000,0,0,fixed operand,,,addw,06B8E
+3E388,2,0x0032,50,50,fixed operand,"Conditional RPM offset | 0772A / 077C4, R4498E bit 9",,addw,0772A 077C4 078F4
+3E38A,2,0x0032,50,50,fixed operand,State timer argument | 0780C and 07912,,movew,0780C 07912
+3E38C,2,0x0003,3,3,comparison,,,cmpw,06B5C
+3E38E,1,0x00,0,0,byte zero test,,,tstb,06D2A
+3E394,4,0x00000002,2,2,fixed operand,,,movel,22A8C
+3E398,4,0x00000003,3,3,fixed operand,,,movel,22AC0
+3E3B4,4,0x00FFFF20,16776992,16776992,block_3E3A4,,,moveal,187E2
+3E3BC,4,0x00FFFF30,16777008,16777008,block_3E3A4,,,moveal,18802
+3E3C4,4,0x00000004,4,4,block_3E3A4,,,movel,217DC
+3E3C8,4,0x00000007,7,7,block_3E3A4,,,movel,218A0
+3E3CC,4,0x00000005,5,5,block_3E3A4,,,movel,21964
+3E3D0,4,0x00000006,6,6,block_3E3A4,,,movel,21A34
+3E3D4,4,0x00FFFF40,16777024,16777024,block_3E3A4,,,moveal,1C626 217E0 25BC8
+3E3D8,4,0x00FFFF70,16777072,16777072,block_3E3A4,,,moveal,1C648 218A4 25C0C
+3E3DC,4,0x00FFFF50,16777040,16777040,block_3E3A4,,,moveal,1C66A 21968 25C48
+3E3E0,4,0x00FFFF60,16777056,16777056,block_3E3A4,,,moveal,1C68C 21A38 25C84
+3E3E4,1,0x00,0,0,fixed operand,,,moveb,0E902 0EBB6 0FEE8
+3E3E5,1,0x02,2,2,fixed operand,,,moveb,0E924 0E93A
+3E3E6,1,0x03,3,3,fixed operand,,,moveb,0E952 0E968
+3E3E7,1,0x01,1,1,fixed operand,,,moveb,0E97A 0E990
+3E3E8,4,0x000445BC,279996,279996,address operand,Stack pointer load | 061BA,,moveal,061BA
+3E62C,2,0x0078,120,120,RAM comparison,ECT threshold for 3E62E | 047EC raw minus 40 degC,R45166 Coolant @047EC,cmpw,047EC
+3E80E,2,0x03E3,995,995,comparison,,,cmpw,049AC
+3E830,2,0x0005,5,5,fixed operand,,,movew,048F2 04944
+3E8D4,2,0x03CF,975,975,fixed operand,,,subw,04A54
+3E8D6,2,0x03E8,1000,1000,fixed operand,Pulse denominator scale numerator | 04BBC-04BCC divided by 1000,,movew,04BBC
+3E8D8,2,0x03E8,1000,1000,fixed operand,,,movew tstw,04A88 169EC
+3E8DA,1,0x01,1,1,byte zero test,,,tstb,04ACA
+3E8DB,1,0x01,1,1,byte zero test,,,tstb,05DC2
+3E8FC,2,0x0000,0,0,fixed operand,,,addw,04A40
+3E8FE,1,0x00,0,0,byte zero test,,,tstb,04A32
+3E8FF,1,0x01,1,1,byte zero test,,,tstb,0542A 0558E
+3ED40,2,0x0000,0,0,fixed operand,,,movew,05736
+3ED42,2,0x0000,0,0,fixed operand,,,movew,05892
+3ED44,2,0x0014,20,20,RAM comparison,,R45718  @05798,movew,05794
+3ED46,2,0x4A38,19000,19000,fixed operand,,,movew,057BC
+3ED5A,1,0x01,1,1,byte zero test,,,tstb,056E0 0583E
+3ED5B,1,0x01,1,1,byte zero test,,,tstb,056B6
+3ED5C,4,0xFFFD2394,4294779796,-187500,comparison,,,cmpl,056B0 0581A
+3EDA0,2,0x02BC,700,700,fixed operand,,,movew,055C8
+3EDA2,2,0x0001,1,1,fixed operand,,,movew,055EA
+3EDA4,2,0x00F3,243,243,fixed operand,,,movew,04D1E
+3EDA6,2,0x0002,2,2,fixed operand,,,movew,04D58
+3EDA8,2,0x0004,4,4,fixed operand,,,movew,04D42
+3EDAA,2,0x00F0,240,240,fixed operand,,,movew,04D98
+3EDAC,2,0x00FA,250,250,fixed operand,,,movew,04D9E
+3EDAE,2,0x0019,25,25,fixed operand,,,movew,04DA6
+3EDF0,2,0x00AF,175,175,fixed operand,,,movew,04E88
+3EDF2,2,0x00BC,188,188,fixed operand,,,movew,04E8E
+3EDF4,2,0x0005,5,5,fixed operand,,,movew,050D0
+3EDF6,2,0x0002,2,2,fixed operand,,,movew,050B4 0520E
+3EDF8,2,0x00A3,163,163,fixed operand,,,movew,05048 05224
+3EDFA,2,0x0005,5,5,fixed operand,,,movew,0504E 05228
+3EDFC,2,0x000D,13,13,fixed operand,,,movew,05158
+3EDFE,2,0x0001,1,1,fixed operand,,,movew,0518A
+3EE00,2,0x0000,0,0,fixed operand,,,movew,05174 0525C
+3EE02,2,0x007D,125,125,fixed operand,,,movew,051AE 0527C
+3EE04,2,0x30D4,12500,12500,fixed operand,,,movew,051B2 05280
+3EE06,2,0x0000,0,0,fixed operand,,,movew,050FC
+3EE08,2,0x0001,1,1,fixed operand,,,movew,05128
+3EE0A,2,0x0000,0,0,fixed operand,,,movew,05112 05238
+3EE0C,2,0x0096,150,150,fixed operand,,,movew,0514C 0524E
+3EE0E,2,0x30D4,12500,12500,fixed operand,,,movew,05150 05252
+3EE48,2,0x0092,146,146,fixed operand,Pulse calculation divisor factor | 04C2E-04C54,,movew,04C2E
+3EE4A,2,0x044C,1100,1100,fixed operand,"RPM state interpolation endpoints | 05B1E-05B30 and 05BC2. Denominator path, not RPM units.",,addw movew subw,05A86 05B22 05B30 05BDC 05C1A
+3EE4C,2,0x0514,1300,1300,fixed operand,"RPM state interpolation endpoints | 05B1E-05B30 and 05BC2. Denominator path, not RPM units.",,movew,05B1E 05BC2
+3EE4E,2,0x041A,1050,1050,fixed operand,,,movew,05B64 05BE8
+3EE50,2,0x03B6,950,950,fixed operand,,,movew,05A98
+3EE52,2,0x0064,100,100,fixed operand,,,movew,05B86 05B90 05BE4
+3EE54,2,0x0064,100,100,fixed operand,,,movew,05AB6 05AC0
+3EE56,1,0x00,0,0,byte zero test,,,tstb,0572C 0588A
+3EE57,1,0x00,0,0,byte zero test,Conditional command zero path gate | 05C66. Stock zero skips this routine.,,tstb,05C66
+3EE58,4,0x00001388,5000,5000,fixed operand,Conditional command zero timer argument | 05C8E,,movel,05C8E
+3EE5C,2,0x05DC,1500,1500,comparison,Conditional command zero RPM comparison | 05CA4,,cmpw movew,05CA4 05D2A
+3EE5E,2,0x00C8,200,200,fixed operand,Conditional command zero RPM release margin | 05D2E,,subw,05D2E
+3EE60,2,0x00C8,200,200,fixed operand,Filter and scaling words | 05CBC / 05CD2,,movew,05CBC
+3EE62,2,0x0078,120,120,fixed operand,Filter and scaling words | 05CBC / 05CD2,,movew,05CD2
+3EED4,2,0x03E5,997,997,fixed operand,,,movew,048BC
+3EED6,2,0x03E8,1000,1000,fixed operand,Conditional pulse denominator scale | 04BD6 when R44FFC bit 4 is set,,movew,04BD6
+3EF18,2,0x03E8,1000,1000,fixed operand,Filter coefficient for 3EEF8 output | 04C1E,,movew,04C1E
+3EF1A,2,0x03E8,1000,1000,fixed operand,,,movew,04ADA
+3EF3E,1,0x01,1,1,fixed operand,,,moveb,04988
+3EF84,2,0x0066,102,102,outside survey,,,andw,043AA 04440
+3F09E,2,0x0020,32,32,outside survey,,,orw,04282
+3FFB8,2,0x444C,17484,17484,outside survey,,,cmpw,2685C

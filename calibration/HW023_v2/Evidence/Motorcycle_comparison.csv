@@ -1,0 +1,24 @@
+﻿reference,source_offset,source_title,X,Y,formula,reference_role,Ducati_ST4s_pcs,comparison,Fiat_offsets,Fiat_functions
+6f0fe43884,38028,Fuel Main,20,32,X*0.001,Different axis and quantity,04330 04346,The ST4s fuel lookup takes throttle and speed. Fiat uses calculated load and speed. No time conversion transfers.,3E3EC,Main fuel divisor by load and RPM
+6f0fe43884,3C2EC,Ignition Main Advance,20,32,X/10,Same general function,109BE 109C8,"Signed spark surface. Different independent variable, stride and size.",38888,Main spark advance
+6f0fe43884,39D70,TPS legend,1,20,X/100,Different application,05CB0,The 20-point ST4s throttle vector feeds main surfaces. Fiat uses its 16-point TPS axis for correction and transition logic.,3DEFE,TPS (raw counts) - 16 points
+6f0fe43884,39D98,RPM legend,1,32,X,Same speed role,05CCC 0A390 0A3A8,"Separate ranges, counts and period conversions.",3DF46,Engine RPM - 24 points
+6f0fe43884,39DD8,Battery legend,1,16,X*0.1,Voltage support,05CE8 0AA8A 0AADA,"Shared pattern of supply conversion, filtering, fallback and timed output curves.",3DFC6,Battery (0.1 V) - 16 points
+6f0fe43884,3C2A8,Idle rpm,1,16,X,Label conflict,10C00 10C70 10FC8,The ST4s code uses battery voltage and scales the result into the coil timer.,3B2EC,Base coil dwell by voltage
+d7232abe72,39ED0,Idle RPM,1,16,X,Consistent with ST4s code,060AC 06268,This Monster label aligns with engine temperature and a speed comparison in the supplied ST4s binary.,3D7C2 3D7A2,Normal idle RPM by coolant | Alternate idle RPM by coolant
+6f0fe43884,3B862,Fuel Phase,20,32,X*0.5,Label conflict,0D7D4 0D7E0 0445A 044A4,ST4s path into a feedback factor centred at 40000. No phase unit transferred.,,
+d7232abe72,3BDA4,Fuel Phase,20,32,X,Consistent with ST4s code,1050E 10514 105BA,Output goes to scheduling in ST4s. Fiat phase uses calculated load and RPM.,3A24A,Injection phase by load and RPM
+6f0fe43884,38E20,Lambda,20,32,X*0.001,Unverified label,042A4 042BE,No exact base in the resolved ST4s surface calls. Nearby starts include 38E48 and 39348.,,
+6f0fe43884,3A018,Rev Limit,1,2,X,Different speed logic,0A3F0 0A3FE,ST4s sets above 10200 and clears below 10000. The same bytes occur inside Fiat 3C92A.,3D3FC 3D3FE 3D400,Primary RPM threshold | Secondary RPM threshold | RPM release margin
+a53f2a3cf7,4C002,4C 0 02 Injector trim table1 - Default,1,16,X/500,Consistent scale only,,The 5AM time rule agrees with a separate Fiat scheduler derivation. No corresponding 5AM binary.,3A1FE,Pulse addition by battery voltage
+a53f2a3cf7,4C64A,4C 6 4A BatteryCalcFactor (238),1,1,X/1000,Similar ADC scaling,0AA10,The XDF title cites 238. Fiat uses 236 and ST4s uses 239 with the local divisor of 1000.,3C8C8,Supply ADC conversion gain
+a53f2a3cf7,4D056,4D 0 56 Legend Battery Voltage,1,16,X/10,Consistent voltage scale,,The battery conversion agrees with the 59M legend and the Fiat supply path.,3DFC6,Battery (0.1 V) - 16 points
+a53f2a3cf7,4C762,4C 7 62 idle_equiv_tps_Table,16,16,X/100,Similar input pair,,Throttle and idle actuator inputs also appear on Fiat. The 5AM TPS conversion is inapplicable without a Fiat angle calibration.,3D176,Throttle correction for pressure model
+a53f2a3cf7,48316,48 3 16 Ignition Dwell Left Cylinder Limp home Table,1,16,X,Similar voltage indexing,,Do not transfer cylinder assignment or fallback state.,3B2EC,Base coil dwell by voltage
+a53f2a3cf7,48356,48 3 56 Scale_IgnDwell_LeftCyl,1,16,X/1000,Similar gain,,Independent Fiat arithmetic also divides by 1000.,3B312,Dwell feedback gain by voltage
+a53f2a3cf7,48396,48 3 96 Ignition dwell value max threshold,1,1,X,Similar cap,,Compared by operation only. No inference about shared time unit from this label.,3B332,Coil dwell ceiling
+d1a66314a1,4DF70,Fuel Engine Temp Correction,20,16,X/1000,Outside declared region,,This entry is one of six with starts beyond the declared 0x40000 region in this file.,,
+901c599ddf,4CF9E,Fuel map,20,32,X,Different axis and quantity,,The 848 XDF links the 20 by 32 surface to TPS and RPM. No matching 848 firmware supplied.,3E3EC,Main fuel divisor by load and RPM
+901c599ddf,4856E,Ignition map,20,32,X / 10,Similar angular scale,,The 848 XDF suggests tenths of a degree. The Fiat lookup uses signed data and a different load axis.,38888,Main spark advance
+901c599ddf,4AB5E,Fan 1 temperatur,1,1,X - 40,Similar temperature coding,,The 848 file uses a byte. Fiat uses a word in the coolant request path.,3B4C6,"Fan 1 coolant threshold, modes 0 2 4"
+32d839df1d,4CDDC,Fuel map,20,32,X,Different dimensions,,MTS1000 archive with an internal 1098 title. The 20 by 32 layout does not identify a Fiat map.,3E3EC,Main fuel divisor by load and RPM

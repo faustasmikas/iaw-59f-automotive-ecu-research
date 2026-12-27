@@ -1,0 +1,23 @@
+﻿start_59F,end_59F,claimed,forum_label,expected_words,words_from_inclusive_ends,status,minus_C000_test_only,test_location
+43F76,-,-,data_start,,,outside dump,37F76,unresolved
+44454,4464A,21x12,partial_advance,252,252,outside dump,38454,axis_38438
+4466E,44714,21x4,full_load_advance,84,84,outside dump,3866E,table_384D8
+457E4,-,-,advance?,,,outside dump,397E4,block_397D4
+45912,45940,1x24,rpm?,24,24,outside dump,39912,table_397EC
+45DE6,-,24x8,advance_correction?,192,,outside dump,39DE6,table_39D4E
+45F6E,4606C,16x8,injection_correction?,128,128,outside dump,39F6E,table_39D4E
+465FE,46690,1x16,idle?,16,74,outside dump,3A5FE,fixed operand
+46630,-,-,injection_correction?,,,outside dump,3A630,axis_3A62C
+467F4,46860,12x5,unknown,60,55,outside dump,3A7F4,table_3A7D0
+470B4,471B2,16x8,group1,128,128,outside dump,3B0B4,table_3B0A4
+471B4,472B2,16x8,group2,128,128,outside dump,3B1B4,table_3B14E
+472B4,473B2,16x8,group3,128,128,outside dump,3B2B4,table_3B27C
+473B4,474B2,16x8,group4,128,128,outside dump,3B3B4,table_3B3A2
+47638,-,-,curves?,,,outside dump,3B638,table_3B62C
+48A4E,-,-,minimum_advance?,,,outside dump,3CA4E,table_3C92A
+48D84,48E82,8x16,injection_correction?,128,128,outside dump,3CD84,table_3CB6A
+497E2,49A20,24x12,partial_injection,288,288,outside dump,3D7E2,table_3D7E2
+49C82,49E00,16x12,minimum_injection?,192,192,outside dump,3DC82,fixed operand
+49E2E,-,16x16,acceleration?,256,,outside dump,3DE2E,table_3DE18
+4A172,4A190,1x16,injection?,16,16,outside dump,3E172,table_3E156
+4A2A2,-,1x1,limiter_other_engine,1,,outside dump,3E2A2,table_3E296

@@ -1,0 +1,8 @@
+﻿flash,ram,function,x,x_signal,columns,y,y_signal,rows,storage,all_initial_cells,lookup_pc,evidence,sha256
+299EC,45D36,Learned fuel multiplier,380C4,Selected MAP (raw),8,380B4,Engine RPM,8,u16,40000,28C4C,RAM 45D36 default via 28D4E,45f369ae88d540a45d204b7636948c014903964a111401165c10d6ad13ac0596
+29A74,457E6,"Knock adaptation, channel 0",3D690,Calculated load (raw),3,3D696,Engine RPM,4,s16,0,0C98A,RAM 457E6 default via 0C796 and pointer array 3D534,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0
+29A8C,457FE,"Knock adaptation, channel 1",3D690,Calculated load (raw),3,3D696,Engine RPM,4,s16,0,0C98A,RAM 457FE default via 0C796 and pointer array 3D534,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0
+29AA4,45816,"Knock adaptation, channel 2",3D690,Calculated load (raw),3,3D696,Engine RPM,4,s16,0,0C98A,RAM 45816 default via 0C796 and pointer array 3D534,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0
+29ABC,4582E,"Knock adaptation, channel 3",3D690,Calculated load (raw),3,3D696,Engine RPM,4,s16,0,0C98A,RAM 4582E default via 0C796 and pointer array 3D534,9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0
+29AEC,458C8,Learned rear feedback term,3BAC4,Selected MAP (raw),8,3BAB4,Engine RPM,8,s16,0,27BD6 27D8A 27F06,RAM 458C8 default via 27B62-27B92,38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca
+29BB0,4598C,Coolant-dependent learned multiplier,380C4,Selected MAP (raw),8,380D4,Coolant (C + 40),9,u16,40000,28C82,RAM 4598C default via copy at 28DA2-28DB6 from 29B70 + 40 hex,ea85b8cb02e401d860da08b43d52ef66cee4d90a58b04337b92c3d4ddc29c1d2

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>59F Lab · KKL &amp; readback checks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#f1f5f4;font:15px/1.5 system-ui,sans-serif}
+header{background:#102f3a;color:white}.container{max-width:1070px;margin:auto;padding:24px}
+h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:20px;letter-spacing:-.45px;margin-bottom:6px}h3{font-size:16px;margin-bottom:6px}
+header .container,.line,.actions,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,header .container{justify-content:space-between}header small{color:#c4dfdf}.tag{font-size:11px;letter-spacing:1.55px;font-weight:720;color:#15756b;text-transform:uppercase}
+header .tag{color:#8ed8ca}
+nav{margin:0 0 18px;gap:5px;border-bottom:1px solid #cdd9d7}button,select,.file{border:1px solid #bdcecf;padding:10px 14px;font:620 14px system-ui;background:white;border-radius:7px;cursor:pointer;color:#133a45}
+nav button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 15px}
+nav button[aria-pressed=true]{border-bottom-color:#12756b;color:#00665d}
+button:hover,.file:hover{background:#e5f4ef}button.primary{background:#087469;color:white;border-color:#087469}button.primary:hover{background:#086157}
+button:disabled,select:disabled{opacity:.52;cursor:default}
+small,.hint{color:#526a71;font-size:13px}small{display:block}section{margin-bottom:16px;padding:21px;border:1px solid #d5e0de;border-radius:12px;background:white;min-width:0}
+.actions{margin-top:15px;gap:9px}.note{background:#fff2df;color:#7a400c;padding:12px 16px;border:1px solid #f1dbb9;border-radius:9px;margin-bottom:16px;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{border:1px solid #dae3e1;background:#f7faf9;border-radius:8px;margin-top:12px;padding:14px;min-width:0;overflow-wrap:anywhere}
+pre,.mono{font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:12px 0 0;padding:15px;border-radius:8px;background:#12313c;color:#c2f2e7}
+input[type=file]{font:14px system-ui;max-width:100%;margin:8px 0}
+input[type=checkbox]{accent-color:#087469;width:16px;height:16px;vertical-align:-3px}
+select{max-width:100%}.check{margin-top:14px;display:block;font-size:14px}
+#serials{padding:0;list-style:none}li{margin:6px 0}
+#serials li{border:1px solid #dee8e7;border-radius:7px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.summary{font-size:17px;font-weight:650}summary{font-weight:620;cursor:pointer}
+details{margin-top:16px}details p{margin:8px 0}.pill{background:#dff3ea;color:#075b50;border-radius:12px;font-size:12px;display:inline-block;padding:4px 10px;font-weight:650}
+footer{padding:4px 0 16px;color:#546a72;font-size:13px}[hidden]{display:none!important}.warning{color:#a34810}
+@media(max-width:700px){.split{display:block}.container{padding:14px}section{padding:15px}nav button{padding:10px 5px;font-size:13px}.actions{gap:7px}.actions button{padding:9px}#serials li{display:block}.line{gap:8px}}
+
+.report{background:#f1f7f6;color:#12313c;border:1px solid #d5e0de;min-height:74px}
+.notice{color:#874411;background:#fff2df;border-color:#f1dbb9}
+h2{font-size:19px}
+#result{overflow-wrap:anywhere}
+section,select,button{max-width:100%}
+#port{width:100%}
+input[type=file]{font-size:13px;width:100%}
+#verdict{margin-top:0}
+#checks details{border-top:1px solid #d5e0de;padding-top:12px}
+@media(max-width:700px){h1{font-size:23px}#serials li{overflow-wrap:anywhere}pre{font-size:12px}.split>section{width:100%}}
+</style></head>
+<body>
+<header><div class="container"><div><div class="tag">Magneti Marelli · IAW 59F.M3</div><h1>59F Lab <span style="font-weight:400;color:#93d6c9">/</span> KKL &amp; readback checks</h1></div><small>HW303 &nbsp; / &nbsp; 0.2<br>Local session</small></div></header>
+<main class="container">
+<div class="note"><b>Identification and file checks only.</b> This build can request the ECU ID over KKL. It cannot transfer ECU flash or EEPROM. No sample files are included.</div>
+<nav><button data-tab="cable" aria-pressed="true">Cable &amp; ID</button><button data-tab="checks" aria-pressed="false">Check readback</button></nav>
+<div id="cable">
+<section><div class="line"><h2>USB devices</h2><button id="refresh">Refresh list</button></div>
+<p class="hint">Listing devices leaves the serial ports closed. A USB identity alone cannot verify the K-Line transceiver or chip authenticity.</p>
+<ul id="serials"></ul>
+<details><summary>How to read the USB identifier</summary><p><b>0403:6001</b> is common on standard FTDI serial devices. A KKL cable can use this configuration as supplied.</p><p><b>0403:1967</b> matches the legacy driver and both Decoder templates. It may have no COM port. Leave the legacy kernel driver off modern Windows.</p><p>Windows can show the USB bridge and its COM port as separate entries. Other USB bridges can also expose serial ports. Exact baud rate and BREAK support vary.</p></details>
+</section>
+<div class="split"><section>
+<div class="tag">Bench · experimental</div><h2>Read identification</h2>
+<p class="hint">One 10,400 baud fast initialization and one Fiat ID request after acknowledgement. Close any other diagnostic tool first.</p>
+<div class="actions"><select id="port" aria-label="Serial port"></select></div>
+<label class="check"><input type="checkbox" id="ok"> I verified the bench wiring and selected the KKL port.</label>
+<div class="actions"><button id="identify" class="primary" disabled>Read ECU ID once</button></div></section>
+<section><div class="tag">Saved session</div><h2>Review a cable response</h2>
+<p class="hint">Open a 59F Lab ID JSON file. The program parses the saved replies again and rejects simulated records. This does not open the port.</p>
+<label class="check" for="log">Saved ID log</label><input id="log" type="file" accept=".json">
+</section></div>
+<section><div class="line"><h2>Session record</h2><button id="save" disabled>Save JSON</button></div><div id="result" class="hint" role="status">No request yet.</div><pre id="trace" hidden></pre><small style="margin-top:9px">Keep live records private. The displayed field positions are candidates from 1812. A positive ID response cannot confirm programming support.</small></section>
+</div>
+
+<div id="checks" hidden>
+<section>
+<div class="line"><h2>Compare a file with an independent read</h2><select id="bank" aria-label="Memory type"><option value="flash">Flash</option><option value="eeprom">EEPROM</option></select></div>
+<p class="hint">Choose two files with the same format and coverage. After programming with a separate supported tool, use the intended image as A and the fresh readback as B.</p>
+<div id="link" class="box"></div>
+<div class="split" style="margin-top:18px">
+<div style="min-width:0"><label for="first"><b>A · Original or intended image</b></label><input type="file" id="first"><pre id="a" class="report">Waiting for file A</pre></div>
+<div style="min-width:0"><label for="second"><b>B · Independent readback</b></label><input type="file" id="second"><pre id="b" class="report">Waiting for file B</pre></div></div>
+<div class="line" style="margin:22px 0 10px"><h2>Byte comparison</h2><button id="export" disabled>Save report</button></div><pre id="verdict" class="report" role="status">Choose both files to compare bytes.</pre>
+<details><summary>What the comparison can establish</summary>
+<p>Byte equality only covers what the source tool exported. A file may include padding or omit memory. SHA-256 identifies a file. It cannot verify the ECU’s programming checksum.</p>
+<p>The flash parser checks one 304 KiB layout from the Decoder installer. Other layouts stay unclassified. The EEPROM check compares raw bytes without assuming a capacity. Counters or learned values may change between reads.</p>
+<p>Keep the original files unchanged. Never use a 0.1 simulated download or installer image as a recovery backup.</p>
+</details><div class="actions"><button id="clear">Clear files</button><small>File contents stay in this browser.</small></div>
+</section>
+</div>
+<footer>Project target · 59F.M3 HW303 · 1808-0MZ. Check the wiring before connecting. Close the console when you finish.</footer>
+</main><script>
+'use strict';
+const $=s=>document.getElementById(s), key=location.hash.slice(1);
+const hex=n=>'0x'+n.toString(16).toUpperCase().padStart(5,'0');
+const bytes=n=>n.toLocaleString('en-US')+' bytes';
+const note=(s,x)=>$(s).textContent=x;
+const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+const known={'7b8161b0187d2e5478d73c1e828f3677dce9b3cd03c3bd4e0851fe7d98b1f983':'59F.M3 HW303 · 1812-0MZ','b68598f66f7e3f13799c26a957a2b90a047900f3b78f3d440b608bebb66193e4':'59F.M2 HW303 · 1812-0F5','ba18e970a0e72a4e44b9563f09a00ccb03200269c34f69840b9a59ed89c0bd21':'59F.M5 HW303 · 1812-0YZ','735665e3ac97792cc6f05500c3a867775a23f33c27cc388e884a55e6917f46da':'59F.M7 HW303 · 1812-0YZ'};
+known['eb332fde5e44e9d354220e212329474142501bd1d34711cabfcfc602a315d848']='59F.M1 HW304 · 1808-06B';
+async function api(path,port='',body=null){
+ const r=await fetch('/'+path,{method:'POST',headers:{'X-Lab-Key':key,'X-Port':port},body});
+ if(!r.ok)throw Error((await r.text()).trim());
+ return r.json()
+}
+function save(name,data){
+ const el=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+ el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+ for(const b of document.querySelectorAll('nav button')){
+  b.setAttribute('aria-pressed',String(b===button));$(b.dataset.tab).hidden=b!==button
+ }
+});
+let record=null,working=false
+function enable(){
+ $('identify').disabled=working||!$('ok').checked||!$('port').value;
+ for(const el of ['log','refresh','port','ok'])$(el).disabled=working;
+ $('save').disabled=!record||working;
+}
+$('ok').onchange=enable;$('port').onchange=()=>{$('ok').checked=false;enable()}
+async function refresh(){
+ working=true;$('ok').checked=false;$('port').replaceChildren(new Option('Choose KKL port',''));enable();
+ try{
+  const list=await api('ports')||[];$('serials').replaceChildren();
+  if(!list.length)note('serials','No candidate serial devices found.');
+  for(const d of list){
+   const el=document.createElement('li'),cap=document.createElement('div'),id=document.createElement('span');
+   cap.textContent=(d.Port||'USB')+' · '+d.Name;id.className='pill';id.textContent=d.USB||'No USB ID';
+   el.append(cap,id);$('serials').append(el);
+   if(d.Port)$('port').add(new Option(d.Port+' · '+d.Name,d.Port))
+  }
+ }catch(e){note('serials',e.message)}finally{working=false;enable()}
+}
+const target={Hardware:'IAW59FHW303',Family:'59FM3',Software:'18080MZ'};
+const fields=['Hardware','Family','Software','Part'];
+const format=r=>fields.map(k=>r[k]||'—').join('  ·  ');
+const getID=()=>record&&!record.Error&&record.IDSize===61?Object.fromEntries(fields.map(k=>[k,record[k]||''])):null;
+function conflicting(a,b){
+ return fields.filter(k=>a[k]&&b[k]&&a[k]!==b[k])
+}
+async function session(f){
+ if(working||(!f&&$('identify').disabled))return;
+ working=true;record=null;enable();$('trace').hidden=true;compare();note('result',f?'Checking saved responses…':'Waiting for the ECU…');
+ try{
+  if(f&&f.size>16384)throw Error('Choose a 59F Lab ID JSON log under 16 KiB');
+  record=f?await api('review-id','',f):await api('identify',$('port').value);
+  let r=record;
+  const mismatch=getID()?conflicting(target,r):[];
+  note('result',[r.Port,r.Stage,r.Error||format(r),mismatch.length?'Different from project target in '+mismatch.join(', '):''].filter(Boolean).join(' · '));
+  note('trace',[r.Text,...(r.Trace||[])].filter(Boolean).join('\n'));$('trace').hidden=!$('trace').textContent
+ }catch(e){note('result',e.message)}finally{working=false;$('log').value='';$('ok').checked=false;enable();compare()}
+}
+$('refresh').onclick=refresh;
+$('identify').onclick=()=>session(null);
+$('log').onchange=()=>{let file=$('log').files[0];if(file)session(file)};
+$('save').onclick=()=>save('59F-ID.json',JSON.stringify(record,null,2));
+function header(raw){
+ const field=(i,n)=>String.fromCharCode(...raw.subarray(i,i+n)).replace(/[\x00 ]+$/g,'');
+ if(raw.length!==311296)return null;
+ const x={Hardware:field(0x43fb8,11),Family:field(0x43fc8,6),Software:field(0x43f96,10),Part:field(0x43fa4,11)};
+ if(!/^IAW59FHW\d{3}$/.test(x.Hardware)||!/^59F[A-Z0-9]{2}$/.test(x.Family)
+   ||!/^\d{4}[A-Z0-9]{3}$/.test(x.Software)||!/^\d{8,11}$/.test(x.Part))return null;
+ return x;
+}
+function diff(a,b){
+ let changed=0,ranges=[],runs=0,prev=-2;
+ for(let i=0;i<Math.max(a.length,b.length);i++){
+  if(a[i]===b[i])continue;
+  changed++;
+  if(i!==prev+1){runs++;if(runs<=8)ranges.push([i,i])}
+  else if(runs<=8)ranges[runs-1][1]=i;
+  prev=i
+ }
+ return {changed,runs,firstRangesInclusive:ranges.map(([l,h])=>[hex(l),hex(h)]),lengthsEqual:a.length===b.length};
+}
+async function inspect(file,raw,mode,sessionID){
+ const sha256=await hash(raw), id=header(raw), flags=[], notes=[];
+ const reference=known[sha256]||null;
+ let padding=null;
+ if(reference)flags.push('Exact installer reference · '+reference+(sha256.startsWith('7b8161b0')?' · also the 0.1 flash example':''));
+ if(/simulat/i.test(file.name))flags.push('Filename marked as simulated');
+ if(raw.every(b=>b===raw[0]))flags.push('Only one byte value throughout the file');
+ else if(raw.every((v,i)=>v===i%251))flags.push('Matches the 0.1 generated test pattern');
+ if(mode==='flash'){
+   if(!id)flags.push('Unrecognized flash layout. No ID comparison possible.');
+   else{
+     const wrong=conflicting(target,id);
+     if(wrong.length)flags.push('Differs from 1808-0MZ project target in '+wrong.join(', '));
+     const wrongLive=sessionID?conflicting(sessionID,id):[];
+     if(wrongLive.length)flags.push('Differs from session ID in '+wrongLive.join(', '));
+     else if(sessionID)notes.push(fields.every(k=>sessionID[k])?'All four ID fields agree with the session.':'Session ID incomplete. Only available fields compared.');
+     padding=raw.subarray(0x4000,0x14000).every(b=>b===0);
+     notes.push(padding?'64 KiB of zeros at 0x04000–0x13FFF. This area may be padding.':'The usual 64 KiB zero interval contains data. Its source is unknown.');
+   }
+ }else{
+    if(id||reference)flags.push('Recognizable flash image selected as EEPROM');
+    notes.push('EEPROM size and layout unverified. Comparing bytes only.')
+ }
+ return {bytes:raw.length,sha256,reference,id,zeroInterval:padding,flags,notes}
+}
+function display(key,v){
+ const out=[bytes(v.bytes),v.id?format(v.id):'',...v.flags.map(m=>'Warning · '+m),...v.notes,'SHA-256',v.sha256];
+ note(key,out.filter(Boolean).join('\n'));
+ $(key).classList.toggle('notice',v.flags.length>0)
+}
+let version=0,report=null;
+async function compare(){
+ const token=++version,mode=$('bank').value,sessionID=getID(),arr=[],items=[];
+ report=null;$('export').disabled=true;$('verdict').classList.remove('notice');
+ note('link',sessionID?record.Stage+' · '+format(sessionID)+' · '+record.Time:'No ID record loaded. Project target only · IAW59FHW303  /  59FM3  /  18080MZ');
+ note('verdict','Choose both files to compare bytes.');
+ for(let key of ['a','b']){$(key).classList.remove('notice');note(key,'Waiting for file '+key.toUpperCase())}
+ try{
+ for(const [i,el] of ['first','second'].entries()){
+   const file=$(el).files[0], k=i?'b':'a';
+   if(!file)continue;
+   if(!file.size||file.size>4*1024*1024)throw Error('File '+k.toUpperCase()+' must be nonempty and at most 4 MiB.');
+   note(k,'Checking bytes…');
+   const raw=new Uint8Array(await file.arrayBuffer());
+   if(token!==version)return;
+   const obj=await inspect(file,raw,mode,sessionID);
+   if(token!==version)return;
+   items[i]=obj;arr[i]=raw;display(k,obj)
+ }
+ if(!arr[0]&&!arr[1])return;
+ const pair=arr[0]&&arr[1]?diff(...arr):null;
+ if(pair){
+   const flags=items.some(v=>v.flags.length);
+   const lines=[pair.changed?bytes(pair.changed)+' differ across '+pair.runs+' range(s).':'Both selected files contain identical bytes.'];
+   if(!pair.lengthsEqual)lines.push('Lengths differ. Unpaired bytes count as differences.');
+   if(pair.runs)lines.push('First differences · inclusive file offsets',...pair.firstRangesInclusive.map(([l,h])=>l===h?l:l+' – '+h));
+   if(flags)lines.push('Review the file warnings above.');
+   lines.push('This result cannot certify a complete backup or approve a write.');
+   note('verdict',lines.join('\n'));$('verdict').classList.toggle('notice',!!(flags||pair.changed))
+ }
+ report={tool:'59F Lab 0.2',time:new Date().toISOString(),mode,target,sessionID,sessionTime:sessionID?record.Time:null,source:sessionID?record.Stage:null,A:items[0]||null,B:items[1]||null,comparison:pair,scope:'File comparison only. No ECU memory transfer or ECU checksum validation.'};
+ $('export').disabled=false
+ }catch(e){if(token===version){note('verdict',e.message);$('verdict').classList.add('notice')}}
+}
+function clearFiles(){$('first').value='';$('second').value='';compare()}
+$('bank').onchange=$('clear').onclick=clearFiles;
+$('first').onchange=$('second').onchange=compare;
+$('export').onclick=()=>{if(report)save('59F-'+report.mode+'-check.json',JSON.stringify(report,null,2))};
+compare();refresh();
+</script></body></html>

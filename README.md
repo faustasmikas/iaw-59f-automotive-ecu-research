@@ -1,2 +1,33 @@
-# iaw-59f-automotive-ecu-research
-N/A
+# IAW 59F automotive ECU research
+
+Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
+
+**The project ECU is HW303 / 1808-0MZ.** The closest M3 image in this repository is **HW303 / 1812-0MZ**. It came from an installer collection. The 1808 donor has no verified read here. Keep the 1812 image for offline study. The other 1808 file in the collection is an M1 HW304 with a different software suffix.
+
+## Start here
+
+| Goal | Open first | What you get |
+|---|---|---|
+| Explore the newer ECU | [HW303 research package](downloads/IAW59F_M3_HW303_1812-0MZ_research.zip) · [findings](calibration/HW303_1812/Findings.md) | 1,441 objects in 52 groups, interactive explorer, matching 1812 reference, three XDF choices and verification scripts |
+| Understand spark and fuel | [How the ECU uses its maps](docs/engine-control.md) · [load calculator](analysis/59F_HW303_Load.html) | Worked example, input signals, interpolation, limits and internal state numbers |
+| Use TunerPro | [BIN and XDF guide](docs/tunerpro.md) | File pairings, byte order, signed values, axes and checks before editing a copy |
+| Inspect the older ECU | [HW023 study](calibration/HW023_v2/Research.md) · [v2.1 corrections](calibration/HW023_VSS/VSS.md) | 3804-ML4 definitions, signal traces, comparisons and software tests |
+| Trace the donor harness | [Wiring guide](wiring/README.md) · [76-cavity worksheet](wiring/continuity.csv) | Two source descriptions, wire colours, conflicts and space for actual continuity results |
+| Identify a unit or compare two reads | [59F Lab 0.3](downloads/59F_Lab_0.3.zip) · [backup and programming guide](docs/memory.md) | Experimental K-Line identification and local comparison of existing BIN, EEPROM and Intel HEX files |
+| Find an image | [Firmware index](firmware/README.md) · [manifest](firmware/manifest.csv) | 22 distinct binary references with origin, sizes, identity fields and hashes |
+| Run a bench experiment | [Bench59](bench/Bench59/README.md) | Signal generation and logging prototype with synthetic examples |
+| Check this repository | [Testing guide](docs/verification.md) · [download index](downloads/README.md) | Rebuild commands, test scope and package hashes |
+
+Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/archive/refs/heads/main.zip) or choose a smaller package above. For an interactive page, save the HTML locally and open it in a browser. GitHub's file viewer shows the source. For the 1812 study, extract the package and open `Explorer.html` in the extracted folder.
+
+## What has been demonstrated
+
+* **Offline** — the selected files can be compared, decoded and checked against the supplied definitions. The current [evidence index](docs/engine-control.md) distinguishes traced calculations, transferred names and uncertain units.
+* **On the donor** — ECU identification, pin assignments, VSS source, flash coverage, EEPROM geometry and recovery remain unverified. No successful physical read or write is recorded here.
+* **59F Lab** — all versions offer an experimental live ID request. Only 0.1 includes simulated memory operations. They generate example files. No version programs a physical ECU.
+
+## Project history
+
+The [Lab versions](lab/README.md) retain source, build instructions and notices. Release archives contain the Windows and Linux builds. Third-party ECU reader and writer programs, extracted application code, drivers and interface firmware are excluded. Historical notes cite the tools where relevant to provenance and compatibility. The [board studies](bench/board-notes) are mechanical reference material.
+
+The investigation compares multiple firmware families. Read each report against its named input. A common model name, a familiar-looking map or a plausible checksum cannot establish interchangeability. Preserve original backups, identification logs and individual vehicle data privately outside Git. Existing notices and third-party rights remain with their respective holders.

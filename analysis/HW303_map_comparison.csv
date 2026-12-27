@@ -1,0 +1,206 @@
+﻿file_offset,kind,HW023_reference_label,evidence,lookup_site,rows,columns,cells,format_LE,axis_X,axis_Y,M2_M3,M2_M5,M2_M7,M3_M5,M3_M7,M5_M7
+0x440B8,Breakpoint,Engine RPM - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x440C8,Breakpoint,Selected MAP (raw) - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x4430C,Grid,Timing in modes 1 and 2,Content match only,,8,16,128,s16,,,0,0,0,0,0,0
+0x4440C,Grid,Main spark advance,Lookup checked,0x18CDA,24,12,288,s16,0x4A5FA,0x4A622,0,0,0,0,0,0
+0x44656,Grid,Alternate spark advance,Content match only,,24,4,96,s16,,,0,0,0,0,0,0
+0x44716,Curve,"Spark by derived speed, flag set",Content match only,,1,24,24,s16,,,0,0,0,0,0,0
+0x44746,Grid,Pressure and coolant spark correction,Lookup checked,0x18E2C,16,12,192,s16,0x4A6C2,0x4A732,0,0,0,0,0,0
+0x448C6,Curve,"Spark by derived speed, other modes",Content match only,,1,24,24,s16,,,0,0,0,0,0,0
+0x448F6,Grid,Intake air spark correction,Lookup checked,0x19256,16,12,192,s16,0x4A5FA,0x4A702,0,0,0,0,0,0
+0x44A76,Grid,Coolant spark correction,Lookup checked,0x1931A,16,12,192,s16,0x4A5FA,0x4A732,0,0,0,0,0,0
+0x44BF6,Breakpoint,Saved IAT (C + 40) - 3 points,Content match only,,3,1,3,u16,,,0,0,0,0,0,0
+0x44C8E,Curve,Spark ceiling after state change,Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x44D06,Curve,"State 512 spark rate, flag set",Content match only,,1,24,24,u16,,,0,0,0,0,0,0
+0x44D36,Curve,"Entry spark offset, flag set",Content match only,,1,24,24,s16,,,0,0,0,0,0,0
+0x44E5A,Breakpoint,RPM minus reference - 16 points,Content match only,,16,1,16,s16,,,0,0,0,0,0,0
+0x44E7A,Curve,Pressure ceiling for spark upper offset,Content match only,,1,8,8,u16,,,0,0,0,0,0,0
+0x44E92,Curve,Coolant threshold for timing transition,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x44FD2,Grid,"Timing fade count, state 2",Content match only,,6,8,48,u16,,,0,0,0,0,0,0
+0x45032,Grid,"Timing hold count, state 4",Content match only,,6,24,144,u16,,,0,0,0,0,0,0
+0x45152,Grid,"Timing fade count, state 4",Content match only,,6,8,48,u16,,,0,0,0,0,0,0
+0x452D2,Grid,"Timing fade count, states 16 and 128",Content match only,,6,8,48,u16,,,0,0,0,0,0,0
+0x4534A,Grid,State 2 spark correction,Lookup checked,0x19C3E,24,12,288,s16,0x4A5FA,0x4A622,0,149,149,149,149,0
+0x457D0,Breakpoint,Engine RPM - 10 points,Content match only,,10,1,10,u16,,,0,0,0,0,0,0
+0x4585C,Curve,Throttle threshold for timing transition,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x45886,Curve,Coolant gain for ratio timing,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x458C0,Curve,Throttle-weighted spark starting value,Content match only,,1,24,24,s16,,,0,0,0,0,0,0
+0x45912,Breakpoint,Adjusted RPM - 24 points,Content match only,,24,1,24,u16,,,0,0,0,0,0,0
+0x4596A,Grid,Spark ceiling by load and RPM,Lookup checked,0x1A3AC,8,8,64,s16,0x4A612,0x4A672,0,0,0,0,0,0
+0x459F0,Curve,Spark blend rise by RPM,Content match only,,1,24,24,s16,,,0,0,0,0,0,0
+0x45A20,Curve,Spark blend fall by RPM,Content match only,,1,24,24,s16,,,0,0,0,0,0,0
+0x45A74,Curve,State 512 spark delay by RPM,Content match only,,1,8,8,u16,,,0,0,0,0,0,0
+0x45A86,Curve,"Spark lower offset, special branch",Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x45AA6,Curve,"Spark upper offset, special branch",Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x45ADE,Breakpoint,Front O2 (mV domain) - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x45AEE,Curve,Transition response by front oxygen voltage,Content match only,,1,8,8,u16,,,0,0,0,0,0,0
+0x45B06,Breakpoint,Load rate (raw) - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x45B16,Grid,Extra feedback delay after transition,Content match only,,8,4,32,u16,,,0,0,0,0,0,0
+0x45BC4,Grid,Relay lower throttle threshold,Content match only,,8,5,40,u16,,,0,0,0,0,0,0
+0x45D5C,Curve,Oxygen feedback startup count,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x45D7C,Curve,Oxygen feedback initial wait,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x45DB2,Curve,Feedback load ceiling by RPM,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x45DE6,Grid,Feedback step count,Content match only,,8,8,64,u16,,,0,0,0,0,0,0
+0x45E6A,Grid,Downward trim step,Content match only,,8,8,64,u16,,,5,64,64,63,63,0
+0x45EEA,Grid,Upward trim step,Content match only,,8,8,64,u16,,,1,60,60,61,61,0
+0x45F6E,Grid,"Switching adjustment, lower crossing",Content match only,,8,8,64,u16,,,3,63,63,62,62,0
+0x45FEE,Grid,"Switching adjustment, upper crossing",Content match only,,8,8,64,u16,,,3,63,63,62,62,0
+0x460FA,Grid,Upward switching delay,Content match only,,8,8,64,u16,,,58,58,58,15,15,0
+0x46192,Curve,Trim delay correction,Content match only,,1,12,12,s16,,,12,12,12,12,12,0
+0x461AA,Breakpoint,Trim delta + 32768 - 12 points,Content match only,,12,1,12,u16,,,0,0,0,0,0,0
+0x461C2,Breakpoint,Engine RPM - 8 points,Content match only,,8,1,8,u16,,,0,6,6,6,6,0
+0x4621A,Breakpoint,Fuel factor (raw) - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x4622A,Curve,Downstream reference offset,Content match only,,1,8,8,s16,,,0,0,0,0,0,0
+0x4625A,Grid,Downstream feedback scaling,Content match only,,8,8,64,u16,,,0,5,5,5,5,0
+0x462DA,Breakpoint,Rear O2 (mV domain) - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x462EA,Curve,Downstream response by sensor voltage,Content match only,,1,8,8,u16,,,0,0,0,0,0,0
+0x46310,Curve,Downstream feedback wait,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x46322,Grid,Purge command by load and RPM,Lookup checked,0x282F6,16,8,128,u16,0x4A612,0x4A652,0,98,98,98,98,0
+0x46426,Breakpoint,Purge PWM request - 8 points,Content match only,,8,1,8,u16,,,0,2,2,2,2,0
+0x46436,Grid,Purge correction by pressure drop and duty,Content match only,,8,16,128,u16,,,0,90,90,90,90,0
+0x4654A,Breakpoint,Pressure drop (raw) - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x46596,Breakpoint,RPM above reference - 12 points,Content match only,,12,1,12,u16,,,0,0,0,0,0,0
+0x465AE,Breakpoint,Absolute RPM error - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x465BE,Curve,Initial idle RPM addition,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4661E,Curve,Idle feedback lower clamp,Content match only,,1,9,9,s16,,,0,0,0,0,0,0
+0x46630,Curve,Idle feedback upper clamp,Content match only,,1,9,9,s16,,,0,3,3,3,3,0
+0x46642,Curve,Idle transition gain by coolant,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x46654,Curve,Idle transition decay by coolant,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x4667E,Curve,Idle RPM addition decay,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4669E,Curve,Idle pressure reference by coolant,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x466B0,Curve,Coolant gain on idle additions,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x466C2,Curve,Idle pressure error gain,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4675A,Curve,Normal transition threshold,Content match only,,1,12,12,u16,,,0,6,6,6,6,0
+0x46862,Curve,"Idle feedback limit, nonnegative RPM error",Content match only,,1,8,8,u16,,,0,0,0,0,0,0
+0x46872,Curve,"Idle feedback limit, negative RPM error",Content match only,,1,8,8,u16,,,0,0,0,0,0,0
+0x468AC,Curve,"Idle air addition (two HW023 matches, identity ambiguous)",Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x46900,Breakpoint,Saved RPM - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x4691E,Breakpoint,Voltage accumulator - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x4693E,Curve,Idle RPM floor by voltage accumulator,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4695E,Curve,Idle air addition by voltage accumulator,Content match only,,1,16,16,u16,,,0,16,16,16,16,0
+0x46A54,Curve,"Idle coefficient gain, nonnegative RPM error",Content match only,,1,8,8,u16,,,0,8,8,8,8,0
+0x46A64,Curve,"Idle coefficient gain, negative RPM error",Content match only,,1,8,8,u16,,,0,8,8,8,8,0
+0x46A80,Curve,Learned idle term gain,Content match only,,1,12,12,u16,,,0,0,0,0,0,0
+0x46AD6,Grid,Minimum idle addition by state and coolant,Content match only,,9,5,45,s16,,,0,4,4,4,4,0
+0x46BA0,Grid,Main fuel divisor by load and RPM,Lookup checked,0x3DD16,24,12,288,u16,0x4A5FA,0x4A622,0,63,63,63,63,0
+0x46DE2,Grid,Coolant and load fuel multiplier,Lookup checked,0x3D9C6,16,12,192,u16,0x4A5FA,0x4A732,0,0,0,0,0,0
+0x46F62,Curve,Initial fuel factor by coolant,Lookup checked,0x3E798,1,16,16,u16,0x4A732,,9,9,9,2,2,0
+0x46F82,Curve,Initial fuel factor increment,Lookup checked,0x3E7A6,1,16,16,u16,0x4A732,,10,10,10,0,0,0
+0x46FA2,Curve,Fuel factor recovery below breakpoint,Lookup checked,0x3E7B4,1,16,16,u16,0x4A732,,5,3,3,2,2,0
+0x46FC4,Curve,Fuel factor recovery above breakpoint,Lookup checked,0x3E7C2,1,16,16,u16,0x4A732,,8,8,8,0,0,0
+0x46FE6,Curve,Fuel factor recovery breakpoint,Lookup checked,0x3E7D0,1,16,16,u16,0x4A732,,3,3,3,0,0,0
+0x47038,Curve,Throttle-blended divisor ceiling,Content match only,,1,24,24,u16,,,0,0,0,0,0,0
+0x47090,Curve,Load threshold for fuel corrections,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x470B4,Grid,Pair A starting surface,Content match only,,16,8,128,u16,,,0,6,6,6,6,0
+0x471B4,Grid,Pair B starting surface,Content match only,,16,8,128,u16,,,0,20,20,20,20,0
+0x472B4,Grid,Pair A second surface,Content match only,,16,8,128,u16,,,0,7,7,7,7,0
+0x473B4,Grid,Pair B second surface,Content match only,,16,8,128,u16,,,0,20,20,20,20,0
+0x474B4,Curve,Pair A coolant weight,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x474D4,Curve,Pair B coolant weight,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x47514,Curve,Pair A short-term RPM gain,Content match only,,1,16,16,u16,,,0,4,4,4,4,0
+0x47534,Curve,Pair B short-term RPM gain,Content match only,,1,16,16,u16,,,0,4,4,4,4,0
+0x475C4,Curve,Mode 1 pulse by coolant,Lookup checked,0x3E8FA,1,16,16,u16,0x4A732,,4,4,4,0,0,0
+0x475E4,Curve,Mode 1 pulse pressure correction,Content match only,,1,12,12,u16,,,0,0,0,0,0,0
+0x47638,Curve,Optional pulse-zero threshold by RPM,Content match only,,1,24,24,u16,,,0,0,0,0,0,0
+0x47668,Curve,Initial fuel blend weight,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4768C,Breakpoint,Pressure change + 10000 - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x476AC,Curve,Pulse denominator by pressure change,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x476D2,Breakpoint,Mean knock term + 32767 - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x476E2,Curve,Fuel factor by mean channel correction,Content match only,,1,8,8,s16,,,0,0,0,0,0,0
+0x4804C,Breakpoint,Idle actuator request - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x4806C,Curve,Idle actuator position curve,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x480EC,Grid,Idle position check reference,Lookup checked,0x1821E,24,12,288,u16,0x4A5FA,0x4A622,0,0,0,0,0,0
+0x4832C,Breakpoint,Absolute RPM error - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x483D6,Breakpoint,Pressure difference (raw) - 12 points,Content match only,,12,1,12,u16,,,0,0,0,0,0,0
+0x483EE,Curve,Pulse gain by pressure difference,Content match only,,1,12,12,u16,,,0,0,0,0,0,0
+0x48406,Curve,Pulse addition by battery voltage,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x48426,Curve,Pulse offset by pressure difference,Content match only,,1,12,12,s16,,,0,0,0,0,0,0
+0x48440,Curve,Mode 2 phase by coolant snapshot,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x48452,Grid,Injection phase by load and RPM,Lookup checked,0x1B19A,16,12,192,u16,0x4A5FA,0x4A652,0,57,57,57,57,0
+0x4860A,Curve,Accumulated pulse threshold by coolant,Lookup checked,0x1B220,1,16,16,u16,0x4A732,,4,4,4,0,0,0
+0x486EC,Curve,Upstream heater second time threshold,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x486FE,Curve,Upstream heater third time threshold,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x487CE,Curve,Downstream heater second time threshold,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x487E0,Curve,Downstream heater third time threshold,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x487F4,Curve,"Downstream heater command, state 9",Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x48806,Curve,"Downstream heater command, state 10",Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x488EA,Grid,Catalyst monitor model by load and RPM,Content match only,,8,8,64,u16,,,0,0,0,0,0,0
+0x489CE,Breakpoint,Calculated load (raw) - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x489DE,Breakpoint,Engine RPM - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x48A3A,Curve,Misfire state delay by coolant,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x48A6E,Grid,Misfire comparison term A,Content match only,,16,12,192,s16,,,0,171,171,171,171,0
+0x48BEE,Grid,Misfire comparison term B,Content match only,,16,12,192,s16,,,0,163,163,163,163,0
+0x48D84,Grid,Misfire scaled load boundary,Content match only,,8,16,128,u16,,,0,104,104,104,104,0
+0x48EA2,Grid,Misfire comparison coolant gain,Content match only,,9,6,54,u16,,,0,42,42,42,42,0
+0x48F18,Grid,Misfire signed comparison factor,Content match only,,16,12,192,u16,,,0,109,109,109,109,0
+0x4909E,Grid,Misfire count threshold by mean load and RPM,Content match only,,5,5,25,u16,,,0,20,20,20,20,0
+0x490D8,Curve,Misfire initial countdown,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x490FE,Breakpoint,Mean RPM - 5 points,Content match only,,5,1,5,u16,,,0,0,0,0,0,0
+0x49108,Breakpoint,Mean load (raw) - 5 points,Content match only,,5,1,5,u16,,,0,0,0,0,0,0
+0x491EE,Breakpoint,Saved load (raw) - 12 points,Content match only,,12,1,12,u16,,,0,0,0,0,0,0
+0x49206,Breakpoint,Saved RPM - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x49226,Breakpoint,Saved load (raw) - 6 points,Content match only,,6,1,6,u16,,,0,0,0,0,0,0
+0x49342,Curve,Dwell feedback gain by voltage,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x49364,Curve,Knock correction load threshold,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x49386,Curve,Second knock load threshold,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x493B8,Breakpoint,Knock channel (raw) - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x493D8,Curve,Knock channel conversion,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4954E,Grid,Substitute throttle by pressure and RPM,Lookup checked,0x2E8AC,16,8,128,u16,0x4A6DA,0x4A652,0,0,0,0,0,0
+0x4966E,Curve,Upper throttle threshold by RPM,Content match only,,1,24,24,u16,,,0,24,24,24,24,0
+0x4969E,Curve,Lower throttle threshold by RPM,Content match only,,1,24,24,u16,,,0,22,22,22,22,0
+0x496CE,Breakpoint,IAT ADC counts - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x496EE,Breakpoint,Third ADC input - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x4970E,Breakpoint,Coolant ADC counts - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x4972E,Curve,Shared temperature conversion,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x497C2,Breakpoint,Corrected throttle - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x497E2,Grid,Load multiplier by pressure and RPM,Lookup checked,0x2F500,24,12,288,u16,0x4A6C2,0x4A622,0,275,275,275,275,0
+0x49A22,Grid,Intake temperature sensitivity,Lookup checked,0x2F526,24,12,288,u16,0x4A6C2,0x4A622,0,13,13,13,13,0
+0x49C62,Curve,Intake temperature gain,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x49C82,Grid,Coolant multiplier for load,Lookup checked,0x2E7A6,16,12,192,u16,0x4A6C2,0x4A732,0,28,28,28,28,0
+0x49E2E,Grid,Substitute pressure model,Content match only,,16,16,256,u16,,,0,0,0,0,0,0
+0x4A02E,Grid,Throttle correction for pressure model,Content match only,,8,16,128,u16,,,0,0,0,0,0,0
+0x4A172,Breakpoint,Pressure delta + 10000 - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x4A192,Curve,Second pressure filter weight,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A1B2,Curve,First pressure filter weight,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A1D2,Curve,Pressure error change gain,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A1F2,Curve,Accumulated pressure error gain,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A212,Curve,Current pressure error gain,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A23C,Curve,Pressure model history weight,Content match only,,1,16,16,u16,,,0,2,2,2,2,0
+0x4A42A,Curve,Knock spark correction floor,Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x4A44A,Curve,Alternate knock spark correction,Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x4A46C,Curve,"Positive correction limit, channel 0",Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x4A4CC,Curve,"Positive correction limit, channel 3",Content match only,,1,16,16,s16,,,0,0,0,0,0,0
+0x4A4F0,Curve,Knock excess gain by RPM,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A516,Breakpoint,Calculated load (raw) - 3 points,Content match only,,3,1,3,u16,,,0,0,0,0,0,0
+0x4A51C,Breakpoint,Engine RPM - 4 points,Content match only,,4,1,4,u16,,,0,0,0,0,0,0
+0x4A544,Curve,Negative knock adaptation reference,Content match only,,1,4,4,s16,,,0,0,0,0,0,0
+0x4A552,Curve,Knock sampling window offset,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A5DA,Breakpoint,TPS (raw counts) - 16 points,Lookup checked,0x3B816,16,1,16,u16,,,0,0,0,0,0,0
+0x4A5FA,Breakpoint,Calculated load (raw) - 12 points,Lookup checked,0x3B82A,12,1,12,u16,,,0,0,0,0,0,0
+0x4A612,Breakpoint,Calculated load (raw) - 8 points,Lookup checked,0x3B83E,8,1,8,u16,,,0,3,3,3,3,0
+0x4A622,Breakpoint,Engine RPM - 24 points,Lookup checked,0x3B854,24,1,24,u16,,,0,0,0,0,0,0
+0x4A652,Breakpoint,Engine RPM - 16 points,Lookup checked,0x3B866,16,1,16,u16,,,0,0,0,0,0,0
+0x4A672,Breakpoint,Engine RPM - 8 points,Lookup checked,0x3B876,8,1,8,u16,,,0,0,0,0,0,0
+0x4A682,Breakpoint,Engine RPM - 16 points,Lookup checked,0x3B886,16,1,16,u16,,,0,0,0,0,0,0
+0x4A6A2,Breakpoint,Battery (0.1 V) - 16 points,Lookup checked,0x3B89C,16,1,16,u16,,,0,0,0,0,0,0
+0x4A6C2,Breakpoint,Selected MAP (raw) - 12 points,Lookup checked,0x3B8C4,12,1,12,u16,,,0,0,0,0,0,0
+0x4A6DA,Breakpoint,Selected MAP (raw) - 8 points,Lookup checked,0x3B8D8,8,1,8,u16,,,0,0,0,0,0,0
+0x4A6EA,Breakpoint,Pressure reference - 12 points,Lookup checked,0x3B8B0,12,1,12,u16,,,0,0,0,0,0,0
+0x4A702,Breakpoint,IAT (C + 40) - 16 points,Lookup checked,0x3B8EC,16,1,16,u16,,,0,0,0,0,0,0
+0x4A722,Breakpoint,IAT (C + 40) - 8 points,Lookup checked,0x3B900,8,1,8,u16,,,0,0,0,0,0,0
+0x4A732,Breakpoint,Coolant (C + 40) - 16 points,Lookup checked,0x3B914,16,1,16,u16,,,0,0,0,0,0,0
+0x4A752,Breakpoint,Coolant (C + 40) - 9 points,Lookup checked,0x3B928,9,1,9,u16,,,0,0,0,0,0,0
+0x4A764,Breakpoint,Saved coolant (C + 40) - 9 points,Content match only,,9,1,9,u16,,,0,0,0,0,0,0
+0x4A776,Breakpoint,Operating state - 5 points,Lookup checked,0x3B950,5,1,5,u16,,,0,0,0,0,0,0
+0x4A780,Breakpoint,Idle actuator position - 8 points,Content match only,,8,1,8,u16,,,0,0,0,0,0,0
+0x4A7AC,Breakpoint,Filtered RPM - 16 points,Content match only,,16,1,16,u16,,,0,0,0,0,0,0
+0x4A7EE,Curve,Falling load margin by coolant,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A80E,Curve,Opening throttle change threshold,Content match only,,1,16,16,u16,,,0,1,1,1,1,0
+0x4A830,Curve,Closing throttle change threshold,Content match only,,1,16,16,u16,,,0,0,0,0,0,0
+0x4A850,Curve,Coolant-based transition delay,Lookup checked,0x3C502,1,16,16,u16,0x4A732,,9,9,9,0,0,0
+0x4A87E,Curve,Initial transition delay by coolant,Content match only,,1,9,9,u16,,,3,3,3,0,0,0
+0x4A8BA,Grid,"State 512 entry RPM offset, request 2",Content match only,,9,5,45,u16,,,0,0,0,0,0,0
+0x4A914,Grid,"State 512 entry RPM offset, request 1",Content match only,,9,5,45,u16,,,0,0,0,0,0,0
+0x4A970,Curve,Entry coolant threshold,Content match only,,1,9,9,u16,,,0,0,0,0,0,0
+0x4A986,Grid,Alternate transition RPM offset,Content match only,,9,5,45,u16,,,0,0,0,0,0,0
+0x4A9E0,Grid,Low throttle transition RPM offset,Lookup checked,0x3D106,9,5,45,u16,0x4A776,0x4A752,0,2,2,2,2,0

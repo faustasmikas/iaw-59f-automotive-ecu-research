@@ -1,0 +1,11 @@
+﻿mode,pid,handler,signal,interpretation
+01,04,1E7A2,R44701,"Calculated load response via 26BA0, distinct from R4518C"
+01,05,1E7B2,R45166,"Coolant, byte minus 40 degC"
+01,0B,1E81E,R4516C,"MAP, raw / 10 kPa via 1F916"
+01,0C,1E846,R4523C,"RPM, raw times 4 sent via 1F950"
+01,0D,1E86E,R45242,Vehicle speed km/h
+01,0E,1E896,R448BC,"Timing advance, (raw + 640) / 5 to byte, 0.1 deg internal"
+01,0F,1E8BC,R45160,"IAT, byte minus 40 degC"
+01,11,1E8E4,R45192,"Throttle position, normalized for PID using span R45198 - R45196"
+01,14,1E934,R451A2,"B1S1 voltage mV, raw / 5 via 1F9EE"
+01,15,1E978,R451A4,"B1S2 voltage mV, raw / 5 via 1F9EE"

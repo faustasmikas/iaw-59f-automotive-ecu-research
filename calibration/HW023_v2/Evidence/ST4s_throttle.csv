@@ -1,0 +1,21 @@
+﻿point,ADC_axis_address,ADC,transfer_address,throttle_out,role
+1,3A18A,34,3A1B2,0,ADC to throttle conversion for ST4s only
+2,3A18C,79,3A1B4,297,ADC to throttle conversion for ST4s only
+3,3A18E,123,3A1B6,507,ADC to throttle conversion for ST4s only
+4,3A190,168,3A1B8,712,ADC to throttle conversion for ST4s only
+5,3A192,212,3A1BA,922,ADC to throttle conversion for ST4s only
+6,3A194,257,3A1BC,1128,ADC to throttle conversion for ST4s only
+7,3A196,301,3A1BE,1338,ADC to throttle conversion for ST4s only
+8,3A198,346,3A1C0,1543,ADC to throttle conversion for ST4s only
+9,3A19A,390,3A1C2,1753,ADC to throttle conversion for ST4s only
+10,3A19C,435,3A1C4,1959,ADC to throttle conversion for ST4s only
+11,3A19E,479,3A1C6,2169,ADC to throttle conversion for ST4s only
+12,3A1A0,524,3A1C8,2374,ADC to throttle conversion for ST4s only
+13,3A1A2,568,3A1CA,2584,ADC to throttle conversion for ST4s only
+14,3A1A4,613,3A1CC,2790,ADC to throttle conversion for ST4s only
+15,3A1A6,657,3A1CE,3000,ADC to throttle conversion for ST4s only
+16,3A1A8,722,3A1D0,4107,ADC to throttle conversion for ST4s only
+17,3A1AA,786,3A1D2,5197,ADC to throttle conversion for ST4s only
+18,3A1AC,851,3A1D4,6303,ADC to throttle conversion for ST4s only
+19,3A1AE,915,3A1D6,7393,ADC to throttle conversion for ST4s only
+20,3A1B0,980,3A1D8,8500,ADC to throttle conversion for ST4s only

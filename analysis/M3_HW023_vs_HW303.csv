@@ -1,0 +1,295 @@
+﻿type,HW023_function,HW023_file,HW303_file,shift_hex,rows,columns,HW023_format,match,exact_hits,distinct_HW023_values,equal_cells,total_cells,HW303_lookup_site,HW023_x,HW023_y,HW303_x_checked,HW303_y_checked,other_exact_offsets_first_8,HW023_x_signal,HW023_y_signal
+Breakpoint,Engine RPM - 8 points,0x380B4,0x440B8,+0xC004,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Breakpoint,Selected MAP (raw) - 8 points,0x380C4,0x440C8,+0xC004,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Breakpoint,Coolant (C + 40) - 9 points,0x380D4,,,9,1,u16,Repeated,2,9,,9,,,,,,0x440D8 0x4A70A,,Point
+Breakpoint,Idle actuator request - 16 points,0x38438,0x4804C,+0xFC14,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Idle actuator position curve,0x38458,0x4806C,+0xFC14,1,16,u16,Distinct,1,16,16,16,,38438,,,,,Idle actuator request,
+Curve,Idle position check lower load,0x38478,,,1,24,u16,Repeated,152,1,,24,,3DF46,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,Engine RPM,
+Curve,Idle position check upper load,0x384A8,,,1,24,u16,Repeated,42,1,,24,,3DF46,,,,0x480BC 0x49DA2 0x49DA4 0x49DA6 0x49DA8 0x49DAA 0x49DAC 0x49DAE,Engine RPM,
+Grid,Idle position check reference,0x384D8,0x480EC,+0xFC14,24,12,u16,Low variation,1,1,288,288,0x1821E,3DF1E,3DF46,0x4A5FA,0x4A622,,Calculated load (raw),Engine RPM
+Breakpoint,Absolute RPM error - 16 points,0x38718,0x4832C,+0xFC14,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Idle position error lower threshold,0x38738,,,1,16,s16,Repeated,49142,1,,16,,38718,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Absolute RPM error,
+Curve,Idle position error upper threshold,0x38758,,,1,16,s16,Repeated,49142,1,,16,,38718,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Absolute RPM error,
+Breakpoint,Engine RPM - 8 points,0x38778,,,8,1,u16,Repeated,3,8,,8,,,,,,0x442FC 0x46552 0x4A5E4,,Point
+Grid,Timing in modes 1 and 2,0x38788,0x4430C,+0xBB84,8,16,s16,Low variation,1,2,128,128,,3E056,38778,,,,Coolant (C + 40),Engine RPM
+Grid,Main spark advance,0x38888,0x4440C,+0xBB84,24,12,s16,Distinct,1,92,288,288,0x18CDA,3DF1E,3DF46,0x4A5FA,0x4A622,,Calculated load (raw),Engine RPM
+Breakpoint,Calculated load (raw) - 4 points,0x38AC8,,,4,1,u16,Repeated,4,4,,4,,,,,,0x4464C 0x47622 0x47642 0x4A60A,,Point
+Grid,Alternate spark advance,0x38AD2,0x44656,+0xBB84,24,4,s16,Distinct,1,51,96,96,,38AC8,3DF46,,,,Calculated load (raw),Engine RPM
+Curve,"Spark by derived speed, flag set",0x38B92,0x44716,+0xBB84,1,24,s16,Distinct,1,20,24,24,,39FF4,,,,,Adjusted RPM,
+Grid,Pressure and coolant spark correction,0x38BC2,0x44746,+0xBB84,16,12,s16,Distinct,1,15,192,192,0x18E2C,3DFE6,3E056,0x4A6C2,0x4A732,,Selected MAP (raw),Coolant (C + 40)
+Curve,"Spark by derived speed, other modes",0x38D42,0x448C6,+0xBB84,1,24,s16,Distinct,1,22,24,24,,39FF4,,,,,Adjusted RPM,
+Grid,Intake air spark correction,0x38D72,0x448F6,+0xBB84,16,12,s16,Changed,0,34,157,192,0x19256,3DF1E,3E026,0x4A5FA,0x4A702,,Calculated load (raw),IAT (C + 40)
+Grid,Coolant spark correction,0x38EF2,0x44A76,+0xBB84,16,12,s16,Distinct,1,23,192,192,0x1931A,3DF1E,3E056,0x4A5FA,0x4A732,,Calculated load (raw),Coolant (C + 40)
+Breakpoint,Saved IAT (C + 40) - 3 points,0x39072,0x44BF6,+0xBB84,3,1,u16,Low variation,1,3,3,3,,,,,,,,Point
+Grid,Hot intake air spark correction,0x39078,,,16,3,s16,Repeated,48490,1,,48,,39072,3DFA6,,,0x00BB6 0x00BB8 0x00BBA 0x00BBC 0x00BBE 0x00BC0 0x00BC2 0x00BC4,Saved IAT (C + 40),Engine RPM
+Curve,Spark ceiling in states 16 and 64,0x390EA,,,1,16,s16,Repeated,13,1,,16,,3E056,,,,0x44C6E 0x44C70 0x44C72 0x44C74 0x44C76 0x44C78 0x44C7A 0x44C7C,Coolant (C + 40),
+Curve,Spark ceiling after state change,0x3910A,0x44C8E,+0xBB84,1,16,s16,Low variation,1,2,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,State 512 spark target by RPM,0x3912E,,,1,24,s16,Unresolved,0,9,,24,,3DF46,,,,,Engine RPM,
+Curve,Coolant term for spark addition,0x3915E,,,1,16,s16,Repeated,49142,1,,16,,3E056,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Coolant (C + 40),
+Curve,"State 512 spark rate, flag set",0x39182,0x44D06,+0xBB84,1,24,u16,Low variation,1,8,24,24,,3DF46,,,,,Engine RPM,
+Curve,"Entry spark offset, flag set",0x391B2,0x44D36,+0xBB84,1,24,s16,Low variation,1,2,24,24,,3DF46,,,,,Engine RPM,
+Curve,"State 512 spark rate, flag clear",0x391E2,,,1,24,u16,Repeated,42,1,,24,,3DF46,,,,0x44D66 0x4596A 0x4596C 0x4596E 0x45970 0x45972 0x45974 0x45976,Engine RPM,
+Curve,"Entry spark offset, flag clear",0x39212,,,1,24,s16,Repeated,48886,1,,24,,3DF46,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Engine RPM,
+Breakpoint,Road speed (km/h) - 4 points,0x39252,,,4,1,u16,Unresolved,0,4,,4,,,,,,,,Point
+Curve,Spark RPM reference by road speed,0x3925A,,,1,4,s16,Unresolved,0,4,,4,,39252,,,,,Road speed (km/h),
+Curve,"Spark lower offset, pair A",0x3927C,,,1,16,s16,Unresolved,0,6,,16,,392FC,,,,,RPM minus reference,
+Curve,"Spark upper offset, pair A",0x3929C,,,1,16,s16,Unresolved,0,6,,16,,392FC,,,,,RPM minus reference,
+Curve,"Spark lower offset, pair B",0x392BC,,,1,16,s16,Unresolved,0,10,,16,,392FC,,,,,RPM minus reference,
+Curve,"Spark upper offset, pair B",0x392DC,,,1,16,s16,Unresolved,0,6,,16,,392FC,,,,,RPM minus reference,
+Breakpoint,RPM minus reference - 16 points,0x392FC,0x44E5A,+0xBB5E,16,1,s16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Pressure ceiling for spark upper offset,0x3931C,0x44E7A,+0xBB5E,1,8,u16,Low variation,1,3,8,8,,3DFFE,,,,,Selected MAP (raw),
+Curve,Coolant threshold for timing transition,0x39334,0x44E92,+0xBB5E,1,16,u16,Low variation,1,5,16,16,,3E056,,,,,Coolant (C + 40),
+Grid,"Timing hold count, state 2",0x39354,,,6,24,u16,Unresolved,0,26,,144,,3DF46,SEL6,,,,Engine RPM,Speed ratio class
+Grid,"Timing fade count, state 2",0x39474,0x44FD2,+0xBB5E,6,8,u16,Distinct,1,18,48,48,,3DF96,SEL6,,,,Engine RPM,Speed ratio class
+Grid,"Timing hold count, state 4",0x394D4,0x45032,+0xBB5E,6,24,u16,Distinct,1,14,144,144,,3DF46,SEL6,,,,Engine RPM,Speed ratio class
+Grid,"Timing fade count, state 4",0x395F4,0x45152,+0xBB5E,6,8,u16,Distinct,1,11,48,48,,3DF96,SEL6,,,,Engine RPM,Speed ratio class
+Grid,"Timing hold count, states 16 and 128",0x39654,,,6,24,u16,Unresolved,0,11,,144,,3DF46,SEL6,,,,Engine RPM,Speed ratio class
+Grid,"Timing fade count, states 16 and 128",0x39774,0x452D2,+0xBB5E,6,8,u16,Distinct,1,10,48,48,,3DF96,SEL6,,,,Engine RPM,Speed ratio class
+Grid,State 2 spark correction,0x397EC,0x4534A,+0xBB5E,24,12,s16,Changed,0,35,139,288,0x19C3E,3DF1E,3DF46,0x4A5FA,0x4A622,,Calculated load (raw),Engine RPM
+Grid,State 4 spark correction,0x39A2C,,,6,24,s16,Unresolved,0,39,,144,,3DF46,SEL6,,,,Engine RPM,Speed ratio class
+Grid,State 16 and 128 spark correction,0x39B4C,,,6,24,s16,Unresolved,0,53,,144,,3DF46,SEL6,,,,Engine RPM,Speed ratio class
+Breakpoint,Engine RPM - 10 points,0x39C72,0x457D0,+0xBB5E,10,1,u16,Distinct,1,10,10,10,,,,,,,,Point
+Grid,Additional timing gain by class,0x39C86,,,6,10,u16,Unresolved,0,15,,60,,39C72,SEL6,,,,Engine RPM,Speed ratio class
+Curve,Throttle threshold for timing transition,0x39CFE,0x4585C,+0xBB5E,1,16,u16,Distinct,1,11,16,16,,3DF76,,,,,Engine RPM,
+Curve,Coolant gain for ratio timing,0x39D28,0x45886,+0xBB5E,1,16,u16,Distinct,1,12,16,16,,3E056,,,,,Coolant (C + 40),
+Grid,Transition spark term by load and RPM,0x39D4E,,,24,12,s16,Unresolved,0,1,,288,,3DF1E,3DF46,,,,Calculated load (raw),Engine RPM
+Curve,Throttle-weighted spark starting value,0x39FA2,0x458C0,+0xB91E,1,24,s16,Low variation,1,8,24,24,,3DF46,,,,,Engine RPM,
+Breakpoint,Adjusted RPM - 24 points,0x39FF4,0x45912,+0xB91E,24,1,u16,Distinct,1,24,24,24,,,,,,,,Point
+Curve,Reference pressure spark correction,0x3A024,,,1,12,s16,Repeated,49322,1,,12,,3E00E,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Pressure reference,
+Grid,Spark ceiling by load and RPM,0x3A04C,0x4596A,+0xB91E,8,8,s16,Low variation,1,1,64,64,0x1A3AC,3DF36,3DF96,0x4A612,0x4A672,,Calculated load (raw),Engine RPM
+Curve,Spark blend rise by RPM,0x3A0D2,0x459F0,+0xB91E,1,24,s16,Low variation,1,1,24,24,,3DF46,,,,,Engine RPM,
+Curve,Spark blend fall by RPM,0x3A102,0x45A20,+0xB91E,1,24,s16,Low variation,1,2,24,24,,3DF46,,,,,Engine RPM,
+Curve,State 512 spark delay by RPM,0x3A156,0x45A74,+0xB91E,1,8,u16,Low variation,1,2,8,8,,3DF96,,,,,Engine RPM,
+Curve,"Spark lower offset, special branch",0x3A168,0x45A86,+0xB91E,1,16,s16,Low variation,1,5,16,16,,392FC,,,,,RPM minus reference,
+Curve,"Spark upper offset, special branch",0x3A188,0x45AA6,+0xB91E,1,16,s16,Low variation,1,3,16,16,,392FC,,,,,RPM minus reference,
+Breakpoint,Pressure difference (raw) - 12 points,0x3A1CE,0x483D6,+0xE208,12,1,u16,Distinct,1,12,12,12,,,,,,,,Point
+Curve,Pulse gain by pressure difference,0x3A1E6,0x483EE,+0xE208,1,12,u16,Distinct,1,11,12,12,,3A1CE,,,,,Pressure difference (raw),
+Curve,Pulse addition by battery voltage,0x3A1FE,0x48406,+0xE208,1,16,u16,Distinct,1,15,16,16,,3DFC6,,,,,Battery (0.1 V),
+Curve,Pulse offset by pressure difference,0x3A21E,0x48426,+0xE208,1,12,s16,Distinct,1,12,12,12,,3A1CE,,,,,Pressure difference (raw),
+Curve,Mode 2 phase by coolant snapshot,0x3A238,0x48440,+0xE208,1,9,u16,Low variation,1,1,9,9,,3E088,,,,,Saved coolant (C + 40),
+Grid,Injection phase by load and RPM,0x3A24A,0x48452,+0xE208,16,12,u16,Distinct,1,39,192,192,0x1B19A,3DF1E,3DF76,0x4A5FA,0x4A652,,Calculated load (raw),Engine RPM
+Curve,Pulse gain by battery voltage,0x3A3CA,,,1,16,u16,Repeated,189,1,,16,,3DFC6,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,Battery (0.1 V),
+Curve,Accumulated pulse threshold by coolant,0x3A402,0x4860A,+0xE208,1,16,u16,Distinct,1,13,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Coolant snapshot gain for pulse threshold,0x3A422,,,1,9,u16,Repeated,300,1,,9,,3E076,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,Saved coolant (C + 40),
+Breakpoint,Front O2 (mV domain) - 8 points,0x3A60C,0x45ADE,+0xB4D2,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Curve,Transition response by front oxygen voltage,0x3A61C,0x45AEE,+0xB4D2,1,8,u16,Low variation,1,8,8,8,,3A60C,,,,,Front O2 (mV domain),
+Breakpoint,Biased term (raw) - 4 points,0x3A62C,,,4,1,u16,Repeated,3,4,,4,,,,,,0x45ADE 0x45AFE 0x462DA,,Point
+Breakpoint,Load rate (raw) - 8 points,0x3A634,0x45B06,+0xB4D2,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Grid,Extra feedback delay after transition,0x3A644,0x45B16,+0xB4D2,8,4,u16,Distinct,1,32,32,32,,3A62C,3A634,,,,Biased term (raw),Load rate (raw)
+Curve,Upstream heater first time threshold,0x3A692,,,1,9,u16,Repeated,3,1,,9,,3E076,,,,0x474FC 0x486DA 0x487BC,Saved coolant (C + 40),
+Curve,Upstream heater second time threshold,0x3A6A4,0x486EC,+0xE048,1,9,u16,Low variation,1,1,9,9,,3E076,,,,,Saved coolant (C + 40),
+Curve,Upstream heater third time threshold,0x3A6B6,0x486FE,+0xE048,1,9,u16,Low variation,1,1,9,9,,3E076,,,,,Saved coolant (C + 40),
+Curve,"Upstream heater command, state 9",0x3A6CA,,,1,9,u16,Repeated,11,1,,9,,3E076,,,,0x48710 0x48712 0x48714 0x48716 0x48718 0x4871A 0x4871C 0x4871E,Saved coolant (C + 40),
+Curve,"Upstream heater command, state 10",0x3A6DC,,,1,9,u16,Repeated,11,1,,9,,3E076,,,,0x48710 0x48712 0x48714 0x48716 0x48718 0x4871A 0x4871C 0x4871E,Saved coolant (C + 40),
+Grid,Upstream heater running command,0x3A6EE,,,8,8,u16,Repeated,2,4,,64,,3DF36,3DF96,,,0x48736 0x48818,Calculated load (raw),Engine RPM
+Curve,Downstream heater first time threshold,0x3A774,,,1,9,u16,Repeated,3,1,,9,,3E076,,,,0x474FC 0x486DA 0x487BC,Saved coolant (C + 40),
+Curve,Downstream heater second time threshold,0x3A786,0x487CE,+0xE048,1,9,u16,Low variation,1,6,9,9,,3E076,,,,,Saved coolant (C + 40),
+Curve,Downstream heater third time threshold,0x3A798,0x487E0,+0xE048,1,9,u16,Low variation,1,6,9,9,,3E076,,,,,Saved coolant (C + 40),
+Curve,"Downstream heater command, state 9",0x3A7AC,0x487F4,+0xE048,1,9,u16,Low variation,1,2,9,9,,3E076,,,,,Saved coolant (C + 40),
+Curve,"Downstream heater command, state 10",0x3A7BE,0x48806,+0xE048,1,9,u16,Low variation,1,3,9,9,,3E076,,,,,Saved coolant (C + 40),
+Grid,Downstream heater running command,0x3A7D0,,,8,8,u16,Repeated,2,4,,64,,3DF36,3DF96,,,0x48736 0x48818,Calculated load (raw),Engine RPM
+Grid,Catalyst monitor model by load and RPM,0x3A8AE,0x488EA,+0xE03C,8,8,u16,Distinct,1,49,64,64,,3A992,3A9A2,,,,Calculated load (raw),Engine RPM
+Breakpoint,Calculated load (raw) - 8 points,0x3A992,0x489CE,+0xE03C,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Breakpoint,Engine RPM - 8 points,0x3A9A2,0x489DE,+0xE03C,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Curve,Misfire state delay by coolant,0x3AA06,0x48A3A,+0xE034,1,9,u16,Low variation,1,3,9,9,,3E076,,,,,Coolant (C + 40),
+Curve,Misfire state count limit,0x3AA1A,,,1,16,u16,Repeated,10,1,,16,,3E056,,,,0x459F0 0x459F2 0x459F4 0x459F6 0x459F8 0x459FA 0x459FC 0x459FE,Coolant (C + 40),
+Grid,Misfire comparison term A,0x3AA3A,0x48A6E,+0xE034,16,12,s16,Distinct,1,37,192,192,,3B1BA,3B1D2,,,,Saved load (raw),Saved RPM
+Grid,Misfire comparison term B,0x3ABBA,0x48BEE,+0xE034,16,12,s16,Distinct,1,29,192,192,,3B1BA,3B1D2,,,,Saved load (raw),Saved RPM
+Grid,Misfire scaled load boundary,0x3AD50,0x48D84,+0xE034,8,16,u16,Low variation,1,6,128,128,,3B1D2,3E046,,,,Saved RPM,IAT (C + 40)
+Grid,Misfire comparison coolant gain,0x3AE6E,0x48EA2,+0xE034,9,6,u16,Distinct,1,14,54,54,,3B1F2,3E076,,,,Saved load (raw),Coolant (C + 40)
+Grid,Misfire signed comparison factor,0x3AEE4,0x48F18,+0xE034,16,12,u16,Distinct,1,82,192,192,,3B1BA,3B1D2,,,,Saved load (raw),Saved RPM
+Grid,Misfire count threshold by mean load and RPM,0x3B06A,0x4909E,+0xE034,5,5,u16,Distinct,1,19,25,25,,3B0D4,3B0CA,,,,Mean load (raw),Mean RPM
+Curve,Misfire initial countdown,0x3B0A4,0x490D8,+0xE034,1,16,u16,Low variation,1,6,16,16,,3E056,,,,,Coolant (C + 40),
+Breakpoint,Mean RPM - 5 points,0x3B0CA,0x490FE,+0xE034,5,1,u16,Low variation,1,5,5,5,,,,,,,,Point
+Breakpoint,Mean load (raw) - 5 points,0x3B0D4,0x49108,+0xE034,5,1,u16,Low variation,1,5,5,5,,,,,,,,Point
+Grid,Misfire comparison limit A,0x3B0E2,,,9,6,u16,Repeated,2,6,,54,,3B1F2,3E076,,,0x49116 0x49182,Saved load (raw),Coolant (C + 40)
+Grid,Misfire comparison limit B,0x3B14E,,,9,6,u16,Repeated,2,6,,54,,3B1F2,3E076,,,0x49116 0x49182,Saved load (raw),Coolant (C + 40)
+Breakpoint,Saved load (raw) - 12 points,0x3B1BA,0x491EE,+0xE034,12,1,u16,Distinct,1,12,12,12,,,,,,,,Point
+Breakpoint,Saved RPM - 16 points,0x3B1D2,0x49206,+0xE034,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Breakpoint,Saved load (raw) - 6 points,0x3B1F2,0x49226,+0xE034,6,1,u16,Low variation,1,6,6,6,,,,,,,,Point
+Curve,Base coil dwell by voltage,0x3B2EC,,,1,16,u16,Unresolved,0,15,,16,,3DFC6,,,,,Battery (0.1 V),
+Curve,Dwell feedback gain by voltage,0x3B312,0x49342,+0xE030,1,16,u16,Distinct,1,10,16,16,,3DFC6,,,,,Battery (0.1 V),
+Breakpoint,Engine RPM - 8 points,0x3B342,,,8,1,u16,Repeated,2,8,,8,,,,,,0x45B64 0x4A5FA,,Point
+Grid,Relay upper throttle threshold,0x3B352,,,8,5,u16,Unresolved,0,4,,40,,3E09A,3B342,,,,Operating state,Engine RPM
+Grid,Relay lower throttle threshold,0x3B3A2,0x45BC4,+0xA822,8,5,u16,Low variation,1,4,40,40,,3E09A,3B342,,,,Operating state,Engine RPM
+Curve,Knock correction load threshold,0x3B41E,0x49364,+0xDF46,1,16,u16,Low variation,1,5,16,16,,3DFA6,,,,,Engine RPM,
+Curve,Second knock load threshold,0x3B440,0x49386,+0xDF46,1,16,u16,Low variation,1,3,16,16,,3DFA6,,,,,Engine RPM,
+Breakpoint,Knock channel (raw) - 16 points,0x3B472,0x493B8,+0xDF46,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Knock channel conversion,0x3B492,0x493D8,+0xDF46,1,16,u16,Distinct,1,13,16,16,,3B472,,,,,Knock channel (raw),
+Breakpoint,Weighted temperature - 8 points,0x3B4DE,,,8,1,u16,Repeated,4,8,,8,,,,,,0x45C64 0x45C74 0x4806E 0x4A704,,Point
+Breakpoint,Update count - 8 points,0x3B4EE,,,8,1,u16,Repeated,4,8,,8,,,,,,0x45C64 0x45C74 0x4806E 0x4A704,,Point
+Grid,Temperature and counter factor,0x3B4FE,,,8,8,u16,Repeated,70,1,,64,,3B4EE,3B4DE,,,0x45C84 0x46E5A 0x46E5C 0x46E5E 0x46E60 0x46E62 0x46E64 0x46E66,Update count,Weighted temperature
+Curve,"Temperature blend gain, bank 0",0x3B58C,,,1,8,u16,Repeated,330,1,,8,,3B4EE,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,Update count,
+Curve,"Temperature blend gain, bank 1",0x3B59C,,,1,8,u16,Repeated,330,1,,8,,3B4EE,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,Update count,
+Curve,"Temperature blend gain, bank 2",0x3B5AC,,,1,8,u16,Repeated,330,1,,8,,3B4EE,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,Update count,
+Curve,Oxygen feedback startup count,0x3B5D6,0x45D5C,+0xA786,1,16,u16,Low variation,1,1,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Oxygen feedback initial wait,0x3B5F6,0x45D7C,+0xA786,1,16,u16,Low variation,1,6,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Feedback load ceiling by RPM,0x3B62C,0x45DB2,+0xA786,1,16,u16,Low variation,1,1,16,16,,3DF76,,,,,Engine RPM,
+Grid,Feedback step count,0x3B660,0x45DE6,+0xA786,8,8,u16,Distinct,1,12,64,64,,3DF36,3BA3C,,,,Calculated load (raw),Engine RPM
+Grid,Downward trim step,0x3B6E4,0x45E6A,+0xA786,8,8,u16,Distinct,1,25,64,64,,3DF36,3BA3C,,,,Calculated load (raw),Engine RPM
+Grid,Upward trim step,0x3B764,0x45EEA,+0xA786,8,8,u16,Distinct,1,28,64,64,,3DF36,3BA3C,,,,Calculated load (raw),Engine RPM
+Grid,"Switching adjustment, lower crossing",0x3B7E8,0x45F6E,+0xA786,8,8,u16,Distinct,1,13,64,64,,3DF36,3BA3C,,,,Calculated load (raw),Engine RPM
+Grid,"Switching adjustment, upper crossing",0x3B868,0x45FEE,+0xA786,8,8,u16,Distinct,1,12,64,64,,3DF36,3BA3C,,,,Calculated load (raw),Engine RPM
+Grid,Downward switching delay,0x3B8F4,,,8,8,u16,Unresolved,0,3,,64,,3DF36,3BA3C,,,,Calculated load (raw),Engine RPM
+Grid,Upward switching delay,0x3B974,0x460FA,+0xA786,8,8,u16,Low variation,1,5,64,64,,3DF36,3BA3C,,,,Calculated load (raw),Engine RPM
+Curve,Trim delay correction,0x3BA0C,0x46192,+0xA786,1,12,s16,Distinct,1,12,12,12,,3BA24,,,,,Trim delta + 32768,
+Breakpoint,Trim delta + 32768 - 12 points,0x3BA24,0x461AA,+0xA786,12,1,u16,Distinct,1,12,12,12,,,,,,,,Point
+Breakpoint,Engine RPM - 8 points,0x3BA3C,0x461C2,+0xA786,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Breakpoint,Fuel factor (raw) - 8 points,0x3BA94,0x4621A,+0xA786,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Curve,Downstream reference offset,0x3BAA4,0x4622A,+0xA786,1,8,s16,Low variation,1,1,8,8,,3BA94,,,,,Fuel factor (raw),
+Breakpoint,Engine RPM - 8 points,0x3BAB4,,,8,1,u16,Repeated,2,8,,8,,,,,,0x4623A 0x4A672,,Point
+Breakpoint,Selected MAP (raw) - 8 points,0x3BAC4,,,8,1,u16,Repeated,2,8,,8,,,,,,0x4624A 0x4A6DA,,Point
+Grid,Downstream feedback scaling,0x3BAD4,0x4625A,+0xA786,8,8,u16,Distinct,1,62,64,64,,3BAC4,3BAB4,,,,Selected MAP (raw),Engine RPM
+Breakpoint,Rear O2 (mV domain) - 8 points,0x3BB54,0x462DA,+0xA786,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Curve,Downstream response by sensor voltage,0x3BB64,0x462EA,+0xA786,1,8,u16,Low variation,1,5,8,8,,3BB54,,,,,Rear O2 (mV domain),
+Curve,Downstream feedback wait,0x3BB90,0x46310,+0xA780,1,9,u16,Low variation,1,2,9,9,,3E076,,,,,Coolant (C + 40),
+Grid,Purge command by load and RPM,0x3BBA2,0x46322,+0xA780,16,8,u16,Distinct,1,41,128,128,0x282F6,3DF36,3DF76,0x4A612,0x4A652,,Calculated load (raw),Engine RPM
+Breakpoint,Purge PWM request - 8 points,0x3BCA6,0x46426,+0xA780,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Grid,Purge correction by pressure drop and duty,0x3BCB6,0x46436,+0xA780,8,16,u16,Distinct,1,45,128,128,,3BDCA,3BCA6,,,,Pressure drop (raw),Purge PWM request
+Breakpoint,Pressure drop (raw) - 16 points,0x3BDCA,0x4654A,+0xA780,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Grid,Substitute throttle by pressure and RPM,0x3C696,0x4954E,+0xCEB8,16,8,u16,Distinct,1,70,128,128,0x2E8AC,3DFFE,3DF76,0x4A6DA,0x4A652,,Selected MAP (raw),Engine RPM
+Curve,Upper throttle threshold by RPM,0x3C7B6,0x4966E,+0xCEB8,1,24,u16,Distinct,1,12,24,24,,3DF46,,,,,Engine RPM,
+Curve,Lower throttle threshold by RPM,0x3C7E6,0x4969E,+0xCEB8,1,24,u16,Low variation,1,7,24,24,,3DF46,,,,,Engine RPM,
+Breakpoint,IAT ADC counts - 16 points,0x3C816,0x496CE,+0xCEB8,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Breakpoint,Third ADC input - 16 points,0x3C836,0x496EE,+0xCEB8,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Breakpoint,Coolant ADC counts - 16 points,0x3C856,0x4970E,+0xCEB8,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Shared temperature conversion,0x3C876,0x4972E,+0xCEB8,1,16,u16,Distinct,1,16,16,16,,3C816,,,,,IAT ADC counts,
+Breakpoint,Corrected throttle - 16 points,0x3C90A,0x497C2,+0xCEB8,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Grid,Load multiplier by pressure and RPM,0x3C92A,0x497E2,+0xCEB8,24,12,u16,Distinct,1,250,288,288,0x2F500,3DFE6,3DF46,0x4A6C2,0x4A622,,Selected MAP (raw),Engine RPM
+Grid,Intake temperature sensitivity,0x3CB6A,0x49A22,+0xCEB8,24,12,u16,Distinct,1,52,288,288,0x2F526,3DFE6,3DF46,0x4A6C2,0x4A622,,Selected MAP (raw),Engine RPM
+Curve,Intake temperature gain,0x3CDAA,0x49C62,+0xCEB8,1,16,u16,Distinct,1,16,16,16,,3E026,,,,,IAT (C + 40),
+Grid,Coolant multiplier for load,0x3CDCA,0x49C82,+0xCEB8,16,12,u16,Distinct,1,131,192,192,0x2E7A6,3DFE6,3E056,0x4A6C2,0x4A732,,Selected MAP (raw),Coolant (C + 40)
+Curve,High-load state threshold,0x3CF4A,,,1,16,u16,Repeated,59,1,,16,,3DF76,,,,0x480BC 0x480BE 0x480C0 0x480C2 0x480C4 0x480C6 0x480C8 0x480CA,Engine RPM,
+Grid,Substitute pressure model,0x3CF76,0x49E2E,+0xCEB8,16,16,u16,Distinct,1,159,256,256,,3C90A,3DF76,,,,Corrected throttle,Engine RPM
+Grid,Throttle correction for pressure model,0x3D176,0x4A02E,+0xCEB8,8,16,u16,Distinct,1,60,128,128,,3DEFE,3E0A4,,,,TPS (raw counts),Idle actuator position
+Curve,Model pressure offset by coolant,0x3D276,,,1,16,u16,Repeated,49142,1,,16,,3E056,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Coolant (C + 40),
+Curve,Coolant term in pressure substitute,0x3D296,,,1,16,u16,Repeated,49142,1,,16,,3E056,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Coolant (C + 40),
+Breakpoint,Pressure delta + 10000 - 16 points,0x3D2BA,0x4A172,+0xCEB8,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Second pressure filter weight,0x3D2DA,0x4A192,+0xCEB8,1,16,u16,Distinct,1,11,16,16,,3D2BA,,,,,Pressure delta + 10000,
+Curve,First pressure filter weight,0x3D2FA,0x4A1B2,+0xCEB8,1,16,u16,Low variation,1,3,16,16,,3D2BA,,,,,Pressure delta + 10000,
+Curve,Pressure error change gain,0x3D31A,0x4A1D2,+0xCEB8,1,16,u16,Low variation,1,4,16,16,,3DF76,,,,,Engine RPM,
+Curve,Accumulated pressure error gain,0x3D33A,0x4A1F2,+0xCEB8,1,16,u16,Distinct,1,10,16,16,,3DF76,,,,,Engine RPM,
+Curve,Current pressure error gain,0x3D35A,0x4A212,+0xCEB8,1,16,u16,Low variation,1,6,16,16,,3DF76,,,,,Engine RPM,
+Curve,Pressure model history weight,0x3D384,0x4A23C,+0xCEB8,1,16,u16,Low variation,1,8,16,16,,3DF76,,,,,Engine RPM,
+Curve,Knock spark correction floor,0x3D5A4,0x4A42A,+0xCE86,1,16,s16,Low variation,1,3,16,16,,3DFA6,,,,,Engine RPM,
+Curve,Alternate knock spark correction,0x3D5C4,0x4A44A,+0xCE86,1,16,s16,Low variation,1,3,16,16,,3DFA6,,,,,Engine RPM,
+Curve,"Positive correction limit, channel 0",0x3D5E6,0x4A46C,+0xCE86,1,16,s16,Low variation,1,2,16,16,,3DFA6,,,,,Engine RPM,
+Curve,"Positive correction limit, channel 1",0x3D606,,,1,16,s16,Repeated,49142,1,,16,,3DFA6,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Engine RPM,
+Curve,"Positive correction limit, channel 2",0x3D626,,,1,16,s16,Repeated,49142,1,,16,,3DFA6,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Engine RPM,
+Curve,"Positive correction limit, channel 3",0x3D646,0x4A4CC,+0xCE86,1,16,s16,Low variation,1,5,16,16,,3DFA6,,,,,Engine RPM,
+Curve,Knock excess gain by RPM,0x3D66A,0x4A4F0,+0xCE86,1,16,u16,Low variation,1,9,16,16,,3DFA6,,,,,Engine RPM,
+Breakpoint,Calculated load (raw) - 3 points,0x3D690,0x4A516,+0xCE86,3,1,u16,Low variation,1,3,3,3,,,,,,,,Point
+Breakpoint,Engine RPM - 4 points,0x3D696,0x4A51C,+0xCE86,4,1,u16,Low variation,1,4,4,4,,,,,,,,Point
+Curve,Positive knock adaptation reference,0x3D6B6,,,1,4,s16,Repeated,44,1,,4,,3D696,,,,0x44D14 0x4A53C 0x4A986 0x4A988 0x4A98A 0x4A98C 0x4A98E 0x4A990,Engine RPM,
+Curve,Negative knock adaptation reference,0x3D6BE,0x4A544,+0xCE86,1,4,s16,Low variation,1,1,4,4,,3D696,,,,,Engine RPM,
+Curve,Knock sampling window offset,0x3D6CC,0x4A552,+0xCE86,1,16,u16,Low variation,1,4,16,16,,3DFA6,,,,,Engine RPM,
+Curve,Knock sampling window width,0x3D6EC,,,1,16,u16,Repeated,26,1,,16,,3DFA6,,,,0x45B74 0x45B76 0x45B78 0x45B7A 0x45B7C 0x45B7E 0x45B80 0x45B82,Engine RPM,
+Breakpoint,RPM above reference - 12 points,0x3D73A,0x46596,+0x8E5C,12,1,u16,Distinct,1,12,12,12,,,,,,,,Point
+Breakpoint,Absolute RPM error - 8 points,0x3D752,0x465AE,+0x8E5C,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Curve,Initial idle RPM addition,0x3D762,0x465BE,+0x8E5C,1,16,u16,Distinct,1,10,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Base idle air request by coolant,0x3D782,,,1,16,u16,Unresolved,0,16,,16,,3E056,,,,,Coolant (C + 40),
+Curve,Alternate idle RPM by coolant,0x3D7A2,,,1,16,u16,Unresolved,0,10,,16,,3E056,,,,,Coolant (C + 40),
+Curve,Normal idle RPM by coolant,0x3D7C2,,,1,16,u16,Unresolved,0,13,,16,,3E056,,,,,Coolant (C + 40),
+Curve,Idle feedback lower clamp,0x3D7E2,0x4661E,+0x8E3C,1,9,s16,Low variation,1,2,9,9,,3E076,,,,,Coolant (C + 40),
+Curve,Idle feedback upper clamp,0x3D7F4,0x46630,+0x8E3C,1,9,s16,Low variation,1,3,9,9,,3E076,,,,,Coolant (C + 40),
+Curve,Idle transition gain by coolant,0x3D806,0x46642,+0x8E3C,1,9,u16,Low variation,1,6,9,9,,3E076,,,,,Coolant (C + 40),
+Curve,Idle transition decay by coolant,0x3D818,0x46654,+0x8E3C,1,9,u16,Low variation,1,3,9,9,,3E076,,,,,Coolant (C + 40),
+Curve,Idle decay gain by RPM excess,0x3D82A,,,1,12,u16,Unresolved,0,7,,12,,3D73A,,,,,RPM above reference,
+Curve,Idle RPM addition decay,0x3D842,0x4667E,+0x8E3C,1,16,u16,Low variation,1,2,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Idle pressure reference by coolant,0x3D862,0x4669E,+0x8E3C,1,9,u16,Low variation,1,9,9,9,,3E076,,,,,Coolant (C + 40),
+Curve,Coolant gain on idle additions,0x3D874,0x466B0,+0x8E3C,1,9,u16,Low variation,1,5,9,9,,3E076,,,,,Coolant (C + 40),
+Curve,Alternate idle pressure addition,0x3D886,,,1,9,u16,Repeated,49483,1,,9,,3E076,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Coolant (C + 40),
+Curve,Idle pressure error gain,0x3D898,0x466C2,+0x8E2A,1,16,u16,Low variation,1,5,16,16,,3DF76,,,,,Engine RPM,
+Grid,Alternate transition upper bound,0x3D8B8,,,12,5,u16,Unresolved,0,10,,60,,3E09A,3D73A,,,,Operating state,RPM above reference
+Curve,Alternate transition threshold,0x3D930,,,1,12,u16,Unresolved,0,10,,12,,3D73A,,,,,RPM above reference,
+Grid,Alternate transition lower bound,0x3D948,,,12,5,u16,Unresolved,0,9,,60,,3E09A,3D73A,,,,Operating state,RPM above reference
+Grid,Normal transition upper bound,0x3D9C0,,,12,5,u16,Unresolved,0,12,,60,,3E09A,3D73A,,,,Operating state,RPM above reference
+Curve,Normal transition threshold,0x3DA38,0x4675A,+0x8D22,1,12,u16,Distinct,1,12,12,12,,3D73A,,,,,RPM above reference,
+Grid,Normal transition lower bound,0x3DA50,,,12,5,u16,Unresolved,0,22,,60,,3E09A,3D73A,,,,Operating state,RPM above reference
+Grid,Throttle to idle transition gain,0x3DAC8,,,12,5,u16,Unresolved,0,20,,60,,3E09A,3D73A,,,,Operating state,RPM above reference
+Curve,"Idle feedback limit, nonnegative RPM error",0x3DB40,0x46862,+0x8D22,1,8,u16,Low variation,1,7,8,8,,3D752,,,,,Absolute RPM error,
+Curve,"Idle feedback limit, negative RPM error",0x3DB50,0x46872,+0x8D22,1,8,u16,Low variation,1,5,8,8,,3D752,,,,,Absolute RPM error,
+Curve,Timing-related idle air addition,0x3DB8C,0x468AC,+0x8D20,1,16,s16,Low variation,1,7,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Alternate timing-related idle addition,0x3DBAC,0x468AC,+0x8D00,1,16,s16,Low variation,1,7,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Auxiliary air addition by RPM excess,0x3DBCC,,,1,12,u16,Unresolved,0,8,,12,,3D73A,,,,,RPM above reference,
+Breakpoint,Saved RPM - 8 points,0x3DC00,0x46900,+0x8D00,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Breakpoint,Voltage accumulator - 16 points,0x3DC1E,0x4691E,+0x8D00,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Idle RPM floor by voltage accumulator,0x3DC3E,0x4693E,+0x8D00,1,16,u16,Low variation,1,5,16,16,,3DC1E,,,,,Voltage accumulator,
+Curve,Idle air addition by voltage accumulator,0x3DC5E,0x4695E,+0x8D00,1,16,u16,Low variation,1,5,16,16,,3DC1E,,,,,Voltage accumulator,
+Curve,Alternate idle amount by coolant,0x3DCC0,,,1,9,u16,Repeated,49483,1,,9,,3E076,,,,0x00A64 0x00A66 0x00A68 0x00A6A 0x00A6C 0x00A6E 0x00A70 0x00A72,Coolant (C + 40),
+Grid,Idle RPM addition by state and coolant,0x3DCD4,,,9,5,s16,Unresolved,0,3,,45,,3E09A,3E076,,,,Operating state,Coolant (C + 40)
+Curve,"Idle coefficient gain, nonnegative RPM error",0x3DD66,0x46A54,+0x8CEE,1,8,u16,Low variation,1,6,8,8,,3D752,,,,,Abs saved RPM error,
+Curve,"Idle coefficient gain, negative RPM error",0x3DD76,0x46A64,+0x8CEE,1,8,u16,Low variation,1,4,8,8,,3D752,,,,,Abs saved RPM error,
+Curve,Learned idle term gain,0x3DD92,0x46A80,+0x8CEE,1,12,u16,Low variation,1,4,12,12,,3D73A,,,,,RPM above reference,
+Curve,Idle addition hold after state 1024,0x3DDAA,,,1,12,u16,Repeated,223,1,,12,,3D73A,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,RPM above reference,
+Curve,Idle addition recovery duration,0x3DDC2,,,1,12,u16,Repeated,223,1,,12,,3D73A,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,RPM above reference,
+Curve,Intake temperature idle air gain,0x3DDEE,,,1,16,u16,Repeated,189,1,,16,,3E026,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,IAT (C + 40),
+Grid,Minimum idle addition by state and coolant,0x3DE18,0x46AD6,+0x8CBE,9,5,s16,Low variation,1,4,45,45,,3E09A,3E076,,,,Operating state,Coolant (C + 40)
+Breakpoint,Road speed (km/h) - 8 points,0x3DEAC,,,8,1,u16,Repeated,3,8,,8,,,,,,0x46B6A 0x46B7A 0x4A80E,,Point
+Curve,Rolling idle pressure threshold,0x3DEBC,,,1,8,u16,Repeated,3,8,,8,,3DEAC,,,,0x46B6A 0x46B7A 0x4A80E,Road speed (km/h),
+Curve,Road speed threshold by state,0x3DECC,,,1,5,u16,Repeated,5,5,,5,,3E09A,,,,0x46B6A 0x46B7A 0x46B8A 0x4A776 0x4A80E,Operating state,
+Breakpoint,TPS (raw counts) - 16 points,0x3DEFE,0x4A5DA,+0xC6DC,16,1,u16,Distinct,1,16,16,16,0x3B816,,,,,,,Point
+Breakpoint,Calculated load (raw) - 12 points,0x3DF1E,0x4A5FA,+0xC6DC,12,1,u16,Distinct,1,12,12,12,0x3B82A,,,,,,,Point
+Breakpoint,Calculated load (raw) - 8 points,0x3DF36,0x4A612,+0xC6DC,8,1,u16,Low variation,1,8,8,8,0x3B83E,,,,,,,Point
+Breakpoint,Engine RPM - 24 points,0x3DF46,0x4A622,+0xC6DC,24,1,u16,Distinct,1,24,24,24,0x3B854,,,,,,,Point
+Breakpoint,Engine RPM - 16 points,0x3DF76,0x4A652,+0xC6DC,16,1,u16,Distinct,1,16,16,16,0x3B866,,,,,,,Point
+Breakpoint,Engine RPM - 8 points,0x3DF96,0x4A672,+0xC6DC,8,1,u16,Repeated,2,8,8,8,0x3B876,,,,,0x4623A,,Point
+Breakpoint,Engine RPM - 16 points,0x3DFA6,0x4A682,+0xC6DC,16,1,u16,Distinct,1,16,16,16,0x3B886,,,,,,,Point
+Breakpoint,Battery (0.1 V) - 16 points,0x3DFC6,0x4A6A2,+0xC6DC,16,1,u16,Distinct,1,16,16,16,0x3B89C,,,,,,,Point
+Breakpoint,Selected MAP (raw) - 12 points,0x3DFE6,0x4A6C2,+0xC6DC,12,1,u16,Distinct,1,12,12,12,0x3B8C4,,,,,,,Point
+Breakpoint,Selected MAP (raw) - 8 points,0x3DFFE,0x4A6DA,+0xC6DC,8,1,u16,Repeated,2,8,8,8,0x3B8D8,,,,,0x4624A,,Point
+Breakpoint,Pressure reference - 12 points,0x3E00E,0x4A6EA,+0xC6DC,12,1,u16,Distinct,1,12,12,12,0x3B8B0,,,,,,,Point
+Breakpoint,IAT (C + 40) - 16 points,0x3E026,0x4A702,+0xC6DC,16,1,u16,Distinct,1,16,16,16,0x3B8EC,,,,,,,Point
+Breakpoint,IAT (C + 40) - 8 points,0x3E046,0x4A722,+0xC6DC,8,1,u16,Low variation,1,8,8,8,0x3B900,,,,,,,Point
+Breakpoint,Coolant (C + 40) - 16 points,0x3E056,0x4A732,+0xC6DC,16,1,u16,Distinct,1,16,16,16,0x3B914,,,,,,,Point
+Breakpoint,Coolant (C + 40) - 9 points,0x3E076,0x4A752,+0xC6DC,9,1,u16,Low variation,1,9,9,9,0x3B928,,,,,,,Point
+Breakpoint,Saved coolant (C + 40) - 9 points,0x3E088,0x4A764,+0xC6DC,9,1,u16,Low variation,1,9,9,9,,,,,,,,Point
+Breakpoint,Operating state - 5 points,0x3E09A,0x4A776,+0xC6DC,5,1,u16,Repeated,5,5,5,5,0x3B950,,,,,0x46B6A 0x46B7A 0x46B8A 0x4A80E,,Point
+Breakpoint,Idle actuator position - 8 points,0x3E0A4,0x4A780,+0xC6DC,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Breakpoint,Filtered RPM - 16 points,0x3E0D2,0x4A7AC,+0xC6DA,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Rising load margin by coolant,0x3E0F4,,,1,16,u16,Repeated,59,1,,16,,3E056,,,,0x480BC 0x480BE 0x480C0 0x480C2 0x480C4 0x480C6 0x480C8 0x480CA,Coolant (C + 40),
+Curve,Falling load margin by coolant,0x3E114,0x4A7EE,+0xC6DA,1,16,u16,Low variation,1,1,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Opening throttle change threshold,0x3E134,0x4A80E,+0xC6DA,1,16,u16,Low variation,1,9,16,16,,3DEFE,,,,,TPS (raw counts),
+Curve,Closing throttle change threshold,0x3E156,0x4A830,+0xC6DA,1,16,u16,Low variation,1,7,16,16,,3DEFE,,,,,TPS (raw counts),
+Curve,Coolant-based transition delay,0x3E176,0x4A850,+0xC6DA,1,16,u16,Low variation,1,7,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Initial transition delay by coolant,0x3E1A4,0x4A87E,+0xC6DA,1,9,u16,Low variation,1,7,9,9,,3E088,,,,,Saved coolant (C + 40),
+Curve,Low throttle delay by RPM,0x3E1BE,,,1,16,u16,Unresolved,0,1,,16,,3DF76,,,,,Engine RPM,
+Grid,"State 512 entry RPM offset, request 2",0x3E1E0,0x4A8BA,+0xC6DA,9,5,u16,Low variation,1,1,45,45,,3E09A,3E076,,,,Operating state,Coolant (C + 40)
+Grid,"State 512 entry RPM offset, request 1",0x3E23A,0x4A914,+0xC6DA,9,5,u16,Distinct,1,11,45,45,,3E09A,3E076,,,,Operating state,Coolant (C + 40)
+Curve,Entry coolant threshold,0x3E296,0x4A970,+0xC6DA,1,9,u16,Low variation,1,4,9,9,,3E076,,,,,Saved coolant (C + 40),
+Grid,Alternate transition RPM offset,0x3E2AC,0x4A986,+0xC6DA,9,5,u16,Low variation,1,1,45,45,,3E09A,3E076,,,,Operating state,Coolant (C + 40)
+Grid,Low throttle transition RPM offset,0x3E306,0x4A9E0,+0xC6DA,9,5,u16,Changed,0,8,41,45,0x3D106,3E09A,3E076,0x4A776,0x4A752,,Operating state,Coolant (C + 40)
+Grid,Main fuel divisor by load and RPM,0x3E3EC,0x46BA0,+0x87B4,24,12,u16,Distinct,1,31,288,288,0x3DD16,3DF1E,3DF46,0x4A5FA,0x4A622,,Calculated load (raw),Engine RPM
+Grid,Coolant and load fuel multiplier,0x3E62E,0x46DE2,+0x87B4,16,12,u16,Distinct,1,44,192,192,0x3D9C6,3DF1E,3E056,0x4A5FA,0x4A732,,Calculated load (raw),Coolant (C + 40)
+Curve,Initial fuel factor by coolant,0x3E7AE,0x46F62,+0x87B4,1,16,u16,Distinct,1,11,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Initial fuel factor increment,0x3E7CE,0x46F82,+0x87B4,1,16,u16,Distinct,1,10,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Fuel factor recovery below breakpoint,0x3E7EE,0x46FA2,+0x87B4,1,16,u16,Distinct,1,13,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Fuel factor recovery above breakpoint,0x3E810,0x46FC4,+0x87B4,1,16,u16,Distinct,1,13,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Fuel factor recovery breakpoint,0x3E832,0x46FE6,+0x87B4,1,16,u16,Distinct,1,16,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Fuel factor time limit target,0x3E852,,,1,16,u16,Repeated,189,1,,16,,3E056,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,Coolant (C + 40),
+Curve,Initial fuel event count,0x3E872,,,1,9,u16,Repeated,5,1,,9,,3E088,,,,0x47026 0x4A2DA 0x4A2DC 0x4A2DE 0x4A2E0,Saved coolant (C + 40),
+Curve,Throttle-blended divisor ceiling,0x3E884,0x47038,+0x87B4,1,24,u16,Distinct,1,17,24,24,,3DF46,,,,,Engine RPM,
+Curve,Intake air fuel multiplier,0x3E8B4,,,1,16,u16,Repeated,189,1,,16,,3E026,,,,0x45C84 0x45C86 0x45C88 0x45C8A 0x45C8C 0x45C8E 0x45C90 0x45C92,IAT (C + 40),
+Curve,Load threshold for fuel corrections,0x3E8DC,0x47090,+0x87B4,1,16,u16,Low variation,1,6,16,16,,3DFA6,,,,,Engine RPM,
+Grid,Pair A starting surface,0x3E900,0x470B4,+0x87B4,16,8,u16,Distinct,1,68,128,128,,3DFFE,3DF76,,,,Selected MAP (raw),Engine RPM
+Grid,Pair B starting surface,0x3EA00,0x471B4,+0x87B4,16,8,u16,Distinct,1,38,128,128,,3DFFE,3DF76,,,,Selected MAP (raw),Engine RPM
+Grid,Pair A second surface,0x3EB00,0x472B4,+0x87B4,16,8,u16,Distinct,1,70,128,128,,3DFFE,3DF76,,,,Selected MAP (raw),Engine RPM
+Grid,Pair B second surface,0x3EC00,0x473B4,+0x87B4,16,8,u16,Distinct,1,47,128,128,,3DFFE,3DF76,,,,Selected MAP (raw),Engine RPM
+Curve,Pair A coolant weight,0x3ED00,0x474B4,+0x87B4,1,16,u16,Distinct,1,14,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Pair B coolant weight,0x3ED20,0x474D4,+0x87B4,1,16,u16,Distinct,1,14,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Pair A initial zero count,0x3ED48,,,1,9,u16,Repeated,3,1,,9,,3E088,,,,0x474FC 0x486DA 0x487BC,Saved coolant (C + 40),
+Curve,Pair A short-term RPM gain,0x3ED60,0x47514,+0x87B4,1,16,u16,Low variation,1,8,16,16,,3DF76,,,,,Engine RPM,
+Curve,Pair B short-term RPM gain,0x3ED80,0x47534,+0x87B4,1,16,u16,Low variation,1,1,16,16,,3DF76,,,,,Engine RPM,
+Curve,"Channel delay, flag set",0x3EDB0,,,1,8,u16,Repeated,2,4,,8,,3DF96,,,,0x47564 0x47584,Engine RPM,
+Curve,"Shared delay, flag set",0x3EDC0,,,1,8,u16,Unresolved,0,5,,8,,3DF96,,,,,Engine RPM,
+Curve,"Channel delay, flag clear",0x3EDD0,,,1,8,u16,Unresolved,0,3,,8,,3DF96,,,,,Engine RPM,
+Curve,"Shared delay, flag clear",0x3EDE0,,,1,8,u16,Unresolved,0,1,,8,,3DF96,,,,,Engine RPM,
+Curve,Mode 1 pulse by coolant,0x3EE10,0x475C4,+0x87B4,1,16,u16,Distinct,1,13,16,16,,3E056,,,,,Coolant (C + 40),
+Curve,Mode 1 pulse pressure correction,0x3EE30,0x475E4,+0x87B4,1,12,u16,Low variation,1,9,12,12,,3E00E,,,,,Pressure reference,
+Curve,Optional pulse-zero initial wait,0x3EE64,,,1,16,u16,Repeated,2,16,,16,,3E056,,,,0x47618 0x47638,Coolant (C + 40),
+Curve,Optional pulse-zero threshold by RPM,0x3EE84,0x47638,+0x87B4,1,24,u16,Distinct,1,24,24,24,,3DF46,,,,,Engine RPM,
+Curve,Initial fuel blend weight,0x3EEB4,0x47668,+0x87B4,1,16,u16,Low variation,1,8,16,16,,3E056,,,,,Coolant (C + 40),
+Breakpoint,Pressure change + 10000 - 16 points,0x3EED8,0x4768C,+0x87B4,16,1,u16,Distinct,1,16,16,16,,,,,,,,Point
+Curve,Pulse denominator by pressure change,0x3EEF8,0x476AC,+0x87B4,1,16,u16,Distinct,1,13,16,16,,3EED8,,,,,Pressure change + 10000,
+Breakpoint,Mean knock term + 32767 - 8 points,0x3EF1E,0x476D2,+0x87B4,8,1,u16,Low variation,1,8,8,8,,,,,,,,Point
+Curve,Fuel factor by mean channel correction,0x3EF2E,0x476E2,+0x87B4,1,8,s16,Low variation,1,2,8,8,,3EF1E,,,,,Mean knock term + 32767,

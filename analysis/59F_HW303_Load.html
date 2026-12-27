@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>59F.M3 · Find the load column</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142e36;font:15px/1.48 system-ui,sans-serif}
+header{background:#102e39;color:#fff} .frame{max-width:1230px;padding:22px 26px;margin:auto}
+header .frame{display:flex;align-items:center;gap:20px;justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.7px}h2{font-size:18px;letter-spacing:-.35px}
+header .sub{color:#8fdbcb}.sub{color:#14665e;text-transform:uppercase;letter-spacing:1.55px;font-weight:720;font-size:11px}
+small,.hint{display:block;color:#546a72;font-size:13px}.hint{margin-top:5px}header small{color:#c3d6d9;text-align:right}
+.panel,details{margin:0 0 16px;padding:20px;background:white;border:1px solid #d6dfdd;border-radius:12px}
+.line,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.line{justify-content:space-between}
+button,select{border:1px solid #c7d4d4;cursor:pointer;background:white;font:600 13px system-ui;color:#16424c;border-radius:7px;padding:9px 12px}
+button:hover{background:#e8f4f1}button[aria-pressed=true],button.accent{background:#076c61;border-color:#076c61;color:white}
+button.accent:hover{background:#06544d}.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:17px}
+label{font-size:13px;color:#425962;font-weight:650}input[type=number]{font:600 19px/1.45 ui-monospace,monospace;color:#122f37;border:1px solid #bccdcc;border-radius:6px;padding:6px 9px;width:100%;margin:5px 0}
+input[type=range]{width:100%;margin:4px 0;accent-color:#077668;cursor:pointer}
+.results{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid #d6dfdd;padding:17px 20px;border-radius:12px}.stat:first-child{background:#123a45;color:white}
+.stat:first-child small,.stat:first-child .sub{color:#a7dfd7}.value{font-size:29px;font-weight:710;letter-spacing:-.6px;line-height:1.6;font-variant-numeric:tabular-nums}
+#note{margin:14px 0;color:#82420c;background:#fff2df;padding:10px 13px;border-radius:7px;font-size:14px}
+#note:empty{display:none}.scroll{overflow:auto;margin-top:12px;max-width:100%;border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;font:14px/1.35 ui-monospace,"Consolas",monospace;text-align:right;white-space:nowrap}th,td{padding:9px 11px;border-bottom:1px solid #e6edec}
+th{background:#f2f6f5;color:#3d5a60;font-weight:600;font-size:13px}#matrix td{text-align:center;padding:7px 10px;border:1px solid #fff9}
+#matrix th{position:sticky;top:0;background:#173d49;color:white;text-align:center;z-index:2}#matrix th:first-child{left:0;z-index:3}
+#matrix tbody th{top:unset;left:0;color:#214750;background:#e6eeed;z-index:1}
+#matrix th.active{background:#08736a;color:white}#matrix .activeCell{outline:2px solid #ad5808;outline-offset:-2px;background:#ffe4ac!important;color:#5a3102!important;font-weight:760}
+#matrix .canPick{cursor:pointer}#matrix .canPick:hover{outline:2px solid #08736a;outline-offset:-2px}
+#marks .weight{font-weight:bold;color:#065c55}#marks td:first-child,#marks th:first-child{text-align:left}
+#marks td:last-child{min-width:120px}.track{height:6px;border-radius:6px;background:#e8efee;overflow:hidden;margin-top:4px}.track i{display:block;background:#08776b;height:100%}
+details summary{cursor:pointer;font-weight:680;font-size:16px}details p{margin-top:10px}code{font:14px ui-monospace,monospace;color:#185751}
+textarea{width:100%;background:#fbfdfc;border:1px solid #afbfbe;border-radius:8px;resize:vertical;font:14px/1.5 monospace;padding:10px;display:block;margin:12px 0}
+#status{font-size:13px;color:#854108}#status.ok{color:#00685d}
+footer{padding:6px 0 26px;color:#546a72;font-size:13px}#conditions{margin-top:12px}
+@media(max-width:850px){.fields{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.frame{padding:16px}.stat,.panel,details{padding:14px}.value{font-size:23px}.line{gap:10px}}
+@media(max-width:630px){.fields,.results{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){grid-column:span 2;grid-row:2}
+header .frame{display:block}header small{text-align:left;margin-top:6px}.frame{padding:12px}.panel,details{padding:12px}
+button{font-size:12px;padding:8px}#marks td,#marks th{font-size:12px;padding:6px}#marks td:last-child{min-width:80px}}
+</style></head>
+<body><header><div class="frame"><div><div class="sub">Fiat 1.2 8V · IAW 59F.M3</div><h1>Find the load column</h1></div><small>HW303 &nbsp; / &nbsp; 1812-0MZ &nbsp; / &nbsp; 71736339<br>Offline reference model · 1808 compatibility unknown</small></div></header>
+<main class="frame">
+<section class="panel">
+<div class="line"><h2>Operating point</h2><div class="tabs"><button data-preset="3000,500">3,000 · 50 kPa</button><button data-preset="3000,950">3,000 · 95 kPa</button><button data-preset="6200,950">6,200 · 95 kPa</button><button data-preset="3000,1000">3,000 · 100 kPa</button></div></div>
+<div class="fields" id="fields"></div>
+<p class="hint">Use absolute manifold pressure. The ECU can filter or replace the measured value. The pressure reference is an internal estimate, initially 101 kPa on one branch. Presets reset both temperatures and the reference.</p>
+</section>
+<div class="results" aria-live="polite">
+<div class="stat"><div class="sub">Estimated load</div><div class="value" id="load"></div><small>Internal counts · DBCA</small></div>
+<div class="stat"><div class="sub">Main load columns</div><div class="value" id="pair"></div><small id="weights"></small></div>
+<div class="stat"><div class="sub">Estimated OBD load</div><div class="value" id="obd"></div><small>PID 04 · separate calculation</small></div>
+</div>
+<section class="panel"><div class="line"><h2>Which cells contribute?</h2><small id="rpmtext"></small></div>
+<div id="note"></div>
+<div class="scroll"><table id="marks"><thead><tr><th>RPM</th><th>Load</th><th>Spark raw</th><th>Fuel divisor</th><th>Spark offset</th><th>Fuel offset</th><th>Weight</th></tr></thead><tbody id="marksBody"></tbody></table></div>
+<p class="hint">Weights combine RPM and load interpolation. They give each cell’s approximate share before rounding. Spark values are signed counts, provisionally 0.1° per count. The fuel divisor is an internal factor. Other paths and corrections affect both outputs.</p>
+</section>
+<section class="panel">
+<div class="line"><h2 id="mapname"></h2><div class="tabs"><button data-view="spark">Base spark</button><button data-view="fuel">Fuel divisor</button><button data-view="load">MAP → load</button></div></div>
+<p class="hint" id="mapinfo"></p>
+<div class="scroll" id="gridWrap"><table id="matrix"></table></div>
+<div id="conditions" class="line"><small id="gridinfo"></small><button class="accent" id="gridcsv">Export 288 operating points ↓</button></div>
+</section>
+<details id="math"><summary>Follow this point through the calculation</summary>
+<div id="steps"></div><p class="hint">Model based on the 1812 reference at file offsets 2F4BA–2F5AE. Load locator 3B828 uses axis 4A5FA. The program uses a fractional byte in steps of 1/256. Integer divisions below the pressure and temperature tables drop the remainder. Intermediate values between grid points are estimates.</p>
+<p class="hint">OBD service 01 PID 04 uses an RPM-dependent rate from 2F5B2–2F622, normalized by a reference at 17996–17A14. A logged percentage cannot by itself identify a column. The air-temperature pivot is 40 °C in this calibration.</p>
+</details>
+<details id="logs"><summary>Estimate cells from steady log samples</summary>
+<p>Paste numeric rows, one sample per line. Use commas, tabs or semicolons and a decimal point. Omit headers and timestamps. The first two columns are required.</p>
+<p><code>RPM, MAP_kPa, IAT_C, ECT_C, reference_kPa</code></p>
+<p class="hint">Missing trailing fields use the temperatures and reference above. Use whole RPM and °C and up to one decimal place for pressures. Range limits match the controls. Avoid transient, fuel-cut or sensor-fault samples. Logged MAP is only a proxy for selected MAP.</p>
+<textarea id="samples" aria-label="Numeric log rows" rows="5" spellcheck="false" placeholder="3000,95,20,90,101&#10;6200,95,20,90,101"></textarea>
+<div class="line"><div class="tabs"><button id="sample">Use example</button><button class="accent" id="convert">Convert to CSV ↓</button></div><div role="status" id="status"></div></div>
+<p class="hint">Export includes estimated load, OBD load, the surrounding breakpoints, fractions and up to four cell weights. Calculation runs locally. No log is uploaded.</p>
+</details>
+<footer>For the unmodified M3 1812-0MZ reference only. Assumes steady selected signals and the main lookups are active. Corrections, transient filtering, sensor substitutions and state selection are outside this model. No live ECU verification. This page cannot change an ECU or BIN.</footer>
+</main><script>
+'use strict';
+const D={"rpm":[650,750,850,1100,1200,1400,1600,1800,2200,2600,2800,3000,3400,3600,3800,4200,4700,5000,5100,5300,5600,5900,6200,6600],"map":[230,300,350,400,500,550,650,750,800,850,950,1000],"load":[1000,1500,2000,2500,3000,3500,4000,5000,6000,7000,8000,9000],"air":[0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150],"water":[10,20,30,40,50,60,65,70,80,90,100,110,120,130,140,150],"fill":[13000,10680,10250,10200,10000,9800,9700,9800,9700,9468,9586,9514,13000,10870,10500,10300,10180,9980,9750,10150,10200,10330,10600,9646,13500,11400,10720,10472,10182,9950,9700,9735,9710,9870,10050,9718,14500,12000,10950,10850,10343,10200,9800,10000,10021,10082,10176,10100,14500,12800,11026,10800,10450,10270,10000,10108,10176,10156,10285,10450,13500,12000,10944,10622,10506,10458,10454,10384,10376,10444,10560,10650,13200,11364,10964,10654,10472,10462,10296,10421,10380,10548,10628,10750,13250,11700,11024,10723,10472,10478,10322,10498,10500,10520,10748,10900,12900,11407,10832,10614,10412,10374,10405,10512,10498,10596,10796,11100,13000,11241,10962,10605,10562,10486,10414,10572,10516,10648,10960,11400,12842,11230,10822,10670,10544,10536,10498,10576,10666,10763,10872,11500,12608,11248,10760,10580,10518,10382,10460,10646,10664,10703,11076,11522,12550,11050,10686,10490,10384,10318,10434,10646,10690,10808,11034,11450,12500,11030,10598,10421,10278,10330,10441,10500,10660,10700,11010,11350,12168,11470,10801,10480,10235,10267,10384,10496,10614,10784,10884,11274,12000,10940,10932,10770,10287,10213,10194,10305,10576,10614,10617,10914,11526,10536,10163,10232,10162,9900,9875,10068,10120,10160,10272,10400,11242,9924,9878,9842,9936,9658,9636,9860,9948,9988,9998,10088,11128,9909,9786,9840,9852,9624,9612,9684,9814,9850,9994,10000,10900,9543,9414,9468,9584,9330,9162,9520,9582,9748,9800,9828,10382,9248,8916,9030,9124,8904,8906,9136,9176,9252,9362,9442,10164,8900,8664,8716,8652,8476,8558,8583,8681,8810,8952,9078,10147,8616,8248,8408,8400,7976,8300,8313,8397,8393,8478,8628,9196,8236,7936,7700,7824,7800,7700,7600,7762,7859,8093,8072],"slope":[33,36,57,75,69,66,52,40,36,36,12,12,42,52,66,78,72,69,46,40,34,36,15,15,45,61,69,78,73,70,42,40,34,36,15,15,48,67,73,84,82,78,76,54,34,36,15,15,51,67,73,79,81,76,75,55,34,36,18,18,54,67,76,81,81,76,75,57,36,36,25,24,54,75,79,78,78,75,72,57,39,40,36,33,54,81,81,73,72,72,70,58,42,45,42,37,54,84,82,76,75,72,69,61,49,51,51,54,55,84,78,76,72,69,66,60,58,55,51,53,57,81,78,78,78,76,73,69,67,63,55,51,57,87,84,76,78,75,72,61,64,61,53,51,57,82,96,72,81,78,60,63,60,54,51,49,57,81,93,73,79,78,72,63,61,58,49,49,57,91,87,72,78,79,72,64,63,60,48,48,57,87,84,70,75,82,72,69,67,66,47,47,67,67,67,64,69,69,66,60,58,55,45,45,61,61,61,61,61,62,62,55,54,49,42,37,61,60,60,60,60,60,60,54,51,49,40,37,58,57,57,55,55,55,55,49,48,48,39,36,58,54,51,48,51,49,48,43,43,42,37,33,58,60,60,42,37,39,42,39,37,36,34,34,61,51,45,40,36,34,33,33,33,31,33,33,55,42,36,28,25,25,22,27,25,24,30,30],"iat":[1304,1240,1176,1113,1083,1060,1040,1020,1000,1124,1256,1278,1296,1317,1323,1326],"ect":[10400,11043,11364,11686,12329,12650,12620,13020,13120,13420,13320,13700,10350,10987,11306,11624,12261,12580,12829,13078,13202,13327,13576,13700,10300,10903,11204,11506,12109,12410,12663,12917,13043,13170,13423,13550,10250,10807,11166,11500,12072,12200,12422,12644,12756,12867,13089,13200,10200,10673,11128,11615,12036,12150,12321,12542,12768,12918,13154,13245,10150,10540,11000,11500,12000,12100,12220,12440,12780,12970,13220,13290,10100,10450,10700,11080,11960,12000,12025,12285,12625,12835,13115,13185,10050,10320,10430,10920,11770,11800,11830,12110,12470,12650,12900,13010,10000,10150,10194,10572,11100,11200,11235,11455,11735,11895,12105,12145,10000,10070,10150,10349,10600,10700,10709,10839,11029,11139,11319,11349,10000,10030,10100,10180,10220,10240,10266,10336,10436,10516,10606,10656,10000,10000,10020,10100,10120,10140,10016,10046,10116,10176,10246,10276,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000],"spark":[120,120,120,110,100,100,100,90,20,-50,-60,-70,120,120,120,120,120,120,120,110,70,10,-40,-50,120,120,120,130,130,130,140,120,90,40,-25,-25,120,140,140,140,150,180,190,170,120,80,20,20,130,140,150,170,190,210,230,210,140,100,55,30,160,190,200,230,240,270,250,220,147,120,70,50,250,250,320,330,320,290,280,250,180,130,85,70,300,380,420,380,320,300,290,260,220,160,110,105,370,380,420,370,330,320,300,280,230,190,140,135,350,360,390,370,330,330,320,300,251,210,170,140,390,390,390,380,330,320,320,300,255,210,170,150,390,390,390,360,330,320,320,300,270,230,180,157,403,403,390,370,340,320,310,300,270,230,190,170,410,410,383,370,340,313,313,310,270,230,210,200,416,416,370,370,340,340,310,280,270,250,210,200,430,430,360,360,340,300,300,290,279,270,210,200,448,448,360,360,340,340,320,290,287,270,240,230,460,460,376,376,340,320,310,300,290,280,260,260,464,464,377,377,342,340,320,302,294,280,270,270,472,472,379,379,346,331,328,325,300,280,270,270,485,485,383,383,360,340,330,330,301,300,300,300,497,497,390,389,374,360,330,335,315,310,310,310,510,510,410,402,389,367,356,338,333,330,330,330,510,510,430,428,413,398,375,344,340,340,340,340],"fuel":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,906,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,903,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,904,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,905,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,906,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,909,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,911,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,911,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,911,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,911,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,911,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,913,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,920,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,930,917,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,920,915,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,940,900,1000,1000,1000,1000,1000,1000,1000,1000,1000,940,895,895,1000,1000,1000,1000,1000,1000,1000,1000,990,910,890,890,1000,1000,1000,1000,1000,1000,1000,1000,960,890,890,890,1000,1000,1000,1000,1000,1000,1000,983,950,890,890,890,1000,1000,1000,1000,1000,1000,1000,970,880,880,880,880,1000,1000,1000,1000,1000,1000,996,940,870,865,865,865,1000,1000,1000,1000,1000,1000,985,910,840,840,840,840,1000,1000,1000,1000,1000,1000,872,820,810,810,810,810],"coeff":[1060,8897,80,45,310,4],"obd":[1712]};
+const floor=Math.floor;
+function axis(a,x){
+ const n=a.length-1;
+ if(x<=a[0])return {i:0,j:0,f:0};
+ if(x>=a[n])return {i:n,j:n,f:0};
+ let i=0;
+ while(a[i+1]<=x)i++;
+ const f=floor(256*(x-a[i])/(a[i+1]-a[i]));
+ return {i,j:i+(f>0),f};
+}
+const mix=(l,r,f)=>l+floor((r-l)*f/256);
+const blend=(arr,point,offset=0)=>mix(arr[offset+point.i],arr[offset+point.j],point.f);
+function grid(a,x,y){return mix(blend(a,x,y.i*12),blend(a,x,y.j*12),y.f)}
+function parts(a){return a.f?[[a.i,256-a.f],[a.j,a.f]]:[[a.i,256]]}
+// MAP and reference in tenths of a kPa, temperatures in degrees Celsius.
+function model(rpm,p,iat,ect,ref){
+ const [pressureDiv,gain,pivot,c1,c2,c3]=D.coeff;
+ const xp=axis(D.map,p),y=axis(D.rpm,rpm);
+ const offset=floor(ref*100/pressureDiv),base=floor(Math.max(0,p-offset)*gain/1000);
+ const fill=grid(D.fill,xp,y),initial=floor(base*fill/10000);
+ const sens=grid(D.slope,xp,y),ig=blend(D.iat,axis(D.air,iat+40));
+ const step=floor(initial*floor(sens*ig/1000)/30000);
+ const airDelta=step*(pivot-iat-40);
+ const cg=grid(D.ect,xp,axis(D.water,ect+40));
+ const load=Math.min(30000,floor(Math.max(0,initial+airDelta)*cg/10000));
+ const x=axis(D.load,load);
+ const scaled=floor(load*c1*c2/10000),rate=Math.min(16000,floor(scaled*rpm*60*c3/10000000));
+ const percent=floor(rate*1013*100/(ref*D.obd[0])),pid=Math.min(255,floor(percent*255/100));
+ const cells=[];
+ for(const [row,wy] of parts(y))for(const [col,wx] of parts(x)){
+   const k=row*12+col;
+   cells.push({row,col,k,weight:wx*wy/65536,spark:D.spark[k],fuel:D.fuel[k]});
+ }
+ return {rpm,p,iat,ect,ref,load,x,y,cells,pid,offset,base,fill,initial,airDelta,cg,step,sens,ig};
+}
+function output(t){
+ const cols=[t.rpm,t.p/10,t.iat,t.ect,t.ref/10,t.load,D.load[t.x.i],D.load[t.x.j],t.x.f,D.rpm[t.y.i],D.rpm[t.y.j],t.y.f,t.pid,(t.pid*100/255).toFixed(2)];
+ for(const item of t.cells)cols.push(D.rpm[item.row],D.load[item.col],+(item.weight*100).toFixed(5),item.spark,item.fuel);
+ while(cols.length<34)cols.push('');
+ return cols.join(',');
+}
+const header=['rpm','selected_MAP_kPa','IAT_C','ECT_C','pressure_ref_kPa','estimated_load','load_left','load_right','fraction_right_of_256','rpm_low','rpm_high','fraction_high_of_256','estimated_PID04_byte','estimated_PID04_pct',...[1,2,3,4].flatMap(k=>['rpm','load','weight_pct','spark_raw','fuel_divisor'].map(s=>'cell'+k+'_'+s))].join(',');
+
+const $=s=>document.getElementById(s);
+const inputs=[['rpm','Engine speed · RPM',650,7000,3000,1],['map','Selected MAP · kPa',10,105,95,10],['air','Intake air · °C',-40,110,20,1],['water','Coolant · °C',-30,110,90,1],['ref','Reference · kPa',60,103.6,101,10]];
+const values=inputs.map(a=>a[4]*a[5]);
+let view='spark';
+for(const [i,[id,label,min,max,v,scale]] of inputs.entries()){
+ let step=1/scale;
+ let box=document.createElement('div');
+ box.innerHTML='<label for="'+id+'">'+label+'</label><input id="'+id+'" type="number" step="'+step+'" min="'+min+'" max="'+max+'" value="'+v+'"><input type="range" aria-label="'+label+'" id="'+id+'r" step="'+step+'" min="'+min+'" max="'+max+'" value="'+v+'">';
+ $('fields').append(box);
+ const n=$(id),r=$(id+'r');
+ r.oninput=()=>{n.value=r.value;values[i]=Math.round(+r.value*scale);update()};
+ n.oninput=()=>{if(n.value!==''&&n.validity.valid){r.value=n.value;values[i]=Math.round(+n.value*scale);update()}};
+ n.onchange=n.onblur=()=>{n.value=values[i]/scale};
+}
+function sync(){inputs.forEach(([id,,,,,s],i)=>{$(id).value=$(id+'r').value=values[i]/s});update()}
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>{const a=b.dataset.preset.split(',').map(Number);values.splice(0,5,...a,20,90,1010);sync()};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;update()};
+const pc=x=>(x*100).toFixed(2).replace(/\.?0+$/,'')+'%';
+const hex=a=>'0x'+a.toString(16).toUpperCase();
+const pair=(a,t)=>a[t.i]+(t.f?' → '+a[t.j]:'');
+const address=(raw,k)=>hex(raw+2*k);
+function update(){
+ const t=model(...values),x=t.x,y=t.y;
+ $('load').textContent=t.load;
+ $('pair').textContent=pair(D.load,x);
+ $('weights').textContent=x.f?pc((256-x.f)/256)+' left · '+pc(x.f/256)+' right':t.load>D.load.at(-1)?'Upper endpoint · 100%':t.load<D.load[0]?'Lower endpoint · 100%':'Single column · 100%';
+ $('obd').textContent=(t.pid*100/255).toFixed(1)+'%';
+ $('rpmtext').textContent='RPM rows  '+pair(D.rpm,y);
+ let warn=[];
+ if(t.load>9000)warn.push('Load exceeds 9000. The main maps stay on the last column while calculated load can keep increasing.');
+ if(t.load<1000)warn.push('Load is below 1000. The main maps use the first column.');
+ if(t.rpm>=6500)warn.push('The reference limiter starts at 6500 RPM. These lookup results may never reach the engine.');
+ if(t.rpm>6600)warn.push('The speed coordinate is held at 6600 RPM.');
+ if(t.p<230||t.p>1000)warn.push('The pressure lookup is at its endpoint. The base pressure term still changes.');
+ if(t.p>t.ref)warn.push('Selected MAP exceeds the reference pressure. Check absolute units and the assumed pressure reference.');
+ $('note').textContent=warn.join(' ');
+ $('marksBody').innerHTML=t.cells.map(c=>'<tr><td>'+D.rpm[c.row]+'</td><td>'+D.load[c.col]+'</td><td>'+c.spark+'</td><td>'+c.fuel+'</td><td>'+address(0x4440c,c.k)+'</td><td>'+address(0x46ba0,c.k)+'</td><td class="weight">'+pc(c.weight)+'<div class="track"><i style="width:'+100*c.weight+'%"></i></div></td></tr>').join('');
+ $('steps').innerHTML='<p><b>1. Pressure.</b> At '+t.ref/10+' kPa reference the offset is '+t.offset+' counts. Subtract that from '+t.p+' MAP counts, floor at zero, multiply by 8897 and divide by 1000. The result is <b>'+t.base+'</b>.</p>'+
+ '<p><b>2. RPM and MAP.</b> Table <code>497E2</code> returns '+t.fill+'. Multiply the previous value by '+t.fill+' / 10000 to obtain <b>'+t.initial+'</b>.</p>'+
+ '<p><b>3. Temperature.</b> Sensitivity <code>49A22</code> gives '+t.sens+' and gain <code>49C62</code> gives '+t.ig+'. The slope is '+t.step+' counts per degree. Add (40 − '+t.iat+') × '+t.step+' = <b>'+t.airDelta+'</b> counts. Multiply by the coolant correction <code>49C82</code> of '+t.cg+' / 10000. Estimated load is <b>'+t.load+'</b>.</p>'+
+ '<p><b>4. Cell selection.</b> Load axis <code>4A5FA</code> selects '+pair(D.load,x)+(x.f?' with '+x.f+'/256 toward the right column':'')+'. Speed axis <code>4A622</code> selects '+pair(D.rpm,y)+(y.f?' with '+y.f+'/256 toward the higher row':'')+'.</p>';
+ draw(t);
+}
+function draw(t){
+ const mode=view==='load',X=mode?D.map.map(p=>p/10):D.load;
+ const a=mode?D.rpm.flatMap(n=>D.map.map(p=>model(n,p,t.iat,t.ect,t.ref).load)):D[view];
+ const left=mode?axis(D.map,t.p):t.x;
+ const lo=Math.min(...a),hi=Math.max(...a);
+ const rows=parts(t.y).map(q=>q[0]),cols=parts(left).map(q=>q[0]);
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ $('mapname').textContent=mode?'Estimated load at each MAP and RPM':view==='spark'?'Main spark · 0x4440C':'Main fuel divisor · 0x46BA0';
+ $('mapinfo').textContent=mode?'Columns show selected MAP in kPa. Cells show estimated load counts. Amber marks surrounding pressure and speed points. Select a cell to try that point.':'Columns show internal load counts. Amber highlights the active base cells. Darker teal indicates a larger stored value.';
+ $('gridinfo').textContent='Export uses '+t.iat+' °C intake air, '+t.ect+' °C coolant and '+t.ref/10+' kPa reference.';
+ let table='<thead><tr><th>RPM / '+(mode?'kPa':'load')+'</th>'+X.map((z,i)=>'<th class="'+(cols.includes(i)?'active':'')+'">'+z+'</th>').join('')+'</tr></thead><tbody>';
+ for(let i=0;i<24;i++){
+  table+='<tr><th class="'+(rows.includes(i)?'active':'')+'">'+D.rpm[i]+'</th>';
+  for(let j=0;j<12;j++){
+   const k=i*12+j,v=a[k],s=(v-lo)/(hi-lo||1),rgb=[235-218*s,246-142*s,244-146*s].map(Math.round);
+   const desc=mode?D.rpm[i]+' RPM, '+X[j]+' kPa':address(view==='spark'?0x4440c:0x46ba0,k);
+   table+='<td title="'+desc+'" data-i="'+i+'" data-j="'+j+'" class="'+(rows.includes(i)&&cols.includes(j)?'activeCell ':'')+(mode?'canPick':'')+'" style="background:rgb('+rgb.join(',')+');color:'+(s>0.67?'white':'#102e39')+'">'+v+'</td>';
+  }
+  table+='</tr>';
+ }
+ $('matrix').innerHTML=table+'</tbody>';
+ const s=$('gridWrap'),c=s.querySelector('.activeCell');
+ if(c&&s.scrollWidth>s.clientWidth){const q=s.getBoundingClientRect(),z=c.getBoundingClientRect();if(z.left<q.left+82||z.right>q.right-52)s.scrollLeft+=z.left-q.left-s.clientWidth*.55}
+}
+$('matrix').onclick=e=>{const c=e.target.closest('td');if(!c||view!=='load')return;values[0]=D.rpm[+c.dataset.i];values[1]=D.map[+c.dataset.j];sync()};
+function download(rows,name){
+ const link=document.createElement('a');const file=new Blob([[header,...rows].join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(file);link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$('gridcsv').onclick=()=>download(D.rpm.flatMap(n=>D.map.map(p=>output(model(n,p,...values.slice(2))))),'59F_1812_load_grid.csv');
+$('sample').onclick=()=>{$('samples').value='3000,95,20,90,101\n6200,95,20,90,101';$('status').textContent=''};
+$('convert').onclick=()=>{
+ const status=$('status');status.className='';status.textContent='';
+ const data=$('samples').value.trim().split(/\r?\n/),rows=[];
+ for(let i=0;i<data.length;i++){
+  if(!data[i].trim())continue;
+  const cells=data[i].split(/[,;\t]/).map(s=>s.trim());
+  if(cells.length<2||cells.length>5){status.textContent='Row '+(i+1)+' needs 2 to 5 numeric fields.';return}
+  const parsed=values.slice();
+  for(let k=0;k<cells.length;k++){
+   const [,label,min,max,,scale]=inputs[k],v=Number(cells[k]);
+   if(!/^-?\d+(\.\d+)?$/.test(cells[k])||v<min||v>max||Math.abs(v*scale-Math.round(v*scale))>1e-7){
+    status.textContent='Check row '+(i+1)+' for '+label+' ('+min+' to '+max+').';return;
+   }
+   parsed[k]=Math.round(v*scale);
+  }
+  rows.push(output(model(...parsed)));
+ }
+ if(!rows.length){status.textContent='Enter at least one sample.';return}
+ download(rows,'59F_1812_estimated_cells.csv');status.className='ok';status.textContent=rows.length+' samples converted.';
+};
+update();
+</script></body></html>

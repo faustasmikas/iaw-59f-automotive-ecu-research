@@ -1,0 +1,23 @@
+﻿forum_hex,relationship,base,byte_displacement,hw303_interpretation,rows,columns,x,y,read_or_call,meaning_basis
+43F76,Header vicinity,,,Outside defined tables,,,,,,
+44454,"Inside table, row 4 of 24",4440C,72,Main spark advance by calculated load and RPM,24,12,Calculated load (raw),Engine RPM,18CDA 18D88,Reviewed HW303
+4466E,"Inside table, row 4 of 24",44656,24,Alternate spark advance by calculated load and RPM,24,4,Calculated load (raw),Engine RPM,18CC0,Reviewed HW303
+457E4,Start,457E4,0,Additional timing gain by class,6,10,Engine RPM,Ratio class,19BFE,Reviewed HW303
+45912,Start,45912,0,Adjusted RPM - 24 points,24,1,,Point,18E0C,Reviewed HW303
+45DE6,Start,45DE6,0,Feedback step count,8,8,Calculated load (raw),Engine RPM,2728C 27678,Reviewed HW303
+45F6E,Start,45F6E,0,"Switching adjustment, lower crossing",8,8,Calculated load (raw),Engine RPM,273CC,Reviewed HW303
+465FE,Start,465FE,0,Normal idle RPM by coolant,1,16,Coolant (C + 40),,18DE2 38910 38A6E 3A666 3A72C,Reviewed HW303
+46630,Start,46630,0,Idle feedback upper clamp,1,9,Coolant (C + 40),,3A6A8,HW023 transfer
+467F4,"Inside table, row 2 of 12",467EA,10,Throttle to idle transition gain,12,5,Operating state,RPM above reference,38F96,HW023 transfer
+470B4,Start,470B4,0,Pair A starting surface,16,8,Selected MAP (raw),Engine RPM,3EA64,Reviewed HW303
+471B4,Start,471B4,0,Pair B starting surface,16,8,Selected MAP (raw),Engine RPM,3EC16,Reviewed HW303
+472B4,Start,472B4,0,Pair A second surface,16,8,Selected MAP (raw),Engine RPM,3EA7A,Reviewed HW303
+473B4,Start,473B4,0,Pair B second surface,16,8,Selected MAP (raw),Engine RPM,3EC2E,Reviewed HW303
+47638,Start,47638,0,Optional pulse-zero threshold by RPM,1,24,Engine RPM,,3F26C,HW023 transfer
+48A4E,Start,48A4E,0,Misfire state count limit,1,16,Coolant (C + 40),,229E6,HW023 transfer
+48D84,Start,48D84,0,Misfire scaled load boundary,8,16,Saved RPM,IAT (C + 40),2358C,HW023 transfer
+497E2,Start,497E2,0,Load multiplier by pressure and RPM,24,12,Selected MAP (raw),Engine RPM,2F500,Reviewed HW303
+49C82,Start,49C82,0,Coolant multiplier for load,16,12,Selected MAP (raw),Coolant (C + 40),2E7A6,Reviewed HW303
+49E2E,Start,49E2E,0,Substitute pressure model,16,16,Corrected throttle,Engine RPM,2F2EC,Reviewed HW303
+4A172,Start,4A172,0,Pressure delta + 10000 - 16 points,16,1,,Point,2FD46,Reviewed HW303
+4A2A2,Start,4A2A2,0,Rev limiter - secondary RPM threshold,1,1,,,303BA 30920,Reviewed HW303

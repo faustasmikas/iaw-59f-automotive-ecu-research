@@ -1,0 +1,20 @@
+﻿service,pid,offset,signed_displacement,handler,source,normal_path
+01,00,1EA62,-1012,1E66E,3A45A..3A45D,Supported PID mask BE 3E B8 11
+01,01,1EA64,-962,1E6A0,mixed,"MIL, fault count and monitor state"
+01,03,1EA68,-730,1E788,R44700,Fuel system status plus zero byte
+01,04,1EA6A,-704,1E7A2,R44701,"Calculated load response via 26BA0, distinct from R4518C"
+01,05,1EA6C,-688,1E7B2,R45166,"Coolant, byte minus 40 degC"
+01,06,1EA6E,-648,1E7DA,pointer at [R454DE]+20,Short-term bank 1 trim via 1F8C8 and 3B65C / 3B65E
+01,07,1EA70,-614,1E7FC,pointer at [R454DE]+24,Long-term bank 1 trim via 1F8C8 and 380F0 / 380F2
+01,0B,1EA78,-580,1E81E,R4516C,"MAP, raw / 10 kPa via 1F916"
+01,0C,1EA7A,-540,1E846,R4523C,"RPM, raw times 4 sent via 1F950"
+01,0D,1EA7C,-500,1E86E,R45242,Vehicle speed km/h
+01,0E,1EA7E,-460,1E896,R448BC,"Timing advance, (raw + 640) / 5 to byte, 0.1 deg internal"
+01,0F,1EA80,-422,1E8BC,R45160,"IAT, byte minus 40 degC"
+01,11,1EA84,-382,1E8E4,R45192,"Throttle position, normalized for PID using span R45198 - R45196"
+01,13,1EA88,-318,1E924,literal 03,"O2 locations, bank 1 sensors 1 and 2"
+01,14,1EA8A,-302,1E934,R451A2,"B1S1 voltage mV, raw / 5 via 1F9EE, byte 2 uses 1F8C8 with 3B65C/E"
+01,15,1EA8C,-234,1E978,R451A4,"B1S2 voltage mV, raw / 5 via 1F9EE, byte 2 uses 1F8C8 with 38110/2"
+01,1C,1EA9A,-166,1E9BC,literal 06,OBD standard ID
+01,20,1EAA2,-150,1E9CC,3A460 followed by three zeros,Supported PID mask 80 00 00 00
+01,21,1EAA4,-104,1E9FA,R45B30 or R45B2C,"Distance with MIL on, selected using 3A461, capped at 65535"

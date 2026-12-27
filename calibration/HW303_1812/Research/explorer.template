@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'">
+<title>IAW 59F.M3 · 1812-0MZ calibration explorer</title>
+<style>
+:root{--ink:#172e3b;--muted:#526773;--bg:#edf2f2;--line:#d6e0e0;--accent:#08655f;--wash:#e0f3ef;--warn:#7c4104;--mono:ui-monospace,'Cascadia Mono','Liberation Mono',monospace}
+*{box-sizing:border-box} body{background:var(--bg);color:var(--ink);margin:0;font:14px/1.44 'Segoe UI',system-ui,sans-serif} button,input,select{font:inherit;color:inherit} button,select,.file{cursor:pointer} button,select,input{background:white;border:1px solid #becdce;border-radius:6px;padding:8px 10px;max-width:100%}button:hover,select:hover{border-color:var(--accent);background:#effaf8}button:focus-visible,select:focus-visible,input:focus-visible,.file:focus-within{outline:3px solid #d28423;outline-offset:1px}button.on{color:white;background:var(--accent);border-color:var(--accent)}p{margin:.4em 0;max-width:85ch}code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}a{color:var(--accent)}h1,h2,h3{line-height:1.2;margin:0}h1{font-size:21px;letter-spacing:-.4px}h2{font-size:clamp(21px,1.9vw,29px);font-weight:680;letter-spacing:-.5px}h3{font-size:15px}
+header{background:#102e39;color:#fff;padding:17px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}header svg{flex-shrink:0}header .sub{color:#c3d9dd;font-size:13px;margin-top:3px}.file{margin-left:auto;background:#254552;position:relative;padding:9px 14px;border:1px solid #54747e;border-radius:6px}.file:hover{background:#2f5667}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}#identity{word-break:break-word;border-bottom:1px solid var(--line);padding:10px 24px;background:#fff2dc;color:#723c07;font-size:13px}#identity.good{background:#e2f5ef;color:#075b50}.wrap{max-width:1800px;margin:0 auto;display:grid;grid-template-columns:305px minmax(0,1fr);gap:17px;padding:17px 22px 24px;align-items:start}
+aside,article,.card{border:1px solid var(--line);background:white;border-radius:10px;min-width:0}aside{position:sticky;top:10px;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 26px)}.filters{padding:14px 14px 9px;display:grid;gap:8px;background:#f9fbfb;border-bottom:1px solid var(--line)}.filters :is(input,select){width:100%;font-size:13px;min-width:0}.filters label{font-size:12px;color:var(--muted);display:block}.filters label>*{display:block;margin-top:3px}#results{font-size:12px;color:var(--muted)}#list{overflow:auto;scrollbar-width:thin;min-height:180px;height:calc(100vh - 358px)}#list button{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid #e2e8e9;border-radius:0;padding:10px 15px 11px;font-size:13px;font-weight:550;line-height:1.35}#list button.selected{box-shadow:inset 4px 0 var(--accent);background:var(--wash);color:#094d4c}#list small{display:flex;align-items:baseline;color:#5a7179;font-size:11px;gap:8px;margin-bottom:3px}#list code{color:#235960;font-size:12px;font-weight:700}.tag{margin-left:auto;color:#9e4b02}.empty{padding:18px;color:var(--muted)}#reset{padding:5px 8px;font-size:12px;color:var(--accent)}.line{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+main{min-width:0}.shortcuts{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}.shortcuts button{font-size:13px;padding:7px 11px;border-color:#cdd8da}.shortcuts button.on{border-color:var(--accent)}article{padding:20px 21px 17px}.kicker{color:var(--accent);text-transform:uppercase;letter-spacing:1.15px;font-size:11px;font-weight:bold}.heading{display:flex;justify-content:space-between;gap:10px;align-items:start;margin:5px 0 8px;flex-wrap:wrap}.loc{font-size:16px;background:#e8f1f0;color:#15544e;border-radius:4px;padding:4px 8px}.desc{font-size:14px;color:#405862;margin-bottom:14px}.controls{border-block:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;padding:12px 0}.controls label{color:var(--muted);font-size:12px;line-height:1.5}.controls select{display:block;font-size:13px;line-height:1.3;color:var(--ink);padding:7px 10px;min-height:35px;margin-top:3px}.controls .copy{margin-left:auto;font-size:13px}.overview{display:flex;gap:7px 16px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:13px}.overview b{color:var(--ink);font-weight:650}.note{font-size:13px;padding:9px 12px;background:#fff4e2;color:var(--warn);border-radius:5px;margin:10px 0}.plot{min-width:0}.plot svg{width:100%;height:auto;max-height:235px;display:block;margin:8px 0 12px}.legend{display:flex;gap:8px 12px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap;margin:8px 0}.swatch{display:inline-block;width:90px;height:9px;border-radius:4px;background:linear-gradient(to right,#e9f4f4,#71b7aa,#175c60)}.outline{width:12px;height:11px;border:2px solid #da8c24;border-radius:2px;display:inline-block}.axisbar{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;font-size:12px;margin:12px 0}.axisbar button,.uses button,.alt{padding:4px 7px;background:#edf8f6;border:1px solid #cfe7e2;color:#125b53;border-radius:4px;font-size:12px}.data{overflow:auto;max-height:67vh;border:1px solid #c7d7d6;border-radius:7px}table{border-collapse:separate;border-spacing:0;font:13px/1.35 var(--mono);white-space:nowrap;min-width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px 9px;line-height:1.32;border-right:1px solid #fff9;border-bottom:1px solid #fff9}td{text-align:right;cursor:crosshair;outline-offset:-3px}th{position:sticky;top:0;color:#f5fcfc;background:#284b57;z-index:2}th:first-child{left:0;z-index:3}tbody th{left:0;top:auto;background:#eff4f5;color:#2c4c57;border-color:#dbe5e7;z-index:1}tbody th:first-child{z-index:1}td.changed{box-shadow:inset 0 0 0 2px #dd8a1f}td:hover,td:focus-visible,td.active{outline:2px solid #b64216;position:relative}td small{display:block;font-size:11px;color:inherit;opacity:.92}th.diff{color:#ffc86e}tbody th.diff{color:#88420a;background:#ffe9c8}#detail{border-radius:5px;margin:7px 0;background:#f1f6f5;padding:9px 11px;font-size:12px;color:#294954;min-height:35px;overflow-wrap:anywhere}.scalar{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.scalar>div{border:1px solid var(--line);border-radius:7px;min-width:142px;flex:auto;background:#f6faf9;padding:14px}.scalar>div:first-child{background:#dcf2eb;border-color:#b9ded5}.scalar span{display:block;font-size:12px;color:#486168}.scalar strong{display:block;margin-top:5px;font:700 26px/1.3 var(--mono);word-wrap:break-word}.below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}.card{padding:16px 18px;font-size:13px}.card p{color:var(--muted);margin:7px 0}.card code{overflow-wrap:anywhere}.uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.compact{padding:5px 8px;color:var(--accent);font-size:12px}.foot{font-size:12px;color:var(--muted);margin:14px 5px 0}#detail b{font-weight:600}.measure{background:#edf5f5;font-weight:bold}
+@media(min-height:910px){#list{height:calc(100vh - 380px)}}@media(max-width:1050px){.wrap{grid-template-columns:250px minmax(0,1fr);padding:14px;gap:12px}.below{grid-template-columns:1fr}article{padding:15px}td,th{padding:5px 7px}header{padding:14px 18px}.file{font-size:13px}}
+@media(max-width:760px){.wrap{display:block;padding:9px}aside{position:static;max-height:none;margin-bottom:12px}.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:9px 11px}.filters .line,.filters label:first-of-type{grid-column:span 2}#list{min-height:88px;height:114px}#list button{padding:7px 12px}.file{margin:0 0 0 auto;padding:7px 10px}header h1{font-size:18px}header svg{display:none}header{gap:7px}header .sub{font-size:12px}#identity{padding:8px 14px}.controls{gap:9px}.controls .copy{margin:0}.shortcuts{gap:5px}.shortcuts button{padding:6px 9px}article{padding:13px}h2{font-size:19px}.loc{font-size:14px}.data{max-height:61vh}.plot svg{max-height:200px}.scalar strong{font-size:21px}.scalar>div{min-width:110px}}
+</style></head>
+<body>
+<header><svg width="48" height="44" viewBox="0 0 48 44" aria-hidden="true"><g fill="none" stroke="#7ed6bf" stroke-linecap="round" stroke-width="2.5"><path d="M5 34h38M5 26h8l6-12 8 12 6-17 4 17h6"/><path d="M6 10v5M12 10v2M24 7v5" stroke="#e8f3f5"/></g></svg><div><h1>IAW 59F.M3 <span style="color:#7ed6bf">/</span> Calibration explorer</h1><div class="sub">Fiat Punto 1.2 8V &nbsp;·&nbsp; HW303 &nbsp;·&nbsp; 1812-0MZ &nbsp;·&nbsp; 304 KiB</div></div>
+<label class="file">Check a local BIN<input aria-label="Check a local BIN" type="file" id="bin"></label></header>
+<div id="identity" role="status">Read-only installer reference. Check a BIN locally to identify an exact match. The 1808-0MZ layout is unverified.</div>
+<div class="wrap"><aside>
+<div class="filters"><label>Search name, address or DTC<input id="search" type="search" placeholder="Spark, 4A914, P0219…" autocomplete="off"></label>
+<label>Function<select id="cat"><option value="">All functions</option></select></label>
+<label>Show<select id="filter"><option value="">All objects</option><option value="maps">Tables and curves</option><option value="scalar">Single values</option><option value="axes">Breakpoints</option><option value="different">Variant differences</option><option value="review">HW303 review notes</option><option value="transfer">Transferred labels</option></select></label>
+<div class="line"><span id="results"></span><button id="reset">Clear filters</button></div></div>
+<div id="list" aria-label="Parameters"></div>
+</aside><main><nav class="shortcuts" aria-label="Quick access" id="quick"></nav>
+<article id="article"><div id="heading"></div><div class="controls">
+<label>Values<select id="units"><option value="raw">Raw counts</option><option value="scaled">Selected units</option></select></label>
+<label>Compare M3 with<select id="compare"><option value="">M3 only</option><option value="M2">M2 · 1812-0F5</option><option value="M5">M5 · 1812-0YZ</option><option value="M7">M7 · 1812-0YZ</option><option value="HW023">M3 · HW023 3804-ML4</option></select></label>
+<label id="viewlabel" hidden>Cell display<select id="mode"><option value="values">M3 then comparison</option><option value="delta">M3 minus comparison</option></select></label>
+<button id="csv" class="copy">Export CSV</button>
+</div><div id="content"></div></article>
+<section class="below" id="notes"></section>
+<div class="foot">All addresses are hexadecimal file offsets. Comparisons use corresponding array positions. M5 and M7 have identical calibration data. The reference data is embedded in this page. No network connection or ECU connection is used.</div>
+</main></div>
+<script>
+'use strict';
+const rows=/*ROWS*/,known=/*SIGS*/,app=/*APP*/;
+const $=s=>document.getElementById(s),db=Object.fromEntries(rows.map(r=>[r.offset,r]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const pill=(id,label='0x'+id)=>'<button type="button" class="alt" data-go="'+esc(id)+'" title="'+esc(db[id]?.parameter)+'">'+esc(label)+'</button>';
+const quick=[['4440C','Main spark'],['46BA0','Fuel divisor'],['497E2','Load model'],['4A2A0','Rev limiter'],['4A914','Low throttle'],['465FE','Idle target'],['4931C','Coil dwell']];
+$('quick').innerHTML=quick.map(([k,label])=>pill(k,label)).join('');
+for(const name of Array.from(new Set(rows.map(r=>r.category))).sort())$('cat').add(new Option(name,name));
+let sel=db[location.hash.slice(1).toUpperCase()]?.offset||'4440C',cur=null;
+const inView=(r,s)=>db[r[s+'_ref']];
+const varying=r=>r.variant_differences||inView(r,'x')?.variant_differences||inView(r,'y')?.variant_differences;
+const fields=r=>[r.parameter,r.offset,r.hw023,r.category,r.description,r.x_signal,r.y_signal,r.y_labels?.includes(' P0')?r.y_labels:'',r.trace_pcs,({'4A914':'DFCO deceleration overrun fuel cut', '4A8BA':'DFCO deceleration overrun fuel cut','46BA0':'injection fuel', '4A792':'VSS', '4A799':'VSS CAN'})[r.offset]].join(' ').toLowerCase();
+for(const r of rows)r.find=fields(r);
+const sorted=rows.slice().sort((a,b)=>(a.category.localeCompare(b.category)||a.offset.localeCompare(b.offset)));
+function list(){
+ const q=$('search').value.toLowerCase().trim().replace(/0x/g,'').split(/\s+/),cat=$('cat').value,f=$('filter').value;
+ const accept=r=>({maps:!['Scalar','Breakpoint'].includes(r.kind),scalar:r.kind==='Scalar',axes:r.kind==='Breakpoint',different:!!varying(r),review:r.role_basis!=='HW023 transfer',transfer:r.role_basis==='HW023 transfer'})[f]??true;
+ const ok=sorted.filter(r=>(!cat||cat===r.category)&&accept(r)&&q.every(k=>r.find.includes(k)));
+ $('results').textContent=ok.length+' of '+rows.length+' objects';
+ const b=ok.map(r=>'<button type="button" data-go="'+r.offset+'" class="'+(r.offset===sel?'selected':'')+'" aria-pressed="'+(r.offset===sel)+'"><small><code>'+r.offset+'</code>'+esc(r.kind)+' '+(r.kind==='Scalar'?'':r.rows+'×'+r.columns)+(varying(r)?'<span class="tag">varies</span>':'')+'</small>'+esc(r.parameter)+'</button>').join('');
+ $('list').innerHTML=b||'<div class="empty">No matches. Try a five-digit file offset or clear the filters.</div>';
+ $('list').scrollTop=0;
+}
+function reveal(){
+ const box=$('list'),el=box.querySelector('.selected');if(!el)return;
+ const dy=el.getBoundingClientRect().top-box.getBoundingClientRect().top;
+ if(dy<0||dy+el.offsetHeight>box.clientHeight)box.scrollTop+=dy-Math.max(0,(box.clientHeight-el.offsetHeight)/2);
+}
+function eq(r){return $('units').value==='scaled'?r.equation:'X'}
+function unit(r){return $('units').value==='scaled'?r.z_unit:r.raw_unit}
+function val(v,r,delta=false){
+ if(typeof v!=='number')return v;
+ const u=eq(r);
+ if(u==='X-40')return delta?v:v-40;
+ if(u.startsWith('X/'))return Number((v/Number(u.slice(2))).toFixed(6));
+ return v;
+}
+const fmt=x=>typeof x==='number'?String(x):String(x??'');
+const hv=n=>n.toString(16).toUpperCase().padStart(5,'0');
+function side(r,s,m){
+ const z=inView(r,s),lab=s+'_labels';
+ if(z){
+  const v=z[m];
+  if(v.length!==(s==='x'?r.columns:r.rows))return [];
+  return v.map(t=>val(t,z));
+ }
+ return r[lab].split('|');
+}
+function axisTitle(r,s){
+ const z=inView(r,s),sig=r[s+'_signal'];
+ return z&&eq(z)!=='X'?sig.replace(/ \((raw|C \+ 40|0\.1 V)\)$/,'')+' ('+unit(z)+')':sig;
+}
+
+function state(){
+ const r=db[sel],m=$('compare').value,compatible=m&&r[m]?.length===r.M3.length&&!(m==='HW023'&&r.previous_data==='Structure changed');
+ const a=r.M3.map(v=>val(v,r)),b=compatible?r[m].map(v=>val(v,r)):[],delta=!!compatible&&$('mode').value==='delta';
+ const x=side(r,'x','M3'),y=side(r,'y','M3'),xx=compatible?side(r,'x',m):[],yy=compatible?side(r,'y',m):[];
+ const z=delta?r.M3.map((v,i)=>val(v-r[m][i],r,true)):a;
+ const mismatch=compatible&&(xx.length!==x.length||yy.length!==y.length||x.some((v,i)=>v!==xx[i])||y.some((v,i)=>v!==yy[i]));
+ const changed=compatible?r.M3.reduce((n,v,i)=>n+(v!==r[m][i]),0):0;
+ return {r,m,compatible,a,b,z,delta,x,y,xx,yy,mismatch,changed,lo:Math.min(...z),hi:Math.max(...z)};
+}
+function bg(v,o){
+ let f=(v-o.lo)/(o.hi-o.lo||1);if(o.hi===o.lo)f=.28;
+ if(o.delta)f=Math.abs(v)/Math.max(Math.abs(o.lo),Math.abs(o.hi),.0000001);
+ const palette=o.delta&&v<0?[140,57,18]:[13,94,96],light=o.delta&&v<0?[253,239,222]:[237,247,246];
+ const ch=light.map((a,i)=>Math.round(a+(palette[i]-a)*f));
+ return 'background:rgb('+ch.join(',')+');color:'+(f>.57?'#fff':'#102e39');
+}
+function graph(o){
+ const {r,a,b,z,delta,compatible,mismatch}=o;
+ if(r.kind!=='Curve'&&r.kind!=='Breakpoint')return '';
+ const v=delta?z:a,ref=compatible&&!delta?b:[],w=760,h=195;
+ const x=r.kind==='Breakpoint'?v.map((q,i)=>i+1):o.x.map(Number),xc=r.kind==='Breakpoint'?x:(ref.length?o.xx.map(Number):x);
+ if(!x.every(Number.isFinite)||!xc.every(Number.isFinite))return '';
+ let min=Math.min(...v,...ref),max=Math.max(...v,...ref);
+ if(min===max){min-=1;max+=1}
+ const x0=Math.min(...x,...xc),x1=Math.max(...x,...xc);
+ const X=t=>68+(w-98)*(t-x0)/(x1-x0||1),Y=t=>h-34-(h-56)*(t-min)/(max-min||1);
+ const line=(xx,yy,color,dash='')=>'<polyline stroke="'+color+'" stroke-width="2.6" '+dash+' fill="none" points="'+yy.map((v,i)=>X(xx[i])+','+Y(v)).join(' ')+'"/>'+yy.map((v,i)=>'<circle cx="'+X(xx[i])+'" cy="'+Y(v)+'" r="3.6" fill="'+color+'" data-index="'+i+'"><title>'+esc(xx[i])+' / '+esc(v)+'</title></circle>').join('');
+ let svg='<svg role="img" aria-label="Values at stored breakpoints" viewBox="0 0 '+w+' '+h+'">';
+ for(let j=0;j<=4;j++){const v=min+(max-min)*j/4;svg+='<path d="M68 '+Y(v)+'H'+(w-30)+'" stroke="#d7e3e3"/><text x="60" y="'+(Y(v)+4)+'" text-anchor="end" fill="#445f68" font-size="12">'+Number(v.toPrecision(5))+'</text>'}
+ let labelPos=-200;
+ for(const v of x){if(X(v)-labelPos>52||v===x1){if(v!==x1&&X(x1)-X(v)<53)continue;labelPos=X(v);svg+='<text x="'+X(v)+'" y="'+(h-10)+'" text-anchor="middle" fill="#445f68" font-size="12">'+v+'</text>'}}
+ if(ref.length)svg+=line(xc,ref,'#ba670b','stroke-dasharray="6 5"');
+ svg+=line(x,v,'#08736b')+'</svg>';
+ return '<div class="plot">'+svg+'</div>';
+}
+function note(o,i){
+ const {r,a,b,m,compatible,y,x,xx,yy}=o,iy=Math.floor(i/r.columns),ix=i%r.columns;
+ const raw=r.M3[i],bits=Number(r.format.slice(1)),bytes=bits/8;
+ const hex=Array.from({length:bytes},(_,j)=>((raw>>>(8*j))&255).toString(16).toUpperCase().padStart(2,'0')).join(' ');
+ let t='<b>0x'+hv(parseInt(r.offset,16)+i*bytes)+'</b> &nbsp; '+hex+' &nbsp; · &nbsp; ';
+ if(r.rows>1)t+='Y '+esc(y[iy])+' &nbsp; ';
+ if(r.columns>1)t+='X '+esc(x[ix])+' &nbsp; ';
+ t+='M3 '+esc(a[i])+(eq(r)!=='X'?' (raw '+raw+')':'');
+ if(compatible){
+  const change=val(raw-r[m][i],r,true);
+  t+=' &nbsp; · &nbsp; '+m+' '+esc(b[i])+' &nbsp; · &nbsp; Δ '+(change>0?'+':'')+esc(change);
+  if(xx[ix]!==x[ix]||yy[iy]!==y[iy])t+=' &nbsp; · &nbsp; '+m+' axis position '+esc(xx[ix])+' / '+esc(yy[iy]);
+ }
+ return t;
+}
+function draw(o){
+ const {r,m,compatible,a,b,z,delta,x,y,xx,yy,mismatch,changed,lo,hi}=o;
+ const u=unit(r),single=r.kind==='Scalar',scale=eq(r);
+ let html='<div class="overview"><span><b>'+esc(r.kind)+'</b>'+(single?'':' · '+r.rows+(r.rows===1?' row × ':' rows × ')+r.columns+(r.columns===1?' column':' columns'))+'</span><span>'+esc(r.format)+' · '+(r.format.endsWith('8')?'byte':'little endian')+'</span><span>Unit <b>'+esc(u)+'</b></span>'+(scale==='X'?'':'<span>Display <b>'+esc(scale)+'</b></span>')+(compatible?'<span><b>'+changed+' / '+a.length+'</b> different</span>':'')+'</div>';
+ if(m&&!compatible)html+='<p class="note">No direct '+esc(m)+' comparison. The earlier object has a different layout or has no accepted match. Showing M3 alone.</p>';
+ if(mismatch)html+='<p class="note">The highlighted axis positions differ. Cell comparisons are by index, so these points can represent different operating conditions.</p>';
+ if(r.offset==='4972E')html+='<p class="note">The grid uses IAT labels. Other paths use '+pill('4970E','coolant')+' and '+pill('496EE','a third input')+' with these same output cells.</p>';
+ if(single){
+  const one=(name,v)=>'<div><span>'+esc(name)+'</span><strong>'+esc(v)+'</strong></div>';
+  html+='<div class="scalar">'+one('M3 · 1812-0MZ',a[0])+(compatible?one(m,b[0])+one('M3 minus '+m,val(r.M3[0]-r[m][0],r,true)):'')+'</div>';
+ }else{
+  html+='<div class="axisbar">'+['x','y'].map(s=>{const target=inView(r,s),title=axisTitle(r,s);return title?'<span><b>'+s.toUpperCase()+'</b> &nbsp;'+esc(title)+(target?' &nbsp;'+pill(target.offset):'')+'</span>':''}).join('')+'</div>';
+  if(r.kind==='Breakpoint'&&r.uses.length)html+='<p>Used by '+r.uses.length+' catalog object'+(r.uses.length===1?'':'s')+'.</p>';
+  const chart=graph(o);
+  html+='<div class="legend">'+(chart?'<b style="color:#08736b">'+(delta?'M3 minus '+m:'M3')+'</b>'+(compatible&&!delta?'<b style="color:#a65500">Dashed line · '+m+'</b>':''):'')+'<span>'+esc(lo)+'</span><span class="swatch"></span><span>'+esc(hi)+'</span>'+(compatible?'<span class="outline"></span>Changed '+(delta?'· negative values in brown':'· M3 above '+m):'')+'</div>'+chart;
+  html+='<div class="data"><table aria-label="'+esc(r.parameter)+'"><thead><tr><th scope="col">'+(r.columns===1?'#':'Y / X')+'</th>';
+  const th=(v,alt,scope)=>'<th scope="'+scope+'"'+(compatible&&alt!==v?' class="diff"':'')+'>'+esc(v)+(compatible&&alt!==v?'<br>'+esc(alt):'')+'</th>';
+  for(let i=0;i<r.columns;i++)html+=th(r.kind==='Breakpoint'?u:x[i],r.kind==='Breakpoint'?u:xx[i],'col');
+  html+='</tr></thead><tbody>';
+  for(let j=0;j<r.rows;j++){
+   html+='<tr>'+th(y[j],yy[j],'row');
+   for(let i=0;i<r.columns;i++){
+    const n=j*r.columns+i,chg=compatible&&a[n]!==b[n];
+    html+='<td tabindex="'+(n===0?'0':'-1')+'" data-index="'+n+'" style="'+bg(z[n],o)+'" class="'+(chg?'changed':'')+'">'+esc(z[n])+(compatible&&!delta?'<small>'+esc(b[n])+'</small>':'')+'</td>';
+   }
+   html+='</tr>';
+  }
+  html+='</tbody></table></div>';
+ }
+ html+='<div class="mono" id="detail">'+note(o,0)+'</div>';
+ if(!single)html+='<p class="foot">Select a cell for its file offset and stored bytes. Arrow keys move within the table.</p>';
+ return html;
+}
+function render(){
+ cur=state();const r=cur.r;
+ $('viewlabel').hidden=!cur.compatible||r.kind==='Scalar';
+ $('heading').innerHTML='<div class="kicker">'+esc(r.category)+'</div><div class="heading"><h2>'+esc(r.parameter)+'</h2><code class="loc">0x'+r.offset+'</code></div><p class="desc">'+esc(r.description)+'</p>';
+ $('content').innerHTML=draw(cur);
+ const src=r.role_basis==='HW023 transfer'?'The role comes from HW023. Code references identify the data layout. The function remains provisional.':r.role_basis==='HW303 observation'?'This entry comes from a direct HW303 observation. A code reference does not establish a safe edit range.':'Reviewed against the HW303 program. Engineering units and behavior still require independent confirmation.';
+ const rowsites=r.trace_pcs.split(' '),rules=r.equation==='X'?esc(r.unit_basis):'<code>'+esc(r.equation)+'</code> '+esc(r.z_unit)+' · '+esc(r.unit_basis);
+ $('notes').innerHTML='<div class="card"><h3>Evidence and units</h3><p>'+esc(src)+'</p><p><b>'+esc(r.access)+'</b> &nbsp; <code>'+esc(rowsites.slice(0,6).join(' '))+'</code>'+(rowsites.length>6?' and '+(rowsites.length-6)+' more sites':'')+'</p><p>'+rules+'</p></div><div class="card"><h3>Reference comparison</h3><p>HW303 &nbsp; <code>0x'+r.offset+' – 0x'+r.last_byte+'</code></p><p>HW023 &nbsp; '+(r.hw023?'<code>0x'+r.hw023+'</code> · ':'')+esc(r.previous_data)+'</p><p>'+(r.variant_differences?'Values differ from M3 in '+esc(r.variant_differences.split(' ').join(', '))+'.':'Stored values match in all four HW303 references.')+'</p>'+(r.uses.length?'<div class="uses">'+r.uses.map(k=>pill(k)).join('')+'</div>':'')+'</div>';
+ for(const b of document.querySelectorAll('#quick button'))b.classList.toggle('on',b.dataset.go===sel);
+}
+function choose(k){
+ if(!db[k])return;
+ sel=k;
+ const prev=$('list').querySelector('.selected');if(prev){prev.classList.remove('selected');prev.setAttribute('aria-pressed','false')}
+ let button=$('list').querySelector('[data-go="'+k+'"]');
+ if(!button){clear();button=$('list').querySelector('[data-go="'+k+'"]')}
+ if(button){button.classList.add('selected');button.setAttribute('aria-pressed','true')}
+ render();reveal();
+ try{if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}catch{}
+ const top=$('article').getBoundingClientRect().top;
+ if(top<0||innerWidth<=760)$('article').scrollIntoView({block:'start'});
+}
+function clear(){$('search').value='';$('cat').value='';$('filter').value='';list();reveal()}
+document.addEventListener('click',e=>{const target=e.target.closest('[data-go]');if(target)choose(target.dataset.go)});
+$('search').addEventListener('input',list);
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const t=$('list').querySelector('button');if(t)choose(t.dataset.go)}});
+for(const f of ['cat','filter'])$(f).addEventListener('change',list);
+for(const f of ['units','compare','mode'])$(f).addEventListener('change',render);
+$('reset').addEventListener('click',clear);
+function focusCell(i,focus=false){
+ if(!Number.isInteger(i)||i<0||i>=cur.a.length)return;
+ $('detail').innerHTML=note(cur,i);
+ const el=$('content').querySelector('td[data-index="'+i+'"]');
+ if(el){
+  const old=$('content').querySelector('td.active');if(old)old.classList.remove('active');
+  el.classList.add('active');
+  if(focus){const prev=$('content').querySelector('td[tabindex="0"]');if(prev)prev.tabIndex=-1;el.tabIndex=0;el.focus()}
+ }
+}
+for(const ev of ['mouseover','click','focusin'])$('content').addEventListener(ev,e=>{if(e.target.closest('[data-index]'))focusCell(Number(e.target.closest('[data-index]').dataset.index),ev==='click')});
+$('content').addEventListener('keydown',e=>{
+ const dd={ArrowRight:1,ArrowLeft:-1,ArrowDown:cur.r.columns,ArrowUp:-cur.r.columns}[e.key];
+ if(dd&&e.target.tagName==='TD'){e.preventDefault();focusCell(Number(e.target.dataset.index)+dd,true)}
+});
+$('csv').addEventListener('click',()=>{
+ const {r,x,y,a,b,m,compatible,xx,yy}=cur,header=['M3_file_hex','Y','X','M3_raw','M3_display','unit','equation'];
+ if(compatible)header.push(m+'_Y',m+'_X',m+'_raw',m+'_display','M3_minus_'+m);
+ const dat=[header];
+ for(let i=0;i<a.length;i++){
+  const j=Math.floor(i/r.columns),k=i%r.columns,row=['0x'+hv(parseInt(r.offset,16)+i*Number(r.format.slice(1))/8),y[j],x[k],r.M3[i],a[i],unit(r),eq(r)];
+  if(compatible)row.push(yy[j],xx[k],r[m][i],b[i],val(r.M3[i]-r[m][i],r,true));
+  dat.push(row);
+ }
+ const csv=dat.map(line=>line.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})),aTag=document.createElement('a');aTag.href=url;aTag.download='M3_1812_'+sel+(compatible?'_vs_'+m:'')+'.csv';aTag.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+});
+async function digest(a){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')}
+$('bin').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const id=$('identity');id.classList.remove('good');id.textContent='Checking '+f.name+' locally…';
+ try{
+  if(f.size!==311296)throw Error('Expected 311,296 bytes. File has '+f.size+'. Keep the read intact.');
+  if(!globalThis.crypto?.subtle)throw Error('Hashing unavailable. Use verify.py from the package.');
+  const b=await f.arrayBuffer(),sig=await digest(b),key=known[sig],tag=(a,n)=>Array.from(new Uint8Array(b,a,n),v=>v>=32&&v<=126?String.fromCharCode(v):' ').join('').trim();
+  const label=[tag(0x43fb8,15),tag(0x43fc8,6),tag(0x43f96,10),tag(0x43fa4,8)].join(' / ');
+  const message=key==='M3'?'Exact 1812-0MZ M3 reference.':key?'Exact comparison reference '+key+'. The XDF targets M3.':'Unrecognized file. The 1812 program region '+(await digest(b.slice(0x14000,0x43f80))===app?'matches':'differs')+'. Compatibility is unverified.';
+  if(key==='M3')id.classList.add('good');
+  id.textContent=label+' · '+message+' The viewer continues to show the embedded references only.';
+ }catch(err){id.textContent=err.message+' The viewer still shows the embedded M3 reference.'}
+});
+list();render();reveal();
+</script></body></html>
