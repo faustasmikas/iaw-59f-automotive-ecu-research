@@ -12,6 +12,8 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 ## Start here
 
+**[Interactive tools](interactive/)** · [Download all eight HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the HW303 load calculator, both calibration explorers, map comparisons and the checksum tool.
+
 | Goal | Open first | What you get |
 |---|---|---|
 | Explore the newer ECU | [HW303 research package](downloads/IAW59F_M3_HW303_1812-0MZ_research.zip) · [findings](calibration/HW303_1812/Findings.md) | 1,441 objects in 52 groups, interactive explorer, matching 1812 reference, three XDF choices and verification scripts |

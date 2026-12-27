@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAW 59F • Interactive tools</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172a2c;--soft:#445c5f;--red:#af351c;--rule:#c9d2cd;--paper:#f5f6f1;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1110px,93%);margin:0 auto;padding:24px 0}
+header,.brand,.status,.tool,.jumps,footer{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:14px}
+header{border-bottom:1px solid var(--rule);padding-bottom:17px}
+.brand{font-weight:780;letter-spacing:-.03em;gap:12px;font-size:21px}
+.brand svg{height:35px;width:51px}
+.status,h2,small,.jump-label{font:600 12px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.status{color:var(--soft);gap:8px}
+.status::before{content:"";width:8px;height:8px;background:#257664;border-radius:50%}
+h1{font-size:clamp(34px,4.2vw,50px);letter-spacing:-.05em;line-height:1.04;margin:26px 0 8px}
+p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:24px;margin-top:27px}
+section{min-width:0}
+h2{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;color:var(--soft)}
+h2 b{font:750 19px/1.2 system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em;text-transform:none}
+.list{border:1px solid var(--rule);background:white;border-radius:11px;overflow:hidden}
+.tool{color:inherit;text-decoration:none;padding:15px 16px;gap:15px}
+.tool+.tool{border-top:1px solid #dfe5e0}
+.tool>span{flex:1}
+.tool strong{display:block;font-size:17px;font-weight:690;letter-spacing:-.025em}
+.tool small{display:block;text-transform:none;color:var(--soft);font:14px/1.45 system-ui,sans-serif;letter-spacing:0;margin-top:3px}
+.tool::after{content:"→";font-size:21px;font-weight:600;color:var(--red)}
+.tool:hover{background:#f8f2eb}
+.tool:hover strong{color:var(--red)}
+a:focus-visible{outline:3px solid #027895;outline-offset:-3px}
+.tool svg{width:34px;height:34px;flex-shrink:0;fill:none;stroke:#376965;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool.lead{background:#193c3f;color:#fff}
+.tool.lead small{color:#d8e6e3}
+.tool.lead svg,.tool.lead::after{stroke:#ff9870;color:#ff9870}
+.tool.lead:hover{background:#234e50}
+.tool.lead:hover strong{color:#fff}
+.jumps{flex-wrap:wrap;gap:6px;padding:12px 14px;border-top:1px solid var(--rule);background:#edf1ed}
+.jump-label{font-size:11px;color:var(--soft);margin-right:4px}
+.jumps a{padding:5px 8px;color:#234c4e;font-size:13px;font-weight:650;text-decoration:none;background:white;border-radius:5px;border:1px solid #c5d1cd}
+.jumps a:hover{color:white;background:#23595a}
+aside{margin-top:24px;border-left:3px solid var(--red);padding:4px 14px;font-size:14px;color:var(--soft)}
+aside strong{color:var(--red)}
+footer{margin-top:20px;padding:14px 0 0;border-top:1px solid var(--rule);font-size:13px;color:var(--soft);flex-wrap:wrap}
+@media(max-width:900px){.grid{column-gap:16px}.tool{padding:13px;gap:10px}.tool svg{width:26px}.tool strong{font-size:16px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.brand{font-size:18px}.status{font-size:10px}main{padding-top:16px}h2{flex-wrap:wrap}.jumps a{padding:8px}.jump-label{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 51 35"><path fill="#af351c" d="M0 33 12 2h10L10 33zm15 0L27 2h10L25 33z"/><path fill="#193c3f" d="M30 33 42 2h9L39 33z"/></svg>IAW 59F</div>
+  <span class="status">Offline tools</span>
+</header>
+<h1>Explore the calibration</h1>
+<p>Fiat Punto 1.2 8V · Pick a tool or jump directly to a map. Use Back to return here.</p>
+<div class="grid">
+<section>
+<h2><b>HW303</b> M3 · 1812-0MZ</h2>
+<div class="list">
+<a class="tool lead" href="../analysis/59F_HW303_Load.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><path d="M5 26a15 15 0 1 1 26 0M18 5v4M7 10l3 3m19-3-3 3M4 20h4m20 0h4M19 19l5-6"/><circle cx="18" cy="21" r="2"/><path d="M12 29h12"/></svg>
+<span><strong>ECU load calculator</strong><small>Change MAP and RPM to see which cells contribute.</small></span></a>
+<a class="tool" href="../calibration/HW303_1812/Explorer.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><rect x="4" y="6" width="28" height="24" rx="2"/><path d="M4 14h28M4 22h28M13 6v24M23 6v24"/><path fill="currentColor" d="M14 15h8v6h-8z"/></svg>
+<span><strong>Calibration explorer</strong><small>Search 1,441 parameters, follow axes and export CSV.</small></span></a>
+<nav class="jumps" aria-label="HW303 maps">
+<span class="jump-label">Jump to</span>
+<a href="../calibration/HW303_1812/Explorer.html#4440C">Spark</a>
+<a href="../calibration/HW303_1812/Explorer.html#46BA0">Fuel</a>
+<a href="../calibration/HW303_1812/Explorer.html#497E2">Load</a>
+<a href="../calibration/HW303_1812/Explorer.html#465FE">Idle</a>
+<a href="../calibration/HW303_1812/Explorer.html#4A2A0">Limiter</a>
+</nav>
+</div>
+</section>
+<section>
+<h2><b>HW023</b> M3 · 3804-ML4</h2>
+<div class="list">
+<a class="tool" href="../calibration/HW023_v2/Explorer.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><rect x="4" y="6" width="28" height="24" rx="2"/><path d="M4 14h28M4 22h28M13 6v24M23 6v24"/><path fill="currentColor" d="M14 15h8v6h-8z"/></svg>
+<span><strong>Calibration explorer v2</strong><small>Switch between raw counts and units. Trace load.</small></span></a>
+<a class="tool" href="../calibration/HW023/Explorer.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><path d="M4 12 18 5l14 7-14 7zM4 18l14 7 14-7M4 24l14 7 14-7"/></svg>
+<span><strong>Original calibration atlas</strong><small>Review the first map extraction and code references.</small></span></a>
+<nav class="jumps" aria-label="HW023 maps">
+<span class="jump-label">Jump to</span>
+<a href="../calibration/HW023_v2/Explorer.html#38888">Spark</a>
+<a href="../calibration/HW023_v2/Explorer.html#3E3EC">Fuel</a>
+<a href="../calibration/HW023_v2/Explorer.html#3C92A">Load</a>
+<a href="../calibration/HW023_v2/Explorer.html#3E23A">DFCO</a>
+<a href="../calibration/HW023_v2/Explorer.html#3D3FC">Limiter</a>
+</nav>
+</div>
+</section>
+<section>
+<h2><b>Compare maps</b> Variants and layouts</h2>
+<div class="list">
+<a class="tool" href="../analysis/HW303_comparison.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><path d="M4 5v25h28M10 24V14M16 24V8M22 24V17M28 24V11" stroke-width="2.5"/></svg>
+<span><strong>Four HW303 variants</strong><small>Compare M2, M3, M5 and M7 values side by side.</small></span></a>
+<a class="tool" href="../analysis/M3_HW023_vs_HW303.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><path d="M4 12h27l-6-6M32 24H5l6 6M10 19v-2m16 2v-2"/></svg>
+<span><strong>HW023 vs HW303</strong><small>Find corresponding tables, offsets and cell differences.</small></span></a>
+</div>
+</section>
+<section>
+<h2><b>Check the evidence</b> Offline reference</h2>
+<div class="list">
+<a class="tool" href="../analysis/M3_HW303_table_matches.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="15" cy="15" r="10"/><path d="m22 22 9 9M10 15l4 4 7-8"/></svg>
+<span><strong>37 matching tables</strong><small>Expand the matches from the first M3 comparison.</small></span></a>
+<a class="tool" href="../calibration/HW303_checksum/HW303_checksum.html">
+<svg aria-hidden="true" viewBox="0 0 36 36"><path d="M7 4h15l7 7v21H7zM21 5v8h7M12 22l4 4 8-9"/></svg>
+<span><strong>HW303 checksum comparison</strong><small>Inspect local BIN files. Experimental and read-only.</small></span></a>
+</div>
+</section>
+</div>
+<aside><strong>Use at your own risk.</strong> AI-generated tools and findings may contain errors. The 1812 reference differs from the 1808 donor. Verify against your exact ECU. You are responsible for any resulting damage or data loss.</aside>
+<footer><span>8 standalone pages · No ECU connection required</span><span>IAW 59F.M3 &nbsp; / &nbsp; FIRE 8V</span></footer>
+</main>
+</body>
+</html>

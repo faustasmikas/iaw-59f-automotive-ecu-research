@@ -1,0 +1,31 @@
+# Interactive 59F tools
+
+**[Download the eight offline tools in one ZIP](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip)** · [Repository home](../README.md)
+
+Extract the ZIP and open **`index.html`**. Keep the `pages` folder next to it. If you already have the full repository, open [`interactive/index.html`](index.html) directly from your local copy. Both versions work offline without installing anything.
+
+GitHub shows HTML source in its file viewer. To use just one tool, follow its link below, choose **Download raw file** and open the saved HTML in a browser.
+
+| Tool | What to explore |
+|---|---|
+| **[HW303 load calculator](../analysis/59F_HW303_Load.html)** | Change RPM, MAP and temperatures to see the calculated load, contributing cells and weights. |
+| [HW303 calibration explorer](../calibration/HW303_1812/Explorer.html) | Search the 1,441 entries in the M3 1812 study and export tables. |
+| [HW303 variant comparison](../analysis/HW303_comparison.html) | Compare M2, M3, M5 and M7 at the same map positions. |
+| [HW303 checksum comparison](../calibration/HW303_checksum/HW303_checksum.html) | Inspect two local files using the experimental read-only calculation. |
+| [HW023 calibration explorer v2](../calibration/HW023_v2/Explorer.html) | Inspect 3804-ML4 maps, switch units and follow the load calculation. |
+| [HW023 original atlas](../calibration/HW023/Explorer.html) | Trace the earlier extraction and its code references. |
+| [HW023 vs HW303](../analysis/M3_HW023_vs_HW303.html) | Search for corresponding M3 tables and compare offsets, dimensions and cells. |
+| [37 matching tables](../analysis/M3_HW303_table_matches.html) | Expand individual matches from the first comparison. |
+
+The offline menu also jumps straight to spark, fuel, load and RPM thresholds in either explorer. Use the browser's **Back** button to return to the menu.
+
+> [!WARNING]
+> This AI-assisted research may contain errors. The HW303 explorer uses **1812-0MZ**. The project donor is **1808-0MZ** and has no verified read here. Check the [project warning](../README.md) before relying on any result.
+
+## 59F Lab
+
+The Lab screens use a local application server. Download the matching app and launch it to open the interface. [0.3](../downloads/59F_Lab_0.3.zip) includes the HEX viewer and file comparison. [0.2](../downloads/59F_Lab_0.2.zip) and [0.1](../downloads/59F_Lab_0.1.zip) are earlier releases. See the [version guide](../lab/README.md).
+
+## Updating the offline ZIP
+
+After changing a tool or the menu, run `python3 tools/pack_interactive.py` from the repository root. Use `python3 tools/pack_interactive.py --check` to compare every bundled page with its source. The build skips the two HTML templates and the three Lab application screens.
