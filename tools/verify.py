@@ -140,13 +140,13 @@ check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
     COUNTS["archives"] += 1
-    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip"}:
+    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 13 and COUNTS["Lab binaries"] == 10
-      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5")),
+check(COUNTS["archives"] == 14 and COUNTS["Lab binaries"] == 12
+      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
     check(ET.parse(p).getroot().tag == "XDFFORMAT", p)

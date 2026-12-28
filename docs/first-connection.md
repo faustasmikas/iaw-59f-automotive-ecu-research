@@ -2,6 +2,8 @@
 
 **Aim for one repeatable ECU identification response.** The [first successful bench session](../bench/1808-0MZ.md) identified an **IAW 59F.M3 HW303 1808-0MZ**, Fiat drawing number **55181132**. Keep separate records for each unit.
 
+**Already have the three 1808 reports?** No new connection test is necessary to diagnose that refusal. Open them offline in [Lab 0.6](../lab/0.6/README.md#review-existing-reports-first). If the cable, PC or harness changes, the [optional connection test](../lab/0.6/README.md#optional-connection-test) compares three IDs and exports a summary without raw replies.
+
 ## 1. Leave the ECU disconnected
 
 - [ ] Mark the spare and original separately. Photograph the label and connector faces. Check for bent terminals, corrosion or previous repairs. Record the full hardware and software markings and Fiat part number. Keep serial numbers private.

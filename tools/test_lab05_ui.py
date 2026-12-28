@@ -1,4 +1,4 @@
-"""Synthetic Linux/amd64 KKL test for Lab 0.5. Uses a PTY only, never a serial adapter."""
+"""Linux/amd64 KKL tests for Lab 0.5. Use a PTY only, never a serial adapter."""
 import argparse
 import copy
 import fcntl
@@ -20,6 +20,7 @@ import tty
 from playwright.sync_api import sync_playwright
 from test_lab04_ui import build_test_copy, run as test_diagnostics
 from check_lab04_bench import identity
+from check_lab05_bench import check_private, check_run
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lab/0.5"))
 import check_capture
@@ -59,6 +60,13 @@ class Peer:
         assert sum(tx[:-1]) % 256 == tx[-1]
         request = tx[3:-1]
         number = len(self.requests)
+        if self.mode == "bench":
+            # Only the three recorded TX/RX pairs. A fourth request must fail.
+            if number >= 3 or tx != HEX(self.saved[2 * number][3:]):
+                raise AssertionError("Unexpected request during bench replay")
+            self.requests.append(request)
+            os.write(self.master, HEX(self.saved[2 * number + 1][3:]))
+            return
         if number == 0:
             assert request == HEX("81")
             body = HEX("C1 EF 8F")
@@ -124,7 +132,7 @@ def must_fail(check, *args):
     raise AssertionError("Corrupt export passed the independent checker")
 
 
-def exercise(page, peer, artifacts):
+def exercise(page, peer, artifacts, reports=None, checker=check_capture):
     def save(name, filename):
         with page.expect_download() as downloaded:
             page.click("#" + name)
@@ -154,10 +162,28 @@ def exercise(page, peer, artifacts):
     page.set_default_timeout(7000)
     page.select_option("#port", "/dev/ttyUSB42")
     page.click("[data-tab=flash]")
+    if page.locator("#experiment").count():
+        page.click("#experiment > summary")
     assert page.is_disabled("#checkFlash") and page.is_disabled("#readFlash")
     page.check("#ok")
     assert page.is_enabled("#checkFlash") and page.is_disabled("#readFlash")
     shot("initial")
+    if reports:
+        for capture in reports:
+            first, block, _ = capture["Events"]
+            peer.saved = first["ID"]["Trace"] + block["Trace"]
+            begin("bench")
+            finish()
+            assert len(peer.requests) == 3 and not peer.errors
+            assert "ECU code 11" in page.inner_text("#flashMsg")
+            assert page.locator("#flashProgress").evaluate("el => el.value") == 0
+            assert page.is_hidden("#saveFlashBin") and page.is_hidden("#saveFlashHex")
+            assert page.is_hidden("#flashDigest")
+            check_run(json.loads(save("saveFlash", "replay.json")), first["ID"])
+            page.check("#ok")
+            assert page.is_disabled("#readFlash")
+        print("Replayed three physical refusals on a virtual port. JSON only, no image or calibration step.")
+        return
     begin("other")
     finish()
     assert len(peer.requests) == 2 and "before reading memory" in page.inner_text("#flashMsg")
@@ -173,7 +199,7 @@ def exercise(page, peer, artifacts):
         if mode == "reject":
             assert result["Events"][-1]["Code"] == "11"
             assert result["Events"][-2]["Trace"][0].endswith("23 04 7F 80 20 CC")
-            assert check_capture.inspect(result) == ("refused", None, None, "11")
+            assert checker.inspect(result) == ("refused", None, None, "11")
             if peer.saved:
                 assert result["Events"][0]["ID"]["Trace"] == peer.saved
             shot("rejected")
@@ -182,7 +208,7 @@ def exercise(page, peer, artifacts):
             shot("mobile")
             page.set_viewport_size({"width": 1240, "height": 900})
         else:
-            must_fail(check_capture.inspect, result)
+            must_fail(checker.inspect, result)
     print("Wrong ECU, negative response, echo only, changed bytes and no image on failure passed.", flush=True)
     for mode in ("cancel", "complete"):
         begin("header")
@@ -193,8 +219,8 @@ def exercise(page, peer, artifacts):
         assert result["HeaderSHA256"] == hashlib.sha256(HEADER).hexdigest()
         assert result["Status"] == "complete" and len(result["Events"]) == 8
         header_hex = save("saveFlashHex", "header.hex")
-        assert check_capture.inspect(result) == ("matched", HEADER, b"", None)
-        check_capture.verify_hex(header_hex.decode(), HEADER, b"")
+        assert checker.inspect(result) == ("matched", HEADER, b"", None)
+        checker.verify_hex(header_hex.decode(), HEADER, b"")
         assert header_hex.startswith(b":020000040004F6")
         shot("header")
         begin(mode, "readFlash")
@@ -222,10 +248,10 @@ def exercise(page, peer, artifacts):
     assert result["Events"][-1]["Received"] == 58592
     assert save("saveFlashBin", "calibration.bin") == CAL
     cal_hex = save("saveFlashHex", "calibration.hex")
-    assert check_capture.inspect(result) == ("matched", HEADER, CAL, None)
-    check_capture.verify_hex(cal_hex.decode(), HEADER, CAL)
-    must_fail(check_capture.verify_hex, header_hex.decode(), HEADER, CAL)
-    must_fail(check_capture.verify_hex, cal_hex.decode(), HEADER, CAL[::-1])
+    assert checker.inspect(result) == ("matched", HEADER, CAL, None)
+    checker.verify_hex(cal_hex.decode(), HEADER, CAL)
+    must_fail(checker.verify_hex, header_hex.decode(), HEADER, CAL)
+    must_fail(checker.verify_hex, cal_hex.decode(), HEADER, CAL[::-1])
     for damage in ("count", "order", "digest", "checksum", "terminal"):
         bad = copy.deepcopy(result)
         entries = bad["Events"]
@@ -239,7 +265,7 @@ def exercise(page, peer, artifacts):
             entries[72]["Trace"][1] += " FF"
         else:
             entries.pop()
-        must_fail(check_capture.inspect, bad)
+        must_fail(checker.inspect, bad)
     page.check("#ok")
     assert page.is_disabled("#readFlash")
     shot("complete")
@@ -252,8 +278,8 @@ def exercise(page, peer, artifacts):
     assert len(peer.requests) == 1834
 
 
-def run(tmp, artifacts, saved=None):
-    app = build_test_copy(tmp, "0.5")
+def run(tmp, artifacts, saved=None, reports=None, version="0.5", checker=check_capture):
+    app = build_test_copy(tmp, version)
     peer = Peer(saved)
     proc = subprocess.Popen([app], env=dict(os.environ, LAB_TEST_PTY=os.ttyname(peer.slave)),
                             text=True, stdout=subprocess.PIPE)
@@ -265,7 +291,7 @@ def run(tmp, artifacts, saved=None):
             page.on("pageerror", lambda exc: peer.errors.append(str(exc)))
             page.goto(url)
             try:
-                exercise(page, peer, artifacts)
+                exercise(page, peer, artifacts, reports, checker)
             except Exception:
                 print("Browser and peer errors", peer.errors, "last requests", peer.requests[-3:])
                 if artifacts:
@@ -278,7 +304,8 @@ def run(tmp, artifacts, saved=None):
         proc.wait(timeout=5)
         peer.close()
     assert not peer.errors, peer.errors
-    print("Lab 0.5 passed. Real-time virtual serial test, 1,834 exchanges, downloads and HEX comparison.")
+    if not reports:
+        print(f"Lab {version} passed. Real-time virtual serial test, 1,834 exchanges, downloads and HEX comparison.")
 
 
 if __name__ == "__main__":
@@ -286,18 +313,24 @@ if __name__ == "__main__":
     parser.add_argument("--artifacts", type=Path, help="Local output directory for synthetic test files")
     parser.add_argument("--diagnostics", action="store_true", help="Also test the earlier diagnostic tabs")
     parser.add_argument("--id", type=Path, help="Replay two private Lab ID exchanges before one synthetic refusal")
+    parser.add_argument("--reports", type=Path, nargs=3, help="With --id, replay three private 0.5 reports instead of synthetic flash tests")
     args = parser.parse_args()
-    saved = None
+    saved = reports = None
+    if args.reports and not args.id:
+        parser.error("--reports requires the private --id file")
     if args.id:
         if args.artifacts:
             parser.error("Private ID replay and artifact output are mutually exclusive")
-        record = json.loads(args.id.read_bytes())
-        identity(record)
-        saved = record["Trace"]
+        if args.reports:
+            reports = check_private(args.id, args.reports)
+        else:
+            record = json.loads(args.id.read_bytes())
+            identity(record)
+            saved = record["Trace"]
     if args.artifacts:
         args.artifacts.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
-        run(Path(folder), args.artifacts, saved)
+        run(Path(folder), args.artifacts, saved, reports)
     if args.diagnostics:
         with tempfile.TemporaryDirectory() as folder:
             test_diagnostics(Path(folder), "0.5")

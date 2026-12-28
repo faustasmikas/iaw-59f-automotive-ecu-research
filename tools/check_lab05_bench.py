@@ -49,6 +49,7 @@ def check_private(id_file, paths):
         check_run(capture, orig)
     print("All nine exchanges checked. The three reports have identical request and response bytes.")
     print("Matched the prior Lab ID. Each run ended on the first memory request with zero data bytes.")
+    return captures
 
 
 if __name__ == "__main__":

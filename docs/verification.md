@@ -31,7 +31,7 @@ The 1812 arithmetic replay checks 3,288 combinations. The older VSS test checks 
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source
 do
   (
     cd "$dir" &&
@@ -43,6 +43,30 @@ done
 ```
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
+
+### Lab 0.6 release checks
+
+The [connection test](../lab/0.6/README.md#optional-connection-test) runs inside Lab. Its browser button and console command share the K-Line driver and parser. Tests check the four-request limit, FTDI and port checks, early stops, report privacy and file collisions. The new offline viewer checks the recorded responses rather than relying on a saved error description.
+
+On Linux amd64 with Go and Python installed, run the following from the repository root. The optional browser tests require Playwright and Chromium.
+
+```sh
+python3 tools/pack_lab06.py
+python3 tools/verify.py
+python3 tools/pack_interactive.py --check
+python3 tools/test_lab06_ui.py --full
+```
+
+The builder runs Go tests, checks both targets with vet and builds both executables. The release used Go 1.27.5. The repository verifier checks all 27 packaged source, guide and notice files. The browser test uses a temporary Linux pseudoterminal and synthetic replies. The full run includes the previous flash, fault, live data and file comparison tests.
+
+With the earlier private 0.4 ID and the three private header JSON files, the following commands replay recorded bytes without opening an adapter. Keep the input files outside Git. The first command checks the 0.5 failure path, including the absence of BIN and HEX downloads. The second checks the 0.6 offline import, rejection of a corrupted record, and three repeated IDs on a virtual port. Screenshot output is disabled for private inputs.
+
+```sh
+python3 tools/test_lab05_ui.py --id /private/ID.json --reports /private/header1.json /private/header2.json /private/header3.json
+python3 tools/test_lab06_ui.py --id /private/ID.json --reports /private/header1.json /private/header2.json /private/header3.json
+```
+
+The Windows x64 console command was also exercised under Wine with a virtual COM port in an isolated test environment. The test covered recorded identity replies, omitted echoes, changed identity bytes, another target, a corrupt checksum, echo only, silence and a negative ID response. The host supplied the three recorded IDs from separate trials in one virtual session. These checks do not establish native Windows driver behavior, physical timing, repeatability in one ECU session or flash access.
 
 ### Lab 0.5 release checks
 

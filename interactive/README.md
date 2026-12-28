@@ -26,7 +26,7 @@ For the HW303 **main fuel map**, choose **Fuel** on the menu or **Fuel divisor**
 
 ## 59F Lab
 
-The Lab screens use a local application server. Extract [59F Lab 0.5](../downloads/59F_Lab_0.5.zip) and follow the [launch instructions](../lab/0.5/README.md) for Cable & ID, **[Flash read](../lab/0.5/README.md#first-flash-test)**, Fault codes, Live data, Check readback and ST10 HEX. The ID and AlfaOBD log viewers work without a cable. The [physical 0.5 flash trial](../bench/1808-0MZ-lab05.md) returned service unsupported. No ECU memory data were obtained. [0.4](../downloads/59F_Lab_0.4.zip) retains the earlier diagnostics. See the [version guide](../lab/README.md) for all releases.
+The Lab screens use a local application server. Extract [59F Lab 0.6](../downloads/59F_Lab_0.6.zip) and follow the [launch instructions](../lab/0.6/README.md) for [Cable & ID](../lab/0.6/README.md#optional-connection-test), **[Flash read](../lab/0.6/README.md#review-existing-reports-first)**, Fault codes, Live data, Check readback and ST10 HEX. The ID, refused header and AlfaOBD log viewers work without a cable. The [physical 0.5 flash trial](../bench/1808-0MZ-lab05.md) returned service unsupported. No ECU memory data were obtained. [0.4](../downloads/59F_Lab_0.4.zip) retains the earlier diagnostics. See the [version guide](../lab/README.md) for all releases.
 
 ## Updating the offline ZIP
 
