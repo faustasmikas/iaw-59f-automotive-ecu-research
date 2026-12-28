@@ -8,7 +8,7 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
-**59F Lab identified an HW303 / 1808-0MZ on the bench.** The [first physical test](bench/1808-0MZ.md) matches Fiat part **55181132** across the ECU label and diagnostic tools. No verified flash or EEPROM backup exists here for that ECU. Keep the **HW303 / 1812-0MZ** M3 installer image for offline study. The other 1808 reference is an M1 HW304 with a different software suffix.
+**59F Lab 0.4 identified the HW303 / 1808-0MZ, read eight faults and logged ten channels on the bench.** See the [physical test results](bench/1808-0MZ-lab04.md) for the three refused sensors and the difference between load percentage and kg/h. The [first physical test](bench/1808-0MZ.md) matches Fiat part **55181132** across the ECU label and diagnostic tools. No verified flash or EEPROM backup exists here for that ECU. Keep the **HW303 / 1812-0MZ** M3 installer image for offline study. The other 1808 reference is an M1 HW304 with a different software suffix.
 
 ## Start here
 
@@ -34,7 +34,7 @@ Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automoti
 
 * **Offline** — the selected files can be compared, decoded and checked against the supplied definitions. The current [evidence index](docs/engine-control.md) distinguishes traced calculations, transferred names and uncertain units.
 * **On the bench** — the [1808-0MZ test](bench/1808-0MZ.md) demonstrates K-Line identification using one wiring arrangement. Individual ground paths, the vehicle speed source, memory coverage, programming and recovery remain unverified.
-* **59F Lab** — version 0.4 rechecked the saved 1808 ID and four AlfaOBD fault lists. Its new fault and live-data requests have only been exercised against a simulated serial device. Only 0.1 includes simulated memory operations. No version reads or writes physical ECU flash or EEPROM.
+* **59F Lab** — version 0.4 matched the MultiECUScan fault list and recorded 100 valid replies across ten sweeps at zero rpm. Throttle, coolant and intake air returned conditions-not-correct responses. Running-engine values still need validation. Only 0.1 includes simulated memory operations. No version reads or writes physical ECU flash or EEPROM.
 
 ## Project history
 

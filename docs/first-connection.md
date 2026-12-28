@@ -50,6 +50,6 @@ Keep the first connection limited to identification. Once it agrees with an inde
 
 1. Choose **Fault codes → Read faults once → Save scan JSON**. Check the code list against a separate AlfaOBD or MultiECUScan session on the same setup. Lab never clears codes.
 2. Choose **Live data → One sweep → Start capture → Save trace JSON**. This uses functional addressing and expects one ECU to answer. If successful, try 10 sweeps and **Save CSV**. Disconnected sensors may report substitutes.
-3. Save the available trace privately and stop the trial on an unexpected response. Record the stage and error. The project has a confirmed physical ID exchange. These two new operations still need physical validation.
+3. Save the available trace privately and stop the trial on an unexpected response. Record the stage and error. The [stationary 1808 test](../bench/1808-0MZ-lab04.md) confirmed both operations. An individual `7F 01 22` reply can occur on a faulty or disconnected sensor. Lab skips that PID until a fresh capture.
 
 **Keep memory operations separate.** Lab 0.4 cannot read or write ECU flash or EEPROM. A simulated BIN and the installer-derived 1812 image cannot restore your 1808 ECU. A timeout does not establish a need for boot mode or drilling. See [identification, backup and programming](memory.md) for what would constitute a verified backup.

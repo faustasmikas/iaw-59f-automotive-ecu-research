@@ -17,6 +17,8 @@ import tty
 
 from playwright.sync_api import sync_playwright
 
+from check_lab04_bench import OBS, verify_private
+
 ROOT = Path(__file__).resolve().parents[1]
 HEX = bytes.fromhex
 
@@ -49,6 +51,7 @@ def respond(master, stop, sent, errors):
               + HEX("0D078F1991") + b" " * 11 + HEX("240229"))
     stream = b""
     step = 0
+    live_run = 0
     try:
         while not stop.is_set():
             if not select.select([master], [], [], 0.1)[0]:
@@ -59,19 +62,27 @@ def respond(master, stop, sent, errors):
                 tx, stream = stream[:n], stream[n:]
                 assert sum(tx[:-1]) % 256 == tx[-1]
                 sent.append(tx)
-                if tx[:-1] in (HEX("8110F181"), HEX("C133F181")):
+                if tx[:-1] == HEX("C133F181"):
+                    live_run += 1
+                    body = HEX("C1E98F")
+                elif tx[:-1] == HEX("8110F181"):
                     body = HEX("C1EF8F")
                 elif tx[:-1] == HEX("8210F12180"):
                     body = HEX("6180") + record
                 elif tx[:-1] == HEX("8410F11800FF00"):
-                    body = HEX("5802012080D600E0")
+                    # Only code/status triplets from the public bench notes.
+                    body = HEX("5808 0302B1 0300B2 D60078 0120E1 0505E4 0230F4 0110E1 0115E1")
                 else:
                     assert tx[:4] == HEX("C233F101") and tx[4] in signals
                     pid = tx[4]
-                    if pid == 12:
-                        step += 1
-                        signals[pid] = f"{5552 + 212 * step:04X}"
-                    body = bytes([0x41, pid]) + HEX(signals[pid])
+                    if live_run == 2 and pid:
+                        entry = OBS[pid]
+                        body = HEX("7F0122") if entry is None else bytes([0x41, pid]) + HEX(entry[0])
+                    else:
+                        if pid == 12:
+                            step += 1
+                            signals[pid] = f"{5552 + 212 * step:04X}"
+                        body = bytes([0x41, pid]) + HEX(signals[pid])
                 frame = bytes([0x80 + len(body), 0xF1, 0x10]) + body
                 reply = tx + frame + bytes([sum(frame) % 256])
                 for i in range(0, len(reply), 4):
@@ -111,7 +122,8 @@ def exercise(page, slave, sent):
     assert "U1600" in page.inner_text("#codes") and len(sent) == 2
     start("scan")
     page.wait_for_selector("#saveFault:enabled")
-    assert [f["Code"] for f in json.loads(save("saveFault"))["Faults"]] == ["P0120", "U1600"]
+    scan = json.loads(save("saveFault"))
+    assert page.locator("#codes .dtc").count() == 8
     page.click("[data-tab=live]")
     page.select_option("#sweeps", "10")
     start("startLive")
@@ -122,6 +134,15 @@ def exercise(page, slave, sent):
     assert [r["value"] for r in rows if r["signal"] == "Vehicle speed"] == ["0"] * 10
     assert [r["value"] for r in rows if r["signal"] == "Coolant"] == ["48"] * 10
     assert json.loads(save("saveLive"))["Events"][-1]["Kind"] == "done"
+    # Repeat the stationary bench pattern with three refusals, using synthetic ID data.
+    start("startLive")
+    page.wait_for_selector("#csv:enabled", timeout=25000)
+    assert page.locator("#readings button").count() == 10
+    assert page.inner_text("#readings").count("Unavailable") == 3
+    rows = list(csv.DictReader(io.StringIO(save("csv").decode("utf-8-sig"))))
+    assert len(rows) == 100
+    assert {int(r["pid_hex"], 16) for r in rows} == {pid for pid, val in OBS.items() if val}
+    verify_private(json.loads(saved), scan, json.loads(save("saveLive")))
     page.select_option("#sweeps", "60")
     start("startLive")
     page.wait_for_selector("#pid0C")
@@ -172,7 +193,7 @@ def run(tmp):
         os.close(master)
         os.close(slave)
     assert not errors, errors
-    print("Synthetic browser and KKL test passed. ID, DTC, 130 CSV rows, stop, BIN and HEX.")
+    print("Synthetic browser and KKL test passed. ID, DTC, 130 + 100 CSV rows, 3 refusals, stop, BIN and HEX.")
 
 
 if __name__ == "__main__":

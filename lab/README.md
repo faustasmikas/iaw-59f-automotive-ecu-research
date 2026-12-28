@@ -11,7 +11,7 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 
 ## Scope
 
-All versions serve a local browser interface. Versions 0.1–0.3 only request identification on the cable. Version 0.4 adds two separate read-only experiments for one isolated bench ECU. It can ask for faults or poll a supported subset of 13 standard OBD parameters. These new requests still need testing on physical 1808-0MZ hardware. No release clears codes or transfers ECU memory. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
+All versions serve a local browser interface. Versions 0.1–0.3 only request identification on the cable. Version 0.4 adds two separate read-only experiments for one isolated bench ECU. It can ask for faults or poll a supported subset of 13 standard OBD parameters. A [later physical 1808 test](../bench/1808-0MZ-lab04.md) matched eight faults and logged ten channels. Three advertised PIDs were unavailable. The 0.4 ZIP and its manual retain the original release-time evidence. No release clears codes or transfers ECU memory. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
 
 [How to distinguish identity, flash and EEPROM](../docs/memory.md) · [ST10 evidence](0.3/ST10_compatibility.md) · [KKL and memory access evidence](0.3/Decoder_Evidence.md)
 

@@ -9,7 +9,7 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 | Operation | What it produces | Current project support |
 |---|---|---|
 | K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
-| Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4](../lab/0.4/README.md) has experimental requests tested with a simulated serial peer. These responses provide no flash or EEPROM coverage. |
+| Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
 | Read flash | Program and/or calibration bytes with defined coverage | Separate, confirmed programmer required |
 | Read ECU EEPROM | Persistent data specific to the target | Separate operation. Type, capacity and access on this donor unverified |
 | Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.4. Versions 0.3 and 0.4 include addressed Intel HEX |

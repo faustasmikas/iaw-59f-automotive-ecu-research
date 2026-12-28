@@ -50,8 +50,18 @@ On Linux amd64, run `python3 tools/pack_lab04.py` from the repository root to te
 
 For the optional browser check, install the Python Playwright package and Chromium. Run `python3 tools/test_lab04_ui.py` on Linux amd64 with Go on PATH. It substitutes a single pseudoterminal in a temporary build, exercises the UI with synthetic frames and checks exports and cancellation. The release executables contain no virtual adapter.
 
+### Physical 0.4 bench capture
+
+Run `python3 tools/check_lab04_bench.py` to check the published PID mask and the 1812 diagnostic code and data offsets. The browser test above also replays the [stationary bench pattern](../bench/1808-0MZ-lab04.md) with a synthetic ID and timestamps. It checks eight codes, 100 exported readings and three unavailable sensors in a second ten-sweep run.
+
+For a private check of the original stationary capture, pass the ID, fault and live JSON paths in that order. This checks 110 exchanges, including the echoed commands, addresses, checksums, PID order and decoded results. The expected values are specific to this run. Other sessions can legitimately differ. Keep logs outside the repository.
+
+```sh
+python3 tools/check_lab04_bench.py "/path/to/59F-ID (1).json" /path/to/59F-faults.json /path/to/59F-live.json
+```
+
 ## Boundaries of the evidence
 
 All four application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. Those tests did not involve a connected interface, a Windows runtime, native TunerPro import or a physical ECU.
 
-The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed offline review in Lab 0.3 and 0.4 and an independent frame check. The 0.4 browser also recognized four scans in the private AlfaOBD log. Fault reading over K-Line and Mode 01 capture have only been tested with synthetic replies. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Flash and EEPROM transfers and recovery remain untested.
+The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed offline review in Lab 0.3 and 0.4 and an independent frame check. The 0.4 browser also recognized four scans in the private AlfaOBD log. A subsequent 0.4 trial confirmed physical fault reading and Mode 01 capture on one stationary 1808. It did not establish sensor accuracy or operation with a running engine. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Flash and EEPROM transfers and recovery remain untested.
