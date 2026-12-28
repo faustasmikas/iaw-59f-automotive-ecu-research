@@ -1,4 +1,4 @@
-"""Reproduce the 0.5 read plan against the five public 304 KiB references.
+"""Reproduce the 0.5 and 0.6 read plan against the five public 304 KiB references.
 This is a static consistency check. It cannot establish physical read support.
 """
 import csv
@@ -52,6 +52,30 @@ def inspect(row):
     return raw
 
 
+def compare_coverage(images):
+    """Count varying file offsets, once each, including bytes outside the proposed read."""
+    reader = ROOT / "lab/0.5/source/flash.go"
+    check(reader.read_bytes() == (ROOT / "lab/0.6/source/flash.go").read_bytes(),
+          "the two released flash implementations differ")
+    # File offsets under the proposed projection. Keep the 48-byte gap out of the header.
+    header = range(0x43F80, 0x43FD0)
+    calibration = range(0x44000, 0x4B220)
+    covered = set(header) | set(calibration)
+    ref = images["59FM3"]
+    variants = [images[k] for k in ("59FM2", "59FM3", "59FM5", "59FM7")]
+    varying = {i for i, values in enumerate(zip(*variants)) if len(set(values)) > 1}
+    counts = (len(varying.intersection(header)), len(varying.intersection(calibration)),
+              len(varying - covered))
+    check(len(covered) == 29296 and counts == (23, 3244, 0), "1812 projected coverage")
+    # The different-hardware control tests the assumption that omitted bytes are universal.
+    control = images["59FM1"]
+    outside = sum(a != b and i not in covered for i, (a, b) in enumerate(zip(ref, control)))
+    check(outside == 157570, "M1 to M3 comparison outside the two read ranges")
+    print(f"Lab 0.5/0.6 would represent {len(covered):,} unique file positions in this model.")
+    print(f"1812 HW303 varying offsets (header, calibration, outside): {counts}")
+    print(f"M1 HW304 control vs M3 HW303 differences outside the proposed read: {outside:,}")
+
+
 def verify():
     selected = [r for r in rows("firmware/manifest.csv") if r["bin_path"].startswith("59F/304KiB/")]
     images = {r["model_field"]: inspect(r) for r in selected}
@@ -77,6 +101,7 @@ def verify():
     print("Five layouts checked. All have the four header field sources and no direct 23 in this table.")
     print("1,441 catalog entries cover 24,594 bytes within the 29,216-byte candidate range.")
     print("Equal byte ranges at the 1812 M3 offsets, without assuming matching functions:", same)
+    compare_coverage(images)
 
 
 if __name__ == "__main__":

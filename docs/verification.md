@@ -79,7 +79,7 @@ python3 tools/verify.py
 python3 tools/pack_interactive.py --check
 ```
 
-The first command checks source instruction locations, header fields, service tables and catalogue coverage using five reference files. The builder runs the Go tests and Linux and Windows vet checks before building the binaries and manifest. The distributed ZIP used Go 1.27.5. The repository check matches 21 packaged source, guide and notice files to the release directory.
+The first command checks source instruction locations, header fields, service tables and catalogue coverage using five reference files. It also compares the 0.5 and 0.6 flash implementations and counts differences inside and outside the [proposed read ranges](memory.md#what-a-successful-lab-read-would-cover). The builder runs the Go tests and Linux and Windows vet checks before building the binaries and manifest. The distributed ZIP used Go 1.27.5. The repository check matches 21 packaged source, guide and notice files to the release directory.
 
 With Playwright and Chromium installed, `python3 tools/test_lab05_ui.py --diagnostics` exercises the flash tab through a Linux pseudoterminal plus the previous diagnostic and comparison tabs. The test substitutes the port only in a temporary build. It checks refusal, echo only, wrong target, cancellation, changed data, pending responses and a virtual calibration transfer of 1,834 exchanges. It also checks the independent report parser against altered or incomplete exports. The optional `--id /private/ID.json` replays the original start and ID replies before a synthetic refusal. That option is incompatible with `--artifacts` to avoid writing private files.
 

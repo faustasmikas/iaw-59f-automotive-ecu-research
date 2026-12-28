@@ -15,6 +15,13 @@ Read both memories from the same **59F.M3 HW303 1808-0MZ** without first alterin
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
 
+### Next flash read on the spare
+
+1. **Resolve the interface first.** The missing piece is a documented, non-erasing flash read for HW303 that 59F Lab can use. Check whether it works through a generic KKL COM port or a supported vendor API. A K-Line listing identifies the wire. The [I/O Terminal listing](#io-terminal-on-hw303) requires its own interface. No reviewed source confirms the equivalent operation for a stock KKL on `18080MZ`.
+2. **Test a new method offline.** Use a documented successful response to check the returned length, range and integrity. Replay the three saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 already handles the recorded refusal. Repeating that request on the spare adds no evidence.
+3. **Prove one physical read.** On the matching spare, identify the ECU again. If the supported method permits partial reads, read a small documented block containing identifiable firmware data twice and compare it with the live ID. If it only offers a full read, preserve the complete original export. Stop if the tool requires an erase or a replacement application before it can read.
+4. **Verify coverage separately.** Compare two independent full reads of the same ECU. Require an explanation of the returned flash regions, omissions and padding. Keep a calibration-only result labelled partial. Test EEPROM separately.
+
 ## Which operation do you need?
 
 | Operation | What it produces | Current project support |
@@ -43,6 +50,20 @@ The [reader](../lab/0.5/source/flash.go) uses the established physical session a
 
 With simulated replies the two-stage workflow checks 80 header bytes and a candidate 29,216-byte calibration window. The [file and address analysis](../lab/0.5/Flash_read.md) explains the model. The successful export path has only been tested offline. A partial HEX preserves gaps. A calibration-only BIN starts at a different offset than the 304 KiB XDF. Neither export provides a restorable backup.
 
+### What a successful Lab read would cover
+
+Lab 0.5 and 0.6 contain byte-identical [flash reader source](../lab/0.6/source/flash.go). Even a successful run would represent only **29,296 distinct bytes** in the combined HEX. The BIN contains just the 29,216 calibration bytes. The two passes check repeatability.
+
+The [offline checker](../tools/check_lab05_flash.py) counted each file position once if at least one of the four 1812 HW303 installer files differed there. These are file positions under the proposed layout. No physical 1808 flash data was used.
+
+| Region | Bytes represented by Lab | Positions varying among M2, M3, M5 and M7 |
+|---|---:|---:|
+| Header | 80 | 23 |
+| Calibration | 29,216 | 3,244 |
+| All other positions, including the 48-byte gap | 0 | 0 |
+
+This explains why the experiment can capture the differences among those references while still missing program data. As a control, the **M1 HW304 1808-06B** and **M3 HW303 1812-0MZ** files differ at 157,570 positions outside the two regions. The control is a different ECU. Its difference count cannot predict the 1808-0MZ contents. Never fill gaps in a backup with an 1812 reference.
+
 ### What the comparison tools taught us
 
 The six motorcycle utility builds examined in the project used `1A 80` with a `5A 80` positive response. In isolated PC-side tests their ID calls rejected a synthetic `61 80` response containing the same record. Both Writer 0.24 builds excluded the 311,296-byte 1812 file in the list and left its local file mode at zero. The EEPROM utility's 2,048-byte output size and default handling of unknown hardware cannot establish Fiat support. These are host observations. No motorcycle program or decompiled implementation is distributed here.
@@ -68,6 +89,14 @@ The [I/O Terminal Marelli support list](https://ioterminal.com/?page_id=223) exp
 **Hardware requirement.** The Marelli software requires I/O Terminal hardware and online activation. The vendor's separate [free ST10Flasher](https://ioterminal.com/?page_id=738) lists the ST10F168 but specifies I/O Terminal hardware and the BOOTPIN method. Its page documents MCU flash access and gives no 95160 EEPROM read procedure. Neither page documents a sealed read with a generic KKL cable.
 
 **Implication for 59F Lab.** The three `7F 23 11` replies show that the ECU rejected the requested service in the tested session. They do not diagnose a missing power cycle. A relay could automate a key cycle or a full restart, but it supplies no memory transfer protocol. No I/O Terminal or Decoder transfer has been verified on the project ECU.
+
+### Verify the Lithuanian option before spending money
+
+I/O Terminal's [distributor list](https://ioterminal.com/?page_id=16) includes Galingas LT and EmulatorShop in Lithuania. The latter lists a [V11 main unit](https://emulatorshop.com/i-o-terminal-tool-full-set-latest-version) at €200, [Marelli + Marelli2 activation](https://emulatorshop.com/magnetti-marelli-ecu-tool) at €290 and a [first activation card](https://emulatorshop.com/io-terminal-sim-card-blank) at €15. This example totals **€505 including VAT**, before delivery or accessories. The [€40 relay adapter](https://emulatorshop.com/magnetti-marelli-bemodeadp1-for-io-terminal-hardware) is excluded because its use on this ECU is unconfirmed. Confirm current pricing with the seller. The seller marks the hardware and activation as non-refundable.
+
+The following question can establish whether the equipment would serve the project before any purchase.
+
+> Fiat Punto 188 1.2 8V 44 kW, Fiat 55181132, Marelli IAW 59F.M3 HW303, software 18080MZ. Can the owner read the actual flash from this ECU with the casing sealed, without an erase or prior write? Does the tool return an exportable raw file or addressed HEX, and which regions does it read, omit or pad? Can it read the 95160 separately? Which hardware, licence and power adapter are required? Is there a documented API for a custom PC application, or a supported FT232RL KKL option?
 
 ### Dimsport on the Punto 188
 
