@@ -1,5 +1,11 @@
 # IAW 59F project instructions
 
+## First priority for 59F Lab
+
+Obtain repeatable, read-only backups of **both the flash and the ECU EEPROM** from the physical Fiat IAW 59F.M3 HW303, 1808-0MZ (ID `18080MZ`, part 55181132). Track the two memories separately. Record the bytes and ranges actually returned by the ECU. Keep writes, tuning and unrelated diagnostic features secondary unless the user redirects the project.
+
+The available setup is a PC, 59F Lab, an FT232RL KKL 409.1 cable and a bench ECU. The owner has no working programmer for this ECU and cannot capture signals from one. Plan around those constraints. Prefer a sealed case and the existing cable. Consult the [read plan](docs/memory.md#first-priority-for-59f-lab) before proposing a bench test.
+
 ## Publish project work to GitHub
 
 For every task in this project, publish all relevant new findings, corrections and deliverables to [faustasmikas/iaw-59f-automotive-ecu-research](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research) on `main` before reporting completion. This is standing authorization for routine project uploads. Do not wait for a separate upload request. Follow any later instructions from the user about a specific task.

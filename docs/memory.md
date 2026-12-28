@@ -4,6 +4,17 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 
 **Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. No verified physical flash or EEPROM backup is available. The 1812 installer image cannot recover the contents of an individual ECU.
 
+## First priority for 59F Lab
+
+Read both memories from the same **59F.M3 HW303 1808-0MZ** without first altering its contents. The project has a working KKL diagnostic connection and no reference programmer. Development must be possible without a capture of another tool operating the ECU.
+
+| Memory | Evidence so far | Next step with the existing setup |
+|---|---|---|
+| Flash | The three physical trials returned zero data bytes. The [four 1812 HW303 reference images](../lab/0.3/Decoder_Evidence.md#firmware-evidence) also lack a direct service `23` entry in the application table. | Look for a documented HW303 read operation usable over K-Line, including its interface requirements and how the response identifies the range read. Reuse the saved refusals to test error handling offline. Skip identical header requests. |
+| ECU EEPROM | The vendor lists 95160. The [Decoder file review](../lab/0.3/Decoder_Evidence.md#decoder-v55-file-handling) found a local save routine. No capture establishes that it received ECU EEPROM data. | Check candidate readers for a separate, non-erasing ECU EEPROM operation. The [5AF example](../lab/0.3/ST10_compatibility.md) changes ECU flash before reading and is unsuitable for a first backup. |
+
+For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
+
 ## Which operation do you need?
 
 | Operation | What it produces | Current project support |
@@ -54,7 +65,9 @@ The [I/O Terminal Marelli support list](https://ioterminal.com/?page_id=223) exp
 
 **Processor correction.** The vendor assigns ST10F269 to **59F HW603/HW607**. Treat the [older F269 comparison](../lab/0.3/ST10_compatibility.md) as conditional for HW303. [ST's F269 datasheet, page 6](https://www.st.com/resource/en/datasheet/st10f269.pdf#page=6) describes a change in flash control from the F168. Neither a support list nor the 304 KiB 1812-0MZ installer image establishes the silicon fitted to the physical 1808-0MZ.
 
-**Implication for 59F Lab.** The three `7F 23 11` replies show that the ECU rejected the requested service in the tested session. They do not diagnose a missing power cycle. A relay could automate a key cycle or a full restart, but it supplies no memory transfer protocol. The next useful evidence is a successful, read-only HW303 session with the tool, software ID, adapter, power connections and output coverage recorded. Check flash and EEPROM separately. No I/O Terminal or Decoder transfer has been verified on the project ECU.
+**Hardware requirement.** The Marelli software requires I/O Terminal hardware and online activation. The vendor's separate [free ST10Flasher](https://ioterminal.com/?page_id=738) lists the ST10F168 but specifies I/O Terminal hardware and the BOOTPIN method. Its page documents MCU flash access and gives no 95160 EEPROM read procedure. Neither page documents a sealed read with a generic KKL cable.
+
+**Implication for 59F Lab.** The three `7F 23 11` replies show that the ECU rejected the requested service in the tested session. They do not diagnose a missing power cycle. A relay could automate a key cycle or a full restart, but it supplies no memory transfer protocol. No I/O Terminal or Decoder transfer has been verified on the project ECU.
 
 ### Dimsport on the Punto 188
 

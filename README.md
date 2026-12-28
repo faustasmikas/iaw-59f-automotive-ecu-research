@@ -8,6 +8,8 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
+**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** is to read and verify the original flash and ECU EEPROM from the physical HW303 1808-0MZ. Both backups are still outstanding.
+
 **[Download 59F Lab 0.6](downloads/59F_Lab_0.6.zip)** · [Instructions](lab/0.6/README.md) · [Verification](docs/verification.md#lab-06-release-checks). Open **Flash read** to review previous header refusals without a cable. **Cable & ID → Test connection** checks three replies if you need to troubleshoot K-Line. The same executable can run this check without a browser. The memory protocol is unchanged.
 
 **[59F Lab 0.5 bench result](bench/1808-0MZ-lab05.md) — the 1808-0MZ rejected the first flash request in all three trials.** The ECU returned `7F 23 11` (service unsupported) after successful identification. No flash bytes were obtained. The operator confirmed that fault reading and live data still work. Keep the existing KKL setup and skip further 0.5 header attempts on this unit.
