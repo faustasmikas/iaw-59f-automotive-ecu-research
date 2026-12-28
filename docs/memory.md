@@ -52,7 +52,15 @@ The [ST10 comparison](../lab/0.3/ST10_compatibility.md) describes separate MCU p
 
 The [Dimsport Punto 188 application](https://www.dimsport.it/en/applications-list/unique/auto/fiat/punto-188/12l-8v-44kw59hp-iaw59f5af5nf-4/details/) has a more specific hardware match than the earlier tool comparisons. Page 1 of the [manufacturer's application sheet](https://www.dimsport.it/en/applications-list/unique/auto/fiat/punto-188/12l-8v-44kw59hp-iaw59f5af5nf-4/details/pdf/) explicitly lists **MARELLI 59F.M3 HW303** for the **1.2L 8V 44 kW** engine and gives **New Genius protocol `FLASH_0034`**. The sheet marks My Genius with a tick and New Trasdata BENCH with a cross. Page 2 describes New Genius serial communication through a diagnostic connector. The cross concerns that particular product and mode.
 
-This is a catalogue match. The sheet groups multiple ECU revisions and does not specify the software suffix, individual part number, physical read versus database file, memory coverage, or raw file export. `FLASH_0034` is a Dimsport product identifier, **not** a KWP service number or a protocol specification for a generic KKL cable. No Dimsport tool was tested here.
+The same sheet lists several different products. Read the protocol and pedal rows separately.
+
+| Dimsport product | What the manufacturer describes | Relevance to the 1808 backup |
+|---|---|---|
+| [Rapid FR / FRC2](https://www.dimsport.it/en/rapid/rapid-fr-2/) | Plug-in module that changes accelerator pedal response | No ECU memory read or write function. The pedal row is unrelated to `FLASH_0034`. |
+| [New Genius](https://www.dimsport.it/en/race/new-genius/) | Serial ECU reading and programming through a diagnostic connector | The Punto sheet assigns `FLASH_0034` to this tool. The sheet does not specify which operations are available on software `18080MZ`. |
+| [My Genius](https://www.dimsport.it/en/race/my-genius/) | Single-vehicle console for loading maps supplied by a tuner | A compatibility tick does not establish that the owner can export an editable dump. |
+
+This is a catalogue match. The sheet groups multiple ECU revisions and does not specify the software suffix, individual part number, physical read versus database file, memory coverage, or raw file export. A tool capable of programming a map can still lack a way to retrieve the ECU's current contents. `FLASH_0034` is Dimsport's protocol label. It gives no KWP service number or implementation details for a generic KKL cable. No Dimsport tool was tested here.
 
 Before spending money, [ask Dimsport](https://www.dimsport.it/en/contacts/) or a tool owner for confirmation using this question.
 
