@@ -34,6 +34,7 @@ Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automoti
 
 * **Offline** — the selected files can be compared, decoded and checked against the supplied definitions. The current [evidence index](docs/engine-control.md) distinguishes traced calculations, transferred names and uncertain units.
 * **On the bench** — the [1808-0MZ test](bench/1808-0MZ.md) demonstrates K-Line identification using one wiring arrangement. Individual ground paths, the vehicle speed source, memory coverage, programming and recovery remain unverified.
+* **Motorcycle tools on the Fiat** — [GuzziDiag and IAWDiag test](bench/1808-0MZ-guzzi.md). The PF1C profile returned data for 65 local identifiers. The separate flash Reader reported login success on four runs. The supplied logs contain no backup.
 * **59F Lab** — version 0.4 matched the MultiECUScan fault list and recorded 100 valid replies across ten sweeps at zero rpm. Throttle, coolant and intake air returned conditions-not-correct responses. Running-engine values still need validation. Only 0.1 includes simulated memory operations. No version reads or writes physical ECU flash or EEPROM.
 
 ## Project history

@@ -28,6 +28,8 @@ The Lab trial requests 10,400 baud, 8N1 with fast initialization. After a valid 
 
 The six motorcycle utility builds examined in the project used `1A 80` with a `5A 80` positive response. In isolated PC-side tests their ID calls rejected a synthetic `61 80` response containing the same record. Both Writer 0.24 builds excluded the 311,296-byte 1812 file in the list and left its local file mode at zero. The EEPROM utility's 2,048-byte output size and default handling of unknown hardware cannot establish Fiat support. These are host observations. No motorcycle program or decompiled implementation is distributed here.
 
+The [physical PF1C and memory utility tests](../bench/1808-0MZ-guzzi.md) now show that the project 1808 ECU returned the same 61-byte identity record to both ID services in their respective diagnostic sessions. The four Reader logs end at “Login Ok”. The four EEPROM and two Writer logs end at the identity date. The exact reason for stopping is unresolved. No submitted log demonstrates a transfer. Both Writer sessions selected a Ducati 59M file. Keep that image away from the Fiat ECU.
+
 The [ST10 comparison](../lab/0.3/ST10_compatibility.md) describes separate MCU programming software. Bootstrap communication is a distinct mechanism. An ID trial does not implement that protocol. Enabling boot mode would not turn Lab into a memory reader. Similar ST10 family names do not establish an exact part, a matching adapter, a flash map or separate EEPROM access. No drilling location or proven invasive procedure is established for this unit.
 
 ## 2. Establish what a proposed programmer really reads

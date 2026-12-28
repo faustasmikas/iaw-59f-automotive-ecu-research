@@ -4,6 +4,8 @@ The [first HW303 1808-0MZ identification test](1808-0MZ.md) covers a physical EC
 
 The [Lab 0.4 follow-up](1808-0MZ-lab04.md) covers the eight-code MultiECUScan comparison, all thirteen attempted live channels, three refusals, load units and the sensor reconnection test.
 
+The [GuzziDiag and IAWDiag comparison](1808-0MZ-guzzi.md) covers three byte traces, ten memory-utility logs and a [75-identifier response table](1808-0MZ-pf1c.csv). It documents a valid fault reply that the 0.4 parser rejects.
+
 [Bench59](Bench59/README.md) is a signal-source and logging prototype for a disconnected dummy-load bench. The example uses a Pico and Python. The sample CSVs contain generated data. They are unsuitable for calibration or pin verification. No working Fiat crank or cam waveform has been established here.
 
 Use the [loom worksheet](../wiring/README.md) first. Automotive inputs and inductive output stages need appropriate conditioning, isolation, loading and transient protection before any microcontroller or instrument is connected. Keep fuel and live ignition loads off the measurement bench.

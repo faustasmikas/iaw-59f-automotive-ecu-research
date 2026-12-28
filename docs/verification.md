@@ -60,8 +60,19 @@ For a private check of the original stationary capture, pass the ID, fault and l
 python3 tools/check_lab04_bench.py "/path/to/59F-ID (1).json" /path/to/59F-faults.json /path/to/59F-live.json
 ```
 
+### GuzziDiag and IAWDiag comparison
+
+Run `python3 tools/test_guzzi_bench.py` for frame tests and the public [identifier table](../bench/1808-0MZ-pf1c.csv) comparison with the 1812 reference. The bit agreement is for the queried identifiers only. For the [physical comparison](../bench/1808-0MZ-guzzi.md), the optional arguments are the two original ZIPs followed by the earlier Lab 0.4 fault JSON. The checker reads only log members of the archives and never executes the included programs or prints raw log lines.
+
+```sh
+python3 tools/check_guzzi_bench.py
+python3 tools/check_guzzi_bench.py "/private/to codex IAWDiag_V0.52.zip" "/private/flash eeprom test.zip" /private/59F-faults.json
+```
+
+The three diagnostic traces contain 602 request/reply pairs. The ten memory utility logs record program stages only. The optional check compares the Fiat identity and fault data, measurement coverage, the fault/control sequence and the terminal utility messages. It is specific to the original test. Private captures stay outside the repository.
+
 ## Boundaries of the evidence
 
 All four application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. Those tests did not involve a connected interface, a Windows runtime, native TunerPro import or a physical ECU.
 
-The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed offline review in Lab 0.3 and 0.4 and an independent frame check. The 0.4 browser also recognized four scans in the private AlfaOBD log. A subsequent 0.4 trial confirmed physical fault reading and Mode 01 capture on one stationary 1808. It did not establish sensor accuracy or operation with a running engine. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Flash and EEPROM transfers and recovery remain untested.
+The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed offline review in Lab 0.3 and 0.4 and an independent frame check. The 0.4 browser also recognized four scans in the private AlfaOBD log. A subsequent 0.4 trial confirmed physical fault reading and Mode 01 capture on one stationary 1808. It did not establish sensor accuracy or operation with a running engine. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Subsequent utility logs do not establish flash or EEPROM transfers or recovery.
