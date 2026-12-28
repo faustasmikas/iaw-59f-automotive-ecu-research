@@ -22,7 +22,8 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Use TunerPro | [BIN and XDF guide](docs/tunerpro.md) | File pairings, byte order, signed values, axes and checks before editing a copy |
 | Inspect the older ECU | [HW023 study](calibration/HW023_v2/Research.md) · [v2.1 corrections](calibration/HW023_VSS/VSS.md) | 3804-ML4 definitions, signal traces, comparisons and software tests |
 | Trace the donor harness | [Wiring guide](wiring/README.md) · [76-cavity worksheet](wiring/continuity.csv) | Two source descriptions, wire colours, conflicts and space for actual continuity results |
-| Identify a unit or compare two reads | [59F Lab 0.3](downloads/59F_Lab_0.3.zip) · [backup and programming guide](docs/memory.md) | Experimental K-Line identification and local comparison of existing BIN, EEPROM and Intel HEX files |
+| Identify a unit and log diagnostic data | [59F Lab 0.4](downloads/59F_Lab_0.4.zip) · [first test](lab/0.4/README.md) | Extended ID, AlfaOBD log review, experimental fault scan and live data with CSV export |
+| Compare existing reads | [Backup and programming guide](docs/memory.md) | Offline flash, EEPROM and Intel HEX file comparison in Lab |
 | Find an image | [Firmware index](firmware/README.md) · [manifest](firmware/manifest.csv) | 22 distinct binary references with origin, sizes, identity fields and hashes |
 | Run a bench experiment | [Bench59](bench/Bench59/README.md) | Signal generation and logging prototype with synthetic examples |
 | Check this repository | [Testing guide](docs/verification.md) · [download index](downloads/README.md) | Rebuild commands, test scope and package hashes |
@@ -33,7 +34,7 @@ Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automoti
 
 * **Offline** — the selected files can be compared, decoded and checked against the supplied definitions. The current [evidence index](docs/engine-control.md) distinguishes traced calculations, transferred names and uncertain units.
 * **On the bench** — the [1808-0MZ test](bench/1808-0MZ.md) demonstrates K-Line identification using one wiring arrangement. Individual ground paths, the vehicle speed source, memory coverage, programming and recovery remain unverified.
-* **59F Lab** — all versions offer an experimental live ID request. Only 0.1 includes simulated memory operations. They generate example files. No version programs a physical ECU.
+* **59F Lab** — version 0.4 rechecked the saved 1808 ID and four AlfaOBD fault lists. Its new fault and live-data requests have only been exercised against a simulated serial device. Only 0.1 includes simulated memory operations. No version reads or writes physical ECU flash or EEPROM.
 
 ## Project history
 

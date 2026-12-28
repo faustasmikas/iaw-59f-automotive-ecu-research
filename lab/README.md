@@ -4,13 +4,14 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 
 | Version | Download | Source and notes | Purpose |
 |---|---|---|---|
-| 0.3 | [ZIP](../downloads/59F_Lab_0.3.zip) | [Readme](0.3/README.md) · [Go and HTML](0.3/source) | Preferred version. Adds Intel HEX coverage and comparison to the ID trial and local file comparison |
+| 0.4 | [ZIP](../downloads/59F_Lab_0.4.zip) | [Readme](0.4/README.md) · [Source and tests](0.4/source) | Extended ID, AlfaOBD log import, experimental fault scan, OBD trends and CSV export, file checks |
+| 0.3 | [ZIP](../downloads/59F_Lab_0.3.zip) | [Readme](0.3/README.md) · [Go and HTML](0.3/source) | Adds Intel HEX coverage and comparison to the ID trial and local file comparison |
 | 0.2 | [ZIP](../downloads/59F_Lab_0.2.zip) | [Readme](0.2/README.md) · [Go and HTML](0.2/source) | Compares independent files and removes simulated memory operations |
 | 0.1 | [ZIP](../downloads/59F_Lab_0.1.zip) | [Readme](0.1/README.md) · [Go and HTML](0.1/source) | First experiment with a virtual memory bank and sample reference. Label any output as simulated |
 
 ## Scope
 
-All three use a local browser interface served by the application. The only live ECU operation is an experimental identification request. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
+All versions serve a local browser interface. Versions 0.1–0.3 only request identification on the cable. Version 0.4 adds two separate read-only experiments for one isolated bench ECU. It can ask for faults or poll a supported subset of 13 standard OBD parameters. These new requests still need testing on physical 1808-0MZ hardware. No release clears codes or transfers ECU memory. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
 
 [How to distinguish identity, flash and EEPROM](../docs/memory.md) · [ST10 evidence](0.3/ST10_compatibility.md) · [KKL and memory access evidence](0.3/Decoder_Evidence.md)
 

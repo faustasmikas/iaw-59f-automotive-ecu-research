@@ -9,9 +9,10 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 | Operation | What it produces | Current project support |
 |---|---|---|
 | K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
+| Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4](../lab/0.4/README.md) has experimental requests tested with a simulated serial peer. These responses provide no flash or EEPROM coverage. |
 | Read flash | Program and/or calibration bytes with defined coverage | Separate, confirmed programmer required |
 | Read ECU EEPROM | Persistent data specific to the target | Separate operation. Type, capacity and access on this donor unverified |
-| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2 and 0.3. Version 0.3 adds addressed Intel HEX |
+| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.4. Versions 0.3 and 0.4 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
 | Configure the FTDI EEPROM | Changes how the USB interface identifies or behaves | Unrelated to backing up ECU EEPROM. Keep normal cable settings for Lab |
 
@@ -19,9 +20,9 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 
 Read the ECU label and record hardware, variant, complete software marking and part number. Keep a separate record for each spare. Use the intact diagnostic connector or a verified bench harness. Resolve [the wiring conflicts](../wiring/README.md) before applying power. Confirm that the adapter has a real automotive K-Line transceiver. A bare USB UART connected to a 12 V diagnostic line risks damaging both devices.
 
-Extract [59F Lab 0.3](../downloads/59F_Lab_0.3.zip), start the program and open the loopback address in its console. Close other diagnostic programs, select the correct port, check the wiring confirmation and choose **Read ECU ID once**. Save the session JSON locally even on failure. A normal diagnostic application with confirmed Punto coverage is useful for independent comparison.
+Extract [59F Lab 0.4](../downloads/59F_Lab_0.4.zip), start the program and open the loopback address in its console. Close other diagnostic programs, select the correct port, check the wiring confirmation and choose **Read ECU ID once**. Save the session JSON locally even on failure. A normal diagnostic application with confirmed Punto coverage is useful for independent comparison.
 
-The Lab trial requests 10,400 baud, 8N1 with fast initialization. After a valid start response it tries `21 80` and expects a `61 80` prefix and 61 record bytes. The [trial source](../lab/0.3/source/protocol.go) and [1812 diagnostic evidence](../lab/0.3/Decoder_Evidence.md) explain the assumptions. A port opening successfully or the adapter echoing bytes does not prove that the ECU answered. A timeout does not establish that the ECU needs drilling or bootstrap access.
+The Lab trial requests 10,400 baud, 8N1 with fast initialization. After a valid start response it tries `21 80` and expects a `61 80` prefix and 61 record bytes. The [trial source](../lab/0.4/source/protocol.go) and [1812 diagnostic evidence](../lab/0.3/Decoder_Evidence.md) explain the assumptions. A port opening successfully or the adapter echoing bytes does not prove that the ECU answered. A timeout does not establish that the ECU needs drilling or bootstrap access.
 
 ### What the comparison tools taught us
 
@@ -43,7 +44,7 @@ For the tool and exact software version, obtain the supported ECU entry and the 
 1. Confirm the exact power and return paths, supply specifications, fusing and recovery procedure. Use a regulated supply suitable for the documented load and a stable PC connection. Keep the original ECU unchanged while validating the spare.
 2. With the supported programmer's documented **read** function, select the verified ECU and region. Save the original output without conversion or editing. If an operation first replaces the running application, stop and establish recovery before considering it a backup method.
 3. Start a second actual read of the same region to another file. Copying or renaming the first file is not independent. Repeat separately for any supported EEPROM operation.
-4. In Lab 0.3 choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
+4. In Lab 0.4 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
 5. Record the tool version, mode, hardware and software ID, date, bytes or address ranges and SHA-256 values in a private copy of the [record template](backup-record.csv). Keep an untouched second copy offline. Two matching reads prove repeatability for the returned bytes, not complete coverage.
 
 ## 4. Prepare, write and verify using supported equipment

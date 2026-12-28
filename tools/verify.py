@@ -75,6 +75,27 @@ def check_zip(path, data, depth=0):
     return members
 
 
+def check_lab04(path, entries):
+    """Match the packaged source, guide and notices against the release directory."""
+    root = ROOT / "lab/0.4"
+    source = {p.relative_to(root).as_posix(): digest(p.read_bytes())
+              for p in root.rglob("*") if p.is_file() and p.suffix in
+              {".md", ".go", ".mod", ".html", ".js", ".txt"}}
+    programs = {"59FLab-Windows-x64.exe": b"MZ", "59FLab-linux-amd64": b"\x7fELF"}
+    prefix = "59F_Lab_0.4/"
+    expected = set(source) | set(programs)
+    check(set(entries) == {prefix + f for f in expected | {"SHA256SUMS.txt"}}, path)
+    for name, sha in source.items():
+        check(entries[prefix + name] == sha, name)
+    with zipfile.ZipFile(path) as archive:
+        manifest = archive.read(prefix + "SHA256SUMS.txt").decode().splitlines()
+        check(manifest == [entries[prefix + name] + "  " + name for name in sorted(expected)],
+              "Lab 0.4 manifest coverage")
+        for name, sig in programs.items():
+            check(archive.read(prefix + name).startswith(sig), name)
+    COUNTS["Lab 0.4 source and documentation matches"] = len(source)
+
+
 def check_bench_identity():
     """Compare only public identification fields. No session log or serial port."""
     root = ROOT / "firmware"
@@ -85,6 +106,11 @@ def check_bench_identity():
     m3 = (root / "59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin").read_bytes()
     check(m3[0x43F8D:0x43F92] == iso and m3[0x43F96:0x43F9D] == b"18120MZ"
           and m3[0x43FA4:0x43FAC] == b"71736339", "1812 ISO match with different software")
+    # 1812 diagnostic service entries and the candidate Mode 01 support mask.
+    check(m3[0x4FA:0x500] == bytes.fromhex("18 00 9A 0B 02 00")
+          and m3[0x52A:0x530] == bytes.fromhex("01 00 16 23 02 00")
+          and m3[0x48662:0x48666] == bytes.fromhex("BE 3E B8 11"),
+          "1812 diagnostic reference offsets")
     for name in ("Tuning2", "v55", "New500_update"):
         image = (root / "Mixed_ID" / f"mrtrasf_{name}_mixed.bin").read_bytes()
         block = image[0x43FD0:0x43FD0 + 47]
@@ -114,10 +140,13 @@ check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
     COUNTS["archives"] += 1
+    if p.name == "59F_Lab_0.4.zip":
+        check_lab04(p, entries)
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 11 and COUNTS["Lab binaries"] == 6, "download inventory")
+check(COUNTS["archives"] == 12 and COUNTS["Lab binaries"] == 8
+      and COUNTS["Lab 0.4 source and documentation matches"] > 0, "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
     check(ET.parse(p).getroot().tag == "XDFFORMAT", p)
     COUNTS["XDFs"] += 1

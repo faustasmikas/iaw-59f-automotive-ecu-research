@@ -4,6 +4,7 @@ Choose a ZIP below and use GitHub's download button. Extract each package in a s
 
 | Package | Contents |
 |---|---|
+| [59F Lab 0.4](59F_Lab_0.4.zip) · [instructions](../lab/0.4/README.md) | Windows x64 and Linux amd64, source and tests, extended ID, AlfaOBD import, experimental fault scan and live data with CSV export, BIN and HEX comparison |
 | [59F Lab 0.3](59F_Lab_0.3.zip) | Windows and Linux, sources, tests, KKL identification trial, local BIN and HEX comparison, ST10 reference documentation |
 | [59F Lab 0.2](59F_Lab_0.2.zip) | Windows and Linux, sources, tests, identification and offline file comparison |
 | [59F Lab 0.1](59F_Lab_0.1.zip) | Windows and Linux, sources, tests and a simulated memory exercise |

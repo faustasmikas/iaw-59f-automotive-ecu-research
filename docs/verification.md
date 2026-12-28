@@ -31,7 +31,7 @@ The 1812 arithmetic replay checks 3,288 combinations. The older VSS test checks 
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source
 do
   (
     cd "$dir" &&
@@ -44,8 +44,14 @@ done
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
 
+### Lab 0.4 release checks
+
+On Linux amd64, run `python3 tools/pack_lab04.py` from the repository root to test, vet, rebuild both programs and update the ZIP and download manifest. The published build used Go 1.27.5. Different toolchains can change binary hashes. The repository checker compares every distributed 0.4 source file and notice with its browsable copy.
+
+For the optional browser check, install the Python Playwright package and Chromium. Run `python3 tools/test_lab04_ui.py` on Linux amd64 with Go on PATH. It substitutes a single pseudoterminal in a temporary build, exercises the UI with synthetic frames and checks exports and cancellation. The release executables contain no virtual adapter.
+
 ## Boundaries of the evidence
 
-All three application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. Those tests did not involve a connected interface, a Windows runtime, native TunerPro import or a physical ECU.
+All four application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. Those tests did not involve a connected interface, a Windows runtime, native TunerPro import or a physical ECU.
 
-The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed Lab 0.3 offline review and an independent frame check. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Flash and EEPROM transfers and recovery remain untested.
+The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed offline review in Lab 0.3 and 0.4 and an independent frame check. The 0.4 browser also recognized four scans in the private AlfaOBD log. Fault reading over K-Line and Mode 01 capture have only been tested with synthetic replies. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Flash and EEPROM transfers and recovery remain untested.

@@ -14,7 +14,7 @@ The COM port proves the USB side is visible. The K-Line electronics may also nee
 
 The project KKL cable appeared under `FTDIBUS` with `VID_0403+PID_6001`. The PCB markings read FT232RL and LM393. A live ECU reply confirmed diagnostic communication. USB identifiers alone cannot prove chip authenticity or a working K-Line connection.
 
-With the ECU disconnected, open **59F Lab 0.3 → Cable & ID → Refresh list**. The [Windows code](../lab/0.3/source/serial_windows.go) accepts both `+` and `&` between VID and PID. Windows may show a USB converter and a serial port for one cable. Match the **COM** entry to Device Manager by unplugging and reconnecting the USB cable, refreshing each time. The trailing `0000` in a device instance path is not a COM number. Record the COM number, driver provider and version. Leave **Read ECU ID once** for a verified diagnostic connection.
+With the ECU disconnected, open **59F Lab 0.4 → Cable & ID → Refresh list**. The [Windows code](../lab/0.4/source/serial_windows.go) accepts both `+` and `&` between VID and PID. Windows may show a USB converter and a serial port for one cable. Match the **COM** entry to Device Manager by unplugging and reconnecting the USB cable, refreshing each time. The trailing `0000` in a device instance path is not a COM number. Record the COM number, driver provider and version. Leave **Read ECU ID once** for a verified diagnostic connection.
 
 ## 2. Choose a connection
 
@@ -31,7 +31,7 @@ If any check is unresolved, stop here. On a verified bench harness use a fused, 
 ## 3. Compare two identification attempts on the same ECU
 
 1. **MultiECUScan** provides an independent check. Select the KKL interface and its COM port. For an EU EOBD donor choose the applicable **Fiat → Punto '99 or Punto '03 → 1.2 8V → Magneti Marelli IAW 4AF/4EF/59F/5AF EOBD Injection** profile. The [supported vehicles list](https://www.multiecuscan.net/SupportedVehiclesList.aspx) shows KL and INFO for both entries. The '99 list also contains a separate 59F profile. Check the actual donor variant and stop on a mismatch warning. Record the ECU information only. Skip resets, fault clearing and actuator tests. Disconnect and close the program to release the port.
-2. **[59F Lab 0.3](../downloads/59F_Lab_0.3.zip)** is experimental. Extract the ZIP, run `59FLab-Windows-x64.exe` on Windows x64, and keep the console open. In **Cable & ID**, select the same COM port. Once the connection and wiring are verified, tick the confirmation and click **Read ECU ID once**. Under **Session record**, choose **Save JSON** even on failure. Keep the original file private. When done, close Lab and switch off the ignition or bench power before unplugging.
+2. **[59F Lab 0.4](../downloads/59F_Lab_0.4.zip)** is experimental. Extract the ZIP, run `59FLab-Windows-x64.exe` on Windows x64, and keep the console open. In **Cable & ID**, select the same COM port. Once the connection and wiring are verified, tick the confirmation and click **Read ECU ID once**. Under **Session record**, choose **Save ID JSON** even on failure. Keep the original file private. When done, close Lab and switch off the ignition or bench power before unplugging.
 
 ## 4. Decide what to investigate next
 
@@ -44,4 +44,12 @@ If any check is unresolved, stop here. On a verified bench harness use a fused, 
 
 For troubleshooting, share only the donor/spare designation, bench or vehicle setup, label variant, hardware and software, cable VID/PID, MultiECUScan result and Lab stage/error with identifying data removed. Keep VINs, serial numbers, raw frames and session files private.
 
-**Stop after identification.** [Lab 0.3](../lab/0.3/README.md) cannot read or write ECU flash or EEPROM. A simulated BIN and the installer-derived 1812 image cannot restore your 1808 ECU. A timeout does not establish a need for boot mode or drilling. See [identification, backup and programming](memory.md) for what would constitute a verified backup.
+## 5. Optional 0.4 tests on one isolated bench ECU
+
+Keep the first connection limited to identification. Once it agrees with an independent tool, the [0.4 test guide](../lab/0.4/README.md) covers two separate experiments. Leave other diagnostic tools closed. Let each session time out before starting the next one.
+
+1. Choose **Fault codes → Read faults once → Save scan JSON**. Check the code list against a separate AlfaOBD or MultiECUScan session on the same setup. Lab never clears codes.
+2. Choose **Live data → One sweep → Start capture → Save trace JSON**. This uses functional addressing and expects one ECU to answer. If successful, try 10 sweeps and **Save CSV**. Disconnected sensors may report substitutes.
+3. Save the available trace privately and stop the trial on an unexpected response. Record the stage and error. The project has a confirmed physical ID exchange. These two new operations still need physical validation.
+
+**Keep memory operations separate.** Lab 0.4 cannot read or write ECU flash or EEPROM. A simulated BIN and the installer-derived 1812 image cannot restore your 1808 ECU. A timeout does not establish a need for boot mode or drilling. See [identification, backup and programming](memory.md) for what would constitute a verified backup.
