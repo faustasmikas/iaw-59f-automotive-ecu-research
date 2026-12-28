@@ -10,6 +10,12 @@
 
 The COM port proves the USB side is visible. The K-Line electronics may also need power from the diagnostic socket. A USB-only test cannot establish ECU communication.
 
+### Project cable check on Windows
+
+The received KKL cable for the **59F.M3 HW303 1808-0MZ** project appeared under `FTDIBUS` with `VID_0403+PID_6001`. This is consistent with the normal FTDI driver. The device-specific suffix has been omitted. The identifier alone cannot establish the exact chip model, authenticity, assigned COM port or a working K-Line connection.
+
+With the ECU disconnected, open **59F Lab 0.3 → Cable & ID → Refresh list**. The [Windows code](../lab/0.3/source/serial_windows.go) accepts both `+` and `&` between VID and PID. Windows may show a USB converter and a serial port for one cable. Match the **COM** entry to Device Manager by unplugging and reconnecting the USB cable, refreshing each time. The trailing `0000` in a device instance path is not a COM number. Record the COM number, driver provider and version. Leave **Read ECU ID once** for a verified diagnostic connection.
+
 ## 2. Choose a connection
 
 **If the Punto still has its working ECU and original wiring**, use its diagnostic socket to check the cable first. Leave the original ECU installed. Connect with ignition off, then turn the key to MAR with the engine stopped. Record this as a donor test. It tells you nothing about the spare's identity yet.
