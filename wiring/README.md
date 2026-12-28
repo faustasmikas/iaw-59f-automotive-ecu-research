@@ -19,6 +19,21 @@ The CSV transcribes the PDF separately from the project sketch and provides blan
 5. Identify the diagnostic wire at the unplugged diagnostic connector and trace the CAN pair separately. Do not infer bus polarity from matching wire colours. A verified physical wire still needs a compatible software function.
 6. Only after resolving the supply, return, protection and diagnostic wiring from the exact donor diagram should a qualified bench setup be energized. Follow the verified equipment and vehicle instructions. Keep fuel, injectors, coils and other high-energy loads isolated for identification.
 
+## Which feed does the programmer switch?
+
+On the **59F.M3 HW303 1808-0MZ**, the four functions are battery positive (B4), ignition (B17), K-Line (B16) and ground. The [project test](../bench/1808-0MZ.md) used two ground cavities plus the case. Both positive feeds were powered together. With B4 and B17 joined, opening their common supply removes both feeds. An ignition-only change cannot be observed with that connection.
+
+| Evidence | What it shows | What remains unknown |
+|---|---|---|
+| Supplied 59F Decoder, DE9 version, `PCB Layout.pdf` and `GBR/Copper2.GBR` | Tracing the labelled connector pads gives two distinct copper paths. **+15 (ignition) reaches RL1** and **B+ (battery) reaches RL2**. | The board layout alone cannot tell us whether either or both relays operate during a particular read or write. |
+| Supplied IAW Decoder v5.5, `board.png` and `interfaccia 59f collegamenti doppia immagine.bmp` | The photo shows two relays and four output terminals. Comparing the drawing with the numbered vendor view places red at B4, green at B17, yellow at B16 and black at B34. | The screw-terminal board differs from the DE9 board. The colour comparison is specific to this drawing. The relay designators and return ratings have no independent confirmation on this version. |
+| [I/O Terminal downloads](https://ioterminal.com/?page_id=148), *I/OT ECU Wiring Diagrams V20*, PDF page 6, upper figure | The 59F/5AF/4AF figure groups **4 and 17** under +12 V, **10 and 34** under GND and **16** under K-Line. It shows external connections only. | Grouping the feeds under one voltage does not specify their switching or prove they must be linked. The diagram does not specify case grounding. |
+| Same downloads page, *BEMODEADP1 schematic v1* | This adapter has a **single switched +12 V output** for ECU power. The interface supply is upstream of the relay. The diagram shows separate paths for ground and K-Line. | V20 calls for this adapter on pages 46, 48, 49 and 50 for other ECU families. Page 6 gives no such instruction for 59F. The exact module used with HW303 remains unconfirmed. |
+
+**How to distinguish the cases.** During an ordinary, supported read on a known working programmer, compare the two ECU-side voltages against the same verified ground with a suitable two-channel scope. A drop on B17 alone indicates an ignition cycle. If both drop, the ECU loses both positive feeds. If neither changes during a successful read, that setup completed the read without a visible supply cycle. Observe only. Do not interrupt a transfer or change the wiring under power.
+
+See [HW303 memory support](../docs/memory.md#io-terminal-on-hw303) for the manufacturer's claims and the limits of the KKL test.
+
 ## Disagreements that matter
 
 | Cavities | What to establish |

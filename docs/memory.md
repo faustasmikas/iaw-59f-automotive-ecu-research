@@ -11,7 +11,7 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 | K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
 | Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 received zero bytes in three trials. A supported read method is still needed. |
-| Read ECU EEPROM | Persistent data specific to the target | Separate operation. Type, capacity and access on this donor unverified |
+| Read ECU EEPROM | Persistent data specific to the target | [I/O Terminal lists 95160](#io-terminal-on-hw303) for HW303. No physical EEPROM read on this donor. |
 | Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.6. Versions 0.3–0.6 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
 | Configure the FTDI EEPROM | Changes how the USB interface identifies or behaves | Unrelated to backing up ECU EEPROM. Keep normal cable settings for Lab |
@@ -48,7 +48,15 @@ The [ST10 comparison](../lab/0.3/ST10_compatibility.md) describes separate MCU p
 
 [Lab 0.6](../lab/0.6/source/flash.go) still uses normal diagnostic identification and the same memory request. It has no ST10 bootstrap client. A hole would risk damaging the board or its seal without giving Lab any new capability. An ECU powered on a bench can still be communicating in its ordinary diagnostic session.
 
-### A matching commercial listing
+### I/O Terminal on HW303
+
+The [I/O Terminal Marelli support list](https://ioterminal.com/?page_id=223) explicitly lists **Fiat IAW 59F HW303/HW306**, **K-Line**, **ST10F168 R/W** and **95160 R/W**. Its [Marelli v41 announcement](https://ioterminal.com/) dated 17 September 2014 describes full flash and EEPROM reading and writing for the added 59F/5AF families. The [external connector drawing](../wiring/README.md#which-feed-does-the-programmer-switch) matches the five numbered cavities used on the project bench. These are good reasons to pursue a sealed read first. The list omits the software suffix and says nothing about file format, padding or exact ranges returned on Fiat 55181132.
+
+**Processor correction.** The vendor assigns ST10F269 to **59F HW603/HW607**. Treat the [older F269 comparison](../lab/0.3/ST10_compatibility.md) as conditional for HW303. [ST's F269 datasheet, page 6](https://www.st.com/resource/en/datasheet/st10f269.pdf#page=6) describes a change in flash control from the F168. Neither a support list nor the 304 KiB 1812-0MZ installer image establishes the silicon fitted to the physical 1808-0MZ.
+
+**Implication for 59F Lab.** The three `7F 23 11` replies show that the ECU rejected the requested service in the tested session. They do not diagnose a missing power cycle. A relay could automate a key cycle or a full restart, but it supplies no memory transfer protocol. The next useful evidence is a successful, read-only HW303 session with the tool, software ID, adapter, power connections and output coverage recorded. Check flash and EEPROM separately. No I/O Terminal or Decoder transfer has been verified on the project ECU.
+
+### Dimsport on the Punto 188
 
 The [Dimsport Punto 188 application](https://www.dimsport.it/en/applications-list/unique/auto/fiat/punto-188/12l-8v-44kw59hp-iaw59f5af5nf-4/details/) has a more specific hardware match than the earlier tool comparisons. Page 1 of the [manufacturer's application sheet](https://www.dimsport.it/en/applications-list/unique/auto/fiat/punto-188/12l-8v-44kw59hp-iaw59f5af5nf-4/details/pdf/) explicitly lists **MARELLI 59F.M3 HW303** for the **1.2L 8V 44 kW** engine and gives **New Genius protocol `FLASH_0034`**. The sheet marks My Genius with a tick and New Trasdata BENCH with a cross. Page 2 describes New Genius serial communication through a diagnostic connector. The cross concerns that particular product and mode.
 
