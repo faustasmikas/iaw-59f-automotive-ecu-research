@@ -24,20 +24,20 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def go(system, *args):
+def go(system, *args, lab=LAB):
     env = dict(os.environ, GOOS=system, GOARCH="amd64", CGO_ENABLED="0", GOFLAGS="", GOWORK="off")
-    subprocess.run(["go", *args], cwd=LAB / "source", env=env, check=True)
+    subprocess.run(["go", *args], cwd=lab / "source", env=env, check=True)
 
 
-def pack():
-    package = DOWNLOADS / (RELEASE + ".zip")
-    files = {path: (LAB / path).read_bytes() for path in FILES}
-    go("linux", "test", "-buildvcs=false", "-count=1", "-timeout", "45s", "./...")
+def pack(lab=LAB, release=RELEASE, members=FILES):
+    package = DOWNLOADS / (release + ".zip")
+    files = {path: (lab / path).read_bytes() for path in members}
+    go("linux", "test", "-buildvcs=false", "-count=1", "-timeout", "45s", "./...", lab=lab)
     with tempfile.TemporaryDirectory() as tmp:
         for system, name in PLATFORMS.items():
-            go(system, "vet", "-buildvcs=false", "./...")
+            go(system, "vet", "-buildvcs=false", "./...", lab=lab)
             output = Path(tmp) / name
-            go(system, "build", "-buildvcs=false", "-trimpath", "-ldflags=-s -w", "-o", output, ".")
+            go(system, "build", "-buildvcs=false", "-trimpath", "-ldflags=-s -w", "-o", output, ".", lab=lab)
             files[name] = output.read_bytes()
     files["SHA256SUMS.txt"] = "".join(
         f"{sha(files[name])}  {name}\n" for name in sorted(files)
@@ -46,7 +46,7 @@ def pack():
         archive = Path(tmp) / package.name
         with zipfile.ZipFile(archive, "w") as out:
             for name in sorted(files):
-                info = zipfile.ZipInfo(f"{RELEASE}/{name}", date_time=(2026, 1, 1, 0, 0, 0))
+                info = zipfile.ZipInfo(f"{release}/{name}", date_time=(2026, 1, 1, 0, 0, 0))
                 info.create_system = 3
                 info.external_attr = (0o100755 if name in PLATFORMS.values() else 0o100644) << 16
                 out.writestr(info, files[name], compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)

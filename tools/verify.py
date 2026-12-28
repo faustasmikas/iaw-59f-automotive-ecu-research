@@ -75,14 +75,14 @@ def check_zip(path, data, depth=0):
     return members
 
 
-def check_lab04(path, entries):
+def check_lab(path, entries, version):
     """Match the packaged source, guide and notices against the release directory."""
-    root = ROOT / "lab/0.4"
+    root = ROOT / "lab" / version
     source = {p.relative_to(root).as_posix(): digest(p.read_bytes())
               for p in root.rglob("*") if p.is_file() and p.suffix in
-              {".md", ".go", ".mod", ".html", ".js", ".txt"}}
+              {".md", ".go", ".mod", ".html", ".js", ".txt", ".py"}}
     programs = {"59FLab-Windows-x64.exe": b"MZ", "59FLab-linux-amd64": b"\x7fELF"}
-    prefix = "59F_Lab_0.4/"
+    prefix = f"59F_Lab_{version}/"
     expected = set(source) | set(programs)
     check(set(entries) == {prefix + f for f in expected | {"SHA256SUMS.txt"}}, path)
     for name, sha in source.items():
@@ -90,10 +90,10 @@ def check_lab04(path, entries):
     with zipfile.ZipFile(path) as archive:
         manifest = archive.read(prefix + "SHA256SUMS.txt").decode().splitlines()
         check(manifest == [entries[prefix + name] + "  " + name for name in sorted(expected)],
-              "Lab 0.4 manifest coverage")
+              f"Lab {version} manifest coverage")
         for name, sig in programs.items():
             check(archive.read(prefix + name).startswith(sig), name)
-    COUNTS["Lab 0.4 source and documentation matches"] = len(source)
+    COUNTS[f"Lab {version} source and documentation matches"] = len(source)
 
 
 def check_bench_identity():
@@ -140,13 +140,14 @@ check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
     COUNTS["archives"] += 1
-    if p.name == "59F_Lab_0.4.zip":
-        check_lab04(p, entries)
+    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip"}:
+        check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 12 and COUNTS["Lab binaries"] == 8
-      and COUNTS["Lab 0.4 source and documentation matches"] > 0, "download inventory")
+check(COUNTS["archives"] == 13 and COUNTS["Lab binaries"] == 10
+      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5")),
+      "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
     check(ET.parse(p).getroot().tag == "XDFFORMAT", p)
     COUNTS["XDFs"] += 1

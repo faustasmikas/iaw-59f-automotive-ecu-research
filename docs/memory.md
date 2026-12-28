@@ -2,7 +2,7 @@
 
 If you just received a spare ECU or a KKL cable, start with the [first connection checklist](first-connection.md).
 
-**Current limit.** There is no demonstrated flash or EEPROM transfer on the project 59F.M3 HW303 1808-0MZ using a generic 409.1 KKL cable. This guide separates the available ID trial, analysis of existing files and the steps that require a programmer with confirmed support. A simulated download or installer image cannot recover the contents of an individual ECU.
+**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. No verified physical flash or EEPROM backup is available. The 1812 installer image cannot recover the contents of an individual ECU.
 
 ## Which operation do you need?
 
@@ -10,9 +10,9 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 |---|---|---|
 | K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
-| Read flash | Program and/or calibration bytes with defined coverage | Separate, confirmed programmer required |
+| Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 received zero bytes in three trials. A supported read method is still needed. |
 | Read ECU EEPROM | Persistent data specific to the target | Separate operation. Type, capacity and access on this donor unverified |
-| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.4. Versions 0.3 and 0.4 include addressed Intel HEX |
+| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.5. Versions 0.3–0.5 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
 | Configure the FTDI EEPROM | Changes how the USB interface identifies or behaves | Unrelated to backing up ECU EEPROM. Keep normal cable settings for Lab |
 
@@ -23,6 +23,12 @@ Read the ECU label and record hardware, variant, complete software marking and p
 Extract [59F Lab 0.4](../downloads/59F_Lab_0.4.zip), start the program and open the loopback address in its console. Close other diagnostic programs, select the correct port, check the wiring confirmation and choose **Read ECU ID once**. Save the session JSON locally even on failure. A normal diagnostic application with confirmed Punto coverage is useful for independent comparison.
 
 The Lab trial requests 10,400 baud, 8N1 with fast initialization. After a valid start response it tries `21 80` and expects a `61 80` prefix and 61 record bytes. The [trial source](../lab/0.4/source/protocol.go) and [1812 diagnostic evidence](../lab/0.3/Decoder_Evidence.md) explain the assumptions. A port opening successfully or the adapter echoing bytes does not prove that the ECU answered. A timeout does not establish that the ECU needs drilling or bootstrap access.
+
+### What Lab 0.5 established
+
+The [reader](../lab/0.5/source/flash.go) uses the established physical session and a fixed KWP2000 request. The matching live ID permits a 32-byte request at proposed CPU address `0x047F80`. In each [reported run](../bench/1808-0MZ-lab05.md), the ECU replied `7F 23 11`. No address, calibration offset, map or recovery image has been verified by this trial. Keep the existing wiring and cable settings. Skip further identical attempts.
+
+With simulated replies the two-stage workflow checks 80 header bytes and a candidate 29,216-byte calibration window. The [file and address analysis](../lab/0.5/Flash_read.md) explains the model. The successful export path has only been tested offline. A partial HEX preserves gaps. A calibration-only BIN starts at a different offset than the 304 KiB XDF. Neither export provides a restorable backup.
 
 ### What the comparison tools taught us
 
@@ -46,7 +52,7 @@ For the tool and exact software version, obtain the supported ECU entry and the 
 1. Confirm the exact power and return paths, supply specifications, fusing and recovery procedure. Use a regulated supply suitable for the documented load and a stable PC connection. Keep the original ECU unchanged while validating the spare.
 2. With the supported programmer's documented **read** function, select the verified ECU and region. Save the original output without conversion or editing. If an operation first replaces the running application, stop and establish recovery before considering it a backup method.
 3. Start a second actual read of the same region to another file. Copying or renaming the first file is not independent. Repeat separately for any supported EEPROM operation.
-4. In Lab 0.4 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
+4. In Lab 0.4 or 0.5 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
 5. Record the tool version, mode, hardware and software ID, date, bytes or address ranges and SHA-256 values in a private copy of the [record template](backup-record.csv). Keep an untouched second copy offline. Two matching reads prove repeatability for the returned bytes, not complete coverage.
 
 ## 4. Prepare, write and verify using supported equipment

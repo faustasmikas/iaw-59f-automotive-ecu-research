@@ -31,7 +31,7 @@ The 1812 arithmetic replay checks 3,288 combinations. The older VSS test checks 
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source
 do
   (
     cd "$dir" &&
@@ -43,6 +43,31 @@ done
 ```
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
+
+### Lab 0.5 release checks
+
+The [0.5 guide](../lab/0.5/README.md) records the release-time test plan. Read the [physical follow-up](../bench/1808-0MZ-lab05.md) before considering it. Run the following from the repository root on Linux amd64 with Go on PATH.
+
+```sh
+python3 tools/check_lab05_flash.py
+python3 tools/pack_lab05.py
+python3 tools/verify.py
+python3 tools/pack_interactive.py --check
+```
+
+The first command checks source instruction locations, header fields, service tables and catalogue coverage using five reference files. The builder runs the Go tests and Linux and Windows vet checks before building the binaries and manifest. The distributed ZIP used Go 1.27.5. The repository check matches 21 packaged source, guide and notice files to the release directory.
+
+With Playwright and Chromium installed, `python3 tools/test_lab05_ui.py --diagnostics` exercises the flash tab through a Linux pseudoterminal plus the previous diagnostic and comparison tabs. The test substitutes the port only in a temporary build. It checks refusal, echo only, wrong target, cancellation, changed data, pending responses and a virtual calibration transfer of 1,834 exchanges. It also checks the independent report parser against altered or incomplete exports. The optional `--id /private/ID.json` replays the original start and ID replies before a synthetic refusal. That option is incompatible with `--artifacts` to avoid writing private files.
+
+### Physical 0.5 header reports
+
+Run `python3 tools/check_lab05_bench.py` for the public [negative reply](../bench/1808-0MZ-lab05.md). With private inputs, the following verifies the three original reports against the earlier 0.4 identification trace, including all nine exchanges. Keep the files outside Git.
+
+```sh
+python3 tools/check_lab05_bench.py --id /private/ID.json /private/header1.json /private/header2.json /private/header3.json
+```
+
+For a single 0.5 report, `python3 lab/0.5/check_capture.py /private/report.json` checks the trace without opening a device. Each of the original three returns exit code 2, indicating a recorded negative memory reply. Exit code 0 requires two matched passes. Exit code 1 means the files could not be verified.
 
 ### Lab 0.4 release checks
 
@@ -73,6 +98,6 @@ The three diagnostic traces contain 602 request/reply pairs. The ten memory util
 
 ## Boundaries of the evidence
 
-All four application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. Those tests did not involve a connected interface, a Windows runtime, native TunerPro import or a physical ECU.
+All five application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. Those tests did not involve a connected interface, a Windows runtime, native TunerPro import or a physical ECU.
 
-The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed offline review in Lab 0.3 and 0.4 and an independent frame check. The 0.4 browser also recognized four scans in the private AlfaOBD log. A subsequent 0.4 trial confirmed physical fault reading and Mode 01 capture on one stationary 1808. It did not establish sensor accuracy or operation with a running engine. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Subsequent utility logs do not establish flash or EEPROM transfers or recovery.
+The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed offline review in Lab 0.3 and 0.4 and an independent frame check. The 0.4 browser also recognized four scans in the private AlfaOBD log. A subsequent 0.4 trial confirmed physical fault reading and Mode 01 capture on one stationary 1808. It did not establish sensor accuracy or operation with a running engine. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. The subsequent 0.5 flash trial established that the tested ECU declined the first request. The operator reported working DTC and live data functions. No successful flash, EEPROM or recovery operation was demonstrated.

@@ -8,6 +8,8 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
+**[59F Lab 0.5 bench result](bench/1808-0MZ-lab05.md) — the 1808-0MZ rejected the first flash request in all three trials.** The ECU returned `7F 23 11` (service unsupported) after successful identification. No flash bytes were obtained. The operator confirmed that fault reading and live data still work. Keep the existing KKL setup and skip further 0.5 header attempts on this unit.
+
 **59F Lab 0.4 identified the HW303 / 1808-0MZ, read eight faults and logged ten channels on the bench.** See the [physical test results](bench/1808-0MZ-lab04.md) for the three refused sensors and the difference between load percentage and kg/h. The [first physical test](bench/1808-0MZ.md) matches Fiat part **55181132** across the ECU label and diagnostic tools. No verified flash or EEPROM backup exists here for that ECU. Keep the **HW303 / 1812-0MZ** M3 installer image for offline study. The other 1808 reference is an M1 HW304 with a different software suffix.
 
 ## Start here
@@ -23,6 +25,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Inspect the older ECU | [HW023 study](calibration/HW023_v2/Research.md) · [v2.1 corrections](calibration/HW023_VSS/VSS.md) | 3804-ML4 definitions, signal traces, comparisons and software tests |
 | Trace the donor harness | [Wiring guide](wiring/README.md) · [76-cavity worksheet](wiring/continuity.csv) | Two source descriptions, wire colours, conflicts and space for actual continuity results |
 | Identify a unit and log diagnostic data | [59F Lab 0.4](downloads/59F_Lab_0.4.zip) · [first test](lab/0.4/README.md) | Extended ID, AlfaOBD log review, experimental fault scan and live data with CSV export |
+| Review the 0.5 KKL flash trial | [59F Lab 0.5](downloads/59F_Lab_0.5.zip) · [bench result](bench/1808-0MZ-lab05.md) · [reader design](lab/0.5/Flash_read.md) | The three physical runs ended before the header. Only the virtual serial test reached the two-pass calibration read. |
 | Compare existing reads | [Backup and programming guide](docs/memory.md) | Offline flash, EEPROM and Intel HEX file comparison in Lab |
 | Find an image | [Firmware index](firmware/README.md) · [manifest](firmware/manifest.csv) | 22 distinct binary references with origin, sizes, identity fields and hashes |
 | Run a bench experiment | [Bench59](bench/Bench59/README.md) | Signal generation and logging prototype with synthetic examples |
@@ -35,7 +38,7 @@ Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automoti
 * **Offline** — the selected files can be compared, decoded and checked against the supplied definitions. The current [evidence index](docs/engine-control.md) distinguishes traced calculations, transferred names and uncertain units.
 * **On the bench** — the [1808-0MZ test](bench/1808-0MZ.md) demonstrates K-Line identification using one wiring arrangement. Individual ground paths, the vehicle speed source, memory coverage, programming and recovery remain unverified.
 * **Motorcycle tools on the Fiat** — [GuzziDiag and IAWDiag test](bench/1808-0MZ-guzzi.md). The PF1C profile returned data for 65 local identifiers. The [Windows flash Reader 0.28 check](bench/1808-0MZ-guzzi.md#why-reader-028-deleted-the-bin) reproduced the failed download. This build lacks a 59F profile. No backup was obtained.
-* **59F Lab** — version 0.4 matched the MultiECUScan fault list and recorded 100 valid replies across ten sweeps at zero rpm. Throttle, coolant and intake air returned conditions-not-correct responses. Running-engine values still need validation. Only 0.1 includes simulated memory operations. No version reads or writes physical ECU flash or EEPROM.
+* **59F Lab** — version 0.4 matched the MultiECUScan fault list and recorded 100 valid replies across ten sweeps at zero rpm. Throttle, coolant and intake air returned conditions-not-correct responses. Running-engine values still need validation. Version 0.1 includes a simulator. Version 0.5 sends fixed read requests on the cable. The virtual serial test covered 1,834 exchanges for the calibration run. The [three physical reports](bench/1808-0MZ-lab05.md) confirm refusal in the ordinary session. No version writes ECU memory.
 
 ## Project history
 

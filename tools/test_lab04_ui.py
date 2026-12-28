@@ -23,10 +23,10 @@ ROOT = Path(__file__).resolve().parents[1]
 HEX = bytes.fromhex
 
 
-def build_test_copy(tmp):
+def build_test_copy(tmp, version="0.4"):
     # The release contains neither this port alias nor the test responder.
     src = tmp / "source"
-    shutil.copytree(ROOT / "lab/0.4/source", src)
+    shutil.copytree(ROOT / "lab" / version / "source", src)
     file = src / "serial_linux.go"
     code = file.read_text()
     start, end = "func devices() []Device {", "return openTTY(name)"
@@ -92,7 +92,7 @@ def respond(master, stop, sent, errors):
         errors.append(repr(exc))
 
 
-def exercise(page, slave, sent):
+def exercise(page, slave, sent, version="0.4"):
     def save(name):
         with page.expect_download() as downloaded:
             page.click("#" + name)
@@ -163,12 +163,12 @@ def exercise(page, slave, sent):
     page.set_input_files("#hx1", {"name": "example.hex", "mimeType": "text/plain",
                                   "buffer": b":0400000001020304F2\n:00000001FF\n"})
     page.wait_for_selector("#hxout:enabled")
-    assert json.loads(save("hxout"))["tool"] == "59F Lab 0.4"
+    assert json.loads(save("hxout"))["tool"] == "59F Lab " + version
     assert count == len(sent)
 
 
-def run(tmp):
-    app = build_test_copy(tmp)
+def run(tmp, version="0.4"):
+    app = build_test_copy(tmp, version)
     master, slave = pty.openpty()
     tty.setraw(slave)
     stop, errors, sent = threading.Event(), [], []
@@ -183,7 +183,7 @@ def run(tmp):
             page = browser.new_page(accept_downloads=True)
             page.on("pageerror", lambda exc: errors.append(str(exc)))
             page.goto(url)
-            exercise(page, slave, sent)
+            exercise(page, slave, sent, version)
             browser.close()
     finally:
         stop.set()

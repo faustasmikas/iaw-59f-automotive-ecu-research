@@ -26,8 +26,8 @@ For the HW303 **main fuel map**, choose **Fuel** on the menu or **Fuel divisor**
 
 ## 59F Lab
 
-The Lab screens use a local application server. Extract [59F Lab 0.4](../downloads/59F_Lab_0.4.zip) and follow the [launch instructions](../lab/0.4/README.md) for Cable & ID, Fault codes, Live data, Check readback and ST10 HEX. The ID and AlfaOBD log viewers work without a cable. [0.3](../downloads/59F_Lab_0.3.zip) includes the HEX viewer and file comparison. [0.2](../downloads/59F_Lab_0.2.zip) and [0.1](../downloads/59F_Lab_0.1.zip) are earlier releases. See the [version guide](../lab/README.md).
+The Lab screens use a local application server. Extract [59F Lab 0.5](../downloads/59F_Lab_0.5.zip) and follow the [launch instructions](../lab/0.5/README.md) for Cable & ID, **[Flash read](../lab/0.5/README.md#first-flash-test)**, Fault codes, Live data, Check readback and ST10 HEX. The ID and AlfaOBD log viewers work without a cable. The [physical 0.5 flash trial](../bench/1808-0MZ-lab05.md) returned service unsupported. No ECU memory data were obtained. [0.4](../downloads/59F_Lab_0.4.zip) retains the earlier diagnostics. See the [version guide](../lab/README.md) for all releases.
 
 ## Updating the offline ZIP
 
-After changing a tool or the menu, run `python3 tools/pack_interactive.py` from the repository root. Use `python3 tools/pack_interactive.py --check` to compare every bundled page with its source. The build skips the two HTML templates and the three Lab application screens.
+After changing a tool or the menu, run `python3 tools/pack_interactive.py` from the repository root. Use `python3 tools/pack_interactive.py --check` to compare every bundled page with its source. The build skips the two HTML templates and all Lab application screens.
