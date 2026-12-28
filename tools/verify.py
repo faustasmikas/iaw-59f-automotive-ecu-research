@@ -75,6 +75,29 @@ def check_zip(path, data, depth=0):
     return members
 
 
+def check_bench_identity():
+    """Compare only public identification fields. No session log or serial port."""
+    root = ROOT / "firmware"
+    iso = bytes.fromhex("0D 07 8F 19 91")
+    # First 42 record bytes in the bench report, including versions and padding.
+    fields = b"55181132   IAW59FHW303\x00" + b"18080MZ    \x00\x0059FM3 "
+    check(len(fields) == 42, "1808 public ID length")
+    m3 = (root / "59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin").read_bytes()
+    check(m3[0x43F8D:0x43F92] == iso and m3[0x43F96:0x43F9D] == b"18120MZ"
+          and m3[0x43FA4:0x43FAC] == b"71736339", "1812 ISO match with different software")
+    for name in ("Tuning2", "v55", "New500_update"):
+        image = (root / "Mixed_ID" / f"mrtrasf_{name}_mixed.bin").read_bytes()
+        block = image[0x43FD0:0x43FD0 + 47]
+        check(image[0x43F96:0x43F9D] == b"18120YZ", name + " primary software")
+        check(block[42:] == bytes.fromhex("0D 07 9B 01 85") != iso, name + " secondary ISO")
+        if name == "New500_update":
+            check(block[:11] == fields[:11] and block[23:34] == fields[23:34]
+                  and block[11:22] != fields[11:22], name + " secondary hardware conflict")
+        else:
+            check(block[:44] == fields + iso[:2], name + " partial secondary ID match")
+    COUNTS["bench identity comparisons"] = 4
+
+
 for directory in ("downloads", "firmware", "calibration/HW303_1812", "calibration/HW023_v2"):
     check_manifest(directory)
 firmware = set()
@@ -84,6 +107,7 @@ for row in inventory:
     check(int(row["bytes"]) == len(raw) and row["sha256"] == digest(raw), row["bin_path"])
     firmware.add(digest(raw))
 check(len(inventory) == len(firmware) == 22, "firmware inventory")
+check_bench_identity()
 COUNTS["firmware images"] = len(firmware)
 check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").rglob("*.bin")}
       == {r["bin_path"] for r in inventory}, "all BINs indexed")

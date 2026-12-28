@@ -8,7 +8,7 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 
 | Operation | What it produces | Current project support |
 |---|---|---|
-| K-Line identification | A response with identification fields and a session log | Experimental in 59F Lab 0.1–0.3. No live donor result |
+| K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
 | Read flash | Program and/or calibration bytes with defined coverage | Separate, confirmed programmer required |
 | Read ECU EEPROM | Persistent data specific to the target | Separate operation. Type, capacity and access on this donor unverified |
 | Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2 and 0.3. Version 0.3 adds addressed Intel HEX |

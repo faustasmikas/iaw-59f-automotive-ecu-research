@@ -8,7 +8,7 @@ A **BIN** is a sequence of bytes. An **XDF** describes offsets, widths, signedne
 |---|---|---|
 | 59F.M3 HW303 1812-0MZ, 311,296 bytes | [71736339](../firmware/59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin) | [Research 0.9, raw with linked axes](../calibration/HW303_1812/IAW59F_M3_HW303_1812-0MZ.xdf) |
 | 59F.M3 HW023 3804-ML4, 262,144 bytes | [46820323](../firmware/Earlier_uploads/IAW59F_M3_HW023_3804-ML4_46820323.bin) | [v2.1, scaled labels](../calibration/HW023_VSS/HW023_3804ML4_units_v2_1.xdf) |
-| 59F.M3 HW303 1808-0MZ | No confirmed M3 read here | No verified definition here |
+| 59F.M3 HW303 1808-0MZ | [55181132 identified](../bench/1808-0MZ.md), no verified flash image | No verified definition here |
 
 Check the full SHA-256 against the [firmware inventory](../firmware/manifest.csv). One 256 KiB installer file has a similar name to the HW023 study target and a conflicting embedded hardware field. The link above selects the exact earlier upload.
 

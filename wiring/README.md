@@ -1,6 +1,6 @@
 # Punto 188 loom identification
 
-**This is an unpowered tracing guide.** The 59F.M3 HW303 1808-0MZ has two 38-way connectors. The supplied sketch and [Punto pinout PDF](Punto_59F_pinout_reference.pdf) disagree on orientation and on several assignments. This repository has no independently tested bench power diagram. Avoid applying power, grounding a spare cavity or connecting an ECU output to a logic pin on the basis of these tables.
+**This is an unpowered tracing guide.** The 59F.M3 HW303 1808-0MZ has two 38-way connectors. The supplied sketch and [Punto pinout PDF](Punto_59F_pinout_reference.pdf) disagree on orientation and on several assignments. The [first physical ID test](../bench/1808-0MZ.md) records one working combination. It did not establish the minimum wiring or the current rating of any return. Avoid applying power, grounding a spare cavity or connecting an ECU output to a logic pin on the basis of these tables.
 
 [Print the loom check](Punto_59F_loom_check.pdf) · [Download the 76-cavity CSV](continuity.csv) · [Review the older HW023 VSS logic](../calibration/HW023_VSS/VSS.md)
 
@@ -23,9 +23,9 @@ The CSV transcribes the PDF separately from the project sketch and provides blan
 
 | Cavities | What to establish |
 |---|---|
-| B4 and B17 | The Punto PDF lists B4 as battery via fuse 18 and B17 as ignition via fuse 16, both 7.5 A on that drawing. Other bench notes combine the feeds. Verify them independently and retain the correct protection. |
-| B10, B34 and case | A generic bench guide suggests grounds on 10 and 34. B10 is undocumented in the Punto PDF. B34 is a lambda screen. Leave both unbridged. The project's case-ground assumption is also unverified. Locate the original ground eyelet and power return. |
-| B16 | Candidate K-Line. The Punto PDF says multifunction module. Confirm the route to diagnostic connector pin 7. On a standard OBD socket 4 and 5 are grounds and 16 is supply. Those socket numbers do not identify ECU pins. |
+| B4 and B17 | Both were powered in the working test. The Punto PDF lists B4 as battery via fuse 18 and B17 as ignition via fuse 16, both 7.5 A on that drawing. Verify them independently and retain the correct protection. |
+| B10, B34 and case | All were grounded simultaneously during the test. B10 is undocumented in the Punto PDF. B34 is a lambda screen. Neither pin is established as a power return. Locate the original ground eyelet and return before using a new harness. |
+| B16 | The operator used B16 for K-Line and obtained valid ECU responses. The Punto PDF says multifunction module. Confirm the vehicle route to diagnostic connector pin 7. On a standard OBD socket 4 and 5 are grounds and 16 is supply. Those socket numbers do not identify ECU pins. |
 | B20 and B29 | Candidate CAN pair. Both are red/white on the PDF. Verify endpoints, polarity and bus topology before connecting anything. |
 | A13, A14, A22, A29 | The PDF labels three wires VSS. The alternative intake-sensor hypothesis is A13 MAP, A14 IAT, A22 reference and A29 return. The related four-pin sensor drawing gives component pins 4, 2, 3 and 1 respectively. Check the intake plug directly. |
 | A20, A24, A32 | The sketch omits the cam signal. Trace the cam and throttle connectors. Related wiring suggests cam return, signal and supply respectively. Check shared connections. |

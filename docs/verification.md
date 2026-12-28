@@ -46,4 +46,6 @@ The [release readmes](../lab/README.md) include build commands. Run the separate
 
 ## Boundaries of the evidence
 
-All three application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. There was no connected KKL interface, Windows runtime test, native TunerPro import or physical ECU read, write or recovery test during publication. The 1808-0MZ target remains unverified.
+All three application versions passed their offline Go tests and vet checks in the publishing environment. The reference checks, calculation replay, HW023 speed checks and synthetic bench tests also passed. Those tests did not involve a connected interface, a Windows runtime, native TunerPro import or a physical ECU.
+
+The later [physical 1808-0MZ test](../bench/1808-0MZ.md) provided one successful Lab ID trace. The private exchange passed Lab 0.3 offline review and an independent frame check. The repository checker compares the public identity fields against the 1812 M3 and three mixed-ID references. It has no access to the private capture. Flash and EEPROM transfers and recovery remain untested.

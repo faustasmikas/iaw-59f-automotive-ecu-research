@@ -1,6 +1,6 @@
 # First connection with a 409.1 KKL cable
 
-**Aim for one repeatable ECU identification response.** The expected Punto Mk2 1.2 8V label is **IAW 59F.M3 HW303 1808-0MZ**. This procedure has been checked against the software and wiring references. A physical test on this ECU is still pending.
+**Aim for one repeatable ECU identification response.** The [first successful bench session](../bench/1808-0MZ.md) identified an **IAW 59F.M3 HW303 1808-0MZ**, Fiat drawing number **55181132**. Keep separate records for each unit.
 
 ## 1. Leave the ECU disconnected
 
@@ -12,7 +12,7 @@ The COM port proves the USB side is visible. The K-Line electronics may also nee
 
 ### Project cable check on Windows
 
-The received KKL cable for the **59F.M3 HW303 1808-0MZ** project appeared under `FTDIBUS` with `VID_0403+PID_6001`. This is consistent with the normal FTDI driver. The device-specific suffix has been omitted. The identifier alone cannot establish the exact chip model, authenticity, assigned COM port or a working K-Line connection.
+The project KKL cable appeared under `FTDIBUS` with `VID_0403+PID_6001`. The PCB markings read FT232RL and LM393. A live ECU reply confirmed diagnostic communication. USB identifiers alone cannot prove chip authenticity or a working K-Line connection.
 
 With the ECU disconnected, open **59F Lab 0.3 → Cable & ID → Refresh list**. The [Windows code](../lab/0.3/source/serial_windows.go) accepts both `+` and `&` between VID and PID. Windows may show a USB converter and a serial port for one cable. Match the **COM** entry to Device Manager by unplugging and reconnecting the USB cable, refreshing each time. The trailing `0000` in a device instance path is not a COM number. Record the COM number, driver provider and version. Leave **Read ECU ID once** for a verified diagnostic connection.
 
@@ -23,8 +23,8 @@ With the ECU disconnected, open **59F Lab 0.3 → Cable & ID → Refresh list**.
 **If you have only a loose spare**, leave it unpowered until you have verified the wiring. Use the [loom tracing guide](../wiring/README.md), [printable check sheet](../wiring/Punto_59F_loom_check.pdf) or [continuity CSV](../wiring/continuity.csv). With the battery isolated and the ECU and relevant modules unplugged, check the following against the exact donor diagram and loom.
 
 - [ ] Establish connector orientation from the moulded cavity numbers. The two project drawings place pin 1 on opposite sides.
-- [ ] Trace the battery and ignition feeds separately. B4 and B17 are candidates. Identify the actual power return. **Leave B10 and B34 unbridged.** The Punto reference lists B34 as a shield and leaves B10 undocumented. The case alone is an unverified return.
-- [ ] Trace the K-Line candidate B16 to **diagnostic socket pin 7**. Socket pin 16 is supply. Confusing the two connectors could put battery voltage on a signal line.
+- [ ] Trace the battery and ignition feeds separately. The successful test powered B4 and B17 together and grounded B10, B34 and the case together. This does not resolve the actual power return. The Punto reference lists B34 as a shield and leaves B10 undocumented. Verify the return independently before using a new harness.
+- [ ] The test used ECU B16 for K-Line. Trace it to **diagnostic socket pin 7** on the actual loom. Socket pin 16 is supply. Confusing the two connectors could put battery voltage on a signal line.
 
 If any check is unresolved, stop here. On a verified bench harness use a fused, current-limited supply, keep the injectors, coils and fuel pump disconnected and switch power off before changing connections. Stop if the supply hits its limit or anything heats unexpectedly.
 
@@ -40,7 +40,7 @@ If any check is unresolved, stop here. On a verified bench harness use a fused, 
 | No COM port or a port-open error | Resolve the driver, port selection or another program holding the cable. Leave ECU wiring alone. |
 | Neither program gets an ECU reply | Recheck the selected profile, supply, grounds, ignition state and K-Line route. An echo of the transmitted bytes alone cannot confirm an ECU reply. |
 | MultiECUScan works and Lab fails | Keep the working setup. Record Lab's exact stage and error so its initialization or ID request can be checked. |
-| Lab reaches **Identification response** | Compare part, hardware and software fields with the label and MultiECUScan. Lab's field positions come from the **1812-0MZ** reference and need checking on **1808-0MZ**. |
+| Lab reaches **Identification response** | Compare part, hardware, software and family with the label and the other tools. These four fields agreed in the [first 1808 capture](../bench/1808-0MZ.md). |
 
 For troubleshooting, share only the donor/spare designation, bench or vehicle setup, label variant, hardware and software, cable VID/PID, MultiECUScan result and Lab stage/error with identifying data removed. Keep VINs, serial numbers, raw frames and session files private.
 

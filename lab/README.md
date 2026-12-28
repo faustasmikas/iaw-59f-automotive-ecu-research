@@ -14,4 +14,4 @@ All three use a local browser interface served by the application. The only live
 
 [How to distinguish identity, flash and EEPROM](../docs/memory.md) · [ST10 evidence](0.3/ST10_compatibility.md) · [KKL and memory access evidence](0.3/Decoder_Evidence.md)
 
-Hardware support is unresolved. A filename produced by a simulator or selected by the user cannot establish that its contents came from a vehicle. No third-party flasher application is included.
+The [1808-0MZ bench report](../bench/1808-0MZ.md) records a physical KKL identification and offline recheck with 0.3. A filename produced by a simulator or selected by the user cannot establish that its contents came from a vehicle. No third-party flasher application is included.

@@ -1,5 +1,7 @@
 # Bench studies
 
+The [first HW303 1808-0MZ identification test](1808-0MZ.md) covers a physical ECU and KKL cable. It records power, reported connections, a validated 59F Lab ID reply, fault codes and the limits of the test.
+
 [Bench59](Bench59/README.md) is a signal-source and logging prototype for a disconnected dummy-load bench. The example uses a Pico and Python. The sample CSVs contain generated data. They are unsuitable for calibration or pin verification. No working Fiat crank or cam waveform has been established here.
 
 Use the [loom worksheet](../wiring/README.md) first. Automotive inputs and inductive output stages need appropriate conditioning, isolation, loading and transient protection before any microcontroller or instrument is connected. Keep fuel and live ignition loads off the measurement bench.

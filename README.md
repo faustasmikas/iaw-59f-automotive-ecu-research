@@ -8,7 +8,7 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
-**The project ECU is HW303 / 1808-0MZ.** The closest M3 image in this repository is **HW303 / 1812-0MZ**. It came from an installer collection. The 1808 donor has no verified read here. Keep the 1812 image for offline study. The other 1808 file in the collection is an M1 HW304 with a different software suffix.
+**59F Lab identified an HW303 / 1808-0MZ on the bench.** The [first physical test](bench/1808-0MZ.md) matches Fiat part **55181132** across the ECU label and diagnostic tools. No verified flash or EEPROM backup exists here for that ECU. Keep the **HW303 / 1812-0MZ** M3 installer image for offline study. The other 1808 reference is an M1 HW304 with a different software suffix.
 
 ## Start here
 
@@ -32,7 +32,7 @@ Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automoti
 ## What has been demonstrated
 
 * **Offline** — the selected files can be compared, decoded and checked against the supplied definitions. The current [evidence index](docs/engine-control.md) distinguishes traced calculations, transferred names and uncertain units.
-* **On the donor** — ECU identification, pin assignments, VSS source, flash coverage, EEPROM geometry and recovery remain unverified. No successful physical read or write is recorded here.
+* **On the bench** — the [1808-0MZ test](bench/1808-0MZ.md) demonstrates K-Line identification using one wiring arrangement. Individual ground paths, the vehicle speed source, memory coverage, programming and recovery remain unverified.
 * **59F Lab** — all versions offer an experimental live ID request. Only 0.1 includes simulated memory operations. They generate example files. No version programs a physical ECU.
 
 ## Project history

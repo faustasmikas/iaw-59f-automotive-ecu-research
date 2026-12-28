@@ -4,6 +4,8 @@
 
 Each file is a comparison input. No file is a verified read of the 1808-0MZ M3 donor. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
 
+The [bench identification](../bench/1808-0MZ.md) shows why a single match can mislead. The 1812 M3 shares the tested ECU's ISO code. Two mixed-ID files contain the correct 1808 software, part, hardware and family in a secondary block, but their ISO and primary identity fields conflict.
+
 The collection contains 17 distinct installer references, three mixed-ID working files and two earlier comparison images. Duplicate installer entries were consolidated by content. The original source member names remain in the manifest. The installer applications are excluded. Folders marked uncertain or mixed retain the identification ambiguity.
 
 | File | KiB | Use in this project |
