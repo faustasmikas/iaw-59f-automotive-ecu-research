@@ -42,6 +42,28 @@ The [ST10 comparison](../lab/0.3/ST10_compatibility.md) describes separate MCU p
 
 ## 2. Establish what a proposed programmer really reads
 
+### Should the HW303 case be drilled?
+
+**Keep the original and the spare sealed for now.** On the tested Punto 188 1.2 8V 44 kW, Fiat **55181132**, **59F.M3 HW303**, **1808-0MZ** (diagnostic ID `18080MZ`), the ECU [answered three times](../bench/1808-0MZ-lab05.md) with `7F 23 11`. This establishes that the ordinary session refused service `23`. It says nothing about whether a different supported programmer can read over the diagnostic connector. The ECU gave no indication that it evaluated the address.
+
+[Lab 0.6](../lab/0.6/source/flash.go) still uses normal diagnostic identification and the same memory request. It has no ST10 bootstrap client. A hole would risk damaging the board or its seal without giving Lab any new capability. An ECU powered on a bench can still be communicating in its ordinary diagnostic session.
+
+### A matching commercial listing
+
+The [Dimsport Punto 188 application](https://www.dimsport.it/en/applications-list/unique/auto/fiat/punto-188/12l-8v-44kw59hp-iaw59f5af5nf-4/details/) has a more specific hardware match than the earlier tool comparisons. Page 1 of the [manufacturer's application sheet](https://www.dimsport.it/en/applications-list/unique/auto/fiat/punto-188/12l-8v-44kw59hp-iaw59f5af5nf-4/details/pdf/) explicitly lists **MARELLI 59F.M3 HW303** for the **1.2L 8V 44 kW** engine and gives **New Genius protocol `FLASH_0034`**. The sheet marks My Genius with a tick and New Trasdata BENCH with a cross. Page 2 describes New Genius serial communication through a diagnostic connector. The cross concerns that particular product and mode.
+
+This is a catalogue match. The sheet groups multiple ECU revisions and does not specify the software suffix, individual part number, physical read versus database file, memory coverage, or raw file export. `FLASH_0034` is a Dimsport product identifier, **not** a KWP service number or a protocol specification for a generic KKL cable. No Dimsport tool was tested here.
+
+Before spending money, [ask Dimsport](https://www.dimsport.it/en/contacts/) or a tool owner for confirmation using this question.
+
+> On Fiat 55181132, Marelli 59F.M3 HW303, software 18080MZ, can New Genius FLASH_0034 read the actual contents of this ECU through the diagnostic connector with the case sealed and without first writing anything? Which software version, memory ranges and file size does it support? Can it export a raw BIN or addressed HEX for independent comparison, or does it supply an ID-based original file or a tool-specific container? Is EEPROM reading supported separately?
+
+The [FG Technology list](https://www.fgtechnology.eu/vehicles/veicoli.php) includes both OBD K-Line and boot descriptions on a **40 kW** Punto 59F row. That row cannot confirm support on this 44 kW unit or a particular Galletto V54 release. The [AMT MPPS list](https://update.amtcartech.com/MPPS/Carlist.Csv) lists the Punto 1.2 8V IAW 59F with K-Line and a checksum button, with **No** in both the read and write columns.
+
+Consider a bootstrap method on the spare only once the exact board and processor, compatible hardware and software, required physical access and non-erasing read procedure are documented. The [ST10Flasher review](../lab/0.3/ST10_compatibility.md) describes an embedded flash dump function. A successful KKL diagnostic connection does not establish that the board routes the bootstrap interface to that cable or that an external EEPROM is readable.
+
+### Check the returned file
+
 For the tool and exact software version, obtain the supported ECU entry and the manufacturer's instructions. Record whether it can **read**, **write**, **verify** and **recover** each memory separately. Ask whether the output is a physical read, a database substitute, a calibration region, a full memory image or an addressed export. Record all covered ranges, padding rules and checksum policy. An OBD listing for another engine or a checksum-only feature leaves these questions open.
 
 * 256 KiB equals 262,144 bytes, the size of the HW023 study image.

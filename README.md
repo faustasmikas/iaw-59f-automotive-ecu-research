@@ -28,6 +28,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Trace the donor harness | [Wiring guide](wiring/README.md) · [76-cavity worksheet](wiring/continuity.csv) | Two source descriptions, wire colours, conflicts and space for actual continuity results |
 | Identify a unit and log diagnostic data | [59F Lab 0.6](downloads/59F_Lab_0.6.zip) · [connection test](lab/0.6/README.md#optional-connection-test) | Extended ID, AlfaOBD log review, experimental fault scan and live data with CSV export |
 | Review the 0.5 KKL flash trial | [59F Lab 0.5](downloads/59F_Lab_0.5.zip) · [bench result](bench/1808-0MZ-lab05.md) · [reader design](lab/0.5/Flash_read.md) | The three physical runs ended before the header. Only the virtual serial test reached the two-pass calibration read. |
+| Decide whether to open the ECU | [HW303 boot mode and sealed options](docs/memory.md#should-the-hw303-case-be-drilled) | Dimsport lists the Punto 44 kW 59F.M3 HW303 under New Genius FLASH_0034. Physical read support for 1808-0MZ still needs confirmation. |
 | Compare existing reads | [Backup and programming guide](docs/memory.md) | Offline flash, EEPROM and Intel HEX file comparison in Lab |
 | Find an image | [Firmware index](firmware/README.md) · [manifest](firmware/manifest.csv) | 22 distinct binary references with origin, sizes, identity fields and hashes |
 | Run a bench experiment | [Bench59](bench/Bench59/README.md) | Signal generation and logging prototype with synthetic examples |
