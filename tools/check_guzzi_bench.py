@@ -160,11 +160,24 @@ def diagnostic_rows(archive, scan):
     return rows
 
 
+def check_reader_log(lines):
+    """Check the observed 0.28 text milestones, independent of the offline UI replay."""
+    milestones = (b"Init Ok", b"Hardware: IAW59FHW303", b"Diagnostic 2 started",
+                  b"Baudrate switched", b"Login Ok")
+    require(tuple(x for x in lines if x in milestones) == milestones and lines[-1] == milestones[-1],
+            "reader session markers or order")
+    require(not any(x.endswith(b" detected") for x in lines), "unexpected family detection")
+    starts = [x for x in lines[:lines.index(b"Init Ok")] if x in (b"Fast init", b"Slow init")]
+    require(starts, "missing Reader initialization type")
+    return starts[-1]
+
+
 def memory_summary(archive):
     # Retain only stage names and public ECU fields. Never print raw lines.
     stages = {"IAW5xReader": "Login Ok", "IAW5xWriter": "Date: 2003.03.21",
               "IAW5AMEEPROMTool": "Date: 2003.03.21"}
     counts = Counter()
+    starts = Counter()
     for name, raw in logs(archive):
         tool = name.split("_")[0]
         require(tool in stages, "unrecognized utility")
@@ -173,12 +186,12 @@ def memory_summary(archive):
                  b"Omologation: 59FM3", b"Software: 18080MZ"}.issubset(lines), "identity")
         require(lines[-1] == stages[tool].encode(), "different final stage")
         if tool == "IAW5xReader":
-            require(b"Diagnostic 2 started" in lines and b"Baudrate switched" in lines,
-                    "reader session markers")
+            starts[check_reader_log(lines)] += 1
         if tool == "IAW5xWriter":
             require(any(x.startswith(b"File:") and b"IAW59M" in x for x in lines),
                     "selected file family")
         counts[tool] += 1
+    require(starts == {b"Fast init": 3, b"Slow init": 1}, "Reader initialization totals")
     require(counts == {"IAW5xReader": 4, "IAW5xWriter": 2, "IAW5AMEEPROMTool": 4}, "utility counts")
 
 

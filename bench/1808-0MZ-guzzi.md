@@ -1,23 +1,46 @@
 # Guzzi tools on the Punto 59F.M3 HW303
 
-**The Fiat 1808-0MZ answered both diagnostic programs. All four flash Reader runs reached the program's “Login Ok” message. No submitted file contains a flash or EEPROM backup.** The data establishes more than a working serial port, but does not establish a working memory transfer.
+**The Fiat 1808-0MZ answered both diagnostic programs. All four flash Reader runs reached the program's “Login Ok” message. No submitted file contains a flash or EEPROM backup.** A [follow-up on the Windows Reader](#why-reader-028-deleted-the-bin) reproduced the reported error. The program had no matching flash reader for IAW59F.
 
 > [!WARNING]
 > Both Writer logs name a Ducati ST4s IAW59M BIN while identifying a Fiat 59F. Keep Writer closed with this image. A selected file and an ECU identification are the only relevant stages recorded for Writer. There is no logged erase, programming or verification. Selecting the 5AM PF1C diagnostic profile does not make motorcycle firmware or actuator commands compatible with the Fiat.
 
-The operator used the same project ECU identified as Fiat **55181132**, **IAW59FHW303**, **18080MZ**, **59FM3**. The earlier [Lab 0.4 test](1808-0MZ-lab04.md) provides the independent ID and eight-code comparison. The present analysis used the supplied logs, reports and CSV files offline. No programs from the archives were run.
+The operator used the same project ECU identified as Fiat **55181132**, **IAW59FHW303**, **18080MZ**, **59FM3**. The earlier [Lab 0.4 test](1808-0MZ-lab04.md) provides the independent ID and eight-code comparison. The analysis used the supplied logs, reports, CSV files and Reader error screenshot. No application from the archives was launched. Isolated PC-side decisions were tested offline as described below.
 
 ## Where the memory tools got to
 
 | Utility | Logs | Last recorded stage | What remains unknown |
 |---|---:|---|---|
-| IAW5xReader 0.28 | 4 | All four show the Fiat ID, “Diagnostic 2 started”, “Baudrate switched”, then “Login Ok” | No block address, byte count, data, completion or specific failure follows. A program status line cannot establish which memory is accessible. |
+| IAW5xReader 0.28 | 4 | All four show the Fiat ID, “Diagnostic 2 started”, “Baudrate switched”, then “Login Ok” | The program log stops there. The dialog and local checks below explain the missing BIN. ECU memory read support remains untested. |
 | IAW5AMEEPROMTool 0.04 | 4 | All four end at the date field of the correct Fiat ID | No EEPROM transfer or dump appears. |
 | IAW5xWriter 0.24 | 2 | Both record the selected motorcycle file and end at the Fiat ID date | No later activity is documented. These logs alone cannot prove the ECU is unchanged. |
 
-All ten logs contain “Init Ok” and the correct identification fields. Both fast and slow initialization reached identification in the Reader and Writer logs. Two logs have an additional fast initialization entry before success, one each for Reader and the EEPROM tool. The memory ZIP contains ten text logs and three executables. Neither archive contains an output image. These utility logs report milestones, unlike the byte-by-byte diagnostic traces. **There is no recorded negative ECU response explaining the end of a memory attempt.** A missing log entry cannot distinguish a program-side stop, an operator cancellation, a later protocol error or unlogged activity.
+All ten logs contain “Init Ok” and the correct identification fields. Both fast and slow initialization reached identification in the Reader and Writer logs. Two logs have an additional fast initialization entry before success, one each for Reader and the EEPROM tool. The memory ZIP contains ten text logs and three executables. Neither archive contains an output image. These utility logs report milestones, unlike the byte-by-byte diagnostic traces. **There is no recorded negative ECU response explaining the end of a memory attempt.** The logs alone cannot distinguish software behavior from a later communication failure.
 
-The three Windows executables match the earlier examined builds byte for byte. Prior host checks found explicit 59M, 5AM and 5SM family comparisons without a 59F match. The Writer also excluded the 311,296-byte 1812 installer reference and the EEPROM tool's local save path used 2,048 bytes. These are reasons to suspect a profile or format mismatch. They do not prove why the runs ended, establish either 1808 memory size or justify substituting a different image. See [memory evidence](../docs/memory.md). No cable setting change, opening the ECU or drilling follows from these results.
+The three Windows executables match the earlier examined builds byte for byte. Writer excluded the 311,296-byte 1812 installer reference and the EEPROM tool's local save path used 2,048 bytes. These observations establish neither 1808 memory size. The Reader finding below does not establish why the EEPROM tool stopped. See [memory evidence](../docs/memory.md).
+
+## Why Reader 0.28 deleted the BIN
+
+**The Windows Reader has no matching flash routine for the reported hardware family.** The operator saw a BIN listed as 0 KB, the dialog “Download was not successfull” (spelling as displayed), removal of the file and application exit. The screenshot confirms the dialog and disconnected status. The file lifecycle comes from the operator's observation. All four Reader logs, three using fast initialization and one using slow initialization, report the correct hardware and end at “Login Ok”. None contains a family-detected message.
+
+The supplied Windows x86 IAW5xReader 0.28 executable has SHA-256 `c46a632275fdee821abf38465546241d96f37d04544297070a070bbe7bc796d9`. Its file handling and profile selection explain the observations together.
+
+1. Reader creates or truncates the selected output before the ECU session. Failure to create it has a separate message. **Choose a fresh filename for any read attempt.** Pointing this build at an existing backup risks losing it even if the operation fails.
+2. Reader compares the first six hardware characters with three motorcycle families. A fresh process starts with no family selected. `IAW59FHW303` leaves that selection unset.
+3. The application can still report “Login Ok”. At the subsequent selection step there is no download routine to call for the unset family. The local success flag stays false. The program skips the image save, displays the reported error, then closes the file and requests deletion. The application can exit normally once its worker finishes.
+4. An empty file alone does not establish what crossed the cable. This build saves the image after a successful operation. The family check is the evidence for why it skipped the download in this case.
+
+### Offline cross-check
+
+An isolated x86 replay used the six-character prefix from the verified Lab ID record and fresh program state for each case. The test exercised the original PC-side comparison, routine selection and failure branches in separate sections. It supplied a completed worker state for the exit check. String storage, logging and operating-system calls were simulated. Tests stopped before any family-specific download or file deletion. No connection to the ECU, programming operation or actual disk deletion took place.
+
+| Test input | Result |
+|---|---|
+| Project ID, IAW59FHW303 | No family selected. Matched the exact dialog string, file close and delete decisions, and the normal exit path. |
+| Unrecognized control prefix | Same failure path as the Fiat. |
+| IAW59M, IAW5AM and IAW5SM controls | Each selected a family-specific routine. No transfer or compatibility was tested. |
+
+The dialog is generic. An attempted transfer that failed could also cause it. The exact build, hardware ID, absent detection markers and isolated tests together point to the missing Reader profile. This is a PC-side explanation, with no live execution trace of the Windows process. It leaves the Fiat's memory protocol and coverage open. Repeating initialization, modifying the cable, selecting a motorcycle file or drilling the ECU would not add the missing application support.
 
 ## What worked over diagnostics
 
@@ -65,7 +88,7 @@ Replaying the four distinct payloads through the unchanged 0.4 parser accepted t
 
 ## Next evidence
 
-For the memory investigation, the most useful missing evidence is the final Reader dialog and any output filename and size already present in the chosen save folder. A file being absent from these ZIPs does not prove it was absent on the PC. There is no need to run Writer for this check.
+The reported dialog and file behavior resolve the question about this Reader build. For a real backup, seek evidence from a tool with explicit support for the Fiat 59F.M3 HW303 and documented coverage for each memory. Keep the 1812 reference separate. No further attempt with this motorcycle Writer is needed.
 
 For diagnostic development, the most useful comparison is a powered-down reconnection of verified sensors, followed by separate read-only captures with each application on the same setup. Preserve faults before clearing anything. Compare a moving throttle and temperatures near ambient. To test the kg/h interpretation, collect a MultiECUScan communication trace for that field and multiple nonzero steady-state observations when available.
 

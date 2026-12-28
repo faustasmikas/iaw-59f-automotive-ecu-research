@@ -69,7 +69,7 @@ python3 tools/check_guzzi_bench.py
 python3 tools/check_guzzi_bench.py "/private/to codex IAWDiag_V0.52.zip" "/private/flash eeprom test.zip" /private/59F-faults.json
 ```
 
-The three diagnostic traces contain 602 request/reply pairs. The ten memory utility logs record program stages only. The optional check compares the Fiat identity and fault data, measurement coverage, the fault/control sequence and the terminal utility messages. It is specific to the original test. Private captures stay outside the repository.
+The three diagnostic traces contain 602 request/reply pairs. The ten memory utility logs record program stages only. The optional check compares the Fiat identity and fault data, measurement coverage, the fault/control sequence and the terminal utility messages. For Reader 0.28 the checker also checks the stage order, absence of family-detection messages and three fast versus one slow initialization results. This checks only the captured log evidence. The [isolated Windows Reader test](../bench/1808-0MZ-guzzi.md#offline-cross-check) is documented separately. Private captures, the executable and its disassembly stay outside the repository.
 
 ## Boundaries of the evidence
 

@@ -1,7 +1,7 @@
 """Small public fixtures for the PF1C log checker. No hardware needed."""
 import unittest
 
-from check_guzzi_bench import HEX, check_public, pairs
+from check_guzzi_bench import HEX, check_public, check_reader_log, pairs
 
 
 def log(*frames):
@@ -30,6 +30,17 @@ class MonitorTest(unittest.TestCase):
                     log("02 21 36 59", "03 7F 22 12 B6"), b"unrelated"]:
             with self.assertRaises(ValueError):
                 list(pairs(raw))
+
+    def test_reader_milestones(self):
+        session = [b"Fast init", b"Init Ok", b"Hardware: IAW59FHW303",
+                   b"Diagnostic 2 started", b"Baudrate switched", b"Login Ok"]
+        self.assertEqual(check_reader_log([b"Fast init"] + session), b"Fast init")
+        self.assertEqual(check_reader_log([b"Slow init"] + session[1:]), b"Slow init")
+        for bad in (session[1:], session[:-1], session + [b"later event"],
+                    session[:3] + [b"IAW59M detected"] + session[3:],
+                    session[:3] + [session[4], session[3], session[5]]):
+            with self.assertRaises(ValueError):
+                check_reader_log(bad)
 
     def test_summary(self):
         self.assertEqual(len(check_public()), 75)
