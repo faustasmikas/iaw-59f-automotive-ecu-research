@@ -1,0 +1,22 @@
+Class,Group,Bytes,Percent of file,Main window bytes,Percent of main window
+Grid maps,XDF,15282,4.90915,15282,56.17763
+Curves,XDF,4290,1.37811,4290,15.77032
+Breakpoint axes,XDF,1456,0.46772,1456,5.35235
+Indexed and discrete data,XDF,1366,0.43881,1352,4.97004
+Other scalars,XDF,2072,0.66560,2072,7.61681
+Switch · reviewed role,XDF,20,0.00642,20,0.07352
+Switch · proposed role,XDF,100,0.03212,100,0.36761
+Switch · unresolved role,XDF,8,0.00257,8,0.02941
+Unresolved switch outside XDF,Other evidence,1,0.00032,1,0.00368
+Vector entries,Other evidence,512,0.16447,0,0.00000
+RAM initializer tables,Other evidence,496,0.15933,0,0.00000
+Fixed and diagnostic records,Other evidence,434,0.13942,0,0.00000
+"ID, checksum and text fields",Other evidence,201,0.06457,0,0.00000
+Fixed reads · purpose unclear,Other evidence,17,0.00546,7,0.02573
+Record patterns · inferred,Other evidence,1248,0.40090,0,0.00000
+Code · vector traversal,Program estimate,66886,21.48630,0,0.00000
+Code · additional call targets,Program estimate,86630,27.82882,0,0.00000
+Code · linear decode only,Program estimate,29404,9.44567,0,0.00000
+Zero-filled file gap,Unresolved,65536,21.05263,0,0.00000
+Other possible fill,Unresolved,31875,10.23945,2416,8.88137
+Unclassified bytes,Unresolved,3462,1.11212,199,0.73154

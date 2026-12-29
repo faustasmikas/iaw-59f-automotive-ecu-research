@@ -2,6 +2,16 @@
 
 These are offline checks against the distributed reference files. Run from a fresh checkout with Python 3.10 or later. No ECU, network or serial connection is needed for the repository scan.
 
+## HW303 byte coverage
+
+The [binary explorer](../analysis/binary/README.md) uses Python 3.10+ and the reference files in this checkout. The optional UI test requires Python Playwright and Chromium. Run the packer after rebuilding a page and before testing the bundled copy.
+
+```sh
+python3 -B analysis/binary/build.py --check
+python3 -B analysis/binary/test_viewer.py
+python3 -B analysis/binary/test_viewer.py --ui
+```
+
 ## Files and definitions
 
 ```sh

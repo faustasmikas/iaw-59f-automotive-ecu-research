@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>59F · HW303 binary explorer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--muted:#526978;--line:#d5dfe2;--dark:#102a38;--accent:#007460;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:#f1f4f4;font:14px/1.45 system-ui,sans-serif}
+main{width:min(1360px,96%);margin:0 auto 2rem}
+header,.row,.tabs,.legend,.item,.jump,.head,.fields,.numbers,.result{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row,.result,.head{justify-content:space-between}
+header{padding:18px 0 14px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.05em;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.22}
+h3{font-size:15px}
+pre,code,.num,.caps,.offset,.pin,.frag{font-family:var(--mono)}
+.caps{font-size:11.5px;text-transform:uppercase;letter-spacing:.065em;font-weight:650;color:var(--muted)}
+p,small{color:var(--muted)}
+small{font-size:12px}
+.brand{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:3px}
+button,input,select{font:inherit;border:1px solid #becdd3;border-radius:6px;color:var(--ink);padding:7px 11px;background:white;max-width:100%}
+button,select{cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{color:var(--accent);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #df851c;outline-offset:2px}
+.primary,.tabs button[aria-pressed=true]{color:white;background:var(--dark);border-color:var(--dark)}
+.primary:hover:enabled,.tabs button[aria-pressed=true]:hover{color:white;background:var(--accent)}
+.tabs,.jump{gap:4px}
+.panel{padding:15px 17px;border-radius:12px;background:white;border:1px solid var(--line);min-width:0}
+.note{margin-top:5px;font-size:13px}
+.badge{font-size:12px;background:#ffeccf;padding:5px 9px;border-radius:5px;color:#79410b;font-weight:650}
+#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.stat{border:1px solid var(--line);padding:8px 12px 9px;border-radius:7px;background:#f8fafb}
+.stat strong{font-size:23px;font-weight:690;letter-spacing:-.05em}
+.stat small{font-size:12px;font-weight:500;letter-spacing:0;margin-left:7px}
+.stat .caps{display:flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;flex-shrink:0;border-radius:3px;border:1px solid #0001}
+#plot{position:relative;background:#edf1f3;border:1px solid #c9d7dd}
+canvas{display:block;width:100%;height:clamp(106px,12vw,162px);image-rendering:pixelated;cursor:crosshair}
+#cursor{position:absolute;height:13px;width:13px;border:2px solid white;box-shadow:0 0 0 1.5px #132631,inset 0 0 0 1px #132631;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+#plotInfo{font-size:12px;margin:5px 0;color:var(--muted);gap:4px}
+#hover{text-align:center;flex:1}
+.legend{gap:3px 11px;margin-top:8px}
+.legend button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:2px;font:550 12px system-ui}
+.legend button[aria-pressed=true]{box-shadow:0 0 0 1px var(--ink)}
+#toolbar{margin:14px 0 10px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px}
+#search,#filter{width:100%;min-width:0}
+#addr{width:106px;font-family:var(--mono)}
+.head{margin-bottom:12px}
+.head button,.toolbar button{font-size:13px}
+#msg{color:#9e3f19;font-weight:650}
+#matches{margin-bottom:10px;display:flex;gap:6px;align-items:center}
+#found{min-width:0;flex:1;font-family:var(--mono);font-size:13px}
+#matches[hidden], [hidden]{display:none!important}
+#workspace{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:12px}
+#hex{background:white}
+#rows{font:clamp(12px,1.1vw,15px)/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.hrow{display:grid;grid-template-columns:6ch repeat(16,minmax(0,1fr)) 17ch;gap:2px;align-items:center;margin-bottom:3px}
+.hrow span{text-align:center;color:#546a75}
+.hrow .offset{text-align:left;color:#294a5b}
+.hrow .ascii{text-align:right;white-space:pre;letter-spacing:.01em}
+.hrow button{background:var(--bg);color:#182d3e;border:1px solid transparent;border-radius:3px;padding:2px 0;font:inherit;position:relative}
+.hrow button.in{box-shadow:inset 0 -2px var(--c)}
+.hrow button.site:before{content:"";position:absolute;top:0;right:0;border-top:5px solid #7d4594;border-left:5px solid transparent}
+.hrow button.active,.hrow button:hover:enabled{background:#102a38;color:white;box-shadow:inset 0 -3px #fbb456}
+.endnotes{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+#inspect{border-top:4px solid var(--accent)}
+#inspect p{margin:7px 0}
+.frag{display:inline-flex;align-items:center;border-radius:4px;font-size:11.5px;line-height:1.5;background:#e6eeef;color:#264859;padding:3px 6px}
+#inspect .marker{background:#f0eafa;border-radius:6px;padding:9px 10px;margin:10px 0}
+#inspect .marker p{color:#453463}
+#inspect .micro{color:#556575;font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.numbers{margin:11px 0 6px;align-items:stretch;gap:4px}
+.numbers div{padding:6px 8px;flex:1;background:#eff4f5;border-radius:5px}
+.numbers b{display:block;font:700 15px var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.chips button,.marker button{padding:4px 7px;font:600 12px var(--mono);color:#006450;background:#f0f8f6;border:1px solid #b5d6cd}
+.secondary{font-size:13px}
+footer{padding:14px 2px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+dialog{max-width:min(95vw,840px);max-height:92vh;width:100%;border:1px solid var(--line);color:inherit;border-radius:12px;padding:0}
+dialog::backdrop{background:#061a26a8}
+dialog section{padding:0 16px 16px}
+dialog .head{padding:13px 16px;position:sticky;top:0;z-index:2;background:white;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font:13px var(--mono)}
+td,th{padding:6px 5px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+td button{font:500 13px system-ui;padding:0;border:none;text-align:left;background:none}
+th{font-family:system-ui}
+tr.group{background:#edf3f4;font-weight:600}
+dialog p{margin:7px 0}
+summary{cursor:pointer;font-weight:600}
+@media(min-width:881px){#stats.zoom{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1110px){.hrow{grid-template-columns:6ch repeat(16,minmax(0,1fr))}.ascii{display:none}.stat strong{font-size:21px}}
+@media(max-width:880px){#workspace{grid-template-columns:1fr}#inspect{grid-row:1}#stats{grid-template-columns:1fr 1fr}#stats .stat:last-child:nth-child(odd){grid-column:span 2}.stat{padding:7px}#rows{font-size:14px}#toolbar{grid-template-columns:1fr 1fr}.jump{grid-column:span 2}#addr{flex:1}.panel{padding:11px}.tabs button{font-size:13px}#inspect details{font-size:13px}}
+@media(max-width:570px){main{width:95%}#toolbar{grid-template-columns:1fr}.jump{grid-column:auto}.stat strong{font-size:19px}.stat small{display:block;margin-left:0}.caps{font-size:10px}#stats{gap:4px}#hover{order:3;flex:0 0 100%;text-align:left}#rows{font-size:13px}.hrow{grid-template-columns:5.5ch repeat(8,minmax(0,1fr))}.legend{gap:4px 7px}.head button{font-size:12px;padding:6px}.head{gap:5px}#addr{min-width:60px}.tabs button{padding:7px}.numbers b{font-size:13px}td,th,td button{font-size:11px}td,th{padding:6px 3px}.jump button{font-size:13px;padding:7px}.result{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">IAW 59F.M3 &nbsp; / &nbsp; HW303 &nbsp; / &nbsp; 1812-0MZ</div><h1>Binary explorer</h1></div>
+<div class="item"><span class="badge">Offline · read only</span><button id="coverage" class="primary">Coverage report</button></div></header>
+<section class="panel">
+<div class="row"><div><h3 id="caption">Flash file</h3><p class="note">Installer reference 71736339 · The 1808-0MZ donor remains unread.</p></div>
+<div class="tabs"><button id="all" aria-pressed="true">Whole file</button><button id="cal" aria-pressed="false">Calibration window</button></div></div>
+<div id="stats"></div>
+<div id="plot"><canvas id="map" aria-label="Byte overview. Click a region to inspect it or use the hex address controls below."></canvas><i id="cursor"></i></div>
+<div id="plotInfo" class="row num"><b id="lo"></b><span id="hover"></span><b id="hi"></b></div>
+<div id="legend" class="legend"></div>
+</section>
+<div id="toolbar">
+<input id="search" type="search" placeholder="Find maps, signals, switches or code…" aria-label="Search labels and notes">
+<select id="filter" aria-label="Filter visible ranges"></select>
+<form class="jump" id="jump"><input id="addr" autocomplete="off" spellcheck="false" aria-label="Hexadecimal file offset"><button type="submit" class="primary">Go to hex</button><button type="button" id="back" title="Previous selection">Back</button></form>
+</div>
+<div id="matches" hidden><span id="count" class="num"></span><select id="found" aria-label="Matching ranges and instructions"></select><button id="reset">Clear</button></div>
+<p id="msg" role="status"></p>
+<div id="workspace">
+<section class="panel" id="hex"><div class="head"><h3>Hex bytes</h3><div class="tabs"><button id="prev" title="Previous page">− Page</button><button id="next" title="Next page">+ Page</button><button id="prior" title="Previous byte range">‹ Range</button><button id="later" title="Next byte range">Range ›</button></div></div>
+<div id="rows" aria-label="Hexadecimal bytes"></div>
+<div class="endnotes"><small>Underlines mark the selected range. Purple corners mark annotated instructions. Select a byte or use the arrow keys to move.</small>
+<div class="chips" id="quick"></div></div></section>
+<aside class="panel" id="inspect" aria-live="polite"></aside>
+</div>
+<footer>Offsets are hexadecimal positions in the 304 KiB BIN. All multi-byte cell values use the XDF storage format. Code coverage is estimated. A definition or zero run does not establish a safe edit. AI-assisted research, verify independently.<br><span id="sha" class="num"></span></footer>
+</main>
+<dialog id="report"><div class="head"><h2>Which bytes have definitions?</h2><button id="close">Close</button></div><section>
+<p id="basis"></p>
+<div id="totals"></div>
+<h3>How to interpret the colours</h3>
+<p><b>XDF</b> counts each calibration byte once, even when many maps use the same axis. Some function names come from HW023. No switch has been bench-validated here.</p>
+<p><b>Switch candidates</b> have a direct byte load followed by a zero or nonzero branch and only 0 or 1 across four references. A local branch alone cannot tell you the effect of every code path. Proposed roles come from HW023. Unresolved roles need more evidence.</p>
+<p><b>Program estimate</b> separates static paths from the vectors, additional paths seeded at direct call targets and remaining instruction-shaped bytes. No execution trace or separate OS boundary is available.</p>
+<p id="markerStats"></p>
+<p><b>Other evidence</b> includes recognizable structures and patterns. A record boundary can be clear while the individual fields are uncertain.</p>
+<p><b>Unresolved</b> includes the 64 KiB zero window, possible fill and all other unclassified bytes. Possible fill means at least 64 consecutive 00 or FF bytes remaining after earlier assignments, identical in four files. The contents may be in use.</p>
+<p>Choose a class above to inspect its first range. The calibration window spans 44026–4AA68. Three additional indexed objects lie beyond that window.</p>
+</section></dialog>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {key:K,ranges:R,marks:M,sha,size:N,split,window:W,data,tails}=JSON.parse($('payload').textContent);
+const decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+const bytes=decode(data), variants=Object.fromEntries(Object.entries(tails).map(([k,s])=>[k,decode(s)]));
+const hex=(n,l=5)=>n.toString(16).toUpperCase().padStart(l,'0'),h=n=>hex(n,2),fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const dot=c=>'<i class="dot" style="background:'+c+'"></i>';
+const owners=new Uint16Array(N),marked=new Map(),refs=new Map();
+R.forEach((r,i)=>{
+ owners.fill(i,r.a,r.b);
+ if(r.obj)for(const axis of [r.obj.x,r.obj.y])if(axis!==undefined){
+  if(!refs.has(axis))refs.set(axis,[]);
+  refs.get(axis).push(r.a);
+ }
+});
+for(const m of M)for(let i=m[0];i<m[0]+m[1];i++){
+ if(!marked.has(i))marked.set(i,[]);
+ marked.get(i).push(m);
+}
+const region=a=>R[owners[a]], canvas=$('map'),ctx=canvas.getContext('2d');
+const code=['root','call','linear'],gates=['gate','proposed','open','othergate'];
+const xdf=Object.keys(K).filter(k=>K[k][1]==='XDF');
+const filters={xdf,program:code,switches:gates,zero:['gap','fill'],uncertain:['unknown'],surfaces:['map','curve'],identified:['vector','meta','default','data','read','pattern']};
+const groups=[['xdf','XDF objects','map'],['surfaces','Maps and curves','curve'],['axis','Axes','axis'],['scalar','Scalars','scalar'],['switches','Switches','gate'],['program','Program','root'],['marked','Annotated code','pattern'],['identified','Other data','meta'],['zero','Gap and fill','gap'],['unknown','Unknown','unknown']];
+
+let lo=0,hi=N,width=1024,addr=0x46BA0,cols=16,base=0,historyList=[],hits=[],sizes={};
+const mode=()=>lo>0, pct=n=>(100*n/(hi-lo)).toFixed(n&&100*n/(hi-lo)<0.1?4:2)+'%';
+const valid=a=>Number.isInteger(a)&&a>=0&&a<N;
+const keysFor=f=>filters[f]||[f];
+function init(){
+ $('sha').textContent='SHA-256  '+sha;
+ $('filter').add(new Option('All byte classes',''));
+ for(const [id,name] of groups)if(filters[id]||id==='marked')$('filter').add(new Option(name,id));
+ for(const [k,[name]] of Object.entries(K))$('filter').add(new Option(name,k));
+ for(const [id,name,k] of groups){
+  let btn=document.createElement('button');btn.dataset.group=id;btn.innerHTML=dot(id==='marked'?'#755394':K[k][2])+name;
+  btn.onclick=()=>applyFilter($('filter').value===id?'':id);$('legend').append(btn);
+ }
+ $('quick').innerHTML=[[0,'Vectors'],[0x14046,'Startup'],[0x43f96,'ID'],[0x4440c,'Spark'],[0x46ba0,'Fuel'],[0x4a622,'RPM axis'],[0x4a2a0,'Limiter'],[0x4866a,'Unresolved switch']].map(([a,label])=>chip(a,label)).join('');
+}
+function paint(){
+ const f=$('filter').value,q=$('search').value.trim();
+ const match=new Set(hits.map(x=>owners[x[0]]));
+ canvas.width=width;canvas.height=Math.ceil((hi-lo)/width);
+ ctx.fillStyle='#f0f4f5';ctx.fillRect(0,0,width,canvas.height);
+ for(const [i,r] of R.entries()){
+  if(r.b<=lo||r.a>=hi)continue;
+  ctx.fillStyle=f==='marked'||((f||q)&&!match.has(i))?'#e0e7eb':K[r.k][2];
+  let p=Math.max(lo,r.a)-lo, end=Math.min(hi,r.b)-lo;
+  while(p<end){let len=Math.min(width-p%width,end-p);ctx.fillRect(p%width,Math.floor(p/width),len,1);p+=len}
+ }
+ if(f==='marked'){
+  ctx.fillStyle='#755394';
+  for(const [a] of hits){for(let j=0;j<marked.get(a)[0][1];j++)ctx.fillRect((a+j-lo)%width,Math.floor((a+j-lo)/width),1,1)}
+ }
+ for(const btn of $('legend').children)btn.setAttribute('aria-pressed',btn.dataset.group===f);
+}
+function summary(){
+ const n=hi-lo;
+ sizes=Object.fromEntries(Object.keys(K).map(k=>[k,0]));
+ for(const r of R)sizes[r.k]+=Math.max(0,Math.min(hi,r.b)-Math.max(lo,r.a));
+ $('caption').textContent=(mode()?'Calibration window':'Whole file')+' · '+fmt(n)+' bytes';
+ $('lo').textContent=hex(lo);$('hi').textContent=hex(hi-1);
+ $('all').setAttribute('aria-pressed',!mode());$('cal').setAttribute('aria-pressed',mode());
+ const sum=keys=>keys.reduce((s,k)=>s+sizes[k],0);
+ let stats=mode()?[['XDF coverage',xdf,'map'],['Other evidence',['read','othergate'],'meta'],['Possible fill',['fill'],'fill'],['Unclassified',['unknown'],'unknown']]:
+ [['XDF coverage',xdf,'map'],['Other evidence',[...filters.identified,'othergate'],'meta'],['Program estimate',code,'root'],['Gap + possible fill',['gap','fill'],'gap'],['Unclassified',['unknown'],'unknown']];
+ $('stats').classList.toggle('zoom',mode());
+ $('stats').innerHTML=stats.map(([name,keys,k])=>'<div class="stat"><div class="caps">'+dot(K[k][2])+name+'</div><strong>'+pct(sum(keys))+'</strong><small>'+fmt(sum(keys))+' B</small></div>').join('');
+ $('basis').textContent=fmt(n)+' bytes from 0x'+hex(lo)+' to 0x'+hex(hi-1)+', inclusive. Each byte belongs to one class. Percentages are rounded.';
+ $('markerStats').textContent=mode()?'Instruction annotations are visible in Whole file.':'Annotated code overlays '+fmt(marked.size)+' unique bytes ('+pct(marked.size)+'). It identifies specific instructions connected to this research. It does not imply full understanding of the enclosing functions.';
+ let body='';
+ for(const group of new Set(Object.values(K).map(v=>v[1]))){
+  const keys=Object.keys(K).filter(k=>K[k][1]===group&&sizes[k]);
+  if(!keys.length)continue;
+  body+='<tr class="group"><td>'+group+'</td><td>'+fmt(sum(keys))+'</td><td>'+pct(sum(keys))+'</td></tr>';
+  for(const k of keys)body+='<tr><td><button data-class="'+k+'">'+dot(K[k][2])+' '+K[k][0]+'</button></td><td>'+fmt(sizes[k])+'</td><td>'+pct(sizes[k])+'</td></tr>';
+ }
+ $('totals').innerHTML='<table><thead><tr><th>Class</th><th>Bytes</th><th>Share</th></tr></thead><tbody>'+body+'<tr class="group"><td>Total</td><td>'+fmt(n)+'</td><td>100%</td></tr></tbody></table>';
+}
+function setScope(flag){
+ [lo,hi]=flag?W:[0,N];width=flag?256:1024;
+ $('search').value='';$('filter').value='';$('matches').hidden=true;hits=[];
+ summary();paint();
+}
+function filter(){
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value,match=keysFor(f);
+ hits=[];
+ if(q||f){
+  for(const r of R)if(r.b>lo&&r.a<hi&&(!f||match.includes(r.k))&&
+   (!q||[hex(r.a),r.title,r.note,r.obj?.category,K[r.k][0]].join(' ').toLowerCase().includes(q)))hits.push([Math.max(lo,r.a),r.title]);
+  if(q||f==='marked')for(const [i,,s] of M)if(i>=lo&&i<hi&&(!f||f==='marked'||match.includes(region(i).k))&&s.toLowerCase().includes(q))hits.push([i,'Code · '+s]);
+ }
+ $('matches').hidden=!q&&!f;
+ $('count').textContent=hits.length+' matches';
+ $('found').replaceChildren(...hits.map(([a,t])=>new Option(hex(a)+'  '+t,a)));
+ $('found').disabled=!hits.length;
+ paint();
+ if(hits.length)go(hits[0][0]);
+}
+function applyFilter(f){$('search').value='';$('filter').value=f;filter()}
+function pointer(){
+ let p=addr-lo;
+ $('cursor').style.left=((p%width+.5)*100/width)+'%';$('cursor').style.top=((Math.floor(p/width)+.5)*100/canvas.height)+'%';
+ $('hover').textContent=hex(addr)+' · '+region(addr).title+' · '+width+' bytes per row';
+}
+function at(e){
+ let box=canvas.getBoundingClientRect();
+ return Math.min(hi-1,lo+Math.floor((e.clientX-box.x)*width/box.width)+width*Math.floor((e.clientY-box.y)*canvas.height/box.height));
+}
+function chip(a,name){return '<button data-go="'+a+'" title="'+esc(region(a).title)+'">'+esc(name||hex(a))+'</button>'}
+function readInt(a,w,s){
+ if(a+w>N)return '—';
+ return new DataView(bytes.buffer)[(s?'getInt':'getUint')+(w*8)](a,true)
+}
+function inspect(){
+ const r=region(addr), o=r.obj,k=K[r.k],links=r.links||[],num=(name,val)=>'<div><span class="caps">'+name+'</span><b>'+val+'</b></div>';
+ $('inspect').style.borderColor=k[2];
+ let html='<div class="result"><span class="caps">'+esc(k[0])+'</span><span class="frag">'+hex(r.a)+'–'+hex(r.b-1)+' · '+fmt(r.b-r.a)+' B</span></div>';
+ html+='<h2 style="margin-top:10px">'+esc(r.title)+'</h2><p>'+esc(r.note)+'</p>';
+ for(const [i,n,label,dest] of marked.get(addr)||[]){
+  html+='<div class="marker"><b>'+hex(i)+' · '+esc(label)+'</b><p class="num">'+[...bytes.slice(i,i+n)].map(h).join(' ')+'</p>'+(dest!=null?chip(dest,'Related data · '+hex(dest)):'')+'</div>';
+ }
+ if(o){
+  const w=Number(o.format.slice(1))/8,idx=Math.floor((addr-r.a)/w),start=r.a+idx*w;
+  const raw=readInt(start,w,o.format[0]==='s'),row=Math.floor(idx/o.cols)+1,col=idx%o.cols+1;
+  html+='<div class="chips"><span class="frag">'+o.kind+' · '+o.rows+' × '+o.cols+' · '+o.format+'</span><span class="frag">'+esc(o.access)+'</span></div>';
+  html+='<p class="micro">'+esc(o.category)+' · '+esc(o.role_basis)+'</p>';
+  html+='<div class="numbers">'+num('Cell at',hex(start))+num('Row / col',row+' / '+col)+num('Raw value',raw)+'</div>';
+  if(o.equation!=='X')html+='<p class="micro">Proposed scale &nbsp; <code>'+esc(o.equation)+'</code> '+esc(o.z_unit)+'</p>';
+  for(const [dim,n] of [['x',col],['y',row]])if(o[dim]!==undefined){
+   const a=o[dim],ax=region(a).obj,step=Number(ax.format.slice(1))/8;
+   html+='<div class="chips">'+chip(a,dim.toUpperCase()+' · '+hex(a))+' <span class="secondary">'+esc(region(a).title)+' · raw '+readInt(a+(n-1)*step,step,ax.format[0]==='s')+'</span></div>';
+  }
+  if(refs.has(r.a))html+='<details><summary>'+refs.get(r.a).length+' linked objects</summary><div class="chips">'+refs.get(r.a).map(i=>chip(i)).join('')+'</div></details>';
+  if(o.sites.length)html+='<details><summary>'+o.sites.length+' instruction site'+(o.sites.length===1?'':'s')+'</summary><div class="chips">'+o.sites.map(i=>chip(i)).join('')+'</div></details>';
+ }
+ if(r.tests?.length){
+  html+='<hr><h3>Byte tested by a branch</h3><p class="secondary">Load site and condition for taking the branch. This alone does not establish the enabled state.</p><div class="chips">'+r.tests.map(([a,t])=>chip(a,hex(a)+' · '+t)).join('')+'</div>';
+ }
+ if(links.length)html+='<div class="chips">Related offsets '+links.map(i=>chip(i)).join('')+'</div>';
+ html+='<hr><div class="row"><h3>Byte at 0x'+hex(addr)+'</h3><code>'+bytes[addr].toString(2).padStart(8,'0')+'</code></div>';
+ html+='<div class="numbers">'+num('Hex',h(bytes[addr]))+num('U8',bytes[addr])+num('U16 LE',readInt(addr,2,false))+num('S16 LE',readInt(addr,2,true))+'</div>';
+ html+='<p class="micro">Word previews start at the selected byte, even across a field boundary.</p>';
+ html+='<div class="fields"><span class="caps">1812 bytes</span>'+['M2','M3','M5','M7'].map(m=>{
+  let val=(m==='M3'||addr<split)?bytes[addr]:variants[m][addr-split];
+  return '<span class="frag" '+(val!==bytes[addr]?'style="background:#ffe5ba"':'')+'>'+m+' '+h(val)+'</span>'
+ }).join('')+'</div>';
+ $('inspect').innerHTML=html;
+}
+function drawHex(){
+ cols=innerWidth<=570?8:16;
+ const size=cols*16;
+ base=Math.floor(addr/size)*size;
+ const r=region(addr);
+ let html='<div class="hrow"><span class="offset">Offset</span>'+Array.from({length:cols},(_,i)=>'<span>'+h(i)+'</span>').join('')+'<span class="ascii">ASCII</span></div>';
+ for(let a=base;a<base+size;a+=cols){
+  html+='<div class="hrow"><span class="offset">'+hex(a)+'</span>';
+  let ascii='';
+  for(let i=a;i<a+cols;i++){
+   const t=region(i),c=K[t.k][2],v=bytes[i],site=marked.get(i)?.[0];
+   ascii+=v>=32&&v<127?String.fromCharCode(v):'.';
+   html+='<button data-go="'+i+'" title="'+esc(hex(i)+' · '+(site?site[2]:t.title))+'" tabindex="'+(i===addr?'0':'-1')+'" style="--c:'+c+';--bg:'+c+'38" class="'+(r===t?'in ':'')+(i===addr?'active ':'')+(site?'site':'')+'">'+h(v)+'</button>';
+  }
+  html+='<span class="ascii">'+esc(ascii)+'</span></div>';
+ }
+ $('rows').innerHTML=html;
+ $('prev').disabled=base===0;$('next').disabled=base+size>=N;
+ $('prior').disabled=!r.a;$('later').disabled=r.b===N;
+}
+function go(a,push=true){
+ if(!valid(a)){$('msg').textContent='Enter a hexadecimal offset from 00000 through 4BFFF.';return}
+ $('msg').textContent='';
+ if(push&&addr!==a){historyList.push(addr);if(historyList.length>150)historyList.shift()}
+ if(a<lo||a>=hi)setScope(false);
+ addr=a;$('addr').value=hex(a);$('back').disabled=!historyList.length;
+ if(!$('matches').hidden){
+  const idx=hits.findIndex(x=>x[0]===a);
+  $('found').selectedIndex=idx>=0?idx:hits.findIndex(x=>x[0]===region(a).a);
+ }
+ pointer();drawHex();inspect();
+}
+$('all').onclick=()=>{setScope(false);go(addr)};
+$('cal').onclick=()=>{setScope(true);go(addr>=lo&&addr<hi?addr:0x46BA0)};
+$('search').oninput=filter;$('filter').onchange=filter;$('reset').onclick=()=>applyFilter('');
+$('found').onchange=e=>go(Number(e.target.value));
+$('coverage').onclick=()=>$('report').showModal();$('close').onclick=()=>$('report').close();
+$('jump').onsubmit=e=>{e.preventDefault();const s=$('addr').value.trim();go(/^(0x)?[0-9a-f]{1,6}$/i.test(s)?parseInt(s,16):NaN)};
+$('back').onclick=()=>{if(historyList.length)go(historyList.pop(),false)};
+$('prev').onclick=()=>go(Math.max(addr-16*cols,0));$('next').onclick=()=>go(Math.min(N-1,addr+16*cols));
+$('prior').onclick=()=>go(R[owners[addr]-1].a);$('later').onclick=()=>go(region(addr).b);
+canvas.onclick=e=>go(at(e));canvas.onmousemove=e=>{let i=at(e);if(valid(i))$('hover').textContent=hex(i)+' · '+region(i).title};
+canvas.onmouseleave=pointer;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.class){$('report').close();applyFilter(b.dataset.class)}
+ if(b.dataset.go!==undefined){
+  const focus=$('rows').contains(b);
+  go(Number(b.dataset.go));
+  if(focus)$('rows').querySelector('.active').focus({preventScroll:true});
+ }
+});
+$('rows').onkeydown=e=>{
+ let delta={ArrowDown:cols,ArrowUp:-cols,ArrowRight:1,ArrowLeft:-1,PageUp:-cols*16,PageDown:cols*16}[e.key];
+ if(!delta)return;
+ e.preventDefault();go(Math.min(N-1,Math.max(0,addr+delta)));
+ $('rows').querySelector('.active').focus({preventScroll:true});
+};
+window.addEventListener('resize',()=>{if((innerWidth<=570)!==(cols===8))drawHex()});
+const initial=location.hash.slice(1);
+if(/^[0-9a-f]{1,5}$/i.test(initial)&&valid(parseInt(initial,16)))addr=parseInt(initial,16);
+init();setScope(false);go(addr);
+</script>
+</body></html>

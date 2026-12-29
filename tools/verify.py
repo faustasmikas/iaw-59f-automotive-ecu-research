@@ -220,6 +220,20 @@ for row, prior in zip(index, comparison):
         check(row[dst] == prior[src], (row["Pin"], dst))
 check_manifest("wiring/Fiat2000")
 COUNTS["Fiat test rows"] = len(chart)
+# The byte classes partition the 1812 file. Instruction sites overlay those ranges.
+byte_ranges = read_csv("analysis/binary/ranges.csv")
+end, xdf_bytes, main_bytes = 0, 0, 0
+for row in byte_ranges:
+    start = int(row["First"], 16)
+    check(start == end and row["Description"], "HW303 byte map continuity and description")
+    end = int(row["Last inclusive"], 16) + 1
+    check(end - start == int(row["Bytes"]) > 0, "HW303 range length")
+    if row["Group"] == "XDF":
+        xdf_bytes += end - start
+        main_bytes += max(0, min(end, 0x4AA69) - max(start, 0x44026))
+check((end, xdf_bytes, main_bytes) == (0x4C000, 24594, 24580), "HW303 XDF byte coverage")
+check(len(read_csv("analysis/binary/switches.csv")) == 129, "HW303 switch candidates")
+COUNTS["HW303 classified ranges"] = len(byte_ranges)
 check(len(read_csv("analysis/59F_1812_load_grid.csv")) == 288, "load grid")
 check(len(read_csv("analysis/59F_1812_VE_detail.csv")) == 288, "VE detail")
 matrix = list(csv.reader((ROOT / "analysis/59F_1812_VE.csv").read_text().splitlines()))

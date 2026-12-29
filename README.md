@@ -24,11 +24,12 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 ## Start here
 
-**[Interactive tools](interactive/)** · [Download all eleven HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the pinout explorer, HW303 load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
+**[Interactive tools](interactive/)** · [Download all twelve HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the binary and pinout explorers, HW303 load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
 
 | Goal | Open first | What you get |
 |---|---|---|
 | Try a new ECU and KKL cable | [First connection checklist](docs/first-connection.md) · [ESP32 adapter options](docs/first-connection.md#esp32-as-a-kkl-replacement) | USB checks, C3 and S3 compatibility, and when to stop on the bench |
+| Inspect every flash byte | [HW303 binary viewer](analysis/binary/Viewer.html) · [Coverage report](analysis/binary/README.md) · [Switch candidates](analysis/binary/switches.csv) | M3 1812 file with 24,594 XDF bytes, 90.36% coverage of the main study window, static program estimates and unresolved ranges |
 | Explore the newer ECU | [HW303 research package](downloads/IAW59F_M3_HW303_1812-0MZ_research.zip) · [findings](calibration/HW303_1812/Findings.md) | 1,441 objects in 52 groups, interactive explorer, matching 1812 reference, three XDF choices and verification scripts |
 | Understand spark and fuel | [How the ECU uses its maps](docs/engine-control.md) · [main fuel map](docs/engine-control.md#main-fuel-map-at-low-load-and-high-rpm) · [load calculator](analysis/59F_HW303_Load.html) | Worked examples, input signals, interpolation, limits and internal state numbers |
 | Trace fuel map `0x46BA0` | [How the 59F selects a divisor](analysis/46BA0.md) · [chart](analysis/59F_1812_fuel_divisor.png) · [raw CSV](analysis/59F_1812_fuel_divisor.csv) | Throttle enrichment, feedback substitutions and speed intervention in the M3 1812 reference |
