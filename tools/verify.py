@@ -175,6 +175,21 @@ pins = read_csv("wiring/continuity.csv")
 check([r["Cavity"] for r in pins] == [f"{p}{i}" for p in "AB" for i in range(1, 39)],
       "cavity list")
 COUNTS["wiring rows"] = len(pins)
+comparison = read_csv("wiring/59F_vs_59M.csv")
+check([r["Cavity"] for r in comparison] == [r["Cavity"] for r in pins],
+      "59F and 59M cavity order")
+for pin, row in zip(pins, comparison):
+    for field in ("PDF colour", "PDF description", "Project sketch (unverified)"):
+        column = "Punto " + field.removeprefix("Project ")
+        check(row[column] == pin[field], f"{pin['Cavity']} {field} in motorcycle comparison")
+    role = "Black / engine" if pin["Cavity"].startswith("A") else "Grey / frame"
+    check(row["59M photo connector"] == role, f"{pin['Cavity']} motorcycle connector")
+    if row["59M photo label (translated)"] != "n.c.":
+        COUNTS["59M labelled pins"] += 1
+check(COUNTS["59M labelled pins"] == 30, "motorcycle pin count")
+check({r["Cavity"] for r in comparison
+       if r["59F HW303 18080MZ diagnostic bench only"] != "No pin-specific result"}
+      == {"B4", "B10", "B16", "B17", "B34"}, "Punto diagnostic bench pins")
 check(len(read_csv("analysis/59F_1812_load_grid.csv")) == 288, "load grid")
 check(len(read_csv("analysis/59F_1812_VE_detail.csv")) == 288, "VE detail")
 matrix = list(csv.reader((ROOT / "analysis/59F_1812_VE.csv").read_text().splitlines()))

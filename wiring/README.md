@@ -10,6 +10,46 @@ Here **A** refers to the engine harness and **B** to the body harness by the con
 
 The CSV transcribes the PDF separately from the project sketch and provides blank columns for evidence. An unlisted cavity may be occupied on a different loom. The PDF's colour descriptions refer to its pictured loom only. The related Doblò eLearn drawings linked in the printed sheet provide candidates for tracing. The Punto donor is the reference that needs verification.
 
+## Punto 59F and motorcycle 59M
+
+[Print the three-page comparison](59F_vs_59M.pdf) · [Compare all 76 cavities in a spreadsheet](59F_vs_59M.csv)
+
+The supplied German sheet is titled *Pinout IAW 59M (IAW 5AM teilweise)*. It covers the motorcycle 59M, applies only partly to the 5AM and warns that models vary. The comparison uses the project letters A and B to match connector **roles**. Grey and black are labels from the motorcycle picture. Its table lists the engine first, while its drawing puts the body connector on the left. The Punto PDF lists 46 cavities and the motorcycle image names 30. Only the motorcycle sheet explicitly marks the other positions as `n.c.`.
+
+| View as printed | Row 1, left to right | Row 2 | Row 3 | Row 4 | Independent comparison |
+|---|---|---|---|---|---|
+| 59M grey frame, B role | 10 to 1 | 19 to 11 | 28 to 20 | 38 to 29 | [I/O Terminal 59F/5AF/4AF, page 6 upper figure](https://ioterminal.com/docs/docs/iot_ecuwiring.pdf#page=6) shows the same order on the wired socket. The other socket has no numbers. |
+| 59M black engine, A role | 29 to 38 | 20 to 28 | 11 to 19 | 1 to 10 | [Doblò M10A](https://4cardata.info/elearn/223/2/2004203/5000766/2001101/223005139) shows this order on the engine connector. |
+| Punto PDF, both drawings | 1 to 10 | 11 to 19 | 20 to 28 | 29 to 38 | This sheet omits the viewing direction. Matching a row requires checking both the key and the moulded corner numbers. |
+
+The motorcycle sockets differ by a half turn in the drawing. Copying the B orientation onto A swaps the top and bottom rows as well as left and right. The related [Doblò M10B illustration](https://4cardata.info/elearn/223/2/2004203/5000766/2001101/223005145) repeats 1 and 29 at opposite corners. Do not use that illustration to locate a pin. No drawing here establishes the physical viewing direction of a loose Punto plug by itself.
+
+### What to check on the Punto 188
+
+The physical car ECU is a **59F.M3 HW303 1808-0MZ**, Fiat 55181132. Its [bench ID test](../bench/1808-0MZ.md#bench-conditions) confirms diagnostic communication with B4 and B17 powered, B16 on K-Line, and B10, B34 and the metal case grounded together. The 59M marks B10 and B34 unused. Keep the Punto test record separate from the motorcycle labels. Neither the test nor the screen designation on B34 establishes a safe return for engine loads.
+
+The comparison uses the [Doblò 223 1.2 8V E5030 schematic](https://4cardata.info/elearn/223/2/2004203/5000766/2001101/223002815) and its [functional description](https://4cardata.info/elearn/223/2/2004203/5000766/2001101/223002814) to identify leads to trace. These are related Fiat circuits. The exact Punto harness still needs continuity checks with the power, ECU and affected devices disconnected.
+
+| Potential mistake | Evidence and consequence for the swap |
+|---|---|
+| Send a speed pulse to A22 or B24 | The 59M says *SpeedSensor* at both positions. The Punto PDF puts that label at A13, A14 and A22 and omits B24. The Doblò drawing routes those three A wires to the intake sensor and the separate K84 speed sensor to the body computer. Check the intake plug first. A22 may be a supply. |
+| Ground A32 because the 59M says *Poti (−)* | The Doblò throttle sensor K56 has signal A3, reference ground A20 and **5 V supply A32**. The drawing also connects A20 and A32 to the cam sensor K47 with signal A24. Its prose is inconsistent about A32 at the cam sensor. Check the actual splices and keep A32 off ground. |
+| Choose CAN polarity from the 59M | The picture shows B20 (+) and B29 (−). The unverified Punto sketch suggests B20 low and B29 high. Both wires are red/white on the Punto PDF. Doblò E5030 shows B20 to M01 C37 and B29 to M01 C36. Only the donor wiring can establish those endpoints for this car. Verify the pair and polarity independently. |
+| Assume a separate B7 immobilizer lead | *WFS* means *Wegfahrsperre*. B7 has no entry in the Punto PDF or the related E5030 diagram. The picture gives no basis for replacing the Punto body computer with a single wire. B16 is the observed diagnostics path to OBD pin 7. |
+| Use the motorcycle fan, starter or side-stand pins | The Punto PDF puts fan relay control at B8/B18. It associates B1 and B11 with lambda circuits and B28/B38 with A/C pressure. The 59M calls them starter relay, fan, start button and side stand respectively. Check the fitted equipment. |
+| Wire B6 as a pump-only circuit | In Doblò E5030 the R9 main relay also powers injectors, coils, oxygen sensors, purge and the speed sensor. Identify the Punto relay and its switched branches before simplifying the harness. |
+
+**Most informative first check.** Trace the disconnected four-way intake sensor from its moulded terminal numbers to plug A. This single check can resolve three conflicting speed labels and a possible shared return. Use the [K43 terminal list](https://4cardata.info/elearn/223/2/2004203/5000766/2001101/223004912) as a hypothesis.
+
+| K43 terminal in the related Fiat drawing | ECU cavity to check | Proposed function |
+|---|---|---|
+| 1 | A29 | Sensor return shared with coolant K45/1 |
+| 2 | A14 | Intake air temperature |
+| 3 | A22 | Sensor supply |
+| 4 | A13 | Manifold absolute pressure |
+
+Even a full match at K43 would only identify the intake wires. Establish the gearbox sender route separately. The [HW023 analysis](../calibration/HW023_VSS/VSS.md) traces a CAN speed source. The [HW303 1812 reference](../calibration/HW303_1812/Findings.md#low-throttle-vehicle-speed-and-fuel-level) identifies a speed selection path. Neither establishes the speed source on the physical HW303 1808 ECU.
+
 ## Trace in this order
 
 1. Record the full ECU label, engine, donor year, ABS equipment and number of oxygen sensor plugs. Photograph both faces and the harness grounds. Keep vehicle identifiers private.

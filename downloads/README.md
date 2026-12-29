@@ -1,5 +1,7 @@
 # Download index
 
+The [59F and 59M pinout comparison](../wiring/59F_vs_59M.pdf) includes numbered diagrams and both 38-way connectors. The [comparison CSV](../wiring/59F_vs_59M.csv) keeps the source assignments separate. Use the [loom worksheet](../wiring/continuity.csv) for actual continuity results.
+
 The [59F base fuel chart](../analysis/59F_1812_fuel_divisor.png), [raw divisor grid and throttle curves](../analysis/59F_1812_fuel_divisor.csv) and [firmware trace](../analysis/46BA0.md) cover the M3 1812 reference.
 
 The [Speeduino VE1 file and original 24 × 12 grid](../analysis/VE.md) are available separately. The [offline interactive bundle](../interactive/README.md) includes the VE viewer and embedded table downloads.

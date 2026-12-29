@@ -1,0 +1,77 @@
+Cavity,Punto PDF colour,Punto PDF description,Punto sketch (unverified),Doblo 1.2 E5030 comparison only,59M photo connector,59M photo label (translated),59F HW303 18080MZ diagnostic bench only,Punto loom check
+A1,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A2,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A3,Green/Black,Throttle Position Sensor,TPS signal,TPS signal · K56/3,Black / engine,Throttle pot,No pin-specific result,Check signal against A20 and A32.
+A4,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A5,Brown/White,Engine coolant Temp Sensor,Coolant temperature signal,Coolant · K45/2,Black / engine,Coolant temperature,No pin-specific result,Check return to A29.
+A6,Violet,Knock Sensor,Knock positive,Knock (+) · K50/1,Black / engine,n.c.,No pin-specific result,Pair with A15. Check polarity.
+A7,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A8,Screen,Knock sensor Screen,Knock shield,Knock shield,Black / engine,n.c.,No pin-specific result,Keep separate from power returns.
+A9,White/Blue,Idle air Control Valve,Idle control stepper C,Idle · N74/3,Black / engine,n.c.,No pin-specific result,Check winding with A19.
+A10,White/Yellow,Ignition Coil,Coil cylinders 2 and 3,Coil for 2 + 3,Black / engine,Vertical coil,No pin-specific result,Check HT leads to cylinders 2 + 3.
+A11,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A12,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A13,Brown,Vehicle Speed Sensor,MAP signal,Intake · K43/4,Black / engine,n.c.,No pin-specific result,Check MAP signal at intake plug.
+A14,Pink/Black,Vehicle Speed Sensor,Intake air temperature,Intake · K43/2,Black / engine,Air temperature,No pin-specific result,Check intake air temperature.
+A15,Blue,Knock Sensor,Knock negative,Knock (−) · K50/2,Black / engine,n.c.,No pin-specific result,Pair with A6. Check polarity.
+A16,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A17,Light Blue,Idle air Control Valve,Idle control stepper A,Idle · N74/1,Black / engine,n.c.,No pin-specific result,Check winding with A18.
+A18,Green,Idle air Control Valve,Idle control stepper D,Idle · N74/4,Black / engine,n.c.,No pin-specific result,Check winding with A17.
+A19,White/Green,Idle air Control Valve,Idle control stepper B,Idle · N74/2,Black / engine,n.c.,No pin-specific result,Check winding with A9.
+A20,Pink,Cam Shaft Position Sensor,Sensor return for TPS and IAT,TPS + cam return,Black / engine,Sensor ground,No pin-specific result,Check K56/1 and K47/1 splices.
+A21,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A22,Red/Black,Vehicle Speed Sensor,Sensor reference for MAP and IAT,Intake · K43/3,Black / engine,Speed sensor,No pin-specific result,Possible 5 V feed. No VSS test pulse.
+A23,Brown/Yellow,Engine Oil Level switch,Oil pressure switch,Oil pressure · K30,Black / engine,Neutral switch,No pin-specific result,Identify oil switch type on engine.
+A24,Black,Cam Shaft Position Sensor,Unassigned,Cam signal · K47/2,Black / engine,n.c.,No pin-specific result,Trace cam plug if fitted.
+A25,Red,Crankshaft Position Sensor,Crank positive,Crank (+) · K46/1,Black / engine,Crank pickup (+),No pin-specific result,Check pair and polarity with A35.
+A26,Yellow/Green,Canister Purge Valve,EVAP purge control,Purge · L10/2,Black / engine,n.c.,No pin-specific result,Check relay feed separately.
+A27,Green/White,Injector No 4,Injector 4,Injector 4 · N70D/2,Black / engine,n.c.,No pin-specific result,Trace cylinder 4.
+A28,Black/Blue,Injector No 1,Injector 1,Injector 1 · N70A/2,Black / engine,Horizontal injector,No pin-specific result,Trace cylinder 1.
+A29,Screen,Engine coolant Temp Sensor screen,Coolant sensor return,K45/1 + K43/1 return,Black / engine,"Pot, coolant, OBD ground",No pin-specific result,Check return splices vs screen.
+A30,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A31,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A32,Red/Green,Throttle Position Sensor,TPS reference,TPS + cam supply,Black / engine,Throttle pot (−),No pin-specific result,Possible 5 V feed. Do not ground.
+A33,,Unlisted,Unassigned,Not shown in comparison,Black / engine,n.c.,No pin-specific result,Inspect actual cavity before use.
+A34,Screen,Crankshaft Position Sensor Screen,Crank shield,Crank shield,Black / engine,Crank shield,No pin-specific result,Keep separate from power returns.
+A35,White,Crankshaft Position Sensor,Crank negative,Crank (−) · K46/2,Black / engine,Crank pickup (−),No pin-specific result,Check pair and polarity with A25.
+A36,Green,Injector No 2,Injector 2,Injector 2 · N70B/2,Black / engine,n.c.,No pin-specific result,Trace cylinder 2.
+A37,Brown/Green,Injector no 3,Injector 3,Injector 3 · N70C/2,Black / engine,Vertical injector,No pin-specific result,Trace cylinder 3.
+A38,Brown/Black,Ignition Coil,Coil cylinders 1 and 4,Coil for 1 + 4,Black / engine,Horizontal coil,No pin-specific result,Check HT leads to cylinders 1 + 4.
+B1,Black/Violet,-Ve Lambda 2 Post Cat,Unassigned,Rear heater control,Grey / frame,Starter relay,No pin-specific result,Check for a second sensor.
+B2,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B3,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B4,Red,Battery + Fuse 18 (7.5A),Battery feed,Battery via F18,Grey / frame,Fused +12 V,Positive together with B17,Positive with B17 during ID test.
+B5,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B6,Violet,Primary Winding Relay K46 -ve,Fuel pump relay control,Main relay R9 control,Grey / frame,Fuel pump relay,No pin-specific result,Trace all loads on the relay.
+B7,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,WFS / immobilizer,No pin-specific result,No Fiat WFS wire established here.
+B8,Grey,Engine Coolant Blower Motor Relay,Fan relay 1,Fan control,Grey / frame,n.c.,No pin-specific result,Check relay and fan speed.
+B9,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,Tachoout,No pin-specific result,No Fiat gauge output established.
+B10,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,Grounded together with B34 and metal case,Grounded with B34 and case in test.
+B11,Black/Violet,-Ve Lambda 1 Pre Cat,Pre-cat heater control,Front heater control,Grey / frame,Fan,No pin-specific result,Trace heater. Do not wire as fan.
+B12,Blue/Green,AC Compressor Clutch Relay,A/C compressor relay,A/C circuit,Grey / frame,n.c.,No pin-specific result,Check relay wiring if fitted.
+B13,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,Warning lamp,No pin-specific result,No Fiat warning output established.
+B14,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,Fan,No pin-specific result,See B8 and B18 on the Punto.
+B15,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B16,White/Red,Multi Function Control Module,K-Line candidate,Diagnostic line,Grey / frame,OBD K-Line,K-Line diagnostic ID successful to OBD pin 7,K-Line worked to OBD pin 7.
+B17,Orange,Ignition On Fuse 16 (7.5A),Ignition feed,Ignition via F16,Grey / frame,Main relay +12 V,Positive together with B4,Positive with B4 during ID test.
+B18,White/Green,Engine Coolant Blower Motor Relay,Fan relay 2,Fan control,Grey / frame,n.c.,No pin-specific result,Check relay and fan speed.
+B19,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B20,Red/White,Multi Function Control Module,CAN low candidate,CAN to M01 C37,Grey / frame,CAN (+),No pin-specific result,Fiat polarity unresolved. See B29.
+B21,Green,Signal Earth Lambda 2 Post Cat,Unassigned,Rear signal return,Grey / frame,n.c.,No pin-specific result,Trace sensor return if fitted.
+B22,Yellow,Signal Lambda 1 pre Cat,Pre-cat lambda signal,Front signal,Grey / frame,n.c.,No pin-specific result,Trace sensor signal and B32.
+B23,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B24,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,Speed sensor,No pin-specific result,No direct Fiat VSS established here.
+B25,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B26,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B27,White /Black,AC Refig Pressure Switch,A/C request,A/C circuit,Grey / frame,n.c.,No pin-specific result,Check equipment and request path.
+B28,White/Green,AC Refig Pressure Switch,First pressure request,A/C circuit,Grey / frame,Start button,No pin-specific result,No Fiat starter input established.
+B29,Red/White,Multi Function Control Module,CAN high candidate,CAN to M01 C36,Grey / frame,CAN (−),No pin-specific result,Fiat polarity unresolved. See B20.
+B30,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B31,Yellow,Signal Lambda 2 Post Cat,Unassigned,Rear signal,Grey / frame,n.c.,No pin-specific result,Trace sensor signal if fitted.
+B32,Green,Signal Earth Lambda 1 pre Cat,Pre-cat lambda return,Front signal return,Grey / frame,n.c.,No pin-specific result,Separate signal return from shield.
+B33,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B34,Screen,Lambda Screen,Lambda shield,Lambda shield,Grey / frame,n.c.,Grounded together with B10 and metal case,Grounded in test. Rating unknown.
+B35,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B36,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B37,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
+B38,Light Blue/White,AC Refig Pressure Switch,Second pressure request,A/C circuit,Grey / frame,Side stand,No pin-specific result,Check pressure switch if fitted.
