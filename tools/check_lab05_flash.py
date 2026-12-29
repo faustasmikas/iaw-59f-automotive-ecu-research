@@ -1,4 +1,4 @@
-"""Reproduce the 0.5 through 0.8 read plan against the five public 304 KiB references.
+"""Reproduce the 0.5 through 0.8.1 read plan against the five public 304 KiB references.
 This is a static consistency check. It cannot establish physical read support.
 """
 import csv
@@ -55,7 +55,7 @@ def inspect(row):
 def compare_coverage(images):
     """Count varying file offsets, once each, including bytes outside the proposed read."""
     reader = ROOT / "lab/0.5/source/flash.go"
-    for version in ("0.6", "0.7", "0.8"):
+    for version in ("0.6", "0.7", "0.8", "0.8.1"):
         check(reader.read_bytes() == (ROOT / f"lab/{version}/source/flash.go").read_bytes(),
               f"the diagnostic flash implementation differs in {version}")
     # File offsets under the proposed projection. Keep the 48-byte gap out of the header.
@@ -72,7 +72,7 @@ def compare_coverage(images):
     control = images["59FM1"]
     outside = sum(a != b and i not in covered for i, (a, b) in enumerate(zip(ref, control)))
     check(outside == 157570, "M1 to M3 comparison outside the two read ranges")
-    print(f"Lab 0.5 through 0.8 would represent {len(covered):,} unique file positions in this model.")
+    print(f"Lab 0.5 through 0.8.1 would represent {len(covered):,} unique file positions in this model.")
     print(f"1812 HW303 varying offsets (header, calibration, outside): {counts}")
     print(f"M1 HW304 control vs M3 HW303 differences outside the proposed read: {outside:,}")
 

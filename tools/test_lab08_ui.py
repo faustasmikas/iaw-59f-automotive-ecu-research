@@ -108,7 +108,7 @@ def test_receiver(page, shots):
     print("Decoder simulation, 4 references, two input spans, final checksum and mobile layout passed.")
 
 
-def browser_check(tmp, reports, shots):
+def browser_check(tmp, reports, shots, version='0.8'):
     def uploaded(obj, i):
         return {"name": f"header-{i}.json", "mimeType": "application/json",
                 "buffer": json.dumps(obj).encode()}
@@ -117,7 +117,7 @@ def browser_check(tmp, reports, shots):
         if shots:
             page.screenshot(path=shots / (name + ".png"), full_page=True)
 
-    app = build_test_copy(tmp, "0.8")
+    app = build_test_copy(tmp, version)
     traces = [r["Events"][0]["ID"]["Trace"] for r in reports]
     peer = IDPeer([traces[0][:2], *(t[2:] for t in traces)])
     import select
@@ -225,6 +225,37 @@ def browser_check(tmp, reports, shots):
             assert termios.tcgetattr(usb_port)==original and not peer.requests
             assert page.is_disabled("#time38400") and page.input_value("#time10400")==""
             print("Powered echo on a virtual port passed. Rates, exact bytes, scope fields, no-echo stop and restore checked.")
+            if version == "0.8.1":
+                for baud in (38400, 62000, 10400):
+                    fcntl.ioctl(usb_port,termios.TIOCNXCL)
+                    page.check("#echoOnly")
+                    page.select_option("#echoMode",str(baud))
+                    assert page.is_disabled("#echoRun") and page.is_hidden("#echoSave")
+                    page.check("#echoOnly")
+                    page.click("#echoRun")
+                    buf = b""
+                    while len(buf)<len(pattern):
+                        assert select.select([usb_main], [], [], 2)[0]
+                        buf += os.read(usb_main,100)
+                    assert buf == pattern
+                    cfg = fcntl.ioctl(usb_port,0x802c542a,bytes(44))
+                    assert struct.unpack_from("II",cfg,36) == (baud,baud)
+                    os.write(usb_main,buf)
+                    page.wait_for_selector("#echoSave:visible")
+                    assert not select.select([usb_main],[],[],0.1)[0]
+                    assert termios.tcgetattr(usb_port) == original and not peer.requests
+                    assert page.inner_text("#echoGrid").count("Skipped")==2
+                    assert page.is_enabled(f"#time{baud}")
+                    with page.expect_download() as downloaded:
+                        page.click("#echoSave")
+                    assert downloaded.value.suggested_filename == f"59F-cable-echo-{baud}.json"
+                    r=json.loads(downloaded.value.path().read_bytes())
+                    assert r["Status"]=="PASS" and r["Mode"]==str(baud)
+                    assert [s["Requested"] for s in r["Steps"]]==[baud]
+                    assert r["ManualScope"]==[] and r["Restored"] and r["Closed"]
+                    if shots and baud==62000:
+                        page.locator("#echoPanel").screenshot(path=shots/"only62000.png")
+                print("Three isolated one-burst settings, measured PTY rates, output names and fresh confirmations passed.")
             assert page.is_disabled("#connection")
             page.check("#ok")
             assert page.is_enabled("#connection") and not peer.requests
@@ -238,7 +269,7 @@ def browser_check(tmp, reports, shots):
                 page.click("#saveConnection")
             raw = downloaded.value.path().read_bytes()
             r = json.loads(raw)
-            assert r["Tool"] == "59F Lab 0.8" and r["MatchingIDs"] == 3 and r["Status"] == "PASS"
+            assert r["Tool"] == "59F Lab "+version and r["MatchingIDs"] == 3 and r["Status"] == "PASS"
             assert all(x["Echo"] and x["ChecksumValid"] for x in r["Exchanges"])
             assert [x["ReplyBytes"] for x in r["Exchanges"]] == [7, 67, 67, 67]
             assert all(w not in raw for w in [b"Trace", b"ProgrammingDate", b"SerialNumber", b"Time"])
@@ -260,6 +291,7 @@ def browser_check(tmp, reports, shots):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version",choices=("0.8","0.8.1"),default="0.8")
     parser.add_argument("--full", action="store_true", help="Also test flash, diagnostics and comparison")
     parser.add_argument("--id", type=Path)
     parser.add_argument("--reports", type=Path, nargs=3)
@@ -271,12 +303,12 @@ if __name__ == "__main__":
         args.artifacts.mkdir(parents=True, exist_ok=True)
     records = check_private(args.id, args.reports) if args.id else [fixture() for _ in range(3)]
     with tempfile.TemporaryDirectory() as folder:
-        browser_check(Path(folder), records, args.artifacts)
+        browser_check(Path(folder), records, args.artifacts, args.version)
     if args.full:
-        spec = importlib.util.spec_from_file_location("checker08", ROOT / "lab/0.8/check_capture.py")
+        spec = importlib.util.spec_from_file_location("checker08", ROOT / "lab" / args.version / "check_capture.py")
         checker = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(checker)
         with tempfile.TemporaryDirectory() as folder:
-            test_flash(Path(folder), None, version="0.8", checker=checker)
+            test_flash(Path(folder), None, version=args.version, checker=checker)
         with tempfile.TemporaryDirectory() as folder:
-            test_diagnostics(Path(folder), "0.8")
+            test_diagnostics(Path(folder), args.version)

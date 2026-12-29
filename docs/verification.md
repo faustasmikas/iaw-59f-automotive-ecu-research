@@ -37,7 +37,7 @@ For [lambda and spark](../analysis/speeduino/README.md), run `python3 -B analysi
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source lab/0.8/source lab/0.8.1/source
 do
   (
     cd "$dir" &&
@@ -49,6 +49,20 @@ done
 ```
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
+
+### Lab 0.8.1 single-rate cable test
+
+Use the 0.8 build environment described below. The [physical evidence checker](../tools/check_lab08_bench.py) verifies both 0.8 reports and decodes all three scope recordings with the Python standard library. The [bench notes](../bench/1808-0MZ-lab08.md) separate sampling ratios from the conditional conversion to baud.
+
+```sh
+python3 -B tools/check_lab08_bench.py
+python3 -B tools/pack_lab081.py
+python3 -B tools/test_lab08_ui.py --version 0.8.1 --full
+python3 -B tools/verify.py
+python3 -B tools/pack_interactive.py --check
+```
+
+The Linux browser test verifies the original sweep and one burst at each individual OS rate, including exact bytes, fresh confirmation, report contents and separate filenames. The full virtual serial test also checks 1,834 flash exchanges and the diagnostic screens. Windows x64 was cross-compiled. The new single-rate modes await testing on physical hardware.
 
 ### Lab 0.8 cable test
 

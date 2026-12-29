@@ -1,0 +1,20 @@
+{
+  "Tool": "59F Lab 0.8",
+  "Test": "Powered KKL only · ECU and vehicle disconnected · local echo",
+  "Status": "STOPPED",
+  "Result": "Stopped at the first discrepancy. Check power and the scope waveform. No ECU was tested.",
+  "Steps": [
+    {
+      "Requested": 10400,
+      "Reported": 10400,
+      "Sent": 24,
+      "Received": 0,
+      "MatchedPrefix": 0,
+      "ElapsedMs": 407,
+      "Result": "No echo"
+    }
+  ],
+  "Restored": true,
+  "Closed": true,
+  "ManualScope": []
+}

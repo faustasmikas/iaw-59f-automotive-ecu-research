@@ -27,6 +27,8 @@ The [Lab 0.7 bench reports](../bench/1808-0MZ-lab07.md) confirm that the COM dri
 
 With the ECU and vehicle unplugged, the [isolated KKL test](../lab/0.8/README.md#powered-kkl-echo-test) checks whether the adapter can return fixed data bursts at 10,400, 38,400 and 62,000 baud. Optional measurements at the OBD socket can distinguish a local echo from actual pin activity. The [DE9 copper review](../lab/0.8/Interface.md) suggests a shared serial path through comparator circuitry with PIC participation possible. A passing test does not identify a usable ECU memory protocol.
 
+The [0.8 bench reports](../bench/1808-0MZ-lab08.md) show one absent echo without external power and three exact echoes with power. All three waveforms contain the same 24-byte pattern at about 7.21 samples per bit. [Lab 0.8.1](../lab/0.8.1/README.md#powered-kkl-echo-test) can isolate 38,400 and 62,000 baud for separate measurements on the disconnected adapter. The test does not access either memory.
+
 ### Next flash read on the spare
 
 1. **Resolve the interface first.** The missing piece is a documented, non-erasing flash read for HW303 that 59F Lab can use. Check whether it works through a generic KKL COM port or a supported vendor API. A K-Line listing identifies the wire. The [I/O Terminal listing](#io-terminal-on-hw303) requires its own interface. No reviewed source confirms the equivalent operation for a stock KKL on `18080MZ`.
@@ -42,7 +44,7 @@ With the ECU and vehicle unplugged, the [isolated KKL test](../lab/0.8/README.md
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
 | Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 received zero bytes in three trials. A supported read method is still needed. |
 | Read ECU EEPROM | Persistent data specific to the target | [I/O Terminal lists 95160](#io-terminal-on-hw303) for HW303. No physical EEPROM read on this donor. |
-| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.8. Versions 0.3–0.8 include addressed Intel HEX |
+| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.8.1. Versions 0.3–0.8.1 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
 | Configure the FTDI EEPROM | Changes how the USB interface identifies or behaves | Unrelated to backing up ECU EEPROM. Keep normal cable settings for Lab |
 
@@ -64,7 +66,7 @@ With simulated replies the two-stage workflow checks 80 header bytes and a candi
 
 ### What a successful Lab read would cover
 
-Versions 0.5 through 0.8 contain byte-identical [diagnostic flash reader source](../lab/0.8/source/flash.go). Even a successful run would represent only **29,296 distinct bytes** in the combined HEX. The BIN contains just the 29,216 calibration bytes. The two passes check repeatability.
+Versions 0.5 through 0.8.1 contain byte-identical [diagnostic flash reader source](../lab/0.8.1/source/flash.go). Even a successful run would represent only **29,296 distinct bytes** in the combined HEX. The BIN contains just the 29,216 calibration bytes. The two passes check repeatability.
 
 The [offline checker](../tools/check_lab05_flash.py) counted each file position once if at least one of the four 1812 HW303 installer files differed there. These are file positions under the proposed layout. No physical 1808 flash data was used.
 
@@ -90,7 +92,7 @@ The [ST10 comparison](../lab/0.3/ST10_compatibility.md) describes separate MCU p
 
 **Keep the original and the spare sealed for now.** On the tested Punto 188 1.2 8V 44 kW, Fiat **55181132**, **59F.M3 HW303**, **1808-0MZ** (diagnostic ID `18080MZ`), the ECU [answered three times](../bench/1808-0MZ-lab05.md) with `7F 23 11`. This establishes that the ordinary session refused service `23`. It says nothing about whether a different supported programmer can read over the diagnostic connector. The ECU gave no indication that it evaluated the address.
 
-[Lab 0.8](../lab/0.8/source/flash.go) still uses normal diagnostic identification and the same memory request. It has no ST10 bootstrap client. A hole would risk damaging the board or its seal without giving Lab any new capability. An ECU powered on a bench can still be communicating in its ordinary diagnostic session.
+[Lab 0.8.1](../lab/0.8.1/source/flash.go) still uses normal diagnostic identification and the same memory request. It has no ST10 bootstrap client. A hole would risk damaging the board or its seal without giving Lab any new capability. An ECU powered on a bench can still be communicating in its ordinary diagnostic session.
 
 ### I/O Terminal on HW303
 
@@ -104,7 +106,7 @@ The [I/O Terminal Marelli support list](https://ioterminal.com/?page_id=223) exp
 
 ### What to check next with the existing KKL
 
-**Keep the ECU disconnected for this step.** The 0.7 connection and driver checks have served their purpose. The next development question is whether the documented HW303 read operation runs through a standard serial KKL, or depends on a programmer's controller and power switching. The [Decoder receiver study](../lab/0.7/Decoder.md#pc-interface-and-next-test) accounts for file assembly. It leaves the start of the transfer, interface roles and response addressing unresolved. An interface description or a documented read example for this hardware would let Lab test the first response offline without a second programmer. A tool that can only re-export a matching database file cannot supply that evidence.
+**Keep the ECU disconnected for this step.** Use [the two isolated scope measurements](../bench/1808-0MZ-lab08.md#two-useful-follow-up-captures) to check the faster rates. The 0.7 connection and driver checks have served their purpose. The next development question is whether the documented HW303 read operation runs through a standard serial KKL, or depends on a programmer's controller and power switching. The [Decoder receiver study](../lab/0.7/Decoder.md#pc-interface-and-next-test) accounts for file assembly. It leaves the start of the transfer, interface roles and response addressing unresolved. An interface description or a documented read example for this hardware would let Lab test the first response offline without a second programmer. A tool that can only re-export a matching database file cannot supply that evidence.
 
 | Candidate | Evidence for HW303 | Remaining decision |
 |---|---|---|
@@ -112,7 +114,7 @@ The [I/O Terminal Marelli support list](https://ioterminal.com/?page_id=223) exp
 | ST10Flasher in the supplied `FLASHERst10.zip` | The 2.4B DLL contains the device name `ST10F168`. The older V2.0 manual names the F168 and K-Line on [page 1](../lab/0.3/ST10Flasher_Manual.pdf#page=1), requires bootstrap mode on [page 2](../lab/0.3/ST10Flasher_Manual.pdf#page=2) and documents dumping F168 embedded flash banks to HEX on [page 5](../lab/0.3/ST10Flasher_Manual.pdf#page=5). | This is a conditional flash-only fallback. The board's MCU, access route, supported interface and non-erasing read still need confirmation. The manual gives no external 95160 read procedure. The case stays sealed for now. |
 | 95160 EEPROM | [ST's M95160 specification, page 6](https://www.st.com/resource/en/datasheet/m95160-w.pdf#page=6) describes 2,048 × 8 bits on SPI. | If fitted, a raw export of the main array should contain **2,048 bytes**. Ask which bytes are real EEPROM data and whether the file contains any header or extra fields. Size alone cannot validate a read. No physical chip marking was observed. |
 
-**When checking files in Lab 0.8**, preserve address records from a HEX export and compare actual coverage between reads. The [ST10 HEX pane](../lab/0.8/source/desk.html) tests **F269** layout hypotheses. Its coverage labels cannot certify an F168 dump. For EEPROM, use **Check readback → EEPROM** to compare independent raw exports. A 304 KiB Decoder image includes local padding and provides no separate EEPROM evidence.
+**When checking files in Lab 0.8.1**, preserve address records from a HEX export and compare actual coverage between reads. The [ST10 HEX pane](../lab/0.8.1/source/desk.html) tests **F269** layout hypotheses. Its coverage labels cannot certify an F168 dump. For EEPROM, use **Check readback → EEPROM** to compare independent raw exports. A 304 KiB Decoder image includes local padding and provides no separate EEPROM evidence.
 
 ### Verify the Lithuanian option before spending money
 
@@ -158,7 +160,7 @@ For the tool and exact software version, obtain the supported ECU entry and the 
 1. Confirm the exact power and return paths, supply specifications, fusing and recovery procedure. Use a regulated supply suitable for the documented load and a stable PC connection. Keep the original ECU unchanged while validating the spare.
 2. With the supported programmer's documented **read** function, select the verified ECU and region. Save the original output without conversion or editing. If an operation first replaces the running application, stop and establish recovery before considering it a backup method.
 3. Start a second actual read of the same region to another file. Copying or renaming the first file is not independent. Repeat separately for any supported EEPROM operation.
-4. In Lab 0.4–0.8 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
+4. In Lab 0.4–0.8.1 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
 5. Record the tool version, mode, hardware and software ID, date, bytes or address ranges and SHA-256 values in a private copy of the [record template](backup-record.csv). Keep an untouched second copy offline. Two matching reads prove repeatability for the returned bytes, not complete coverage.
 
 ## 4. Prepare, write and verify using supported equipment
