@@ -2,7 +2,29 @@
 
 **Aim for one repeatable ECU identification response.** The [first successful bench session](../bench/1808-0MZ.md) identified an **IAW 59F.M3 HW303 1808-0MZ**, Fiat drawing number **55181132**. Keep separate records for each unit.
 
-**Already have the three 1808 reports?** No new connection test is necessary to diagnose that refusal. Open them offline in [Lab 0.7](../lab/0.7/README.md#review-existing-reports-first). If the cable, PC or harness changes, the [optional connection test](../lab/0.7/README.md#optional-connection-test) compares three IDs and exports a summary without raw replies.
+**Already tested the 1808?** The [five refused reads](../bench/1808-0MZ-lab09.md) included two attempts with an explicit normal session. No further cable or identification tests are needed to explain these replies.
+
+## ESP32 as a KKL replacement
+
+An **ESP32-C3** has enough serial hardware for a custom bench adapter. Lab 0.9 has no ESP32 adapter mode. Neither an unmodified C3 nor an S3 development board connects directly to the automotive K-Line. This assessment is based on the Lab 0.9 source and chip documentation. No ESP32 adapter has been built or tested against the HW303 1808-0MZ.
+
+```text
+PC running Lab  ⇄  USB data  ⇄  ESP32-C3  ⇄  3.3 V UART  ⇄  K-Line transceiver  ⇄  ECU B16
+```
+
+Use a protected ISO 9141 interface with 3.3 V compatible logic in both directions, a suitable K-Line pull-up and the correct supply and ground. For a non-isolated interface, share the bench signal ground. Check the module schematic. An [L9637](https://www.st.com/en/automotive-analog-and-power/l9637.html) is an example of a K-Line interface IC. The chip name alone does not establish that a module has 3.3 V logic. Add level conversion if required. The line can idle near battery voltage. Never connect it or a 5 V receiver output directly to an ESP32 GPIO. No relay is required for the existing diagnostic functions.
+
+| Lab 0.9 behavior | Implication |
+|---|---|
+| The [Windows](../lab/0.9/source/serial_windows.go) and [Linux](../lab/0.9/source/serial_linux.go) drivers request 10,400 baud, 8N1. [Fast initialization](../lab/0.9/source/protocol.go) uses a serial BREAK for 25 ms and releases it for 25 ms before the start message. | A byte-only USB bridge misses the wake signal. The ECU-side UART rate and wake timing must be implemented independently of the USB data rate. |
+| [Read ID, faults and live data](../lab/0.9/source/main.go) accept an enumerated serial port. | A COM port appearing in the list does not establish that the board handles BREAK or forwards UART traffic correctly. |
+| [Session log](../lab/0.9/source/main.go) and the [three-ID check](../lab/0.9/source/connection.go) require FTDI 0403:6001. The [desktop interface](../lab/0.9/source/desk.html) also checks the USB ID. | Add a separate, explicitly selected ESP32 adapter mode in both the UI and backend. Keep the existing FTDI driver and cable-only checks separate. |
+
+**Preferred C3 design.** Use the [fixed-function USB Serial/JTAG port](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-guides/usb-serial-jtag-console.html) if the board exposes it, or a board's USB-to-UART bridge. Use [UART1](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/uart.html) for the transceiver. A Lab adapter driver would explicitly request the wake pulse and first transmission as a single timed operation on the C3. Keep debug text off both data paths and the K-Line released during reset. This avoids relying on the C3 USB console to forward PC BREAK events.
+
+**S3 alternative.** On a board exposing the USB OTG port, [programmable USB CDC](https://docs.espressif.com/projects/esp-idf/en/v5.4.2/esp32s3/api-reference/peripherals/usb_device.html) can implement line coding and the [TinyUSB BREAK callback](https://github.com/hathach/tinyusb/blob/master/src/class/cdc/cdc_device.h). Host-driver behavior and physical timing would still need validation. The FTDI-specific checks also apply to this option.
+
+**Decision for the backup project.** Keep the working KKL. The ECU sent valid service refusals over it. Substituting either board does not supply a [flash or EEPROM read method](memory.md#first-priority-for-59f-lab). A C3 would be useful if a future supported method needs local timing or additional control signals.
 
 ## 1. Leave the ECU disconnected
 
