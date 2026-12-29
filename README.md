@@ -8,7 +8,7 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
-**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** is to read and verify the original flash and ECU EEPROM from the physical HW303 1808-0MZ. Both backups are still outstanding. See the [next flash read on the spare](docs/memory.md#next-flash-read-on-the-spare) and [what Lab currently covers](docs/memory.md#what-a-successful-lab-read-would-cover).
+**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** is to read and verify the original flash and ECU EEPROM from the physical HW303 1808-0MZ. Both backups are still outstanding. See [what to check with the existing KKL](docs/memory.md#what-to-check-next-with-the-existing-kkl), the [next flash read on the spare](docs/memory.md#next-flash-read-on-the-spare) and [what Lab currently covers](docs/memory.md#what-a-successful-lab-read-would-cover).
 
 **[Download 59F Lab 0.7](downloads/59F_Lab_0.7.zip)** · [Instructions](lab/0.7/README.md) · [Decoder findings](lab/0.7/Decoder.md) · [Verification](docs/verification.md#lab-07-release-checks). In **Flash read**, test the receiver offline or replay an existing HW303 image. The 304 KiB layout includes 64 KiB of zeros inserted by the PC. In **Cable & ID**, check driver rates with only USB connected. Lab cannot yet initiate the Decoder transfer on a KKL cable.
 
