@@ -41,7 +41,7 @@ For [lambda and spark](../analysis/speeduino/README.md), run `python3 -B analysi
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source lab/0.8/source lab/0.8.1/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source lab/0.8/source lab/0.8.1/source lab/0.9/source
 do
   (
     cd "$dir" &&
@@ -53,6 +53,18 @@ done
 ```
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
+
+### Lab 0.9 session log
+
+The [0.9 guide](../lab/0.9/README.md#session-log-on-the-spare) lists the exact scope. Run these from the repository root with Go 1.22 or later, Linux amd64, Python 3.10 or later, Playwright and Chromium.
+
+```sh
+python3 -B tools/test_lab09_ui.py
+python3 -B tools/pack_lab09.py
+python3 -B tools/verify.py
+```
+
+The build checks 65 ID and width pairs against the [sanitized 1808 table](../bench/1808-0MZ-pf1c.csv), runs Go tests, vets both platforms and packages both executables. The browser test uses a temporary Linux port substitution and a synthetic serial peer. It checks all four plans, echoes, negative responses, log exports, re-imports, offline service labels, malformed frames and a narrow viewport. The fixture never opens a physical KKL. These checks do not establish live support or physical memory coverage.
 
 ### Lab 0.8.1 single-rate cable test
 

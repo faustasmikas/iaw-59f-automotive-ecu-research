@@ -15,6 +15,14 @@ Read both memories from the same **59F.M3 HW303 1808-0MZ** without first alterin
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
 
+### Explicit normal session in Lab 0.9
+
+[Session log](../lab/0.9/README.md#session-log-on-the-spare) adds one comparison with the older trials. A fresh exact target check and an explicit normal-session acknowledgement precede one 32-byte request. It stops after the first response. The original Flash read workflow is unchanged. Choose **Session log** for this comparison and save the private JSON. A refusal or a timeout supplies zero memory bytes. A different refusal cannot prove that a transfer is available.
+
+A second pass through the three [1808 diagnostic traces](../bench/1808-0MZ-guzzi.md#what-worked-over-diagnostics) found one successful `10 81` to `50 81` exchange in each, and 6, 18 and 1 successful plain tester-present exchanges respectively. The earlier programs negotiated timing before requesting the session. Lab retains its standard timing. The 65 measurement IDs use the short framing seen in those logs. They have no verified EEPROM offsets. No live 0.9 capture is yet available.
+
+The attached suggestion mentions two more session codes but lacks a complete Fiat transfer definition. The viewer can label captured sessions and requests for transfer in either direction offline. Download is toward the ECU. No transfer or changing session search runs in the live test.
+
 ### Decoder v5.5 receiver in Lab 0.7
 
 The [v5.5 receive and file study](../lab/0.7/Decoder.md) explains the 304 KiB representation. The PC inserts 64 KiB of zeros between the first 16 KiB and the remaining 224 KiB of payload. Treat these as file positions. The physical coverage remains unverified. Lab now checks each of the 4,245 modelled data records offline, including each section’s short last record. The four 1812 HW303 files passed replay. No incoming stream from a physical 1808 has been obtained.
@@ -46,7 +54,7 @@ The [Lab 0.8.1 pin 7 captures](../bench/1808-0MZ-lab081.md) resolve the two high
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
 | Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 received zero bytes in three trials. A supported read method is still needed. |
 | Read ECU EEPROM | Persistent data specific to the target | [I/O Terminal lists 95160](#io-terminal-on-hw303) for HW303. No physical EEPROM read on this donor. |
-| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.8.1. Versions 0.3–0.8.1 include addressed Intel HEX |
+| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.9. Versions 0.3–0.9 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
 | Configure the FTDI EEPROM | Changes how the USB interface identifies or behaves | Unrelated to backing up ECU EEPROM. Keep normal cable settings for Lab |
 
@@ -164,7 +172,7 @@ For the tool and exact software version, obtain the supported ECU entry and the 
 1. Confirm the exact power and return paths, supply specifications, fusing and recovery procedure. Use a regulated supply suitable for the documented load and a stable PC connection. Keep the original ECU unchanged while validating the spare.
 2. With the supported programmer's documented **read** function, select the verified ECU and region. Save the original output without conversion or editing. If an operation first replaces the running application, stop and establish recovery before considering it a backup method.
 3. Start a second actual read of the same region to another file. Copying or renaming the first file is not independent. Repeat separately for any supported EEPROM operation.
-4. In Lab 0.4–0.8.1 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
+4. In Lab 0.4–0.9 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
 5. Record the tool version, mode, hardware and software ID, date, bytes or address ranges and SHA-256 values in a private copy of the [record template](backup-record.csv). Keep an untouched second copy offline. Two matching reads prove repeatability for the returned bytes, not complete coverage.
 
 ## 4. Prepare, write and verify using supported equipment

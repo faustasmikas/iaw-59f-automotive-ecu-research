@@ -140,7 +140,7 @@ check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
     COUNTS["archives"] += 1
-    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip"}:
+    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
     if p.name == "Speeduino_59F_VE.zip":
         for name in ("59F_1812_VE.csv", "59F_1812_VE_detail.csv", "59F_HW303_VE.html",
@@ -155,8 +155,8 @@ for p in (ROOT / "downloads").glob("*.zip"):
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 19 and COUNTS["Lab binaries"] == 18
-      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1")),
+check(COUNTS["archives"] == 20 and COUNTS["Lab binaries"] == 20
+      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
     check(ET.parse(p).getroot().tag == "XDFFORMAT", p)
