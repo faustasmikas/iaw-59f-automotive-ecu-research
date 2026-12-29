@@ -146,7 +146,7 @@ Before spending money, [ask Dimsport](https://www.dimsport.it/en/contacts/) or a
 
 The [FG Technology list](https://www.fgtechnology.eu/vehicles/veicoli.php) includes both OBD K-Line and boot descriptions on a **40 kW** Punto 59F row. That row cannot confirm support on this 44 kW unit or a particular Galletto V54 release. The [AMT MPPS list](https://update.amtcartech.com/MPPS/Carlist.Csv) lists the Punto 1.2 8V IAW 59F with K-Line and a checksum button, with **No** in both the read and write columns.
 
-The [FO06.Drv inspection](mpps-fo06.md) identified an exact file match in the MPPS 21.0.1.3 package. The separate `F006.Drv` has a different size and content. Neither filename could be linked to the 59F by the readable metadata. The separate Multi Boot program mentions Marelli without identifying this model.
+The [OpenMPPS V18 and MPPS V21 comparison](mpps-fo06.md) identifies **F006** (two zeros) as the V18 Fiat Marelli IAW 59F K-Line entry. **FO06** (letter O) is for Ford SID 206 on CAN in that table. The supplied V21 ZIP contains both filenames. Its exact vehicle mapping is unverified. All 11 Fiat entries covering the four F006 families in the saved AMT list show Read No and Write No. The software alone and a stock KKL provide no demonstrated route to either memory through OpenMPPS.
 
 Consider a bootstrap method on the spare only once the exact board and processor, compatible hardware and software, required physical access and non-erasing read procedure are documented. The [ST10Flasher review](../lab/0.3/ST10_compatibility.md) describes an embedded flash dump function. A successful KKL diagnostic connection does not establish that the board routes the bootstrap interface to that cable or that an external EEPROM is readable.
 
