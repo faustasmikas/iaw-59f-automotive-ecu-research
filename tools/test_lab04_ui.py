@@ -35,7 +35,7 @@ def build_test_copy(tmp, version="0.4"):
     code = code.replace(start, start + '\nreturn []Device{{"/dev/ttyUSB42","Virtual KKL","0403:6001"}}\n}\n'
                         'func unusedDevices() []Device {')
     file.write_text(code.replace(end, 'return openTTY(os.Getenv("LAB_TEST_PTY"))'))
-    if version == "0.7":
+    if version in ("0.7", "0.8"):
         driver = src / "driver_linux.go"
         text = driver.read_text()
         assert text.count("return openUSBSettings(name)") == 1

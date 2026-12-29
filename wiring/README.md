@@ -30,6 +30,8 @@ On the **59F.M3 HW303 1808-0MZ**, the four functions are battery positive (B4), 
 | [I/O Terminal downloads](https://ioterminal.com/?page_id=148), *I/OT ECU Wiring Diagrams V20*, PDF page 6, upper figure | The 59F/5AF/4AF figure groups **4 and 17** under +12 V, **10 and 34** under GND and **16** under K-Line. It shows external connections only. | Grouping the feeds under one voltage does not specify their switching or prove they must be linked. The diagram does not specify case grounding. |
 | Same downloads page, *BEMODEADP1 schematic v1* | This adapter has a **single switched +12 V output** for ECU power. The interface supply is upstream of the relay. The diagram shows separate paths for ground and K-Line. | V20 calls for this adapter on pages 46, 48, 49 and 50 for other ECU families. Page 6 gives no such instruction for 59F. The exact module used with HW303 remains unconfirmed. |
 
+The [DE9 copper follow-up](../lab/0.8/Interface.md) covers the FTDI transmit and receive branches and the limits of interpreting unpopulated artwork. The [powered cable test](../lab/0.8/README.md#powered-kkl-echo-test) uses the **OBD socket only** with the vehicle and ECU disconnected.
+
 **Bench decision.** No working programmer is available for comparison. The drawings establish separate power paths on the DE9 board. They leave the need for switching during a read unresolved. Keep the existing harness and follow the [59F Lab read plan](../docs/memory.md#first-priority-for-59f-lab). No scope capture or relay purchase is needed for the current work. Do not interrupt a transfer or change wiring under power.
 
 See [HW303 memory support](../docs/memory.md#io-terminal-on-hw303) for the manufacturer's claims and the limits of the KKL test.

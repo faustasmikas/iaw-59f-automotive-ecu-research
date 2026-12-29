@@ -50,6 +50,19 @@ done
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
 
+### Lab 0.8 cable test
+
+Run the following on Linux amd64 from the repository root with Go 1.22 or newer, Python 3.10 or newer, Playwright and Chromium. The release builder runs tests and vet before compiling both Windows x64 and Linux amd64. Use the same private input options as for the 0.7 browser check to replay the prior three refusals without contacting the ECU.
+
+```sh
+python3 -B tools/pack_lab08.py
+python3 -B tools/test_lab08_ui.py --full
+python3 -B tools/verify.py
+python3 -B tools/pack_interactive.py --check
+```
+
+The [new cable check](../lab/0.8/README.md#powered-kkl-echo-test) has its own confirmation and cannot take user-selected bytes or rates. Unit tests cover rejected settings, unsolicited traffic, short, extra, wrong and absent echoes, cleanup failure and request guards. The browser test uses a pseudoterminal to check the three actual OS rate settings, exact byte patterns, a stop after no echo, restored settings, optional scope calculations and JSON export. The Windows build was cross-compiled. No physical cable, ECU or oscilloscope was used here.
+
 ### Lab 0.7 release checks
 
 The [offline receiver and driver check](../lab/0.7/README.md) run in the existing application. The [v5.5 analysis](../lab/0.7/Decoder.md) explains the assumptions. From the repository root on Linux amd64, use Go 1.22 or later, Python 3.10 or later and, for the browser checks, Playwright and Chromium.
