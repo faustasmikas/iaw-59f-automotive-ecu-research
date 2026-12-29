@@ -1,5 +1,7 @@
 # Download index
 
+The [59F base fuel chart](../analysis/59F_1812_fuel_divisor.png), [raw divisor grid and throttle curves](../analysis/59F_1812_fuel_divisor.csv) and [firmware trace](../analysis/46BA0.md) cover the M3 1812 reference.
+
 The [Speeduino VE1 file and original 24 × 12 grid](../analysis/VE.md) are available separately. The [offline interactive bundle](../interactive/README.md) includes the VE viewer and embedded table downloads.
 
 Choose a ZIP below and use GitHub's download button. Extract each package in a separate directory. [SHA-256 list](SHA256SUMS.txt) covers each original ZIP byte for byte.

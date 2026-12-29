@@ -5,6 +5,7 @@ Download the HTML page you want and open it locally. The pages contain their ref
 | Page | Data | Use |
 |---|---|---|
 | [Load calculator](59F_HW303_Load.html) | [288 points](59F_1812_load_grid.csv) | Estimate the steady-input 1812 load and the contributions of nearby spark and fuel cells |
+| [Main fuel divisor](46BA0.md) | [Grid and curves](59F_1812_fuel_divisor.csv) · [chart](59F_1812_fuel_divisor.png) | Follow the 1812 throttle ceiling, feedback bypass and speed selection at `0x46BA0` |
 | [Volumetric efficiency](59F_HW303_VE.html) | [24 × 12 CSV](59F_1812_VE.csv) · [calculation](59F_1812_VE_detail.csv) | [VE guide and Speeduino 16 × 16 projection](VE.md). Absolute air-mass scale is inferred |
 | [Lambda and base ignition](speeduino/59F_Speeduino_targets.html) | [Lambda](speeduino/Speeduino_59F_lambda_estimate.csv) · [spark](speeduino/Speeduino_59F_ignition_base.csv) · [audit](speeduino/Speeduino_59F_cell_audit.csv) | [Speeduino import guide](speeduino/README.md) and [package](../downloads/Speeduino_59F_targets.zip). Lambda normalization and spark units are inferred. |
 | [HW303 variants](HW303_comparison.html) | [CSV](HW303_map_comparison.csv) | Compare the four 1812 variants and individual data changes |

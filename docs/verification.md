@@ -26,6 +26,10 @@ python3 calibration/HW023_VSS/check_vss.py firmware/Earlier_uploads/IAW59F_M3_HW
 
 The 1812 arithmetic replay checks 3,288 combinations. The older VSS test checks 7,503 speed and period combinations plus 216 exact-grid idle cases. It executes selected code with synthetic RAM inputs. It does not reproduce an engine, a physical CAN connection or the newer 1808 software. [Test output](../calibration/HW023_VSS/test_log.txt) accompanies the older study.
 
+## Fuel divisor and throttle ceiling
+
+Run `python3 -B analysis/load-model/lambda_evidence.py --check` with Python 3.10 or later. The [fuel path study](../analysis/46BA0.md) checks 288 grid points at six throttle inputs, specific feedback, coolant and speed branches, the four HW303 reference grids and the raw CSV. It does not measure exhaust lambda or final injection pulses.
+
 ## VE and Speeduino tables
 
 Run `python3 -B analysis/load-model/ve.py --check` from the repository root to verify the generated [VE files](../analysis/VE.md). Python compares the 288 original points with the instruction model, checks the warm-state calculation and verifies the 16 × 16 Speeduino axes, rounding and XML against the CSV. For an independent JavaScript check use `python3 -B analysis/load-model/test_ve.py` with Playwright and Chromium. It checks all 256 Speeduino points and compares the embedded .table and CSV downloads byte for byte with their standalone files. Actual import and fueling remain untested. Run `python3 -B tools/pack_ve.py --check` to compare the standalone ZIP with its inputs. Omit `--check` after rebuilding the tables or changing the guide.

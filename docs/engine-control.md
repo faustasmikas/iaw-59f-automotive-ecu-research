@@ -48,7 +48,9 @@ In the HW303 **1812-0MZ** [explorer](../calibration/HW303_1812/Explorer.html#46B
 
 The first three columns are calculated load **1,000, 1,500 and 2,000**. All 72 cells in those columns contain **1,000** across the 24 RPM rows, including 5,000, 5,100, 5,300, 5,600, 5,900, 6,200 and 6,600 RPM. Their flat appearance can make this grid easy to overlook. The pressure multiplier at `497E2` affects the calculated load used for both spark and fuel. Changing it can move both lookups.
 
-**When this grid controls the divisor**, a smaller divisor increases the calculated pulse term. With all other terms fixed and no limiting, the idealized change is `100 × (old divisor / new divisor − 1)` percent. A cell of 1,000 has no established conversion to lambda, AFR or injector milliseconds.
+**When this grid controls the divisor**, a smaller divisor increases the calculated pulse term. With all other terms fixed and no limiting, the idealized change is `100 × (old divisor / new divisor − 1)` percent. The firmware treats 1,000 as a neutral factor. Interpreting raw values divided by 1,000 as a base lambda request is plausible. The absolute scale remains unverified.
+
+The [divisor trace](../analysis/46BA0.md) and [chart](../analysis/59F_1812_fuel_divisor.png) show how throttle can impose a richer value. At 5,600 RPM and 5,000 calculated load, the cell reads 970. With the throttle ceiling enabled and fully blended, `0x47038` limits it to 880. Feedback states 2 and 8 can skip both and supply 1,000 on this reference. A separate speed intervention can change the result again near the limiter.
 
 ### Worked example at 5,600 RPM
 
