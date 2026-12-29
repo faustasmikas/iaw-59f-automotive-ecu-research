@@ -10,7 +10,9 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 **[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** is to read and verify the original flash and ECU EEPROM from the physical HW303 1808-0MZ. Both backups are still outstanding. See [what to check with the existing KKL](docs/memory.md#what-to-check-next-with-the-existing-kkl), the [next flash read on the spare](docs/memory.md#next-flash-read-on-the-spare) and [what Lab currently covers](docs/memory.md#what-a-successful-lab-read-would-cover).
 
-**[Download 59F Lab 0.9](downloads/59F_Lab_0.9.zip)** · [Spare ECU instructions](lab/0.9/README.md#session-log-on-the-spare) · [Verification](docs/verification.md#lab-09-session-log). **Session log** records a normal diagnostic session and one 32-byte header request, or checks known Fiat measurement and tester-present messages. The private JSON contains raw serial traffic. The new tests have only run with a virtual peer. No physical memory backup is available.
+**[59F Lab 0.9 physical result](bench/1808-0MZ-lab09.md)** — both spare ECU runs accepted normal session 81 and then refused the same header request as Lab 0.5. Five attempts, zero flash bytes. Lab has no ECU EEPROM read operation. Skip further repeats on this setup.
+
+[Download Lab 0.9 for diagnostics](downloads/59F_Lab_0.9.zip) · [Instructions](lab/0.9/README.md) · [Verification](docs/verification.md#lab-09-session-log). The original ZIP retains the initial experiment instructions for reproducibility. Keep raw communication logs private.
 
 **[Lab 0.8.1 pin 7 results](bench/1808-0MZ-lab081.md)** confirm transmission at 38,400 and 62,000 baud with the ECU disconnected. All 96 test bytes decoded from four Hantek 1008C traces and echoed correctly. The [earlier 0.8 captures](bench/1808-0MZ-lab08.md) were consistent with 10,400 baud. No further isolated cable checks are needed on this setup. The HW303 flash and EEPROM read methods remain unresolved.
 

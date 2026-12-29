@@ -2,7 +2,7 @@
 
 If you just received a spare ECU or a KKL cable, start with the [first connection checklist](first-connection.md).
 
-**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. No verified physical flash or EEPROM backup is available. The 1812 installer image cannot recover the contents of an individual ECU.
+**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) and [two Lab 0.9 trials](../bench/1808-0MZ-lab09.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. No verified physical flash or EEPROM backup is available. The 1812 installer image cannot recover the contents of an individual ECU.
 
 ## First priority for 59F Lab
 
@@ -10,18 +10,14 @@ Read both memories from the same **59F.M3 HW303 1808-0MZ** without first alterin
 
 | Memory | Evidence so far | Next step with the existing setup |
 |---|---|---|
-| Flash | The three physical trials returned zero data bytes. The [four 1812 HW303 reference images](../lab/0.3/Decoder_Evidence.md#firmware-evidence) also lack a direct service `23` entry in the application table. | Look for a documented HW303 read operation usable over K-Line, including its interface requirements and how the response identifies the range read. Reuse the saved refusals to test error handling offline. Skip identical header requests. |
+| Flash | All five physical header trials returned zero data bytes. The [four 1812 HW303 reference images](../lab/0.3/Decoder_Evidence.md#firmware-evidence) also lack a direct service `23` entry in the application table. | Look for a documented HW303 read operation usable over K-Line, including its interface requirements and how the response identifies the range read. Reuse the saved refusals to test error handling offline. Skip identical header requests. |
 | ECU EEPROM | The vendor lists 95160. The [Decoder file review](../lab/0.3/Decoder_Evidence.md#decoder-v55-file-handling) found a local save routine. No capture establishes that it received ECU EEPROM data. | Check candidate readers for a separate, non-erasing ECU EEPROM operation. The [5AF example](../lab/0.3/ST10_compatibility.md) changes ECU flash before reading and is unsuitable for a first backup. |
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
 
 ### Explicit normal session in Lab 0.9
 
-[Session log](../lab/0.9/README.md#session-log-on-the-spare) adds one comparison with the older trials. A fresh exact target check and an explicit normal-session acknowledgement precede one 32-byte request. It stops after the first response. The original Flash read workflow is unchanged. Choose **Session log** for this comparison and save the private JSON. A refusal or a timeout supplies zero memory bytes. A different refusal cannot prove that a transfer is available.
-
-A second pass through the three [1808 diagnostic traces](../bench/1808-0MZ-guzzi.md#what-worked-over-diagnostics) found one successful `10 81` to `50 81` exchange in each, and 6, 18 and 1 successful plain tester-present exchanges respectively. The earlier programs negotiated timing before requesting the session. Lab retains its standard timing. The 65 measurement IDs use the short framing seen in those logs. They have no verified EEPROM offsets. No live 0.9 capture is yet available.
-
-The attached suggestion mentions two more session codes but lacks a complete Fiat transfer definition. The viewer can label captured sessions and requests for transfer in either direction offline. Download is toward the ECU. No transfer or changing session search runs in the live test.
+[Both 0.9 header runs on the spare](../bench/1808-0MZ-lab09.md) returned the same refusal as 0.5 after explicitly requesting normal session 81. The ECU acknowledged the session in all five 0.9 logs. The other three logs contain only diagnostics. The 65 measurement IDs and widths match the [previously successful records](../bench/1808-0MZ-pf1c.csv). No evidence maps those records to ECU EEPROM. Do not repeat these tests for memory access.
 
 ### Decoder v5.5 receiver in Lab 0.7
 
@@ -42,7 +38,7 @@ The [Lab 0.8.1 pin 7 captures](../bench/1808-0MZ-lab081.md) resolve the two high
 ### Next flash read on the spare
 
 1. **Resolve the interface first.** The missing piece is a documented, non-erasing flash read for HW303 that 59F Lab can use. Check whether it works through a generic KKL COM port or a supported vendor API. A K-Line listing identifies the wire. The [I/O Terminal listing](#io-terminal-on-hw303) requires its own interface. No reviewed source confirms the equivalent operation for a stock KKL on `18080MZ`.
-2. **Test a new method offline.** Use a documented successful response to check the returned length, range and integrity. Replay the three saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 and 0.7 handle the recorded refusal. Repeating that request on the spare adds no evidence.
+2. **Test a new method offline.** Use a documented successful response to check the returned length, range and integrity. Replay the saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 and 0.7 handle the recorded refusal. Repeating that request on the spare adds no evidence.
 3. **Prove one physical read.** On the matching spare, identify the ECU again. If the supported method permits partial reads, read a small documented block containing identifiable firmware data twice and compare it with the live ID. If it only offers a full read, preserve the complete original export. Stop if the tool requires an erase or a replacement application before it can read.
 4. **Verify coverage separately.** Compare two independent full reads of the same ECU. Require an explanation of the returned flash regions, omissions and padding. Keep a calibration-only result labelled partial. Test EEPROM separately.
 
@@ -52,7 +48,7 @@ The [Lab 0.8.1 pin 7 captures](../bench/1808-0MZ-lab081.md) resolve the two high
 |---|---|---|
 | K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
-| Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 received zero bytes in three trials. A supported read method is still needed. |
+| Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 and 0.9 received zero bytes in five trials. A supported read method is still needed. |
 | Read ECU EEPROM | Persistent data specific to the target | [I/O Terminal lists 95160](#io-terminal-on-hw303) for HW303. No physical EEPROM read on this donor. |
 | Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.9. Versions 0.3–0.9 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
