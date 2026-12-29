@@ -4,6 +4,16 @@
 
 [Print the loom check](Punto_59F_loom_check.pdf) · [Download the 76-cavity CSV](continuity.csv) · [Review the older HW023 VSS logic](../calibration/HW023_VSS/VSS.md)
 
+## Annotated 59F and 5AF bench photograph
+
+[Open the full-size image](IAW_59F_5AF_bench_pins.png)
+
+![ECU connector view with red pin 4, yellow pin 17, blue pin 16 and black pin 34 on the left socket](IAW_59F_5AF_bench_pins.png)
+
+The photograph labels **B4 red** as battery +12 V, **B17 yellow** as switched +12 V, **B16 blue** as K-Line and **B34 black** as ground. These are overlay colours. The visible label and Code 39 barcode both read **46820323**, the Fiat part number in the HW023 comparison file. The image was supplied in [entry M14](../analysis/motorcycle/intake.csv) and preserved unchanged. It shows the body connector on the left, with pin 1 at the upper right in this view.
+
+On the [tested HW303 1808-0MZ](../bench/1808-0MZ.md), Fiat **55181132**, B10, B34 and the metal case were grounded together. The I/O Terminal drawing includes B10 and B34, while this photograph only marks B34. Neither a single ground path nor a successful programming operation on HW303 follows from this photograph. The B34 screen designation in the Punto PDF remains relevant.
+
 ## Reading the connector
 
 Here **A** refers to the engine harness and **B** to the body harness by the convention used in the project notes. Match the physical connector keys, latch and moulded numbers before adopting these letters. Looking into the mating face and looking from the wire side reverses the order. The PDF draws 1 at the left of the top row. The original sketch draws 1 at the right. The four row ranges are 1–10, 11–19, 20–28 and 29–38. A row range alone cannot establish orientation.

@@ -8,6 +8,7 @@ Download the HTML page you want and open it locally. The pages contain their ref
 | [Main fuel divisor](46BA0.md) | [Grid and curves](59F_1812_fuel_divisor.csv) · [chart](59F_1812_fuel_divisor.png) | Follow the 1812 throttle ceiling, feedback bypass and speed selection at `0x46BA0` |
 | [Volumetric efficiency](59F_HW303_VE.html) | [24 × 12 CSV](59F_1812_VE.csv) · [calculation](59F_1812_VE_detail.csv) | [VE guide and Speeduino 16 × 16 projection](VE.md). Absolute air-mass scale is inferred |
 | [Lambda and base ignition](speeduino/59F_Speeduino_targets.html) | [Lambda](speeduino/Speeduino_59F_lambda_estimate.csv) · [spark](speeduino/Speeduino_59F_ignition_base.csv) · [audit](speeduino/Speeduino_59F_cell_audit.csv) | [Speeduino import guide](speeduino/README.md) and [package](../downloads/Speeduino_59F_targets.zip). Lambda normalization and spark units are inferred. |
+| [59M and 5AM comparison](motorcycle/README.md) | [File layout](motorcycle/layout.csv) · [59M](motorcycle/59M.csv) · [5AM](motorcycle/5AM.csv) | Trace shared lookups, different map dimensions and 304/320 KiB layouts |
 | [HW303 variants](HW303_comparison.html) | [CSV](HW303_map_comparison.csv) | Compare the four 1812 variants and individual data changes |
 | [M3 HW023 and HW303](M3_HW023_vs_HW303.html) | [CSV](M3_HW023_vs_HW303.csv) | Compare layouts and candidate matching objects across architectures |
 | [Table matches](M3_HW303_table_matches.html) | [CSV](M3_HW303_table_matches.csv) | Earlier matching pass, useful for following how the interpretation evolved |

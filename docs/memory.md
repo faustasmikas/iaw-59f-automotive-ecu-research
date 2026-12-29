@@ -160,7 +160,7 @@ For the tool and exact software version, obtain the supported ECU entry and the 
 
 * 256 KiB equals 262,144 bytes, the size of the HW023 study image.
 * 304 KiB equals 311,296 bytes, the size of the four 1812 HW303 references. The interval `04000–13FFF` in these files is zero-filled. A missing physical region is a possibility. Preserve the file intact.
-* 320 KiB equals 327,680 bytes. A hypothetical 16 KiB shift between representations does not identify the missing bytes. Do not pad or truncate a file to pass an application filter.
+* 320 KiB equals 327,680 bytes. The [304 and 320 KiB comparison](../analysis/motorcycle/README.md) found a 16 KiB shift in a closely related **5AM** pair, with only two differing bytes outside a 64 KiB fill region in the aligned span. The [Galletto V54 profile labels](../analysis/motorcycle/README.md#galletto-v54-file-sizes) give 320 and 328 for different ST10 entries. Actual 59F export sizes and contents remain unverified. Keep the original file and check [size and markers](../analysis/motorcycle/inspect_layout.py) before selecting any XDF.
 * Intel HEX contains addresses. An absent address is distinct from an explicitly stored zero. Preserve the original HEX file and a coverage report before any conversion.
 
 ## 3. Capture two independent backups

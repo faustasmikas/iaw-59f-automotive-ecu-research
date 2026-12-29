@@ -6,12 +6,15 @@ These are offline checks against the distributed reference files. Run from a fre
 
 ```sh
 python3 tools/verify.py
+python3 -B analysis/motorcycle/compare.py
 python3 calibration/HW303_1812/Research/check_build.py
 python3 calibration/HW023_v2/verify.py firmware/Earlier_uploads/IAW59F_M3_HW023_3804-ML4_46820323.bin --ducati firmware/Earlier_uploads/Ducati_ST4s_IAW59M_S09DC011.bin
 python3 calibration/HW303_checksum/hw303_checksum.py firmware/59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin
 ```
 
 The [repository checker](../tools/verify.py) checks file hashes, ZIP members including nested inputs, XDF XML, local Markdown paths, the load grid and cavity coverage. It checks executable signatures and filenames against the expected Lab package layout. This is an inventory check, with no claim of malware scanning or independent supplier authentication.
+
+The [motorcycle comparison](../analysis/motorcycle/README.md) checks twelve image hashes, the unmodified bench photo, both generations of lookup code, prior XDF landmarks, file offsets and the complete-object match list. The [file checker](../analysis/motorcycle/inspect_layout.py) is tested on the references and temporary negative controls, including a truncated file and a file with 8 KiB appended. Neither is saved.
 
 The [1812 rebuild](../calibration/HW303_1812/Research/README.md) runs in a temporary directory, reconstructs the definitions and compares 21 generated files byte for byte. It checks 12,716 cells per image for the four 1812 inputs in each XDF variant. The [HW023 v2 report](../calibration/HW023_v2/Validation.txt) covers the original 3804-ML4 definitions. The v2.1 update changes labels and descriptions. The [checksum comparison](../calibration/HW303_checksum/README.md) is read-only and experimental.
 

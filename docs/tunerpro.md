@@ -12,6 +12,8 @@ A **BIN** is a sequence of bytes. An **XDF** describes offsets, widths, signedne
 
 Check the full SHA-256 against the [firmware inventory](../firmware/manifest.csv). One 256 KiB installer file has a similar name to the HW023 study target and a conflicting embedded hardware field. The link above selects the exact earlier upload.
 
+**Check the export layout before opening a map.** The HW303 1812 definition uses the 311,296-byte file. A 327,680-byte file could have a 16 KiB prefix and different filler. The [measured comparison](../analysis/motorcycle/README.md#galletto-v54-file-sizes) concerns a 5AM pair. Check [file markers](../analysis/motorcycle/inspect_layout.py), version and several independent landmarks on an actual 59F export. Keep the 1812 XDF separate from the unverified 1808 file layout.
+
 ## First inspection
 
 1. Extract the package. Keep an untouched copy of the exact reference image. Work on a second copy with an unambiguous name.

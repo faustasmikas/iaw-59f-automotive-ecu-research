@@ -132,7 +132,7 @@ for row in inventory:
     raw = (ROOT / "firmware" / row["bin_path"]).read_bytes()
     check(int(row["bytes"]) == len(raw) and row["sha256"] == digest(raw), row["bin_path"])
     firmware.add(digest(raw))
-check(len(inventory) == len(firmware) == 22, "firmware inventory")
+check(len(inventory) == len(firmware) == 34, "firmware inventory")
 check_bench_identity()
 COUNTS["firmware images"] = len(firmware)
 check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").rglob("*.bin")}
@@ -152,10 +152,18 @@ for p in (ROOT / "downloads").glob("*.zip"):
         check(len(expected) == 10, "target package inventory")
         for file in expected:
             check(entries.get(p.stem+"/"+file.name) == digest(file.read_bytes()), file.name)
+    if p.name == "IAW_motorcycle_references.zip":
+        extra = {r["bin_path"]: r["sha256"] for r in inventory
+                 if r["bin_path"].startswith("Motorcycle/")}
+        check(len(extra) == 12 and {k: v for k, v in entries.items() if k.endswith(".bin")}
+              == extra, "motorcycle supplement")
+        check(entries.get("Motorcycle/inventory.csv") ==
+              digest((ROOT / "firmware/Motorcycle/inventory.csv").read_bytes()),
+              "motorcycle inventory")
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 20 and COUNTS["Lab binaries"] == 20
+check(COUNTS["archives"] == 21 and COUNTS["Lab binaries"] == 20
       and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):

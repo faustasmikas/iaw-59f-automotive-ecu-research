@@ -1,6 +1,7 @@
 IAW flash reference collection
 
-22 distinct files
+34 distinct files
+  12 additional motorcycle flash references (4 IAW 59M and 8 IAW 5AM)
   17 installer references (10 IAW 59F, 3 IAW 5AF, 4 IAW 5AM)
    3 installer working files in Mixed_ID with conflicting identifiers
    2 earlier uploads (Fiat 59F HW023 and Ducati 59M)

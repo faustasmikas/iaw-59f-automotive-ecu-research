@@ -1,0 +1,6 @@
+compact_start,compact_last,large_start,large_last,length,equal_bytes,different_bytes,different_compact_offsets
+00000,03FFF,04000,07FFF,16384,16384,0,
+04000,13FFF,08000,17FFF,65536,0,65536,whole fill span
+14000,43F7F,18000,47F7F,196480,196480,0,
+43F80,43FFF,47F80,47FFF,128,128,0,
+44000,4BFFF,48000,4FFFF,32768,32766,2,4400C 48586

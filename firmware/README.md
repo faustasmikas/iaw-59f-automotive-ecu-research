@@ -1,12 +1,14 @@
 # Firmware reference library
 
-[All 22 BINs](../downloads/IAW_Flash_BIN.zip) · [59F subset](../downloads/IAW_59F_BIN.zip) · [Original manifest](manifest.csv) · [SHA-256 checks](SHA256SUMS.txt)
+[Original 22 BINs](../downloads/IAW_Flash_BIN.zip) · [12 additional motorcycle BINs](Motorcycle/README.md) · [59F subset](../downloads/IAW_59F_BIN.zip) · [Full manifest](manifest.csv) · [SHA-256 checks](SHA256SUMS.txt)
 
 Each file is a comparison input. No file is a verified read of the 1808-0MZ M3 donor. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
 
 The [bench identification](../bench/1808-0MZ.md) shows why a single match can mislead. The 1812 M3 shares the tested ECU's ISO code. Two mixed-ID files contain the correct 1808 software, part, hardware and family in a secondary block, but their ISO and primary identity fields conflict.
 
-The collection contains 17 distinct installer references, three mixed-ID working files and two earlier comparison images. Duplicate installer entries were consolidated by content. The original source member names remain in the manifest. The installer applications are excluded. Folders marked uncertain or mixed retain the identification ambiguity.
+The current library has **34 distinct images**. The [motorcycle supplement](Motorcycle/README.md) adds four 59M and eight 5AM references. The [file comparison](../analysis/motorcycle/README.md) identifies a 320 KiB counterpart to an earlier 304 KiB 5AM file. Exact hardware remains unknown on files with blank hardware fields.
+
+The original collection below contains 17 distinct installer references, three mixed-ID working files and two earlier comparison images. Duplicate installer entries were consolidated by content. The original source member names remain in the manifest. The installer applications are excluded. Folders marked uncertain or mixed retain the identification ambiguity.
 
 | File | KiB | Use in this project |
 |---|---:|---|
@@ -25,8 +27,8 @@ The collection contains 17 distinct installer references, three mixed-ID working
 | [IAW5AF_SP_HW607_20B8-W6F_55192636.bin](5AF/IAW5AF_SP_HW607_20B8-W6F_55192636.bin) | 304 | Family comparison |
 | [IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610P.bin](5AM/IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610P.bin) | 304 | Family comparison |
 | [IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610TOT.bin](5AM/IAW5AM_QL_HW610_2234-SE01_96517706B_5AM610TOT.bin) | 304 | Family comparison |
-| [5AM610_ID_unconfirmed.bin](5AM/ID_unconfirmed/5AM610_ID_unconfirmed.bin) | 304 | Identity unconfirmed |
-| [5AM_ID_unconfirmed.bin](5AM/ID_unconfirmed/5AM_ID_unconfirmed.bin) | 304 | Identity unconfirmed |
+| [5AM610_ID_unconfirmed.bin](5AM/ID_unconfirmed/5AM610_ID_unconfirmed.bin) | 304 | 5AM marker at 44016. Hardware unconfirmed |
+| [5AM_ID_unconfirmed.bin](5AM/ID_unconfirmed/5AM_ID_unconfirmed.bin) | 304 | 5AM marker and near-match to M08. Hardware unconfirmed |
 | [Ducati_ST4s_IAW59M_S09DC011.bin](Earlier_uploads/Ducati_ST4s_IAW59M_S09DC011.bin) | 256 | Motorcycle throttle-axis comparison |
 | [IAW59F_M3_HW023_3804-ML4_46820323.bin](Earlier_uploads/IAW59F_M3_HW023_3804-ML4_46820323.bin) | 256 | **HW023 study target, 3804** |
 | [mrtrasf_New500_update_mixed.bin](Mixed_ID/mrtrasf_New500_update_mixed.bin) | 304 | Working file with mixed identifiers |

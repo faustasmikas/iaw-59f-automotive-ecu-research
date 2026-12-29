@@ -1,0 +1,14 @@
+fiat_release,offset,fiat_label,kind,cells,entry,bike_offsets
+HW303_1812,45B64,Engine RPM - 8 points,Breakpoint,8,M03,4B740
+HW303_1812,45C64,Weighted temperature - 8 points,Breakpoint,8,M03,4E0CC
+HW303_1812,45C74,Update count - 8 points,Breakpoint,8,M03,4E0CC
+HW303_1812,46B6A,Road speed (km/h) - 8 points,Breakpoint,8,M03,4F90A
+HW303_1812,46B7A,Rolling idle pressure threshold,Curve,8,M03,4F90A
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M03,48506
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M04,48294
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M05,48294
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M08,48294
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M10,48294
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M15,48294
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M16,48294
+HW303_1812,4832C,Absolute RPM error - 16 points,Breakpoint,16,M17,48294

@@ -23,7 +23,8 @@ Choose a ZIP below and use GitHub's download button. Extract each package in a s
 | [59F Lab 0.2](59F_Lab_0.2.zip) | Windows and Linux, sources, tests, identification and offline file comparison |
 | [59F Lab 0.1](59F_Lab_0.1.zip) | Windows and Linux, sources, tests and a simulated memory exercise |
 | [59F-only firmware](IAW_59F_BIN.zip) | Eleven 59F references, including the earlier uploaded HW023 image |
-| [All firmware](IAW_Flash_BIN.zip) | All 22 reference files, including those in the smaller set. See the [manifest](../firmware/manifest.csv) |
+| [Original firmware collection](IAW_Flash_BIN.zip) | 22 reference files, including the 59F subset. See the [current manifest](../firmware/manifest.csv) |
+| [Motorcycle supplement](IAW_motorcycle_references.zip) | 12 additional 59M and 5AM flash references with hashes and inventory. [Analysis](../analysis/motorcycle/README.md) · [59F bench photo](../wiring/IAW_59F_5AF_bench_pins.png) |
 | [HW303 1812 study](IAW59F_M3_HW303_1812-0MZ_research.zip) | M3 1812 BIN, main and alternative XDFs, explorer, evidence, reference inputs and rebuild tools |
 | [HW303 checksum](HW303_checksum.zip) | Experimental local comparison only. No checksum correction or ECU writing |
 | [HW023 v2.1](HW023_VSS_v2_1.zip) | Three revised XDFs, speed signal report and isolated tests. Use alongside v2 |

@@ -29,7 +29,7 @@ The standalone file matches only the letter-O entry in this ZIP.
 - `Mpps.exe` reports file version **21.0.1.3**. The separate `MultiBoot.exe` reports **3.5.6.3** and has the version comment "Marelli Managment" (original spelling). The comment identifies no specific 59F model. A search of these two programs and `Database/DataBase.Ini` found no plain ASCII or UTF-16LE reference to `FO06`, `F006`, `59F`, `55181132` or `18080MZ`.
 - All 202 `.Drv` members lack the initial Windows `MZ` signature. All 61 `Check` DLLs have it. The AMT and FTDI Windows USB drivers live in the separate `Device Driver` directory. Both V21 candidates are opaque application files. Neither should be installed as a Windows driver or written to the ECU.
 - FO06 has byte entropy of 7.9966 bits/byte. Its longest printable ASCII run is nine characters. 7-Zip did not recognize an archive. These properties alone cannot distinguish compression, encryption or another private representation.
-- None of the 37,421 overlapping eight-byte sequences in F006 or 50,546 in FO06 occurs verbatim in any of the [22 firmware references](../firmware/manifest.csv), including the **1812-0MZ** M3 reference. This comparison checks literal data only. The project still lacks a read of the physical **1808-0MZ** ECU.
+- None of the 37,421 overlapping eight-byte sequences in F006 or 50,546 in FO06 occurs verbatim in any of the [34 firmware references](../firmware/manifest.csv), including the **1812-0MZ** M3 reference. This comparison checks literal data only. The project still lacks a read of the physical **1808-0MZ** ECU.
 
 ## Relevance to 59F Lab
 
