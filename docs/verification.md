@@ -56,13 +56,15 @@ Use the 0.8 build environment described below. The [physical evidence checker](.
 
 ```sh
 python3 -B tools/check_lab08_bench.py
+python3 -B tools/check_lab081_bench.py
+python3 -B tools/test_lab081_bench.py
 python3 -B tools/pack_lab081.py
 python3 -B tools/test_lab08_ui.py --version 0.8.1 --full
 python3 -B tools/verify.py
 python3 -B tools/pack_interactive.py --check
 ```
 
-The Linux browser test verifies the original sweep and one burst at each individual OS rate, including exact bytes, fresh confirmation, report contents and separate filenames. The full virtual serial test also checks 1,834 flash exchanges and the diagnostic screens. Windows x64 was cross-compiled. The new single-rate modes await testing on physical hardware.
+The Linux browser test verifies the original sweep and one burst at each individual OS rate, including exact bytes, fresh confirmation, report contents and separate filenames. The full virtual serial test also checks 1,834 flash exchanges and the diagnostic screens. Windows x64 was cross-compiled. The [physical 0.8.1 tests](../bench/1808-0MZ-lab081.md) covered the two faster modes on a powered KKL with the ECU disconnected. The [pin 7 checker](../tools/check_lab081_bench.py) separately verifies the echo reports and decodes each waveform at fitted and requested rates. The [negative tests](../tools/test_lab081_bench.py) reject swapped timebases, truncated records, incorrect baud rates, a damaged frame and a short echo. The evidence checks require only the standard library. Regenerating the figure with `--plot` requires Matplotlib.
 
 ### Lab 0.8 cable test
 

@@ -12,7 +12,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 **[Download 59F Lab 0.8.1](downloads/59F_Lab_0.8.1.zip)** · [Instructions](lab/0.8.1/README.md#powered-kkl-echo-test) · [Interface findings](lab/0.8.1/Interface.md) · [Verification](docs/verification.md#lab-081-single-rate-cable-test). Use **Cable & ID → Check K-Line echo → Transmission** to capture one rate at a time. Use only a powered KKL on an isolated socket with the **ECU and vehicle completely disconnected**.
 
-**[Lab 0.8 bench results](bench/1808-0MZ-lab08.md)** show 72/72 matching bytes with external power. The three CH1 files show the same timing in samples, consistent with three captures at 10,400 baud. The two faster bursts still need separate measurements. No ECU memory data were transferred.
+**[Lab 0.8.1 pin 7 results](bench/1808-0MZ-lab081.md)** confirm transmission at 38,400 and 62,000 baud with the ECU disconnected. All 96 test bytes decoded from four Hantek 1008C traces and echoed correctly. The [earlier 0.8 captures](bench/1808-0MZ-lab08.md) were consistent with 10,400 baud. No further isolated cable checks are needed on this setup. The HW303 flash and EEPROM read methods remain unresolved.
 
 **[Lab 0.7 bench results](bench/1808-0MZ-lab07.md)** show three matching IDs on the connected 1808-0MZ and an expected timeout with the ECU unplugged. The driver reported 10,400 and 62,000 baud. All 240 KiB of receiver test data were generated locally. Neither memory was accessed.
 

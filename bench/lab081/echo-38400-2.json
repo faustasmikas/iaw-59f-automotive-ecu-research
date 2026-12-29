@@ -1,0 +1,21 @@
+{
+  "Tool": "59F Lab 0.8.1",
+  "Test": "Powered KKL only · ECU and vehicle disconnected · local echo",
+  "Status": "PASS",
+  "Result": "Selected pattern test passed. Check pin 7 timing with a scope. No ECU or memory access tested.",
+  "Mode": "38400",
+  "Steps": [
+    {
+      "Requested": 38400,
+      "Reported": 38400,
+      "Sent": 24,
+      "Received": 24,
+      "MatchedPrefix": 24,
+      "ElapsedMs": 81,
+      "Result": "Exact echo"
+    }
+  ],
+  "Restored": true,
+  "Closed": true,
+  "ManualScope": []
+}

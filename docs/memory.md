@@ -21,13 +21,15 @@ The [v5.5 receive and file study](../lab/0.7/Decoder.md) explains the 304 KiB re
 
 The [USB-only check](../lab/0.7/README.md#usb-only-driver-check) asks the virtual COM driver to report 10,400 and 62,000 baud with the OBD plug disconnected. One branch of the PC program requests 62,000 via FTDI D2XX. The result cannot establish ECU speed, relay requirements or KKL compatibility. Keep the existing harness and case unchanged.
 
-The [Lab 0.7 bench reports](../bench/1808-0MZ-lab07.md) confirm that the COM driver reported both requested rates and that the connected diagnostic test produced three matching IDs. The only timeout occurred with the ECU unplugged. The physical K-Line rate at the higher setting remains unmeasured. Both ECU memories remain unread.
+The [Lab 0.7 bench reports](../bench/1808-0MZ-lab07.md) confirm that the COM driver reported both requested rates and that the connected diagnostic test produced three matching IDs. The only timeout occurred with the ECU unplugged. The USB-only test did not measure physical K-Line timing. Both ECU memories remain unread.
 
 ### Powered cable test in Lab 0.8
 
 With the ECU and vehicle unplugged, the [isolated KKL test](../lab/0.8/README.md#powered-kkl-echo-test) checks whether the adapter can return fixed data bursts at 10,400, 38,400 and 62,000 baud. Optional measurements at the OBD socket can distinguish a local echo from actual pin activity. The [DE9 copper review](../lab/0.8/Interface.md) suggests a shared serial path through comparator circuitry with PIC participation possible. A passing test does not identify a usable ECU memory protocol.
 
-The [0.8 bench reports](../bench/1808-0MZ-lab08.md) show one absent echo without external power and three exact echoes with power. All three waveforms contain the same 24-byte pattern at about 7.21 samples per bit. [Lab 0.8.1](../lab/0.8.1/README.md#powered-kkl-echo-test) can isolate 38,400 and 62,000 baud for separate measurements on the disconnected adapter. The test does not access either memory.
+The [0.8 bench reports](../bench/1808-0MZ-lab08.md) show one absent echo without external power and three exact echoes with power. All three waveforms contain the same 24-byte pattern at about 7.21 samples per bit.
+
+The [Lab 0.8.1 pin 7 captures](../bench/1808-0MZ-lab081.md) resolve the two higher rates. The operator recorded two runs at 38,400 and two at 62,000 baud with Hantek 1008C CH1 on OBD pin 7 relative to bench ground. The complete 24-byte pattern decoded at the requested rate in every recording. Lab also received four exact local echoes. The ECU was disconnected. Incoming traffic from an ECU at these rates and programmer-specific switching remain unverified.
 
 ### Next flash read on the spare
 
@@ -106,7 +108,7 @@ The [I/O Terminal Marelli support list](https://ioterminal.com/?page_id=223) exp
 
 ### What to check next with the existing KKL
 
-**Keep the ECU disconnected for this step.** Use [the two isolated scope measurements](../bench/1808-0MZ-lab08.md#two-useful-follow-up-captures) to check the faster rates. The 0.7 connection and driver checks have served their purpose. The next development question is whether the documented HW303 read operation runs through a standard serial KKL, or depends on a programmer's controller and power switching. The [Decoder receiver study](../lab/0.7/Decoder.md#pc-interface-and-next-test) accounts for file assembly. It leaves the start of the transfer, interface roles and response addressing unresolved. An interface description or a documented read example for this hardware would let Lab test the first response offline without a second programmer. A tool that can only re-export a matching database file cannot supply that evidence.
+**Keep the existing KKL and skip further isolated echo tests.** The [pin 7 measurements](../bench/1808-0MZ-lab081.md) confirm that this adapter can transmit short unloaded bursts at both faster rates. The next development question is whether the documented HW303 read operation runs through a standard serial KKL, or depends on a programmer's controller and power switching. The [Decoder receiver study](../lab/0.7/Decoder.md#pc-interface-and-next-test) accounts for file assembly. It leaves the start of the transfer, interface roles and response addressing unresolved. An interface description or a documented read example for this hardware would let Lab test the first response offline without a second programmer. A tool that can only re-export a matching database file cannot supply that evidence.
 
 | Candidate | Evidence for HW303 | Remaining decision |
 |---|---|---|

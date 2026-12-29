@@ -4,7 +4,7 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 
 | Version | Download | Source and notes | Purpose |
 |---|---|---|---|
-| 0.8.1 | [ZIP](../downloads/59F_Lab_0.8.1.zip) | [Instructions](0.8.1/README.md) · [Why separate captures help](../bench/1808-0MZ-lab08.md) · [Source and tests](0.8.1/source) | One fixed rate per isolated KKL echo test or the original sweep. Rate-specific JSON exports. No new ECU operations. |
+| 0.8.1 | [ZIP](../downloads/59F_Lab_0.8.1.zip) | [Instructions](0.8.1/README.md) · [Physical pin 7 results](../bench/1808-0MZ-lab081.md) · [Source and tests](0.8.1/source) | One fixed rate per isolated KKL echo test or the original sweep. Rate-specific JSON exports. No new ECU operations. |
 | 0.8 | [ZIP](../downloads/59F_Lab_0.8.zip) | [Readme](0.8/README.md) · [Interface study](0.8/Interface.md) · [Source and tests](0.8/source) | Powered KKL cable echo and optional scope measurements with ECU disconnected. No new flash request or EEPROM transfer. |
 | 0.7 | [ZIP](../downloads/59F_Lab_0.7.zip) | [Readme](0.7/README.md) · [Decoder study](0.7/Decoder.md) · [Source and tests](0.7/source) | Offline flash receiver, 304 KiB reference replay and USB-only driver check. The physical diagnostic experiment is unchanged |
 | 0.6 | [ZIP](../downloads/59F_Lab_0.6.zip) | [Readme](0.6/README.md) · [Source and tests](0.6/source) | One executable per platform. Check three ID replies through Cable & ID or the optional console command. Review a refused header read offline. The memory experiment from 0.5 is unchanged |

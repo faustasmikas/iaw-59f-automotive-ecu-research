@@ -53,7 +53,6 @@ def decode(v, threshold):
     transitions = [i for i, b in enumerate(bits) if b != (bits[i-1] if i else 1)]
     check(len(e) == len(transitions) == 216, "Extra or missing edges")
     residual = max(abs(at - offset - i * bit) for i, at in zip(transitions, e))
-    check(residual < 1.6, "Excess edge residual in samples")
     return bit, e, residual
 
 
@@ -103,6 +102,7 @@ def main():
         seen.add(sha256('\n'.join(lines[5:]).encode()).hexdigest())
         for threshold in (3.5, 9.9, 6.7):
             bit, e, residual = decode(v, threshold)
+            check(residual < 1.6, "Excess edge residual in samples")
             check(7.20 < bit < 7.23, f"Unexpected sampling ratio for {path.name}")
         low = median(x for x in v if x <= threshold)
         high = median(x for x in v if x > threshold)
