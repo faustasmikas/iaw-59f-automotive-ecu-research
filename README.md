@@ -37,7 +37,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Identify a unit and log diagnostic data | [59F Lab 0.8.1](downloads/59F_Lab_0.8.1.zip) · [connection test](lab/0.8.1/README.md#optional-connection-test) | Extended ID, AlfaOBD log review, experimental fault scan and live data with CSV export |
 | Review the 0.5 KKL flash trial | [59F Lab 0.5](downloads/59F_Lab_0.5.zip) · [bench result](bench/1808-0MZ-lab05.md) · [reader design](lab/0.5/Flash_read.md) | The three physical runs ended before the header. Only the virtual serial test reached the two-pass calibration read. |
 | Decide whether to open the ECU | [HW303 sealed options](docs/memory.md#should-the-hw303-case-be-drilled) · [Battery and ignition switching](wiring/README.md#which-feed-does-the-programmer-switch) | I/O Terminal lists HW303 flash and EEPROM read/write over K-Line. The Decoder layout routes the two feeds to separate relays. A physical 1808-0MZ backup remains unverified. |
-| Compare existing reads | [Backup and programming guide](docs/memory.md) | Offline flash, EEPROM and Intel HEX file comparison in Lab |
+| Compare existing reads | [Backup and programming guide](docs/memory.md) · [MPPS FO06.Drv inspection](docs/mpps-fo06.md) | Offline flash, EEPROM and Intel HEX file comparison in Lab |
 | Find an image | [Firmware index](firmware/README.md) · [manifest](firmware/manifest.csv) | 22 distinct binary references with origin, sizes, identity fields and hashes |
 | Run a bench experiment | [Bench59](bench/Bench59/README.md) | Signal generation and logging prototype with synthetic examples |
 | Check this repository | [Testing guide](docs/verification.md) · [download index](downloads/README.md) | Rebuild commands, test scope and package hashes |
