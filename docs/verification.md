@@ -30,6 +30,8 @@ The 1812 arithmetic replay checks 3,288 combinations. The older VSS test checks 
 
 Run `python3 -B analysis/load-model/ve.py --check` from the repository root to verify the generated [VE files](../analysis/VE.md). Python compares the 288 original points with the instruction model, checks the warm-state calculation and verifies the 16 × 16 Speeduino axes, rounding and XML against the CSV. For an independent JavaScript check use `python3 -B analysis/load-model/test_ve.py` with Playwright and Chromium. It checks all 256 Speeduino points and compares the embedded .table and CSV downloads byte for byte with their standalone files. Actual import and fueling remain untested. Run `python3 -B tools/pack_ve.py --check` to compare the standalone ZIP with its inputs. Omit `--check` after rebuilding the tables or changing the guide.
 
+For [lambda and spark](../analysis/speeduino/README.md), run `python3 -B analysis/load-model/targets.py --check` and `python3 -B tools/pack_targets.py --check`. The builder replays unsigned and signed interpolation on the 1812 reference and checks a second implementation at 288 source cells and 4,000 additional coordinates. It verifies both MAP projections and the companion VE1 axes. The optional `python3 -B analysis/load-model/test_targets.py` requires Playwright and Chromium. It checks all three XML exports, CSVs, stoichiometric AFR changes, input errors and a narrow viewport. No TunerStudio or running-engine validation has been performed.
+
 ## Application source
 
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.

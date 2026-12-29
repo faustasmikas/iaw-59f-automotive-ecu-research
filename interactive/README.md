@@ -1,6 +1,6 @@
 # Interactive 59F tools
 
-**[Download the nine offline tools in one ZIP](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip)** · [Repository home](../README.md)
+**[Download the ten offline tools in one ZIP](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip)** · [Repository home](../README.md)
 
 Extract the ZIP and open **`index.html`**. Keep the `pages` folder next to it. If you already have the full repository, open [`interactive/index.html`](index.html) directly from your local copy. Both versions work offline without installing anything.
 
@@ -10,6 +10,7 @@ GitHub shows HTML source in its file viewer. To use just one tool, follow its li
 |---|---|
 | **[HW303 load calculator](../analysis/59F_HW303_Load.html)** | Change RPM, MAP and temperatures to see the calculated load, contributing cells and weights. |
 | **[Volumetric efficiency](../analysis/59F_HW303_VE.html)** | Explore the 24 × 12 estimate and download a separate provisional Speeduino 16 × 16 VE1 table. Read [assumptions](../analysis/VE.md) first. |
+| **[Lambda and base ignition](../analysis/speeduino/59F_Speeduino_targets.html)** | Compare fuel divisor, estimated lambda, AFR and spark. Export Speeduino tables after checking the [assumptions](../analysis/speeduino/README.md). |
 | [HW303 calibration explorer](../calibration/HW303_1812/Explorer.html) | Search the 1,441 entries in the M3 1812 study and export tables. |
 | [HW303 variant comparison](../analysis/HW303_comparison.html) | Compare M2, M3, M5 and M7 at the same map positions. |
 | [HW303 checksum comparison](../calibration/HW303_checksum/HW303_checksum.html) | Inspect two local files using the experimental read-only calculation. |

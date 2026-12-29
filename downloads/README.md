@@ -7,6 +7,7 @@ Choose a ZIP below and use GitHub's download button. Extract each package in a s
 | Package | Contents |
 |---|---|
 | [FIRE 1.2 Speeduino VE](Speeduino_59F_VE.zip) · [method](../analysis/VE.md) | 24 × 12 estimate, detailed data, offline viewer and separate 16 × 16 VE1 table with comparison CSV. No validated tune or ignition map |
+| [FIRE 1.2 Speeduino lambda and spark](Speeduino_59F_targets.zip) · [method](../analysis/speeduino/README.md) | 1812 estimates on the VE1 axes. Choose either lambda or AFR and a separate spark table. Includes the 24 × 12 projections, cell audit and offline viewer. |
 | [59F Lab 0.7](59F_Lab_0.7.zip) · [instructions](../lab/0.7/README.md) · [Decoder findings](../lab/0.7/Decoder.md) | Windows x64 and Linux amd64, source and tests. Offline Decoder receiver and USB-only serial driver test. No confirmed physical flash or ECU EEPROM read |
 | [59F Lab 0.6](59F_Lab_0.6.zip) · [instructions](../lab/0.6/README.md) | Windows x64 and Linux amd64, source and tests. Optional three-ID connection check in the browser or console. Offline verification of refused header requests. The physical flash service remains unsupported in the tested session |
 | [59F Lab 0.5](59F_Lab_0.5.zip) · [instructions](../lab/0.5/README.md) | Windows x64 and Linux amd64, source, tests and offline checker. Experimental KKL flash header and calibration reads for Fiat 55181132. [Physical result](../bench/1808-0MZ-lab05.md) was service unsupported in all three attempts. No full backup or ECU writes |

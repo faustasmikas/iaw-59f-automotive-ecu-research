@@ -146,10 +146,16 @@ for p in (ROOT / "downloads").glob("*.zip"):
         for name in ("59F_1812_VE.csv", "59F_1812_VE_detail.csv", "59F_HW303_VE.html",
                      "Speeduino_59F_VE1_16x16.table", "Speeduino_59F_VE1_16x16.csv"):
             check(entries.get("Speeduino_59F_VE/"+name) == digest((ROOT/"analysis"/name).read_bytes()), name)
+    if p.name == "Speeduino_59F_targets.zip":
+        targets = ROOT / "analysis/speeduino"
+        expected = [file for file in targets.iterdir() if file.suffix in (".csv",".table",".html")]
+        check(len(expected) == 10, "target package inventory")
+        for file in expected:
+            check(entries.get(p.stem+"/"+file.name) == digest(file.read_bytes()), file.name)
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 16 and COUNTS["Lab binaries"] == 14
+check(COUNTS["archives"] == 17 and COUNTS["Lab binaries"] == 14
       and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
@@ -182,6 +188,18 @@ check(axes == [list(map(int,visual[0][1:])), [int(row[0]) for row in visual[:0:-
 check(len(cells) == 16 and all(len(row) == 16 for row in cells)
       and cells == [list(map(int,row[1:])) for row in visual[:0:-1]], "Speeduino VE cells")
 COUNTS["VE grid cells"] = 288 + 256
+for kind in ("lambda_estimate", "AFR_stoich_14_7", "ignition_base"):
+    stem = ROOT / "analysis/speeduino" / ("Speeduino_59F_"+kind)
+    table = ET.parse(stem.with_suffix(".table")).find("{*}table")
+    y_name = "ignLoad" if kind == "ignition_base" else "fuelLoad"
+    check(table.find("{*}yAxis").get("name") == y_name and table.find("{*}xAxis").get("name") == "rpm", kind)
+    bins = [list(map(int, table.find("{*}"+tag).text.split())) for tag in ("xAxis","yAxis")]
+    visual = list(csv.reader(stem.with_suffix(".csv").read_text().splitlines()))
+    check(bins == axes == [list(map(int,visual[0][1:])), [int(row[0]) for row in visual[:0:-1]]], kind+" axes")
+    cells = [row.split() for row in table.find("{*}zValues").text.strip().splitlines()]
+    check(len(cells) == 16 and all(len(row) == 16 for row in cells)
+          and cells == [row[1:] for row in visual[:0:-1]], kind+" cells")
+    COUNTS["Speeduino mixture and ignition export cells"] += 256
 for key, value in COUNTS.items():
     print(f"{key}: {value}")
 print("Offline file checks passed. No ECU operations performed.")

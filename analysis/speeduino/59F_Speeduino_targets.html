@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speeduino · Lambda and base ignition</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--muted:#516567;--edge:#d1ddda;--sea:#096557;--nav:#133436;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f3f5f2;font:14px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1480px,95%);margin:auto}header{background:var(--nav);color:white;padding:18px 0}
+.flex,header>div,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:16px;font-weight:750;display:flex;align-items:center;gap:12px}
+.stamp,.label,th{font:600 11px/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.stamp{color:#d2ece7}.label{color:var(--sea)}
+main{padding:21px 0 42px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,34px);line-height:1.19;letter-spacing:-.04em;margin-bottom:5px}
+h2{font-size:18px;line-height:1.3;letter-spacing:-.025em}p,small{color:var(--muted);font-size:13px}
+button,input{font:inherit;color:inherit;background:white;border:1px solid #becdca;border-radius:6px;padding:8px 11px;min-height:36px}
+button,summary{cursor:pointer}button{font-weight:620;font-size:13px}button:hover{background:#e8f3f0}
+button.primary,.tabs button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+button.primary:hover{background:#09483f}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #dc7c49;outline-offset:2px}
+.note{margin:16px 0;padding:11px 14px;border-left:3px solid #db7841;background:#fff2df;color:#71401c;font-size:13px}
+.panel,details{background:#fff;border:1px solid var(--edge);border-radius:11px;padding:16px;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:15px;align-items:start}
+label{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--muted)}
+input{width:80px;color:var(--ink)}input:invalid{border-color:#b44723}
+.row{margin:12px 0}.tabs{gap:4px;justify-content:start}.tabs button{border-color:transparent;background:#e8eeed}
+.map{overflow:auto;max-height:74vh}table{width:100%;border-spacing:2px;font:12px var(--mono);text-align:center}
+th{padding:6px 3px;color:#496369;letter-spacing:0;background:#f3f6f5;min-width:45px}
+thead th{position:sticky;top:0;z-index:2;height:29px}th:first-child{position:sticky;left:0;min-width:45px;z-index:1}thead th:first-child{z-index:3}
+table button{width:100%;border:0;border-radius:3px;display:block;font:inherit;min-height:28px;padding:6px 3px;color:var(--fg);background:var(--bg)}
+td{padding:0}table button:hover,table button:focus-visible{background:var(--bg);outline:2px solid #ed6830;outline-offset:-2px}
+table button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #f57b46;font-weight:800}
+th.on{color:white;background:#2c4b50}
+.legend{display:flex;gap:7px;align-items:center;font-size:11px;font-weight:600}
+.bar{width:92px;height:7px;border-radius:2px;background:linear-gradient(to right,#075552,#9bd9c4,#eef4ed)}
+aside{display:grid;gap:12px}.hero{background:var(--nav);color:white;border-color:var(--nav)}
+.hero .label{color:#bce4d9}.hero small{color:#d1e6e2}
+#point{font-weight:600;font-size:18px;margin:6px 0 10px}.big{font-size:28px;font-weight:640;letter-spacing:-.03em;line-height:1.3}
+dl{margin:13px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px 8px;font-size:13px}dt{color:#c6dfdd}dd{margin:0;text-align:right;font-weight:620}
+.hero dl{border-top:1px solid #ffffff36;padding-top:12px}#warn{color:#ffd2b5;margin-top:8px}
+summary{font-weight:650}details{margin-top:14px;padding:14px 17px}
+details p,aside p{margin-top:8px}details p{max-width:95ch}
+#message{color:#a63a23;font-size:13px;font-weight:600}#message:not(:empty){margin:0 0 12px}
+.help{margin-top:8px}.controls{margin-bottom:13px}
+@media(max-width:1190px){.layout{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.map{max-height:62vh}}
+@media(max-width:730px){main,header>div{width:94%}header{padding:13px 0}main{padding-top:16px}.panel{padding:12px}aside{grid-template-columns:1fr}.map{max-height:42vh}.stamp{font-size:10px}.row{gap:6px}.actions{width:100%;gap:7px}.actions button{flex:auto}h2{font-size:17px}.layout{gap:12px}.tabs button{padding:7px 8px}}
+</style></head>
+<body>
+<header><div><div class="brand"><svg aria-hidden="true" width="38" height="25" viewBox="0 0 51 35"><path fill="#ff9262" d="M0 33 12 2h10L10 33zm15 0L27 2h10L25 33z"/><path fill="#b9e8d9" d="M30 33 42 2h9L39 33z"/></svg>IAW 59F.M3</div><div class="stamp">HW303 &nbsp; / &nbsp; 1812-0MZ &nbsp; / &nbsp; Fiat 71736339</div></div></header>
+<main>
+<h1>Lambda and base ignition</h1>
+<p>Speeduino 202501.7 · 16 × 16 MAP grids on the VE1 axes · 40 °C intake · 90 °C coolant · 101 kPa pressure reference</p>
+<div class="note"><b>Offline starting estimates.</b> Lambda assumes a divisor of 1,000 means stoichiometric. Base spark omits the original ECU’s corrections. No engine, 1808-0MZ or TunerStudio validation. Inspect both tables before use.</div>
+<div class="flex controls"><label>Project stoichiometric AFR<input id="st" type="number" step="0.1" min="8.7" max="25.5" required></label>
+<div class="flex actions"><button id="export">Grid CSV</button><button id="saveLambda" class="primary">Lambda .table</button><button id="saveFuel">AFR .table</button><button id="saveSpark" class="primary">Ignition .table</button></div></div>
+<div id="message" role="status"></div>
+<div class="layout">
+<section class="panel">
+<div class="tabs" aria-label="Select grid"><button id="lambda">Lambda</button><button id="afr">AFR target</button><button id="spark">Base spark</button><button id="load">ECU load</button></div>
+<div class="row"><h2 id="title"></h2><div class="legend"><span id="lo"></span><span class="bar" id="bar"></span><span id="hi"></span></div></div>
+<p>Absolute MAP in kPa ↓ &nbsp; · &nbsp; Engine speed in RPM → &nbsp; · &nbsp; Select a cell to compare all four values</p>
+<div class="map"><table id="grid" aria-label="Manifold absolute pressure by engine speed"></table></div>
+<p id="caption" class="help"></p>
+</section>
+<aside>
+<section class="panel hero" aria-live="polite">
+<div class="label">Selected cell</div><div id="point"></div>
+<div class="flex"><div><small>Lambda estimate</small><div class="big" id="lambdaValue"></div></div><div><small>Base spark</small><div class="big" id="sparkValue"></div></div></div>
+<dl><dt>Calculated load</dt><dd id="counts"></dd><dt>Fuel divisor</dt><dd id="d"></dd><dt>Spark counts</dt><dd id="a"></dd></dl>
+<dl><dt>Speeduino AFR</dt><dd id="target"></dd><dt>Lambda after rounding</dt><dd id="effective"></dd><dt>Speeduino ignition</dt><dd id="ign"></dd></dl>
+<p id="warn"></p>
+</section>
+<section class="panel">
+<h2>Check the import</h2>
+<p>Enter the same stoichiometric AFR as your project. Use <b>Lambda .table</b> in Lambda Target Table or <b>AFR .table</b> in AFR Target Table. These share the same bytes. Import only one. Load <b>Ignition .table</b> in the primary Spark Table. Use an offline copy with MAP for both loads.</p>
+<p id="sample"></p>
+<p>Negative spark values mean after TDC. The file uses degrees directly. Check trigger offset with a timing light before enabling variable advance.</p>
+<p>Verify fuel delivery with a calibrated wideband and use knock monitoring before increasing load. No correction, cranking or limiter settings are included.</p>
+</section>
+</aside>
+</div>
+<details><summary>What the firmware establishes</summary>
+<p>Speeduino stores each target in 0.1 AFR steps. The lambda export contains the estimated values before rounding. Your project stoichiometric AFR determines which values can be represented. For example, 13.4 AFR at 14.7 stoichiometric corresponds to λ 0.912.</p>
+<p>The 1812 reference uses internal load and speed to look up a fuel divisor at <code>0x46BA0</code> and signed spark at <code>0x4440C</code>. This page uses the 59F load calculation to project them onto MAP. The air mass conversion estimated in the VE study is unnecessary for these lookups.</p>
+<p>With the main divisor active and other factors fixed, fuel is inversely proportional to the divisor. If 1,000 corresponds to lambda 1, then estimated lambda = divisor / 1,000. Feedback states can bypass the grid. A displayed 1.000 at high pressure does not establish a safe operating target.</p>
+<p>The spark estimate assumes 0.1° per count, supported by the diagnostic timing scale. The displayed table rounds to integer degrees. Warm air and coolant correction rows are zero at the reference conditions. Other modes can blend or modify timing. Original knock control is absent.</p>
+<p>The smaller grid can miss changes between breakpoints. At 1,400 RPM and 30 kPa the direct projection gives 21.1° and the rounded grid interpolates to 24°. At 3,600 RPM and 95 kPa the projected λ 0.925 becomes about 0.942 with 14.7 stoichiometric AFR. These are geometric estimates.</p>
+<p>The 6,600 RPM column is retained for interpolation. It exceeds the reference limiter thresholds of 6,500 and 6,530 RPM. Do not extrapolate it to 7,000 RPM or above 100 kPa. All calculations run locally. This AI-assisted analysis requires independent verification.</p>
+</details>
+</main>
+<script>
+'use strict';
+const D={"rpm":[700,800,900,1200,1600,1800,2200,2600,3000,3400,3800,4200,5000,5600,6200,6600],"map":[24,28,30,34,40,50,54,60,66,74,80,86,90,94,96,100],"st":147,"points":[[[1636,325,128,1000,120],[1670,343,384,1000,120],[1727,372,563,1000,123],[1839,429,1024,1000,146],[1669,342,1536,1000,273],[1681,348,1792,1000,394],[1637,326,2048,1000,390],[1645,330,2304,1000,368],[1601,307,2816,1000,390],[1591,302,3072,1000,400],[1556,284,3584,1000,410],[1528,270,3840,1000,426],[1426,218,4352,1000,460],[1318,162,5120,1000,485],[1281,143,5632,1000,510],[1168,86,5888,1000,510]],[[1878,449,128,1000,120],[1932,477,384,1000,120],[1998,510,563,1000,123],[2186,607,1024,1000,157],[1956,489,1536,1000,313],[1998,510,1792,1000,419],[1947,484,2048,1000,415],[1932,477,2304,1000,385],[1914,467,2816,1000,390],[1888,454,3072,1000,392],[1919,470,3584,1000,377],[1849,434,3840,1000,381],[1695,355,4352,1000,427],[1575,294,5120,1000,469],[1490,250,5632,1000,510],[1400,204,5888,1000,510]],[[1964,493,128,1000,120],[2029,526,384,1000,120],[2099,562,563,1000,124],[2333,682,1024,1000,163],[2071,548,1536,1000,321],[2132,579,1792,1000,409],[2079,552,2048,1000,412],[2049,537,2304,1000,388],[2050,537,2816,1000,387],[2014,519,3072,1000,389],[2090,558,3584,1000,370],[1994,508,3840,1000,361],[1809,414,4352,1000,408],[1685,350,5120,1000,447],[1570,291,5632,1000,496],[1501,256,5888,1000,510]],[[2278,654,128,1000,117],[2335,683,384,1000,123],[2379,706,563,1000,129],[2481,758,1024,1000,169],[2406,719,1536,1000,328],[2431,732,1792,1000,385],[2385,709,2048,1000,381],[2400,716,2304,1000,374],[2366,699,2816,1000,368],[2344,688,3072,1000,376],[2382,707,3584,1000,370],[2382,707,3840,1000,360],[2154,590,4352,1000,376],[1957,489,5120,1000,392],[1813,416,5632,1000,447],[1742,379,5888,1000,471]],[[2780,911,128,1000,112],[2817,930,384,1000,125],[2861,952,563,1000,133],[2930,988,1024,1000,187],[2890,967,1536,1000,322],[2909,977,1792,1000,331],[2879,962,2048,1000,339],[2877,961,2304,1000,339],[2870,957,2816,1000,337],[2845,944,3072,1000,349],[2843,943,3584,1000,349],[2921,983,3840,1000,343],[2670,855,4352,1000,363],[2449,741,5120,1000,383],[2281,655,5632,1000,405],[2089,557,5888,1000,429]],[[3635,1349,128,1000,110],[3668,1366,384,1000,126],[3680,1372,563,1000,142],[3765,1415,1024,1000,220],[3773,1419,1536,1000,284],[3773,1419,1792,1000,294],[3751,1408,2048,1000,310],[3805,1436,2304,1000,323],[3789,1427,2816,1000,320],[3741,1403,3072,1000,315],[3687,1375,3584,1000,328],[3706,1385,3840,1000,300],[3579,1320,4352,1000,318],[3287,1170,5120,1000,348],[3026,1037,5632,1000,387],[2818,930,5888,1000,418]],[[3931,1500,128,1000,110],[3962,1516,384,1000,129],[3976,1523,563,1000,148],[4080,1556,1024,1000,228],[4142,1572,1536,1000,275],[4147,1573,1792,1000,285],[4109,1563,2048,1000,297],[4157,1576,2304,1000,316],[4120,1566,2816,1000,317],[4090,1559,3072,1000,309],[4061,1551,3584,1000,308],[4049,1548,3840,1000,299],[3845,1456,4352,1000,313],[3542,1301,5120,1000,339],[3191,1121,5632,1000,380],[3089,1069,5888,1000,410]],[[4405,1639,128,1000,105],[4422,1644,384,1000,123],[4428,1645,563,1000,140],[4552,1677,1024,1000,218],[4662,1705,1536,1000,260],[4671,1707,1792,1000,269],[4666,1706,2048,1000,286],[4694,1713,2304,1000,306],[4681,1710,2816,1000,306],[4660,1704,3072,1000,303],[4637,1699,3584,1000,290],[4583,1685,3840,1000,294],[4333,1621,4352,1000,306],[4000,1536,5120,1000,330],[3655,1359,5632,995,363],[3481,1270,5888,1000,398]],[[4899,1766,128,1000,101],[4898,1765,384,1000,116],[4888,1763,563,1000,131],[5031,1799,1024,1000,208],[5180,1838,1536,1000,237],[5196,1842,1792,1000,252],[5234,1851,2048,1000,268],[5241,1853,2304,1000,288],[5266,1860,2816,1000,292],[5254,1857,3072,1000,292],[5224,1849,3584,1000,277],[5128,1824,3840,1000,288],[4853,1754,4352,1000,301],[4487,1660,5120,985,330],[4172,1580,5632,972,352],[3864,1466,5888,907,381]],[[5708,1973,128,1000,60],[5692,1969,384,1000,90],[5611,1948,563,1000,108],[5793,1995,1024,1000,154],[5972,2040,1536,1000,182],[6013,2051,1792,1000,219],[6025,2054,2048,1000,229],[6056,2062,2304,1000,248],[6097,2072,2816,1000,266],[6096,2072,3072,1000,266],[6015,2051,3584,1000,269],[5906,2023,3840,1000,280],[5644,1956,4352,993,293],[5228,1850,5120,949,323],[4768,1732,5632,927,342],[4366,1629,5888,853,363]],[[6240,2109,128,1000,29],[6243,2110,384,1000,66],[6128,2080,563,1000,89],[6382,2145,1024,1000,124],[6510,2178,1536,1000,154],[6585,2197,1792,1000,185],[6584,2197,2048,1000,206],[6595,2200,2304,1000,226],[6688,2224,2816,1000,242],[6704,2228,3072,1000,241],[6657,2216,3584,1000,256],[6633,2210,3840,1000,273],[6239,2109,4352,970,287],[5755,1985,5120,902,308],[5266,1860,5632,891,336],[4868,1758,5888,826,348]],[[6749,2239,128,1000,-4],[6888,2275,384,1000,30],[6756,2241,563,1000,59],[6920,2283,1024,1000,103],[7183,2350,1536,1000,121],[7174,2348,1792,1000,151],[7224,2361,2048,1000,178],[7267,2372,2304,1000,199],[7308,2382,2816,1000,214],[7370,2398,3072,1000,215],[7345,2392,3584,972,236],[7223,2361,3840,986,256],[6797,2252,4352,926,282],[6303,2125,5120,880,300],[5717,1975,5632,859,334],[5363,1884,5888,816,342]],[[7159,2344,128,1000,-25],[7313,2384,384,1000,6],[7156,2343,563,1000,37],[7319,2385,1024,1000,85],[7583,2453,1536,1000,103],[7616,2461,1792,1000,129],[7660,2472,2048,1000,157],[7737,2492,2304,1000,180],[7798,2508,2816,1000,190],[7821,2514,3072,1000,197],[7759,2498,3584,939,219],[7602,2458,3840,963,233],[7156,2343,4352,906,276],[6665,2218,5120,880,300],[6041,2058,5632,840,332],[5712,1974,5888,812,341]],[[7571,2450,128,1000,-38],[7743,2494,384,1000,-19],[7559,2447,563,1000,11],[7720,2488,1024,1000,67],[7982,2555,1536,1000,85],[8061,2575,1792,994,109],[8099,2585,2048,991,139],[8214,2614,2304,981,163],[8297,2636,2816,974,173],[8276,2630,3072,978,184],[8173,2604,3584,919,208],[7980,2554,3840,941,211],[7513,2435,4352,899,269],[7028,2311,5120,880,300],[6366,2141,5632,840,331],[6065,2064,5888,810,340]],[[7687,2479,128,1000,-41],[7845,2520,384,1000,-24],[7708,2485,563,1000,2],[7938,2544,1024,1000,57],[8196,2610,1536,982,82],[8293,2635,1792,973,108],[8353,2650,2048,968,138],[8500,2688,2304,955,155],[8590,2711,2816,948,166],[8553,2701,3072,955,178],[8434,2671,3584,917,205],[8215,2615,3840,931,207],[7706,2484,4352,895,265],[7215,2359,5120,880,300],[6546,2187,5632,840,331],[6223,2105,5888,810,340]],[[7712,2486,128,1000,-42],[7794,2507,384,1000,-21],[7885,2530,563,1000,-10],[8413,2665,1024,961,44],[8654,2727,1536,941,75],[8775,2758,1792,931,106],[8936,2799,2048,916,135],[9178,2816,2304,911,140],[9276,2816,2816,913,157],[9218,2816,3072,920,170],[9076,2816,3584,915,200],[8786,2761,3840,908,202],[8121,2590,4352,890,260],[7601,2457,5120,880,300],[6946,2290,5632,840,330],[6498,2175,5888,810,340]]]};
+const $=id=>document.getElementById(id);
+const show=(id,text)=>{$(id).textContent=text};
+const fmt=(n,d=1)=>n.toFixed(d);
+const cells=[],rows=[],cols=[];
+const views={
+ lambda:['Estimated lambda', 'Darker cells indicate more enrichment. In 44 cells at 80 kPa or higher this grid gives λ 1.000. Review them before use.'],
+ afr:['Speeduino AFR target','Rounded to 0.1 AFR for the project stoichiometric setting above. Lambda and AFR are alternative views of the same stored values.'],
+ spark:['Base ignition · °BTDC','Whole degrees as exported. The selected cell also shows the calculation before rounding.'],
+ load:['Calculated load · DBCA','These are the internal counts used for both lookups. The main axes clamp at 9,000.']
+};
+let mode='lambda',i=8,j=15;
+$('st').value=fmt(D.st/10);
+const valid=()=>$('st').validity.valid;
+const st=()=>Math.round(10*+$('st').value);
+const advance=a=>Math.sign(a)*Math.floor((Math.abs(a)+5)/10);
+const afr=d=>Math.floor((d*st()+500)/1000);
+function value(point,key){
+ const [l,x,y,d,a]=point;
+ return {lambda:d/1000,afr:afr(d)/10,spark:advance(a),load:l}[key]
+}
+function printed(point,key){
+ if(key==='afr'&&!valid())return '—';
+ return fmt(value(point,key),{lambda:3,afr:1,spark:0,load:0}[key])
+}
+function draw(){
+ const [name,caption]=views[mode];show('title',name);show('caption',caption);
+ const bad=!valid();$('saveFuel').disabled=bad;$('export').disabled=bad&&mode==='afr';
+ show('message',bad?'Enter a project stoichiometric AFR between 8.7 and 25.5 in 0.1 steps. AFR export is paused.':'');
+ $('saveFuel').textContent=bad?'AFR .table':'AFR .table · '+fmt(st()/10);
+ for(const key of Object.keys(views))$(key).setAttribute('aria-pressed',String(mode===key));
+ const empty=bad&&mode==='afr',nums=D.points.flat().map(p=>value(p,mode));
+ const min=Math.min(...nums),max=Math.max(...nums);
+ const digits={lambda:3,afr:1,spark:0,load:0}[mode];
+ show('lo',empty?'—':fmt(min,digits));show('hi',empty?'—':fmt(max,digits));
+ const colors=mode==='spark'?[[246,235,208],[246,174,128],[139,51,32]]:
+   mode==='load'?[[235,242,242],[135,194,203],[25,76,88]]:[[7,85,82],[155,217,196],[238,244,237]];
+ $('bar').style.background='linear-gradient(to right,'+colors.map(c=>'rgb('+c.join(',')+')').join(',')+')';
+ cells.forEach(({el,r,c})=>{
+  const p=D.points[r][c],t=empty?1:(value(p,mode)-min)/(max-min||1),m=t<.5?0:1,f=2*t-m;
+  const rgb=colors[m].map((v,n)=>Math.round(v+f*(colors[m+1][n]-v)));
+  el.style.setProperty('--bg','rgb('+rgb.join(',')+')');
+  el.style.setProperty('--fg',rgb[1]<123?'white':'#10292b');el.textContent=printed(p,mode);
+  el.title=D.map[r]+' kPa · '+D.rpm[c]+' RPM · '+name+' '+el.textContent;
+  el.setAttribute('aria-label',el.title)
+ });
+ const sample=D.points[15][8];
+ show('sample','At 3,000 RPM and 100 kPa expect '+(bad?'':printed(sample,'afr')+' AFR (λ '+fmt(afr(sample[3])/st(),3)+') and ')+'16° advance. At 30 kPa expect '+(bad?'':fmt(st()/10)+' AFR and ')+'39° advance.');
+ detail()
+}
+function detail(){
+ rows.forEach((el,r)=>el.classList.toggle('on',r===j));
+ cols.forEach((el,c)=>el.classList.toggle('on',c===i));
+ cells.forEach(({el,r,c})=>{const on=c===i&&r===j;el.setAttribute('aria-pressed',String(on));el.tabIndex=on?0:-1});
+ const p=D.points[j][i],[l,x,y,d,a]=p,n=D.rpm[i],k=D.map[j];
+ show('point',n.toLocaleString('en-US')+' RPM · '+k+' kPa');
+ show('counts',l);show('d',d);show('a',a);
+ show('lambdaValue',printed(p,'lambda'));show('sparkValue',fmt(a/10)+'°');
+ show('target',printed(p,'afr'));show('effective',valid()?fmt(afr(d)/st(),4):'—');
+ show('ign',advance(a)+'° BTDC');
+ const notes=[];
+ if(n>6500)notes.push('Above the 1812 limiter thresholds. Edge data only.');
+ if(l>9000)notes.push('Load clamps to the last column at 9,000.');
+ if(a<0)notes.push('Negative advance is after TDC. This is not cranking timing.');
+ if(d===1000&&k>=80)notes.push('No enrichment in this lookup. Review before running under load.');
+ if(a>=400)notes.push('High light-load advance. Check the actual load and timing.');
+ show('warn',notes.join(' '))
+}
+function select(r,c,focus){
+ j=Math.min(15,Math.max(0,r));i=Math.min(15,Math.max(0,c));detail();
+ if(focus)$('r'+j+'c'+i).focus()
+}
+function setup(){
+ const tab=$('grid'),head=tab.createTHead().insertRow(),body=tab.createTBody();
+ function th(row,text,scope){const el=document.createElement('th');el.scope=scope;el.textContent=text;row.appendChild(el);return el}
+ th(head,'kPa','col');D.rpm.forEach(v=>cols.push(th(head,v,'col')));
+ for(let r=15;r>=0;r--){
+  const row=body.insertRow();rows[r]=th(row,D.map[r],'row');
+  D.rpm.forEach((rpm,c)=>{
+   const el=document.createElement('button');el.id='r'+r+'c'+c;el.onclick=()=>select(r,c,false);
+   el.onkeydown=e=>{
+    const jump={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];
+    if(jump){e.preventDefault();select(r+jump[0],c+jump[1],true)}
+   };
+   row.insertCell().appendChild(el);cells.push({el,r,c})
+  })
+ }
+ for(const key of Object.keys(views))$(key).onclick=()=>{mode=key;draw()};
+ $('st').oninput=draw;draw()
+}
+function save(filename,contents){
+ const link=document.createElement('a');link.download=filename;
+ link.href=URL.createObjectURL(new Blob([contents],{type:'application/octet-stream'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)
+}
+const prefix='Speeduino_59F_';
+const label=()=>fmt(st()/10).replace('.','_');
+function table(ign,lambda=false){
+ if(!ign&&!lambda&&!valid())return;
+ const y=ign?'ignLoad':'fuelLoad';
+ const z=D.points.map(row=>row.map(p=>ign?fmt(advance(p[4])):printed(p,lambda?'lambda':'afr')).join(' '));
+ const lines=arr=>'\n      '+arr.join('\n      ')+'\n    ';
+ const xml=['<?xml version="1.0" encoding="UTF-8" standalone="no"?>','<tableData xmlns="http://www.EFIAnalytics.com/:table">',
+  '  <bibliography author="IAW 59F research" company="1812 provisional projection" />','  <versionInfo fileFormat="1.0" />',
+  '  <table cols="16" rows="16">','    <xAxis cols="16" name="rpm">'+lines(D.rpm)+'</xAxis>',
+  '    <yAxis rows="16" name="'+y+'">'+lines(D.map)+'</yAxis>',
+  '    <zValues cols="16" rows="16">'+lines(z)+'</zValues>','  </table>','</tableData>',''].join('\n');
+ save(prefix+(ign?'ignition_base':lambda?'lambda_estimate':'AFR_stoich_'+label())+'.table',xml)
+}
+$('saveLambda').onclick=()=>table(false,true);$('saveFuel').onclick=()=>table(false);$('saveSpark').onclick=()=>table(true);
+$('export').onclick=()=>{
+ if(mode==='afr'&&!valid())return;
+ const rows=[['MAP kPa / RPM',...D.rpm]];
+ for(let r=15;r>=0;r--)rows.push([D.map[r],...D.points[r].map(p=>mode==='spark'?fmt(advance(p[4])):printed(p,mode))]);
+ const name={lambda:'lambda_estimate',afr:'AFR_stoich_'+label(),spark:'ignition_base',load:'load'}[mode];
+ save(prefix+name+'.csv',rows.map(r=>r.join(',')).join('\n')+'\n')
+};
+setup()
+</script></body></html>

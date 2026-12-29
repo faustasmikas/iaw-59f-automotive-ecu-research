@@ -28,6 +28,8 @@ The [1812 lookup traces](../calibration/HW303_1812/Findings.md) and [3804 calcul
 
 The [VE study](../analysis/VE.md) derives a provisional MAP-based 24 × 12 grid from the 1812 air calculation and gives a separate Speeduino projection. It uses 40 °C intake air to remove the 59F additive temperature term, with 90 °C coolant. The [interactive viewer](../analysis/59F_HW303_VE.html) can also display relative filling without choosing an absolute mass scale. There is no confirmed conversion to physical VE from the multiplier or fuel divisor alone.
 
+The [Speeduino lambda and spark study](../analysis/speeduino/README.md) replays the load calculation before sampling the divisor at `0x46BA0` and signed ignition table at `0x4440C`. The [cell audit](../analysis/speeduino/Speeduino_59F_cell_audit.csv) separates counts from the provisional conversions. For example, 3,000 RPM and 100 kPa at the study temperatures give 9,276 load counts. Both lookups use the last column at 9,000. The resulting divisor is 913 and the base spark value is 157 counts. These describe one operating branch of the 1812 reference.
+
 ## Worked example at 3,000 RPM
 
 Open the [1812 load calculator](../analysis/59F_HW303_Load.html) locally. Set intake air to 20 °C, coolant to 90 °C and reference pressure to 101 kPa. The [precomputed grid](../analysis/59F_1812_load_grid.csv) gives these steady-input examples.
