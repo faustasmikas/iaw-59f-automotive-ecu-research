@@ -24,7 +24,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 ## Start here
 
-**[Interactive tools](interactive/)** · [Download all ten HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the HW303 load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
+**[Interactive tools](interactive/)** · [Download all eleven HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the pinout explorer, HW303 load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
 
 | Goal | Open first | What you get |
 |---|---|---|
@@ -37,6 +37,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Use TunerPro | [BIN and XDF guide](docs/tunerpro.md) | File pairings, byte order, signed values, axes and checks before editing a copy |
 | Inspect the older ECU | [HW023 study](calibration/HW023_v2/Research.md) · [v2.1 corrections](calibration/HW023_VSS/VSS.md) | 3804-ML4 definitions, signal traces, comparisons and software tests |
 | Trace the donor harness | [Wiring guide](wiring/README.md) · [76-cavity worksheet](wiring/continuity.csv) | Two source descriptions, wire colours, conflicts and space for actual continuity results |
+| Check voltages and signal directions | [Pinout explorer](wiring/Fiat2000/Explorer.html) · [Print the pinout](wiring/Fiat2000/Pinout.pdf) · [Evidence and CSV files](wiring/Fiat2000/README.md) | Fiat 2000 reference with both connector views, 71 test rows and eight waveform examples. Exact ECU variant unspecified. |
 | Compare the Punto 59F with the motorcycle 59M | [Bench pin photo](wiring/IAW_59F_5AF_bench_pins.png) · [Numbered diagrams and tables](wiring/59F_vs_59M.pdf) · [Pin comparison CSV](wiring/59F_vs_59M.csv) | Check viewing direction, intake sensor wiring, speed input, CAN and ground conflicts against the donor loom |
 | Identify a unit and log diagnostic data | [59F Lab 0.9](downloads/59F_Lab_0.9.zip) · [connection test](lab/0.9/README.md#optional-connection-test) | Extended ID, AlfaOBD log review, experimental fault scan and live data with CSV export |
 | Review the 0.5 KKL flash trial | [59F Lab 0.5](downloads/59F_Lab_0.5.zip) · [bench result](bench/1808-0MZ-lab05.md) · [reader design](lab/0.5/Flash_read.md) | The three physical runs ended before the header. Only the virtual serial test reached the two-pass calibration read. |

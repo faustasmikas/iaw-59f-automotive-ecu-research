@@ -14,7 +14,7 @@ TEMPLATES = {"analysis/load-model/template.html", "calibration/HW023/source/view
 def bundle():
     sources = {
         file.relative_to(ROOT).as_posix()
-        for folder in ("analysis", "calibration")
+        for folder in ("analysis", "calibration", "wiring")
         for file in (ROOT / folder).rglob("*.html")
     } - TEMPLATES
     menu = MENU.read_text(encoding="utf-8")

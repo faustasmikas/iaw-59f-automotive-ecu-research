@@ -198,6 +198,28 @@ check(COUNTS["59M labelled pins"] == 30, "motorcycle pin count")
 check({r["Cavity"] for r in comparison
        if r["59F HW303 18080MZ diagnostic bench only"] != "No pin-specific result"}
       == {"B4", "B10", "B16", "B17", "B34"}, "Punto diagnostic bench pins")
+# The Fiat 2000 chart covers a subset of the older Punto sheet and adds the case.
+chart = read_csv("wiring/Fiat2000/checks.csv")
+index = read_csv("wiring/Fiat2000/pins.csv")
+check([r["Pin"] for r in index] == [r["Cavity"] for r in pins] + ["Case"], "Fiat chart pins")
+expected = {r["Cavity"] for r in pins if r["PDF description"] != "Unlisted"}
+observed = {r["Pin"] for r in chart}
+check(observed == (expected - {"A24", "B1", "B21", "B31"}) | {"Case"}, "Fiat chart coverage")
+check(Counter(r["Sheet"] for r in chart) == {"2": 14, "3": 24, "4": 26, "5": 7}, "chart rows")
+check({r["Wave"] for r in chart if r["Wave"]} == {"2", "59", "21", "65", "26", "33", "35", "38"},
+      "Fiat waveform references")
+for row in index:
+    entries = [r for r in chart if r["Pin"] == row["Pin"]]
+    for target, key in [("Fiat 2000 circuit", "Circuit"), ("Source sheets", "Sheet"), ("ECU role", "ECU role")]:
+        value = " / ".join(dict.fromkeys(r[key] for r in entries))
+        check(row[target] == (value or ("Unlisted" if key == "Circuit" else "")), (row["Pin"], key))
+for row, prior in zip(index, comparison):
+    for dst, src in [("Punto PDF", "Punto PDF description"), ("Punto colour", "Punto PDF colour"),
+                     ("Doblo comparison", "Doblo 1.2 E5030 comparison only"),
+                     ("HW303 18080MZ ID test only", "59F HW303 18080MZ diagnostic bench only")]:
+        check(row[dst] == prior[src], (row["Pin"], dst))
+check_manifest("wiring/Fiat2000")
+COUNTS["Fiat test rows"] = len(chart)
 check(len(read_csv("analysis/59F_1812_load_grid.csv")) == 288, "load grid")
 check(len(read_csv("analysis/59F_1812_VE_detail.csv")) == 288, "VE detail")
 matrix = list(csv.reader((ROOT / "analysis/59F_1812_VE.csv").read_text().splitlines()))

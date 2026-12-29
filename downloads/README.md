@@ -1,5 +1,7 @@
 # Download index
 
+The [Fiat pinout explorer](../wiring/Fiat2000/Explorer.html) shows both connector views, pin directions and the original diagrams. [Print the four-page guide](../wiring/Fiat2000/Pinout.pdf) or download the [76 pins and case](../wiring/Fiat2000/pins.csv) and [71 test conditions](../wiring/Fiat2000/checks.csv). Check [the variant limits](../wiring/Fiat2000/README.md) before using any voltages.
+
 The [59F and 59M pinout comparison](../wiring/59F_vs_59M.pdf) includes numbered diagrams and both 38-way connectors. The [comparison CSV](../wiring/59F_vs_59M.csv) keeps the source assignments separate. Use the [loom worksheet](../wiring/continuity.csv) for actual continuity results.
 
 The [59F base fuel chart](../analysis/59F_1812_fuel_divisor.png), [raw divisor grid and throttle curves](../analysis/59F_1812_fuel_divisor.csv) and [firmware trace](../analysis/46BA0.md) cover the M3 1812 reference.

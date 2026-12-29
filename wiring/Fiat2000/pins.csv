@@ -1,0 +1,78 @@
+Pin,Fiat 2000 circuit,ECU role,Source sheets,Punto PDF,Punto colour,Doblo comparison,HW303 18080MZ ID test only,Project interpretation and cautions
+A1,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A2,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A3,Throttle position,Input,5,Throttle Position Sensor,Green/Black,TPS signal · K56/3,No pin-specific result,Check throttle travel against A20 and A32. Values are examples with ignition on.
+A4,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A5,Coolant temperature,Input,3,Engine coolant Temp Sensor,Brown/White,Coolant · K45/2,No pin-specific result,The two temperature points do not establish the full sensor curve. Check A29 at the coolant plug.
+A6,Knock sensor,Input,4,Knock Sensor,Violet,Knock (+) · K50/1,No pin-specific result,The chart shows an AC knock signal. Check pair polarity on the donor. The scope scale is not a peak voltage.
+A7,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A8,Knock shield,Shield,4,Knock sensor Screen,Screen,Knock shield,No pin-specific result,Knock screen. Keep separate from load returns.
+A9,Idle stepper,Output,3,Idle air Control Valve,White/Blue,Idle · N74/3,No pin-specific result,The chart brackets A9 with A18 and A17 with A19. Earlier notes grouped A9 with A19 and A17 with A18. Check the disconnected motor windings before choosing pairs.
+A10,Ignition coil 2 + 3,Output,4,Ignition Coil,White/Yellow,Coil for 2 + 3,No pin-specific result,Check the HT leads for cylinders 2 and 3. Inductive spikes can exceed the supply voltage.
+A11,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A12,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A13,MAP,Input,4,Vehicle Speed Sensor,Brown,Intake · K43/4,No pin-specific result,The MAP pattern and related K43/4 routing contradict the speed label. Trace the intake plug. No VSS test pulse.
+A14,Intake air temperature,Input,4,Vehicle Speed Sensor,Pink/Black,Intake · K43/2,No pin-specific result,The air temperature condition agrees with K43/2 on the related diagram. Trace the intake plug before assigning a speed input.
+A15,Knock sensor,Input,4,Knock Sensor,Blue,Knock (−) · K50/2,No pin-specific result,The chart shows an AC knock signal. Check pair polarity on the donor. The scope scale is not a peak voltage.
+A16,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A17,Idle stepper,Output,3,Idle air Control Valve,Light Blue,Idle · N74/1,No pin-specific result,The chart brackets A9 with A18 and A17 with A19. Earlier notes grouped A9 with A19 and A17 with A18. Check the disconnected motor windings before choosing pairs.
+A18,Idle stepper,Output,3,Idle air Control Valve,Green,Idle · N74/4,No pin-specific result,The chart brackets A9 with A18 and A17 with A19. Earlier notes grouped A9 with A19 and A17 with A18. Check the disconnected motor windings before choosing pairs.
+A19,Idle stepper,Output,3 / 4,Idle air Control Valve,White/Green,Idle · N74/2,No pin-specific result,The chart brackets A9 with A18 and A17 with A19. Earlier notes grouped A9 with A19 and A17 with A18. Check the disconnected motor windings before choosing pairs.
+A20,MAP / MAP shield / Throttle position / Throttle shield,Ground symbol / Shield,4 / 5,Cam Shaft Position Sensor,Pink,TPS + cam return,No pin-specific result,Listed four times for MAP and throttle grounds and shields. Trace the intake return to both A20 and A29 and check for splices. Do not bridge them.
+A21,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A22,MAP supply,Reference out,4,Vehicle Speed Sensor,Red/Black,Intake · K43/3,No pin-specific result,Treat as a potential 5 V output. Keep speed signals and external supplies off this pin.
+A23,Oil pressure switch,Input,3,Engine Oil Level switch,Brown/Yellow,Oil pressure · K30,No pin-specific result,This sheet and the related Fiat diagram favour oil pressure. Trace the switch to settle the older oil level label.
+A24,Unlisted,,,Cam Shaft Position Sensor,Black,Cam signal · K47/2,No pin-specific result,The earlier Punto PDF lists the cam sensor. Check whether a sensor and wire are fitted.
+A25,Crankshaft position,Input,2,Crankshaft Position Sensor,Red,Crank (+) · K46/1,No pin-specific result,Compare with A35. The sheet shows an AC signal. It does not set an absolute crank polarity or injection timing reference.
+A26,EVAP purge valve,Output,3,Canister Purge Valve,Yellow/Green,Purge · L10/2,No pin-specific result,Check the separate switched feed. The brief key-on reading alone cannot identify valve operation.
+A27,Injector 4,Output,4,Injector No 4,Green/White,Injector 4 · N70D/2,No pin-specific result,Check the cylinder at the injector plug. The example idle duration does not set a calibration target. Expect inductive transients.
+A28,Injector 1,Output,4,Injector No 1,Black/Blue,Injector 1 · N70A/2,No pin-specific result,Check the cylinder at the injector plug. The example idle duration does not set a calibration target. Expect inductive transients.
+A29,Coolant temperature,Ground symbol,3,Engine coolant Temp Sensor screen,Screen,K45/1 + K43/1 return,No pin-specific result,Coolant ground symbol here. The related Fiat K43/1 drawing also suggests intake return. Check A20 separately. Do not bridge them.
+A30,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A31,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A32,Throttle supply,Reference out,5,Throttle Position Sensor,Red/Green,TPS + cam supply,No pin-specific result,Potential 5 V output to TPS. Check for a cam supply splice. Do not ground this pin.
+A33,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+A34,Crankshaft position,Ground symbol,2,Crankshaft Position Sensor Screen,Screen,Crank shield,No pin-specific result,The Punto PDF calls this the crank screen. The new chart shows a ground symbol. Do not use as a power return.
+A35,Crankshaft position,Input,2,Crankshaft Position Sensor,White,Crank (−) · K46/2,No pin-specific result,Waveform 2 reversed relative to A25. This gives relative phase only. Confirm polarity before relying on crank timing.
+A36,Injector 2,Output,4,Injector No 2,Green,Injector 2 · N70B/2,No pin-specific result,Check the cylinder at the injector plug. The example idle duration does not set a calibration target. Expect inductive transients.
+A37,Injector 3,Output,4,Injector no 3,Brown/Green,Injector 3 · N70C/2,No pin-specific result,Check the cylinder at the injector plug. The example idle duration does not set a calibration target. Expect inductive transients.
+A38,Ignition coil 1 + 4,Output,4,Ignition Coil,Brown/Black,Coil for 1 + 4,No pin-specific result,Check the HT leads for cylinders 1 and 4. Inductive spikes can exceed the supply voltage.
+B1,Unlisted,,,-Ve Lambda 2 Post Cat,Black/Violet,Rear heater control,No pin-specific result,Earlier Punto PDF lists the second oxygen sensor here. Check whether the rear sensor and loom are fitted.
+B2,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B3,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B4,Battery,Supply in,2,Battery + Fuse 18 (7.5A),Red,Battery via F18,Positive together with B17,Battery remains high with ignition off in this reference. The bench test powered B4 and B17 together.
+B5,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B6,Engine control relay,Output,2,Primary Winding Relay K46 -ve,Violet,Main relay R9 control,No pin-specific result,Low briefly on key-on and low during cranking. Trace all relay contact loads before treating it as pump-only.
+B7,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B8,Fan relay without A/C / Fan relay / Fan relay 1 with A/C / Fan relay 1,Output,2 / 3,Engine Coolant Blower Motor Relay,Grey,Fan control,No pin-specific result,Single fan relay without A/C or relay 1 for low speed with A/C. Verify the donor relay and fan circuit.
+B9,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B10,Unlisted,,,Unlisted,,Not shown in comparison,Grounded together with B34 and metal case,Absent from both Fiat sheets. The bench test did not isolate the return path or establish its current rating.
+B11,Oxygen sensor heater,Output,3,-Ve Lambda 1 Pre Cat,Black/Violet,Front heater control,No pin-specific result,The source gives 94% without defining the duty polarity. Check the heater circuit separately from B22 and B32.
+B12,A/C clutch relay,Output,2,AC Compressor Clutch Relay,Blue/Green,A/C circuit,No pin-specific result,A/C compressor clutch relay control. Check which A/C circuits are present on the donor.
+B13,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B14,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B15,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B16,Diagnostic link,Link,5,Multi Function Control Module,White/Red,Diagnostic line,K-Line diagnostic ID successful to OBD pin 7,The diagnostic link agrees with K-Line on the bench. ECU B16 goes to OBD pin 7 in that test. OBD pin 16 is supply.
+B17,Ignition switch,Supply in,4,Ignition On Fuse 16 (7.5A),Orange,Ignition via F16,Positive together with B4,Switched input in this sheet. Powering both inputs together on the bench did not test switching separately.
+B18,Fan relay 2 with A/C / Fan relay 2,Output,3,Engine Coolant Blower Motor Relay,White/Green,Fan control,No pin-specific result,Relay 2 for high speed in the two-relay example. Check the installed system before assuming a second speed.
+B19,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B20,CAN bus,Bus,4,Multi Function Control Module,Red/White,CAN to M01 C37,No pin-specific result,"CAN pair identified. Polarity, bus termination and the source of vehicle speed remain open on the HW303 donor."
+B21,Unlisted,,,Signal Earth Lambda 2 Post Cat,Green,Rear signal return,No pin-specific result,Earlier Punto PDF lists the second oxygen sensor here. Check whether the rear sensor and loom are fitted.
+B22,Oxygen sensor,Input,3,Signal Lambda 1 pre Cat,Yellow,Front signal,No pin-specific result,Fluctuation applies at hot idle with a working oxygen sensor. Check the return at B32.
+B23,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B24,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,A speed label on the motorcycle diagram does not identify a Fiat speed input.
+B25,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B26,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B27,A/C pressure switch,Unspecified,2,AC Refig Pressure Switch,White /Black,A/C circuit,No pin-specific result,The sheet associates this pin with the A/C pressure switch. No logic levels or direction are specified.
+B28,A/C pressure switch,Unspecified,2,AC Refig Pressure Switch,White/Green,A/C circuit,No pin-specific result,The sheet associates this pin with the A/C pressure switch. No logic levels or direction are specified.
+B29,CAN bus,Bus,5,Multi Function Control Module,Red/White,CAN to M01 C36,No pin-specific result,"CAN pair identified. Polarity, bus termination and the source of vehicle speed remain open on the HW303 donor."
+B30,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B31,Unlisted,,,Signal Lambda 2 Post Cat,Yellow,Rear signal,No pin-specific result,Earlier Punto PDF lists the second oxygen sensor here. Check whether the rear sensor and loom are fitted.
+B32,Oxygen sensor,Ground symbol,3,Signal Earth Lambda 1 pre Cat,Green,Front signal return,No pin-specific result,Check the oxygen sensor return separately from the shield on B34.
+B33,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B34,Oxygen sensor shield,Shield,3,Lambda Screen,Screen,Lambda shield,Grounded together with B10 and metal case,Oxygen sensor shield in both Fiat sheets. A 0 V reading does not establish a safe load return.
+B35,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B36,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B37,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
+B38,A/C pressure switch,Unspecified,2,AC Refig Pressure Switch,Light Blue/White,A/C circuit,No pin-specific result,The sheet associates this pin with the A/C pressure switch. No logic levels or direction are specified.
+Case,ECU housing,Ground symbol,2,—,,—,Grounded together with B10 and B34,The sheet shows the case at 0 V. Bench identification did not establish the current in each path.

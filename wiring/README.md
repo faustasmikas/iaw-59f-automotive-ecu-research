@@ -4,6 +4,14 @@
 
 [Print the loom check](Punto_59F_loom_check.pdf) · [Download the 76-cavity CSV](continuity.csv) · [Review the older HW023 VSS logic](../calibration/HW023_VSS/VSS.md)
 
+## Fiat 2000 voltage and signal chart
+
+[Open the offline explorer](Fiat2000/Explorer.html) · [Printable guide](Fiat2000/Pinout.pdf) · [Source images and findings](Fiat2000/README.md) · [Pin comparison](Fiat2000/pins.csv) · [Test conditions](Fiat2000/checks.csv)
+
+The new chart includes typical values for different operating conditions, signals, scope settings and a separate drawing for each viewing direction. Its header identifies **Fiat, 2000** without the model or ECU type. It lists 42 pins and the case. The measurements belong to this reference. The physical 1808 test established diagnostic communication only.
+
+It supports **A13 MAP, A14 intake temperature and A22 as a 5 V output**. The earlier speed labels are doubtful. The main open question is which wire returns from the intake plug. Trace both A20 and A29 without bridging them. The case is shown at 0 V, B34 as a shield and B10 is absent. The working bench connection did not establish how much current either pin can carry.
+
 ## Annotated 59F and 5AF bench photograph
 
 [Open the full-size image](IAW_59F_5AF_bench_pins.png)
@@ -17,6 +25,8 @@ On the [tested HW303 1808-0MZ](../bench/1808-0MZ.md), Fiat **55181132**, B10, B3
 ## Reading the connector
 
 Here **A** refers to the engine harness and **B** to the body harness by the convention used in the project notes. Match the physical connector keys, latch and moulded numbers before adopting these letters. Looking into the mating face and looking from the wire side reverses the order. The PDF draws 1 at the left of the top row. The original sketch draws 1 at the right. The four row ranges are 1–10, 11–19, 20–28 and 29–38. A row range alone cannot establish orientation.
+
+The [Fiat 2000 terminal and wire views](Fiat2000/README.md#orientation-and-bench-evidence) put B1 at the lower right and lower left respectively. Neither is oriented like the older bench photograph. Check the connector keys and corner numbers for each plug separately.
 
 The CSV transcribes the PDF separately from the project sketch and provides blank columns for evidence. An unlisted cavity may be occupied on a different loom. The PDF's colour descriptions refer to its pictured loom only. The related Doblò eLearn drawings linked in the printed sheet provide candidates for tracing. The Punto donor is the reference that needs verification.
 
@@ -53,7 +63,7 @@ The comparison uses the [Doblò 223 1.2 8V E5030 schematic](https://4cardata.inf
 
 | K43 terminal in the related Fiat drawing | ECU cavity to check | Proposed function |
 |---|---|---|
-| 1 | A29 | Sensor return shared with coolant K45/1 |
+| 1 | A29 and A20 separately | Doblò suggests A29 shared with coolant K45/1. Fiat 2000 lists MAP ground at A20. Check the actual return and any splices. |
 | 2 | A14 | Intake air temperature |
 | 3 | A22 | Sensor supply |
 | 4 | A13 | Manifold absolute pressure |
@@ -94,11 +104,12 @@ See [HW303 memory support](../docs/memory.md#io-terminal-on-hw303) for the manuf
 | B10, B34 and case | All were grounded simultaneously during the test. B10 is undocumented in the Punto PDF. B34 is a lambda screen. Neither pin is established as a power return. Locate the original ground eyelet and return before using a new harness. |
 | B16 | The operator used B16 for K-Line and obtained valid ECU responses. The Punto PDF says multifunction module. Confirm the vehicle route to diagnostic connector pin 7. On a standard OBD socket 4 and 5 are grounds and 16 is supply. Those socket numbers do not identify ECU pins. |
 | B20 and B29 | Candidate CAN pair. Both are red/white on the PDF. Verify endpoints, polarity and bus topology before connecting anything. |
-| A13, A14, A22, A29 | The PDF labels three wires VSS. The alternative intake-sensor hypothesis is A13 MAP, A14 IAT, A22 reference and A29 return. The related four-pin sensor drawing gives component pins 4, 2, 3 and 1 respectively. Check the intake plug directly. |
+| A13, A14, A22, A20, A29 | The Punto PDF labels three wires VSS. The Fiat 2000 chart and Doblò diagram support A13 MAP, A14 IAT and A22 reference. They differ over A20 and A29 for the return. Check the intake plug directly. |
+| A9, A17, A18, A19 | The Fiat 2000 stepper entries bracket A9/A18 and A17/A19. The earlier comparison suggested A9/A19 and A17/A18. Establish actual winding pairs on the disconnected motor. |
 | A20, A24, A32 | The sketch omits the cam signal. Trace the cam and throttle connectors. Related wiring suggests cam return, signal and supply respectively. Check shared connections. |
-| A23 | The documents disagree on oil level versus pressure. Trace the switch itself. |
+| A23 | Fiat 2000 supports oil pressure at 0 V key-on and 11–14 V running. The older PDF says level. Trace the switch itself. |
 | B1, B21, B31 | Second lambda connections are present on the PDF. Verify the actual loom before classifying a cavity as unused. |
-| B6, B8, B18 | Identify the controlled relay coils and every load on their switched contacts. The pump and main relay may have been conflated. The fan speed order is unconfirmed. |
+| B6, B8, B18 | Identify the controlled relay coils and every load on their switched contacts. Fiat 2000 labels B6 engine control, B8 single fan without A/C or low speed with A/C, B18 high speed. Check the donor equipment. |
 
 ## How the groups fit together
 
