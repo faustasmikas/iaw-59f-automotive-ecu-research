@@ -2,9 +2,11 @@
 
 **Aim for one repeatable ECU identification response.** The [first successful bench session](../bench/1808-0MZ.md) identified an **IAW 59F.M3 HW303 1808-0MZ**, Fiat drawing number **55181132**. Keep separate records for each unit.
 
-**Already have the three 1808 reports?** No new connection test is necessary to diagnose that refusal. Open them offline in [Lab 0.6](../lab/0.6/README.md#review-existing-reports-first). If the cable, PC or harness changes, the [optional connection test](../lab/0.6/README.md#optional-connection-test) compares three IDs and exports a summary without raw replies.
+**Already have the three 1808 reports?** No new connection test is necessary to diagnose that refusal. Open them offline in [Lab 0.7](../lab/0.7/README.md#review-existing-reports-first). If the cable, PC or harness changes, the [optional connection test](../lab/0.7/README.md#optional-connection-test) compares three IDs and exports a summary without raw replies.
 
 ## 1. Leave the ECU disconnected
+
+For the Decoder study, the [optional USB-only check](../lab/0.7/README.md#usb-only-driver-check) tests driver settings with the OBD plug disconnected. Skip this check if the cable is attached to a bench or vehicle.
 
 - [ ] Mark the spare and original separately. Photograph the label and connector faces. Check for bent terminals, corrosion or previous repairs. Record the full hardware and software markings and Fiat part number. Keep serial numbers private.
 - [ ] Plug only the KKL USB end into the PC. In Windows **Device Manager → Ports (COM & LPT)**, find the COM port that disappears and returns when you reconnect the cable. Under **Properties → Details → Hardware Ids**, note the VID and PID. A common FTDI pair is `0403:6001`. It cannot prove the chip is genuine.

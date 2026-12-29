@@ -4,6 +4,7 @@ Choose a ZIP below and use GitHub's download button. Extract each package in a s
 
 | Package | Contents |
 |---|---|
+| [59F Lab 0.7](59F_Lab_0.7.zip) · [instructions](../lab/0.7/README.md) · [Decoder findings](../lab/0.7/Decoder.md) | Windows x64 and Linux amd64, source and tests. Offline Decoder receiver and USB-only serial driver test. No confirmed physical flash or ECU EEPROM read |
 | [59F Lab 0.6](59F_Lab_0.6.zip) · [instructions](../lab/0.6/README.md) | Windows x64 and Linux amd64, source and tests. Optional three-ID connection check in the browser or console. Offline verification of refused header requests. The physical flash service remains unsupported in the tested session |
 | [59F Lab 0.5](59F_Lab_0.5.zip) · [instructions](../lab/0.5/README.md) | Windows x64 and Linux amd64, source, tests and offline checker. Experimental KKL flash header and calibration reads for Fiat 55181132. [Physical result](../bench/1808-0MZ-lab05.md) was service unsupported in all three attempts. No full backup or ECU writes |
 | [59F Lab 0.4](59F_Lab_0.4.zip) · [instructions](../lab/0.4/README.md) | Windows x64 and Linux amd64, source and tests, extended ID, AlfaOBD import, experimental fault scan and live data with CSV export, BIN and HEX comparison |

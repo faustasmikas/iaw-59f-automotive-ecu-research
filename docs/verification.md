@@ -31,7 +31,7 @@ The 1812 arithmetic replay checks 3,288 combinations. The older VSS test checks 
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source
 do
   (
     cd "$dir" &&
@@ -43,6 +43,21 @@ done
 ```
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
+
+### Lab 0.7 release checks
+
+The [offline receiver and driver check](../lab/0.7/README.md) run in the existing application. The [v5.5 analysis](../lab/0.7/Decoder.md) explains the assumptions. From the repository root on Linux amd64, use Go 1.22 or later, Python 3.10 or later and, for the browser checks, Playwright and Chromium.
+
+```sh
+python3 -B tools/pack_lab07.py
+python3 -B tools/verify.py
+python3 -B tools/pack_interactive.py --check
+python3 -B tools/test_lab07_ui.py --full
+```
+
+The builder tests the Go code, runs vet for Linux and Windows, and builds both releases. The package used Go 1.27.5. The repository verifier checks all 35 matching source, documentation and notice files. The read-plan check compares the original diagnostic reader across 0.5, 0.6 and 0.7.
+
+The browser test replays the four supplied 1812 HW303 images and independently constructed data records. It checks both exported spans, rejection of a damaged final checksum, and a narrow screen. A second Linux pseudoterminal tests rate readback, settings restoration and absence of transmitted bytes. Full tests include 1,834 virtual exchanges for the earlier calibration experiment and the existing diagnostic and file tools. To check private reports, use the same `--id` and `--reports` options as the 0.6 browser test below, with `tools/test_lab07_ui.py`. The three original reports passed offline review. No physical FTDI driver, ECU or Windows hardware was exercised in this release.
 
 ### Lab 0.6 release checks
 
@@ -79,7 +94,7 @@ python3 tools/verify.py
 python3 tools/pack_interactive.py --check
 ```
 
-The first command checks source instruction locations, header fields, service tables and catalogue coverage using five reference files. It also compares the 0.5 and 0.6 flash implementations and counts differences inside and outside the [proposed read ranges](memory.md#what-a-successful-lab-read-would-cover). The builder runs the Go tests and Linux and Windows vet checks before building the binaries and manifest. The distributed ZIP used Go 1.27.5. The repository check matches 21 packaged source, guide and notice files to the release directory.
+The first command checks source instruction locations, header fields, service tables and catalogue coverage using five reference files. It also compares the 0.5 through 0.7 diagnostic flash implementations and counts differences inside and outside the [proposed read ranges](memory.md#what-a-successful-lab-read-would-cover). The builder runs the Go tests and Linux and Windows vet checks before building the binaries and manifest. The distributed ZIP used Go 1.27.5. The repository check matches 21 packaged source, guide and notice files to the release directory.
 
 With Playwright and Chromium installed, `python3 tools/test_lab05_ui.py --diagnostics` exercises the flash tab through a Linux pseudoterminal plus the previous diagnostic and comparison tabs. The test substitutes the port only in a temporary build. It checks refusal, echo only, wrong target, cancellation, changed data, pending responses and a virtual calibration transfer of 1,834 exchanges. It also checks the independent report parser against altered or incomplete exports. The optional `--id /private/ID.json` replays the original start and ID replies before a synthetic refusal. That option is incompatible with `--artifacts` to avoid writing private files.
 

@@ -4,6 +4,7 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 
 | Version | Download | Source and notes | Purpose |
 |---|---|---|---|
+| 0.7 | [ZIP](../downloads/59F_Lab_0.7.zip) | [Readme](0.7/README.md) · [Decoder study](0.7/Decoder.md) · [Source and tests](0.7/source) | Offline flash receiver, 304 KiB reference replay and USB-only driver check. The physical diagnostic experiment is unchanged |
 | 0.6 | [ZIP](../downloads/59F_Lab_0.6.zip) | [Readme](0.6/README.md) · [Source and tests](0.6/source) | One executable per platform. Check three ID replies through Cable & ID or the optional console command. Review a refused header read offline. The memory experiment from 0.5 is unchanged |
 | 0.5 | [ZIP](../downloads/59F_Lab_0.5.zip) | [Readme](0.5/README.md) · [Evidence](0.5/Flash_read.md) · [Source and tests](0.5/source) | [Three physical header checks](../bench/1808-0MZ-lab05.md) returned service unsupported. The two-pass calibration code was tested with synthetic data. Retains the 0.4 diagnostic tabs |
 | 0.4 | [ZIP](../downloads/59F_Lab_0.4.zip) | [Readme](0.4/README.md) · [Source and tests](0.4/source) | Extended ID, AlfaOBD log import, experimental fault scan, OBD trends and CSV export, file checks |
@@ -11,13 +12,13 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 | 0.2 | [ZIP](../downloads/59F_Lab_0.2.zip) | [Readme](0.2/README.md) · [Go and HTML](0.2/source) | Compares independent files and removes simulated memory operations |
 | 0.1 | [ZIP](../downloads/59F_Lab_0.1.zip) | [Readme](0.1/README.md) · [Go and HTML](0.1/source) | First experiment with a virtual memory bank and sample reference. Label any output as simulated |
 
-**Known 0.4–0.6 limitation.** A [later physical scan](../bench/1808-0MZ-guzzi.md#faults-and-controls) contained three counted faults followed by an extra P1300-like record. These versions reject this layout. Save the scan JSON for review if this happens. A count error is distinct from an empty fault list.
+**Known 0.4–0.7 limitation.** A [later physical scan](../bench/1808-0MZ-guzzi.md#faults-and-controls) contained three counted faults followed by an extra P1300-like record. These versions reject this layout. Save the scan JSON for review if this happens. A count error is distinct from an empty fault list.
 
 ## Scope
 
 All versions serve a local browser interface. Versions 0.1–0.3 only request identification on the cable. Version 0.4 adds two separate read-only experiments for one isolated bench ECU. It can ask for faults or poll a supported subset of 13 standard OBD parameters. A [later physical 1808 test](../bench/1808-0MZ-lab04.md) matched eight faults and logged ten channels. Three advertised PIDs were unavailable. The 0.4 ZIP and its manual retain the original release-time evidence.
 
-Versions 0.5 and 0.6 can try a fixed memory read on an exact 1808-0MZ ID match. The [bench ECU](../bench/1808-0MZ-lab05.md) declined the service in three reports. Skip repeats on this setup. The original 0.5 archive retains the earlier test instructions for reproducibility. No release clears codes, writes ECU memory, reads ECU EEPROM or provides a complete flash backup. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
+Versions 0.5 through 0.7 can try a fixed memory read on an exact 1808-0MZ ID match. The [bench ECU](../bench/1808-0MZ-lab05.md) declined the service in three reports. Skip repeats on this setup. The original 0.5 archive retains the earlier test instructions for reproducibility. No release clears codes, writes ECU memory, reads ECU EEPROM or provides a complete flash backup. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
 
 [How to distinguish identity, flash and EEPROM](../docs/memory.md) · [ST10 evidence](0.3/ST10_compatibility.md) · [KKL and memory access evidence](0.3/Decoder_Evidence.md)
 

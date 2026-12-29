@@ -15,10 +15,16 @@ Read both memories from the same **59F.M3 HW303 1808-0MZ** without first alterin
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
 
+### Decoder v5.5 receiver in Lab 0.7
+
+The [v5.5 receive and file study](../lab/0.7/Decoder.md) explains the 304 KiB representation. The PC inserts 64 KiB of zeros between the first 16 KiB and the remaining 224 KiB of payload. Treat these as file positions. The physical coverage remains unverified. Lab now checks each of the 4,245 modelled data records offline, including each section’s short last record. The four 1812 HW303 files passed replay. No incoming stream from a physical 1808 has been obtained.
+
+The [USB-only check](../lab/0.7/README.md#usb-only-driver-check) asks the virtual COM driver to report 10,400 and 62,000 baud with the OBD plug disconnected. One branch of the PC program requests 62,000 via FTDI D2XX. The result cannot establish ECU speed, relay requirements or KKL compatibility. Keep the existing harness and case unchanged.
+
 ### Next flash read on the spare
 
 1. **Resolve the interface first.** The missing piece is a documented, non-erasing flash read for HW303 that 59F Lab can use. Check whether it works through a generic KKL COM port or a supported vendor API. A K-Line listing identifies the wire. The [I/O Terminal listing](#io-terminal-on-hw303) requires its own interface. No reviewed source confirms the equivalent operation for a stock KKL on `18080MZ`.
-2. **Test a new method offline.** Use a documented successful response to check the returned length, range and integrity. Replay the three saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 already handles the recorded refusal. Repeating that request on the spare adds no evidence.
+2. **Test a new method offline.** Use a documented successful response to check the returned length, range and integrity. Replay the three saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 and 0.7 handle the recorded refusal. Repeating that request on the spare adds no evidence.
 3. **Prove one physical read.** On the matching spare, identify the ECU again. If the supported method permits partial reads, read a small documented block containing identifiable firmware data twice and compare it with the live ID. If it only offers a full read, preserve the complete original export. Stop if the tool requires an erase or a replacement application before it can read.
 4. **Verify coverage separately.** Compare two independent full reads of the same ECU. Require an explanation of the returned flash regions, omissions and padding. Keep a calibration-only result labelled partial. Test EEPROM separately.
 
@@ -30,7 +36,7 @@ For each memory, keep two independently acquired files and [record their coverag
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
 | Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 received zero bytes in three trials. A supported read method is still needed. |
 | Read ECU EEPROM | Persistent data specific to the target | [I/O Terminal lists 95160](#io-terminal-on-hw303) for HW303. No physical EEPROM read on this donor. |
-| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.6. Versions 0.3–0.6 include addressed Intel HEX |
+| Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.7. Versions 0.3–0.7 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
 | Configure the FTDI EEPROM | Changes how the USB interface identifies or behaves | Unrelated to backing up ECU EEPROM. Keep normal cable settings for Lab |
 
@@ -52,7 +58,7 @@ With simulated replies the two-stage workflow checks 80 header bytes and a candi
 
 ### What a successful Lab read would cover
 
-Lab 0.5 and 0.6 contain byte-identical [flash reader source](../lab/0.6/source/flash.go). Even a successful run would represent only **29,296 distinct bytes** in the combined HEX. The BIN contains just the 29,216 calibration bytes. The two passes check repeatability.
+Versions 0.5 through 0.7 contain byte-identical [diagnostic flash reader source](../lab/0.7/source/flash.go). Even a successful run would represent only **29,296 distinct bytes** in the combined HEX. The BIN contains just the 29,216 calibration bytes. The two passes check repeatability.
 
 The [offline checker](../tools/check_lab05_flash.py) counted each file position once if at least one of the four 1812 HW303 installer files differed there. These are file positions under the proposed layout. No physical 1808 flash data was used.
 
@@ -78,7 +84,7 @@ The [ST10 comparison](../lab/0.3/ST10_compatibility.md) describes separate MCU p
 
 **Keep the original and the spare sealed for now.** On the tested Punto 188 1.2 8V 44 kW, Fiat **55181132**, **59F.M3 HW303**, **1808-0MZ** (diagnostic ID `18080MZ`), the ECU [answered three times](../bench/1808-0MZ-lab05.md) with `7F 23 11`. This establishes that the ordinary session refused service `23`. It says nothing about whether a different supported programmer can read over the diagnostic connector. The ECU gave no indication that it evaluated the address.
 
-[Lab 0.6](../lab/0.6/source/flash.go) still uses normal diagnostic identification and the same memory request. It has no ST10 bootstrap client. A hole would risk damaging the board or its seal without giving Lab any new capability. An ECU powered on a bench can still be communicating in its ordinary diagnostic session.
+[Lab 0.7](../lab/0.7/source/flash.go) still uses normal diagnostic identification and the same memory request. It has no ST10 bootstrap client. A hole would risk damaging the board or its seal without giving Lab any new capability. An ECU powered on a bench can still be communicating in its ordinary diagnostic session.
 
 ### I/O Terminal on HW303
 
@@ -134,7 +140,7 @@ For the tool and exact software version, obtain the supported ECU entry and the 
 1. Confirm the exact power and return paths, supply specifications, fusing and recovery procedure. Use a regulated supply suitable for the documented load and a stable PC connection. Keep the original ECU unchanged while validating the spare.
 2. With the supported programmer's documented **read** function, select the verified ECU and region. Save the original output without conversion or editing. If an operation first replaces the running application, stop and establish recovery before considering it a backup method.
 3. Start a second actual read of the same region to another file. Copying or renaming the first file is not independent. Repeat separately for any supported EEPROM operation.
-4. In Lab 0.4–0.6 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
+4. In Lab 0.4–0.7 open **Check readback** and choose **Flash** or **EEPROM**. Load the two files as A and B. For addressed files use **ST10 HEX** and compare the reported coverage as well as common bytes. Treat mismatched lengths, missing ranges, unexpected blank areas or unexplained differences as unresolved. Some persistent fields can legitimately change. Identify those fields before drawing conclusions.
 5. Record the tool version, mode, hardware and software ID, date, bytes or address ranges and SHA-256 values in a private copy of the [record template](backup-record.csv). Keep an untouched second copy offline. Two matching reads prove repeatability for the returned bytes, not complete coverage.
 
 ## 4. Prepare, write and verify using supported equipment
