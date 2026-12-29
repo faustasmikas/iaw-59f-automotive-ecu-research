@@ -142,10 +142,14 @@ for p in (ROOT / "downloads").glob("*.zip"):
     COUNTS["archives"] += 1
     if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
+    if p.name == "Speeduino_59F_VE.zip":
+        for name in ("59F_1812_VE.csv", "59F_1812_VE_detail.csv", "59F_HW303_VE.html",
+                     "Speeduino_59F_VE1_16x16.table", "Speeduino_59F_VE1_16x16.csv"):
+            check(entries.get("Speeduino_59F_VE/"+name) == digest((ROOT/"analysis"/name).read_bytes()), name)
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 15 and COUNTS["Lab binaries"] == 14
+check(COUNTS["archives"] == 16 and COUNTS["Lab binaries"] == 14
       and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
@@ -166,6 +170,18 @@ check([r["Cavity"] for r in pins] == [f"{p}{i}" for p in "AB" for i in range(1, 
       "cavity list")
 COUNTS["wiring rows"] = len(pins)
 check(len(read_csv("analysis/59F_1812_load_grid.csv")) == 288, "load grid")
+check(len(read_csv("analysis/59F_1812_VE_detail.csv")) == 288, "VE detail")
+matrix = list(csv.reader((ROOT / "analysis/59F_1812_VE.csv").read_text().splitlines()))
+check(len(matrix) == 25 and all(len(row) == 13 for row in matrix), "native VE axes")
+speed = ROOT / "analysis/Speeduino_59F_VE1_16x16"
+table = ET.parse(speed.with_suffix(".table")).find("{*}table")
+axes = [list(map(int, table.find("{*}"+tag).text.split())) for tag in ("xAxis","yAxis")]
+cells = [[float(v) for v in row.split()] for row in table.find("{*}zValues").text.strip().splitlines()]
+visual = list(csv.reader(speed.with_suffix(".csv").read_text().splitlines()))
+check(axes == [list(map(int,visual[0][1:])), [int(row[0]) for row in visual[:0:-1]]], "VE axis order")
+check(len(cells) == 16 and all(len(row) == 16 for row in cells)
+      and cells == [list(map(int,row[1:])) for row in visual[:0:-1]], "Speeduino VE cells")
+COUNTS["VE grid cells"] = 288 + 256
 for key, value in COUNTS.items():
     print(f"{key}: {value}")
 print("Offline file checks passed. No ECU operations performed.")

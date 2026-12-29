@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>59F.M3 · Volumetric efficiency</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--muted:#506568;--line:#d6e0df;--sea:#096557;--nav:#133436;--coral:#bd4626;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:#f3f5f2;font:14px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1480px,95%);margin:auto}
+header{background:var(--nav);color:white;padding:19px 0}
+.flex,header>div,.row,.values{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:16px;font-weight:750;display:flex;align-items:center;gap:12px}
+.stamp,.label,th{font:600 11px/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.stamp{color:#d2ece7}.label{color:var(--sea)}
+main{padding:21px 0 42px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.19;letter-spacing:-.04em;margin-bottom:5px}
+h2{font-size:18px;line-height:1.3;letter-spacing:-.025em}
+p,small{color:var(--muted);font-size:13px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #becdca;border-radius:6px;padding:7px 10px;min-height:36px}
+button,select,summary{cursor:pointer}button{font-weight:620;font-size:13px}
+button:hover{background:#e8f3f0}button.primary{background:var(--sea);border-color:var(--sea);color:white}button.primary:hover{background:#09483f}
+:focus-visible{outline:3px solid #dc7c49;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.note{margin:15px 0;padding:10px 13px;border-left:3px solid #db7841;background:#fff2df;color:#71401c;font-size:13px}
+.panel,details{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.settings{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:15px 0}
+label{font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+input,select{font-size:14px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+input{width:93px}input:invalid{border-color:var(--coral)}
+small.desc{display:block;margin:4px 0 0}.axis{color:#4d6265;font-size:12px;margin:12px 0 6px}
+.map{overflow:auto;max-height:calc(100vh - 128px);min-height:320px}
+table{width:100%;border-spacing:2px;font:13px var(--mono);text-align:center}
+th{padding:4px 3px;color:#496369;letter-spacing:0;background:#f3f6f5;min-width:47px}
+thead th{position:sticky;top:0;z-index:2;height:29px}th:first-child{position:sticky;left:0;min-width:51px;z-index:1}thead th:first-child{z-index:3}
+#speedTable td{background:var(--bg);color:var(--fg);padding:5px 3px;border-radius:3px}table button{width:100%;border:0;border-radius:3px;display:block;font:inherit;min-height:25px;padding:5px 3px;color:var(--fg);background:var(--bg)}
+td{padding:0}#speedGrid{margin:12px 0 0;max-height:60vh;min-height:0}#speed{border-color:#9bbeb5;margin:0}#speed summary{color:#175e55}table button:hover,table button:focus-visible{background:var(--bg);outline:2px solid #f47e45;outline-offset:-2px}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fb8e56;font-weight:800}
+th.on{color:white;background:#2c4b50}
+.legend{display:flex;gap:7px;align-items:center;font-size:11px;font-weight:600}
+.bar{width:95px;height:7px;border-radius:2px;background:linear-gradient(to right,#f9f0d7,#9bd9c4,#075552)}
+aside{display:grid;gap:12px}.hero{background:var(--nav);color:white;border-color:var(--nav);padding:17px}
+.hero .label{color:#bce4d9}.hero small{color:#d1e6e2}
+#point{font-weight:600;font-size:16px;margin-top:8px}#ve{font-size:42px;font-weight:650;letter-spacing:-.04em;line-height:1.3}
+dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:13px}dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:620}
+.hero dt{color:#c6dfdd}.hero dl{border-top:1px solid #ffffff36;padding-top:12px}
+#curve{display:block;width:100%;height:auto;margin:8px 0 0}
+.values{gap:7px;align-items:end;margin-top:10px}.values label{flex:1;min-width:90px}.values input{width:100%}
+summary{font-weight:650}details{margin-top:14px;padding:14px 17px}
+details p,aside p{margin-top:8px}details p{max-width:95ch}
+#message{color:var(--coral);font-size:13px;font-weight:600}#message:not(:empty){margin:0 0 12px}
+#resetAir{margin-top:10px}code{font:13px var(--mono)}
+@media(max-width:1120px){.layout{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.map{min-height:0;max-height:61vh}}
+@media(max-width:730px){main,header>div{width:94%}header{padding:13px 0}main{padding-top:16px}.panel{padding:12px}.settings{gap:9px}.settings label:first-child{width:100%}input{width:80px}aside{grid-template-columns:1fr}.map{max-height:46vh}.stamp{font-size:10px}.row{gap:5px}.axis{font-size:11px}.actions{width:100%}.actions button{flex:1}h2{font-size:17px}.layout{gap:12px}}
+</style></head>
+<body>
+<header><div><div class="brand"><svg aria-hidden="true" width="38" height="25" viewBox="0 0 51 35"><path fill="#ff9262" d="M0 33 12 2h10L10 33zm15 0L27 2h10L25 33z"/><path fill="#b9e8d9" d="M30 33 42 2h9L39 33z"/></svg>IAW 59F.M3</div><div class="stamp">HW303 &nbsp; / &nbsp; 1812-0MZ &nbsp; / &nbsp; Fiat 71736339</div></div></header>
+<main>
+<div class="flex"><div><h1>Volumetric efficiency</h1><p>FIRE 1.2 8V · 1,242 cc · Four-stroke · 310.5 cc per cylinder</p></div>
+<div class="flex actions"><button id="export" class="primary">Export grid CSV</button><button id="reset">Reset</button></div></div>
+<div class="note"><b>Model estimate only.</b> The absolute scale is inferred. No running engine measurements or 1808-0MZ flash were used. This is the original 24 × 12 grid. Speeduino needs the separate 16 × 16 version.</div>
+<details id="speed"><summary>Speeduino VE1 · View and download the 16 × 16 starting table</summary>
+<p><b>Fixed export.</b> 40 °C intake, 90 °C coolant, 101 kPa ECU pressure reference, inferred mass scale. The controls below adjust the 24 × 12 research grid only. The table here uses whole VE percentages, RPM across and absolute MAP in kPa down the side.</p>
+<p>For Speeduino 202501.7 with MAP load and <b>Fixed</b> MAP multiplication. Review in an offline copy of your TunerStudio project. Check that the 3,000 RPM / 100 kPa cell reads 94 and the 3,000 RPM / 30 kPa cell reads 69. The fuel target, injector settings, air temperature correction and ignition remain separate. Verify with a wideband before applying load.</p>
+<div class="map" id="speedGrid"><table id="speedTable" aria-label="Speeduino projection with 16 MAP rows and 16 RPM columns"></table></div>
+<div class="values"><button id="saveTable" class="primary">Download .table</button><button id="saveCSV">Download 16 × 16 CSV</button><small>Provisional · XML checked offline · TunerStudio import untested</small></div>
+</details>
+<div class="settings">
+<label>Table<select id="view"><option value="ve">Estimated VE (%)</option><option value="index">Relative filling (index)</option><option value="mg">Air per cylinder (mg)</option><option value="kg">Total airflow (kg/h)</option><option value="load">Calculated load (DBCA)</option><option value="raw">Stored multiplier (×)</option></select></label>
+<label>Intake °C<input id="iat" type="number" min="-40" max="110" step="1" value="40" required></label>
+<label>Coolant °C<input id="ect" type="number" min="-30" max="110" step="1" value="90" required></label>
+<label>Ref. kPa<input id="ref" type="number" min="60" max="103.6" step=".1" value="101" required></label>
+<span id="status" class="label"></span>
+</div>
+<div id="message" role="status"></div>
+<div class="layout">
+<section class="panel">
+<div class="row"><h2 id="title">Estimated VE (%)</h2><div class="legend"><span id="lo"></span><span class="bar"></span><span id="hi"></span></div></div>
+<small class="desc" id="desc"></small>
+<div class="axis">Selected manifold absolute pressure (kPa) → &nbsp; · &nbsp; Choose a cell for details</div>
+<div class="map" id="scroll"><table aria-label="RPM rows by selected manifold absolute pressure in kPa" id="grid"></table></div>
+</section>
+<aside>
+<section class="panel hero" aria-live="polite">
+<div class="label">Selected point · Estimated VE</div><div id="point"></div><div id="ve"></div><small id="scale"></small>
+<dl><dt>Ideal air at 100% VE</dt><dd id="ideal"></dd><dt>Estimated air per cycle</dt><dd id="mass"></dd><dt>Total airflow</dt><dd id="air"></dd><dt>Load → scaled load</dt><dd id="counts"></dd></dl>
+</section>
+<section class="panel"><h2 id="curveTitle"></h2><svg id="curve" role="img" viewBox="0 0 302 132"></svg><p id="peak"></p></section>
+<section class="panel"><h2>Injector reference</h2><p>One injector per cylinder. The supplied 3 bar n-heptane rate is used directly for illustration. Use measured flow at the actual differential pressure for your fuel.</p>
+<div class="values"><label>Flow · g/min<input id="flow" type="number" min="1" max="5000" step="any" value="109.4" required></label>
+<label>Assumed AFR<input id="afr" type="number" min="3" max="30" step="any" value="14.6" required></label></div>
+<dl><dt>Fuel per cylinder cycle</dt><dd id="fuel"></dd><dt>Effective time per cycle</dt><dd id="time"></dd><dt>Ideal duty</dt><dd id="duty"></dd></dl>
+<p>Steady flow with no opening delay. The ECU can command a different mixture. These inputs affect this panel only.</p>
+</section>
+<section class="panel"><h2>Use measured airflow</h2><p id="anchorText"></p><div class="values"><label>Total engine air · kg/h<input id="measured" type="number" min=".01" max="1000" step="any" placeholder="Measured" required></label><button id="setAir">Set scale</button></div>
+<p id="used"></p><button id="resetAir" hidden>Restore inferred scale</button></section>
+</aside>
+</div>
+<details><summary>Using the Speeduino version</summary>
+<p>The separate VE1 file uses the warm 40 °C intake, 90 °C coolant and 101 kPa reference defaults. At this intake temperature the 59F air correction is zero. Coolant correction is unity. The values describe air filling only. Your actual temperature sensors must remain calibrated.</p>
+<p>The Speeduino 202501.7 layout uses 16 RPM columns in 100 RPM steps and 16 MAP rows in 2 kPa steps, with whole-percent VE. This page exports the original 24 × 12 axes. The separate Speeduino table was evaluated on new axes in the original range. Changing this page does not alter that file.</p>
+<p>Check the separate table in an offline copy of your TunerStudio project. It assumes MAP load and Fixed MAP multiplication (MAP / 100). Check Required Fuel, injector data, target AFR incorporation and temperature corrections before use. Verify fueling with a wideband at light load. The table contains no enrichment or ignition targets.</p></details>
+<details><summary>How the table is calculated</summary>
+<p>The 1812 load calculation uses the pressure and RPM multiplier at <code>0x497E2</code>, subtracts a pressure-reference term before applying it, then applies intake and coolant corrections. Its output is the internal load DBCA. The next calculation is <code>DBC6 = floor(DBCA × 45 × 310 / 10,000)</code>. The stored multiplier alone is only one part of this calculation.</p>
+<p>The default estimate assumes <b>0.025 mg per DBC6 count</b>. The calibration factor 45 fits 40 times dry-air density at 40 °C and 101.325 kPa after rounding. Under this interpretation 310 is the approximate cylinder volume in cc and 10,000 load counts is the reference filling. A physical measurement is needed to verify that convention.</p>
+<p>Ideal air per cylinder in mg = MAP in Pa × 310.5 cc ÷ [287.05 × (intake °C + 273.15)]. VE compares the estimated air mass with that ideal mass at manifold conditions. Intake temperature approximates charge temperature. Reference pressure is a separate input to the ECU model. Compression ratio does not scale swept volume.</p>
+<p>Relative filling is normalized to 100 at 3,000 RPM and 100 kPa at the same input temperatures and reference pressure. A measured airflow point replaces the assumed mass scale across the grid. It cannot verify the shape elsewhere. Avoid transients, fuel cut, faulty inputs and using an ECU-derived airflow estimate as an independent measurement.</p>
+<p>Only the 24 × 12 breakpoints are shown. Some combinations may be unreachable. All calculations run locally. This AI-assisted analysis has no physical validation on the project ECU.</p></details>
+</main>
+<script>
+'use strict';
+const D=/*DATA*/;
+/*MODEL*/
+const $=id=>document.getElementById(id);
+const show=(id,text)=>{$(id).textContent=text};
+const fmt=(n,d=1)=>n.toFixed(d);
+const cells=[], cols=[], rows=[];
+const titles={
+ ve:['Estimated VE (%)',1,'Uses air density at each MAP and the selected intake temperature.'],
+ index:['Relative filling',1,'3,000 RPM at 100 kPa = 100. Independent of the assumed air-mass scale.'],
+ mg:['Estimated air per cycle (mg)',1,'One intake event per cylinder every two crankshaft revolutions.'],
+ kg:['Estimated total airflow (kg/h)',1,'All four cylinders combined. This estimate has no confirmed diagnostic conversion.'],
+ load:['Calculated load (DBCA)',0,'The internal value before the main load axis is limited to 1,000–9,000.'],
+ raw:['Stored multiplier (×)',4,'Flash offset 0x497E2. Each word is divided by 10,000 before temperature corrections.']
+};
+let a=11,b=11,points=[],anchor=null,valid=true;
+const scale=()=>anchor?anchor.k:0.025;
+const kpa=j=>D.map[j]/10;
+const at=(i,j)=>points[i*12+j];
+function initialize(){
+ const tab=$('grid'),head=tab.createTHead().insertRow(),body=tab.createTBody();
+ function th(row,label,scope){
+  const c=document.createElement('th');c.scope=scope;c.textContent=label;row.appendChild(c);return c
+ }
+ th(head,'RPM','col');
+ D.map.forEach((v,j)=>cols.push(th(head,kpa(j),'col')));
+ D.rpm.forEach((v,i)=>{
+  const row=body.insertRow();rows.push(th(row,v,'row'));
+  D.map.forEach((p,j)=>{
+   const btn=document.createElement('button');btn.type='button';
+   btn.id='r'+i+'c'+j;
+   btn.onclick=()=>choose(i,j);
+   btn.onkeydown=e=>{
+    const jump={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[e.key];
+    if(!jump)return;
+    e.preventDefault();
+    choose(Math.min(23,Math.max(0,i+jump[0])),Math.min(11,Math.max(0,j+jump[1])));
+    cells[12*a+b].focus()
+   };
+   row.insertCell().appendChild(btn);cells.push(btn)
+  })
+ })
+}
+function choose(i,j){
+ if(!valid)return;
+ a=i;b=j;$('measured').value='';show('message','');detail()
+}
+function shade(t){
+ const colors=[[249,240,215],[155,217,196],[7,85,82]];
+ const m=t<.5?0:1,f=2*t-m;
+ return colors[m].map((x,i)=>Math.round(x+f*(colors[m+1][i]-x)))
+}
+function render(){
+ valid=['iat','ect','ref'].every(id=>$(id).validity.valid);
+ $('export').disabled=$('setAir').disabled=!valid;
+ if(!valid){show('message','Check the temperature or pressure range. The last valid table remains visible.');return}
+ show('message','');
+ const view=$('view').value,[name,dec,note]=titles[view];
+ const iat=+$('iat').value,ect=+$('ect').value,ref=Math.round(+$('ref').value*10);
+ const [,,,c1,c2]=D.coeff;
+ points=D.rpm.flatMap((rpm,i)=>D.map.map((p,j)=>{
+   const t=model(rpm,p,iat,ect,ref),scaled=floor(t.load*c1*c2/10000);
+   const ideal=p*100*310.5/(287.05*(iat+273.15)),mg=scaled*scale();
+   return {rpm,p,load:t.load,scaled,ideal,mg,ve:100*mg/ideal,kg:mg*rpm*120/1e6,raw:t.fill/10000}
+ }));
+ const base=at(11,11);
+ points.forEach(o=>o.index=100*(o.scaled/o.p)/(base.scaled/base.p));
+ const nums=points.map(o=>o[view]),min=Math.min(...nums),max=Math.max(...nums);
+ show('lo',fmt(min,dec));show('hi',fmt(max,dec));show('title',name);show('desc',note);
+ show('status',anchor?'One measured reference point':'Inferred mass scale');
+ cells.forEach((el,k)=>{
+   const v=nums[k],o=points[k],rgb=shade((v-min)/(max-min||1));
+   el.style.setProperty('--bg','rgb('+rgb.join(',')+')');
+   el.style.setProperty('--fg',rgb[1]<137?'white':'#10292b');
+   el.textContent=fmt(v,dec);
+   el.title=o.rpm+' RPM · '+o.p/10+' kPa · '+name+' '+el.textContent;
+   el.setAttribute('aria-label',el.title)
+ });
+ detail()
+}
+function fuel(){
+ const ok=['flow','afr'].every(id=>$(id).validity.valid);
+ const o=at(a,b),mass=o.mg/+$('afr').value,ms=mass*60/+$('flow').value;
+ show('fuel',ok?fmt(mass,2)+' mg':'—');show('time',ok?fmt(ms,2)+' ms':'—');
+ show('duty',ok?fmt(ms*o.rpm/1200)+'%':'—')
+}
+function detail(){
+ const o=at(a,b);
+ rows.forEach((el,i)=>el.classList.toggle('on',i===a));cols.forEach((el,j)=>el.classList.toggle('on',j===b));
+ cells.forEach((el,k)=>{el.setAttribute('aria-pressed',String(k===a*12+b));el.tabIndex=k===a*12+b?0:-1});
+ const where=o.rpm.toLocaleString('en-US')+' RPM · '+o.p/10+' kPa';
+ show('point',where);show('ve',fmt(o.ve)+'%');
+ show('scale',fmt(scale()*1000,3)+' µg per scaled count · '+(anchor?'Rescaled':'Inferred'));
+ show('ideal',fmt(o.ideal)+' mg');show('mass',fmt(o.mg)+' mg');show('air',fmt(o.kg)+' kg/h');
+ show('counts',o.load+' → '+o.scaled);
+ show('anchorText','Select the cell that matches your steady test, then enter independently measured airflow for '+where+'.');
+ show('used',anchor?'Scale set at '+anchor.label+'. One measurement adjusts every cell. Changing conditions clears it.':'');
+ $('resetAir').hidden=!anchor;
+ fuel();chart()
+}
+function chart(){
+ const col=D.rpm.map((_,i)=>at(i,b)),peak=col.reduce((a,t)=>a.ve>=t.ve?a:t);
+ const low=Math.floor(Math.min(...col.map(t=>t.ve))/10)*10,hi=Math.ceil(peak.ve/10)*10;
+ const x=t=>37+252*(t.rpm-650)/5950,y=t=>104-90*(t.ve-low)/(hi-low||1),dot=at(a,b);
+ const line=col.map(t=>x(t)+','+y(t)).join(' ');
+ let svg='<g font-size="10" font-family="system-ui" fill="#506568">';
+ for(const v of [hi,(low+hi)/2,low]){
+  const h=y({ve:v});svg+='<path stroke="#d7e4e0" d="M37 '+h+'H289"/><text x="30" text-anchor="end" y="'+(h+3)+'">'+v+'%</text>'
+ }
+ for(const v of [650,3000,5000,6600])svg+='<text x="'+x({rpm:v})+'" y="122" text-anchor="middle">'+v+'</text>';
+ svg+='</g><polygon fill="#12917a" opacity=".11" points="37,104 '+line+' 289,104"/><polyline fill="none" stroke="#096557" stroke-width="2.4" points="'+line+'"/>';
+ svg+='<path d="M'+x(dot)+' '+y(dot)+'V104" stroke="#be542d" stroke-dasharray="3 3"/><circle fill="#cb4a22" stroke="white" stroke-width="2" cx="'+x(dot)+'" cy="'+y(dot)+'" r="5"/>';
+ $('curve').innerHTML=svg;
+ show('curveTitle','VE at '+kpa(b)+' kPa');
+ const lineText='Peak of '+fmt(peak.ve)+'% at '+peak.rpm.toLocaleString('en-US')+' RPM on this grid.';
+ show('peak',lineText);$('curve').setAttribute('aria-label','Estimated VE by RPM at '+kpa(b)+' kPa. '+lineText)
+}
+function clearAir(){anchor=null;$('measured').value='';render()}
+$('setAir').onclick=()=>{
+ if(!valid||!$('measured').reportValidity())return;
+ const o=at(a,b),v=+$('measured').value;
+ if(!o.scaled){show('message','Choose a nonzero load.');return}
+ anchor={k:v*1e6/(o.rpm*120*o.scaled),label:v+' kg/h, '+o.rpm+' RPM, '+o.p/10+' kPa'};
+ $('measured').value='';render()
+};
+$('resetAir').onclick=clearAir;
+$('view').onchange=render;
+for(const id of ['iat','ect','ref'])$(id).oninput=clearAir;
+for(const id of ['flow','afr'])$(id).oninput=fuel;
+$('reset').onclick=()=>{
+ for(const id of ['flow','afr','iat','ect','ref'])$(id).value=$(id).defaultValue;
+ $('view').value='ve';a=11;b=11;clearAir()
+};
+$('export').onclick=()=>{
+ if(!valid)return;
+ const key=$('view').value,[title,dec]=titles[key];
+ const note=title+' | 1812-0MZ | intake '+$('iat').value+' C | coolant '+$('ect').value+' C | reference '+$('ref').value+' kPa';
+ const source=key==='ve'||key==='mg'||key==='kg'?' | '+(anchor?anchor.label:'assumption')+' | '+scale().toPrecision(8)+' mg per scaled count':'';
+ const lines=[['"'+note+source+' | RPM / MAP kPa"',...D.map.map(v=>v/10)].join(',')];
+ D.rpm.forEach((rpm,i)=>lines.push([rpm,...D.map.map((_,j)=>fmt(at(i,j)[key],dec))].join(',')));
+ const href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.download='59F_1812_'+key+'_grid.csv';link.href=href;link.click();
+ setTimeout(()=>URL.revokeObjectURL(href),1200)
+};
+function speedView(){
+ const files=/*SPEEDUINO*/;
+ const prefix='Speeduino_59F_VE1_16x16';
+ const lines=files[prefix+'.csv'].trim().split('\n').map(l=>l.split(','));
+ const tab=$('speedTable'),head=tab.createTHead(),body=tab.createTBody();
+ lines.forEach((vals,i)=>{
+  const row=(i?body:head).insertRow();
+  vals.forEach((v,j)=>{
+   const el=document.createElement(i&&j?'td':'th');el.textContent=(i||j)?v:'kPa / RPM';
+   if(i&&j){
+    const rgb=shade((+v-49)/45);
+    el.style.setProperty('--bg','rgb('+rgb.join(',')+')');el.style.setProperty('--fg',rgb[1]<137?'white':'#10292b');
+    el.title=vals[0]+' kPa · '+lines[0][j]+' RPM · '+v+'% VE'
+   }else{el.scope=i?'row':'col'}
+   row.appendChild(el)
+  })
+ });
+ for(const [id,suffix] of [['saveTable','.table'],['saveCSV','.csv']]){
+  $(id).onclick=()=>{
+   const filename=prefix+suffix,link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob([files[filename]],{type:'application/octet-stream'}));
+   link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200)
+  }
+ }
+}
+initialize();render();speedView();
+</script></body></html>

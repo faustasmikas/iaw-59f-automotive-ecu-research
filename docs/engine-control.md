@@ -24,6 +24,10 @@ The two Fiat studies follow the same broad signal path. Their files use differen
 
 The [1812 lookup traces](../calibration/HW303_1812/Findings.md) and [3804 calculations](../calibration/HW023_v2/Research.md) give the supporting instructions. In the comparison Ducati ST4s file, TPS and RPM drive the main tables directly. Transferring those labels to the Fiat would be misleading.
 
+## Volumetric efficiency for a standalone ECU
+
+The [VE study](../analysis/VE.md) derives a provisional MAP-based 24 × 12 grid from the 1812 air calculation and gives a separate Speeduino projection. It uses 40 °C intake air to remove the 59F additive temperature term, with 90 °C coolant. The [interactive viewer](../analysis/59F_HW303_VE.html) can also display relative filling without choosing an absolute mass scale. There is no confirmed conversion to physical VE from the multiplier or fuel divisor alone.
+
 ## Worked example at 3,000 RPM
 
 Open the [1812 load calculator](../analysis/59F_HW303_Load.html) locally. Set intake air to 20 °C, coolant to 90 °C and reference pressure to 101 kPa. The [precomputed grid](../analysis/59F_1812_load_grid.csv) gives these steady-input examples.

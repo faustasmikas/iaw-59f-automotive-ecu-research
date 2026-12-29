@@ -5,6 +5,7 @@ Download the HTML page you want and open it locally. The pages contain their ref
 | Page | Data | Use |
 |---|---|---|
 | [Load calculator](59F_HW303_Load.html) | [288 points](59F_1812_load_grid.csv) | Estimate the steady-input 1812 load and the contributions of nearby spark and fuel cells |
+| [Volumetric efficiency](59F_HW303_VE.html) | [24 × 12 CSV](59F_1812_VE.csv) · [calculation](59F_1812_VE_detail.csv) | [VE guide and Speeduino 16 × 16 projection](VE.md). Absolute air-mass scale is inferred |
 | [HW303 variants](HW303_comparison.html) | [CSV](HW303_map_comparison.csv) | Compare the four 1812 variants and individual data changes |
 | [M3 HW023 and HW303](M3_HW023_vs_HW303.html) | [CSV](M3_HW023_vs_HW303.csv) | Compare layouts and candidate matching objects across architectures |
 | [Table matches](M3_HW303_table_matches.html) | [CSV](M3_HW303_table_matches.csv) | Earlier matching pass, useful for following how the interpretation evolved |
