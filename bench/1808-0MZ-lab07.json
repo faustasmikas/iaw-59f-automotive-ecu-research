@@ -1,0 +1,176 @@
+{
+  "Identification": {
+    "Part": "55181132",
+    "Hardware": "IAW59FHW303",
+    "Software": "18080MZ",
+    "Family": "59FM3",
+    "ISO": "0D 07 8F 19 91",
+    "IDSize": 61
+  },
+  "Disconnected": {
+    "Status": "STOPPED",
+    "Stage": "Start communication",
+    "MatchingIDs": 0,
+    "Exchanges": [
+      {
+        "Action": "Start communication",
+        "RxBytes": 0,
+        "Echo": false,
+        "ReplyBytes": 0,
+        "ChecksumValid": false,
+        "ElapsedMs": 951,
+        "Outcome": "No ECU response. Check the setup and protocol compatibility"
+      }
+    ]
+  },
+  "Connected": {
+    "Status": "PASS",
+    "Stage": "Complete",
+    "MatchingIDs": 3,
+    "Exchanges": [
+      {
+        "Action": "Start communication",
+        "RxBytes": 12,
+        "Echo": true,
+        "ReplyBytes": 7,
+        "ChecksumValid": true,
+        "ElapsedMs": 65,
+        "Outcome": "OK"
+      },
+      {
+        "Action": "Read ID 1",
+        "RxBytes": 73,
+        "Echo": true,
+        "ReplyBytes": 67,
+        "ChecksumValid": true,
+        "ElapsedMs": 314,
+        "Outcome": "OK"
+      },
+      {
+        "Action": "Read ID 2",
+        "RxBytes": 73,
+        "Echo": true,
+        "ReplyBytes": 67,
+        "ChecksumValid": true,
+        "ElapsedMs": 314,
+        "Outcome": "OK"
+      },
+      {
+        "Action": "Read ID 3",
+        "RxBytes": 73,
+        "Echo": true,
+        "ReplyBytes": 67,
+        "ChecksumValid": true,
+        "ElapsedMs": 306,
+        "Outcome": "OK"
+      }
+    ]
+  },
+  "Driver": {
+    "Status": "PASS",
+    "Steps": [
+      {
+        "Requested": 10400,
+        "Reported": 10400,
+        "Result": "Matched"
+      },
+      {
+        "Requested": 62000,
+        "Reported": 62000,
+        "Result": "Matched"
+      }
+    ]
+  },
+  "Receiver": {
+    "Source": "Synthetic self-test",
+    "TargetFields": false,
+    "FrameCount": 4245,
+    "DataBytes": 245760,
+    "FillBytes": 65536,
+    "PayloadSHA256": "2b79745b5049562b77ad9abe8f5675d0dada50ffff4fe0574e99243aef8a053f",
+    "LayoutSHA256": "46eccc5f7575b4864d83bd0efe3a2845ae7cd5556d4ef28b32a39e2a633ed794",
+    "Sections": [
+      {
+        "Number": 1,
+        "FileOffset": 0,
+        "SHA256": "4430f7523fb1278e7c9ec74d21970ebadb55b1f10db91c01e243f37784da193e"
+      },
+      {
+        "Number": 2,
+        "FileOffset": 81920,
+        "SHA256": "d13b7fdb46cd86e2905879895b7f13edb5c4e2ece43617e69f060938bbd770a3"
+      },
+      {
+        "Number": 3,
+        "FileOffset": 98304,
+        "SHA256": "9041d4ead190cb438021d0855f9b5edcb00eb7baee494a2a4ac354db64cf877c"
+      },
+      {
+        "Number": 4,
+        "FileOffset": 114688,
+        "SHA256": "4756ab6c7adf5e4794b12efce36078afabc60abaf0d95f27812f09e4341279ac"
+      },
+      {
+        "Number": 5,
+        "FileOffset": 131072,
+        "SHA256": "cc8a0f3c6959de47f92a01b0102071a4138d7850eab1bee5aab49d16bebbb631"
+      },
+      {
+        "Number": 6,
+        "FileOffset": 147456,
+        "SHA256": "478be98ececa6a218ae965bf60563a583c70132881d26941fb89119b65d5b07a"
+      },
+      {
+        "Number": 7,
+        "FileOffset": 163840,
+        "SHA256": "aa1c16fe0286a09564dd2ada529001d5a711d52c13e31a8f1d02826a0c8993a1"
+      },
+      {
+        "Number": 8,
+        "FileOffset": 180224,
+        "SHA256": "bcd04c1c5e190dc7404a5b59c91947f737c1605df526427c9d9c757e7b5170f8"
+      },
+      {
+        "Number": 9,
+        "FileOffset": 196608,
+        "SHA256": "f320105aecaa3a9f7e1de654e3bacdf048e4111d4a8663ebfa383d45557ef7b6"
+      },
+      {
+        "Number": 10,
+        "FileOffset": 212992,
+        "SHA256": "be2d3d70cc832d6272a48440111d1f9bb4ae7e98436412a46c1937cb06d95544"
+      },
+      {
+        "Number": 11,
+        "FileOffset": 229376,
+        "SHA256": "9aad1ecaac9cd275c9cbaf79f5ddb78081e84f8551e17ab3a27cc0bd94f08b20"
+      },
+      {
+        "Number": 12,
+        "FileOffset": 245760,
+        "SHA256": "9acbb46f67de8c7d7cfcd0af4980478de65f30c2b51cf4a00648112e2bcd5f26"
+      },
+      {
+        "Number": 13,
+        "FileOffset": 262144,
+        "SHA256": "1322f6329871d259e0d812a4cc1baef9543254e4678bcedbadb96bb29a7d23c2"
+      },
+      {
+        "Number": 14,
+        "FileOffset": 278528,
+        "SHA256": "496cf14499431c7b4ce50326e159a15cf8e2f575d0dce723a5a89598f98dedc7"
+      },
+      {
+        "Number": 15,
+        "FileOffset": 294912,
+        "SHA256": "bfc61b1f1a68ec41907c6f2e16850898adc71b858f1eae835a8127a453c0f22e"
+      }
+    ],
+    "Checks": [
+      "Reassembled bytes match the source",
+      "Bad regular checksum rejected",
+      "Bad final checksum rejected",
+      "Truncated input rejected"
+    ]
+  }
+}

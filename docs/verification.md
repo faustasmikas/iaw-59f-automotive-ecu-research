@@ -65,6 +65,16 @@ The builder tests the Go code, runs vet for Linux and Windows, and builds both r
 
 The browser test replays the four supplied 1812 HW303 images and independently constructed data records. It checks both exported spans, rejection of a damaged final checksum, and a narrow screen. A second Linux pseudoterminal tests rate readback, settings restoration and absence of transmitted bytes. Full tests include 1,834 virtual exchanges for the earlier calibration experiment and the existing diagnostic and file tools. To check private reports, use the same `--id` and `--reports` options as the 0.6 browser test below, with `tools/test_lab07_ui.py`. The three original reports passed offline review. No physical FTDI driver, ECU or Windows hardware was exercised in this release.
 
+### Lab 0.7 bench reports
+
+After release, the operator provided [five distinct reports](../bench/1808-0MZ-lab07.md). Run `python3 -B tools/check_lab07_bench.py` to check the public results and independently reconstruct all synthetic section hashes, the payload and the padded layout. To verify the original ID trace and compare all selected fields with the public results, keep private inputs outside Git and supply the five report types. Byte-identical duplicates are accepted. The optional earlier ID must be a separate file.
+
+```sh
+python3 -B tools/check_lab07_bench.py --earlier "/private/0.4/59F-ID.json" /private/0.7/*.json
+```
+
+The check uses no serial port. The private 0.7 ID was also supplied to the 0.5 checker with all three original header reports. Each start and ID exchange matched byte for byte. The physical ECU attachment state of the stopped run was confirmed by the operator.
+
 ### Lab 0.6 release checks
 
 The [connection test](../lab/0.6/README.md#optional-connection-test) runs inside Lab. Its browser button and console command share the K-Line driver and parser. Tests check the four-request limit, FTDI and port checks, early stops, report privacy and file collisions. The new offline viewer checks the recorded responses rather than relying on a saved error description.

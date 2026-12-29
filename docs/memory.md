@@ -21,6 +21,8 @@ The [v5.5 receive and file study](../lab/0.7/Decoder.md) explains the 304 KiB re
 
 The [USB-only check](../lab/0.7/README.md#usb-only-driver-check) asks the virtual COM driver to report 10,400 and 62,000 baud with the OBD plug disconnected. One branch of the PC program requests 62,000 via FTDI D2XX. The result cannot establish ECU speed, relay requirements or KKL compatibility. Keep the existing harness and case unchanged.
 
+The [Lab 0.7 bench reports](../bench/1808-0MZ-lab07.md) confirm that the COM driver reported both requested rates and that the connected diagnostic test produced three matching IDs. The only timeout occurred with the ECU unplugged. The physical K-Line rate at the higher setting remains unmeasured. Both ECU memories remain unread.
+
 ### Next flash read on the spare
 
 1. **Resolve the interface first.** The missing piece is a documented, non-erasing flash read for HW303 that 59F Lab can use. Check whether it works through a generic KKL COM port or a supported vendor API. A K-Line listing identifies the wire. The [I/O Terminal listing](#io-terminal-on-hw303) requires its own interface. No reviewed source confirms the equivalent operation for a stock KKL on `18080MZ`.

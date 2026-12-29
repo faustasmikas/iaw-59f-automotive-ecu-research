@@ -2,6 +2,8 @@
 
 The [first HW303 1808-0MZ identification test](1808-0MZ.md) covers a physical ECU and KKL cable. It records power, reported connections, a validated 59F Lab ID reply, fault codes and the limits of the test.
 
+The [Lab 0.7 bench results](1808-0MZ-lab07.md) cover the connected and unplugged KKL tests, ID comparison, USB rate settings and independent reconstruction of the simulated receiver data. The [Lab 0.5 header trials](1808-0MZ-lab05.md) document the earlier refusal.
+
 The [Lab 0.4 follow-up](1808-0MZ-lab04.md) covers the eight-code MultiECUScan comparison, all thirteen attempted live channels, three refusals, load units and the sensor reconnection test.
 
 The [GuzziDiag and IAWDiag comparison](1808-0MZ-guzzi.md) covers three byte traces, ten memory-utility logs and a [75-identifier response table](1808-0MZ-pf1c.csv). It documents a valid fault reply that the 0.4 parser rejects.
