@@ -8,6 +8,20 @@
 
 The [CAN capture guide](../analysis/can/README.md) describes how to check a verified pair with the Hantek 1008C. The [1812 timing calculation](../analysis/can/Evidence.md#rate-estimate) suggests 50 kbit/s. Bit rate alone cannot establish the electrical layer or the polarity of B20 and B29. Keep the existing termination unchanged. The voltages and operation on the project 1808 remain unmeasured.
 
+### rusEFI Proteus and the Punto Mk2
+
+**Custom telemetry looks feasible. The built-in FIAT dashboard setting sends a different message.** This comparison uses published Proteus v0.7 hardware, rusEFI source and the 59F.M3 HW303 **1812-0MZ** installer image. Neither a Proteus board nor the **1808-0MZ** donor network has been tested here.
+
+| Check | Finding |
+|---|---|
+| CAN ports | The [v0.7 parts list](https://github.com/mck1117/proteus/blob/383558bf7ca1c53ad8bbd8fdc9dd3a4187013c46/export/v0.7/proteus-bom-jlc.csv#L44) lists two TJA1051T-3 high-speed CAN transceivers. The [board configuration](https://github.com/rusefi/rusefi/blob/1f51fc9d7c7187862316e9e76c3a6c9ccda6b43b/firmware/config/boards/proteus/board_configuration.cpp#L136-L139) assigns two channels. |
+| Electrical compatibility | Confirm the actual board revision and donor voltages first. The [schematic](https://github.com/mck1117/proteus/blob/383558bf7ca1c53ad8bbd8fdc9dd3a4187013c46/psu.kicad_sch#L1981-L1985) shows a 120 Ω resistor R1004 and [another, R33](https://github.com/mck1117/proteus/blob/383558bf7ca1c53ad8bbd8fdc9dd3a4187013c46/psu.kicad_sch#L3748-L3752), on the respective CAN pairs. Check whether each is fitted before adding a node. Listen-only mode does not remove a resistor. A fault-tolerant ISO 11898-3 network would need a compatible interface or gateway. |
+| Rate and monitoring | The [STM32 driver](https://github.com/rusefi/rusefi/blob/1f51fc9d7c7187862316e9e76c3a6c9ccda6b43b/firmware/hw_layer/ports/stm32/stm32_can.cpp#L329-L349) includes 50 kbit/s. This matches the first candidate from 1812. The [CAN driver](https://github.com/rusefi/rusefi/blob/1f51fc9d7c7187862316e9e76c3a6c9ccda6b43b/firmware/hw_layer/drivers/can/can_hw.cpp#L289-L304) implements listen-only mode. Check the installed firmware and configuration. |
+| Dashboard | The [rusEFI FIAT preset](https://github.com/rusefi/rusefi/blob/1f51fc9d7c7187862316e9e76c3a6c9ccda6b43b/firmware/controllers/can/can_dash.cpp#L180-L189) uses [ID 0x561](https://github.com/rusefi/rusefi/blob/1f51fc9d7c7187862316e9e76c3a6c9ccda6b43b/firmware/controllers/can/can_dash.cpp#L27), eight bytes every 50 ms. The [1812 trace](../analysis/can/Evidence.md#engine-output-0x0dd) points to ID 0x0DD, seven bytes and roughly 50 ms. Both divide RPM by 32. The ID, length and coolant encoding differ. |
+| Custom signals | rusEFI exposes [CAN reception](https://github.com/rusefi/rusefi/blob/1f51fc9d7c7187862316e9e76c3a6c9ccda6b43b/firmware/controllers/lua/lua_hooks.cpp#L483-L525) and [variable-length transmission](https://github.com/rusefi/rusefi/blob/1f51fc9d7c7187862316e9e76c3a6c9ccda6b43b/firmware/controllers/lua/lua_hooks.cpp#L180-L241) to Lua. The provisional [DBC](../analysis/can/IAW59F_M3_HW303_1812.dbc) can help check a log. The 59F receives speed and fuel level, so the original senders would still need to supply them. |
+
+Use the [two-channel scope check](../analysis/can/README.md#first-capture-with-the-hantek-1008c) before attaching Proteus. On a working donor network, compare a passive recording with independent RPM and temperature readings. The three provisional records establish neither full body computer compatibility nor which messages the cluster requires. Avoid duplicate senders on the same ID. A 126p with standalone gauges can omit the Punto network if all required engine inputs and outputs are handled separately.
+
 ## Fiat 2000 voltage and signal chart
 
 [Open the offline explorer](Fiat2000/Explorer.html) · [Printable guide](Fiat2000/Pinout.pdf) · [Source images and findings](Fiat2000/README.md) · [Pin comparison](Fiat2000/pins.csv) · [Test conditions](Fiat2000/checks.csv)
