@@ -221,8 +221,8 @@ def check_data():
     for i,n,_,dest in data['marks']:
         assert ops[i]==n and (dest is None or 0 <= dest < N)
         annotated.update(range(i,i+n))
-    assert len(annotated)==13762 and not xdf.intersection(annotated)
-    assert len(data['marks'])==4141 and len({m[0] for m in data['marks']})==3588
+    assert len(annotated)==13860 and not xdf.intersection(annotated)
+    assert len(data['marks'])==4208 and len({m[0] for m in data['marks']})==3614
     assert labels[0x4BFEB]=='fill' and labels[0x4BFEC:0x4BFF0]==['indexed']*4 and labels[0x4BFF0]=='unknown'
     assert labels[0x4AE06:0x4AE0A]==['read']*4 and labels[0x4B116]=='message'
     assert labels[0x48696]=='mask' and labels[0x4406A]=='shaped' and labels[0x81E]=='dispatch'
@@ -268,6 +268,10 @@ def check_review_ui(p):
     p.click('#back')
     p.click('#inspect button:has-text("30 · 2 B")')
     assert 'Local diagnostic ID 30' in p.inner_text('#inspect')
+    p.click('#quick button:has-text("CAN output")')
+    assert p.input_value('#addr')=='4AE0A' and '32 RPM steps' in p.inner_text('#inspect')
+    p.click('#inspect button:has-text("4B120")')
+    assert 'ECU transmit' in p.inner_text('#inspect')
     p.click('#quick button:has-text("Speed input")')
     assert 'DB7C' in p.inner_text('#inspect')
     p.click('#inspect button:has-text("30E4A")')
@@ -343,7 +347,7 @@ def check_ui():
         p.click('[data-group="switches"]')
         assert p.locator('#found option').count()==129
         p.click('[data-group="marked"]')
-        assert p.locator('#found option').count()==4141
+        assert p.locator('#found option').count()==4208
         p.click('#reset')
         check_review_ui(p)
         p.fill('#search','Main spark advance')

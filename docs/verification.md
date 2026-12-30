@@ -2,6 +2,17 @@
 
 These are offline checks against the distributed reference files. Run from a fresh checkout with Python 3.10 or later. No ECU, network or serial connection is needed for the repository scan.
 
+## HW303 CAN interpretation
+
+The [CAN study](../analysis/can/Evidence.md) checks two firmware hashes, calculated timing, object directions, field offsets and simulated voltage traces. The four saved K-Line bursts serve as negative controls. Run the final line with the optional cantools package to check all 65,536 road-speed words and 512 engine and level examples against an independent DBC parser. Use `python3 -B tools/pack_can.py` without `--check` to rebuild the ZIP and its checksum.
+
+```sh
+python3 -B analysis/can/check.py
+python3 -B analysis/can/test_scope.py -v
+python3 -B tools/pack_can.py --check
+python3 -B analysis/can/check.py --cantools
+```
+
 ## HW303 byte coverage
 
 The [binary explorer](../analysis/binary/README.md) uses Python 3.10+ and the reference files in this checkout. The optional UI test requires Python Playwright and Chromium. Run the packer after rebuilding a page and before testing the bundled copy.

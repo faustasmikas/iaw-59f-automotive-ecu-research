@@ -4,6 +4,10 @@
 
 [Print the loom check](Punto_59F_loom_check.pdf) · [Download the 76-cavity CSV](continuity.csv) · [Review the older HW023 VSS logic](../calibration/HW023_VSS/VSS.md)
 
+## Checking CAN without adding a transceiver
+
+The [CAN capture guide](../analysis/can/README.md) describes how to check a verified pair with the Hantek 1008C. The [1812 timing calculation](../analysis/can/Evidence.md#rate-estimate) suggests 50 kbit/s. Bit rate alone cannot establish the electrical layer or the polarity of B20 and B29. Keep the existing termination unchanged. The voltages and operation on the project 1808 remain unmeasured.
+
 ## Fiat 2000 voltage and signal chart
 
 [Open the offline explorer](Fiat2000/Explorer.html) · [Printable guide](Fiat2000/Pinout.pdf) · [Source images and findings](Fiat2000/README.md) · [Pin comparison](Fiat2000/pins.csv) · [Test conditions](Fiat2000/checks.csv)

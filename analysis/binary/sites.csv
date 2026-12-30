@@ -1064,6 +1064,7 @@ First,Last inclusive,Annotation,Related file byte
 0x1E59A,0x1E59D,Fixed · Additional monitor support bits,0x48667
 0x1E5E6,0x1E5E7,PID 05 · Coolant,
 0x1E5FC,0x1E5FF,Coolant from RAM DBA4 · U8 saturation,
+0x1E5FC,0x1E5FF,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
 0x1E614,0x1E617,Fixed · Upstream trim lower clamp,0x45DE2
 0x1E618,0x1E61B,Fixed · Upstream trim upper clamp,0x45DE4
 0x1E630,0x1E633,Fixed · Adaptive fuel multiplier floor,0x440F4
@@ -1072,6 +1073,7 @@ First,Last inclusive,Annotation,Related file byte
 0x1E656,0x1E659,"Manifold pressure from RAM DBAA · Unsigned divide by 10, U8 saturation",
 0x1E662,0x1E663,PID 0C · Engine speed,
 0x1E678,0x1E67B,"Engine speed from RAM DC6A · Shift left two below 16384, emit high byte first",
+0x1E678,0x1E67B,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
 0x1E684,0x1E685,PID 0D · Vehicle speed,
 0x1E69A,0x1E69D,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x1E69A,0x1E69D,Vehicle speed from RAM DC70 · U8 saturation,
@@ -2236,14 +2238,13 @@ First,Last inclusive,Annotation,Related file byte
 0x2AF7E,0x2AF81,Indexed byte sequence at 4AD9C,0x4AD9C
 0x2AFD4,0x2AFD7,Indexed base · data at 4AD9C,0x4AD9C
 0x2B068,0x2B06B,Message slot 1 · ID 00C7,0x4ADC4
-0x2B068,0x2B06B,Message slot 2 · ID 00DD · fields,0x4AE0A
-0x2B068,0x2B06B,Message slot 2 · ID 00DD · header,0x4ADFE
+0x2B068,0x2B06B,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B068,0x2B06B,Message slot 2 · ID 00DD · ECU coolant and RPM · header,0x4ADFE
 0x2B068,0x2B06B,Message slot 3 · ID 0701,0x4AE38
 0x2B068,0x2B06B,Message slot 4 · ID FFFF,0x4AE72
 0x2B068,0x2B06B,Message slot 5 · ID FFFF,0x4AEAC
 0x2B0A6,0x2B0A9,Message slot 1 · ID 00C7,0x4ADC4
-0x2B0A6,0x2B0A9,Message slot 2 · ID 00DD · fields,0x4AE0A
-0x2B0A6,0x2B0A9,Message slot 2 · ID 00DD · header,0x4ADFE
+0x2B0A6,0x2B0A9,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
 0x2B0A6,0x2B0A9,Message slot 3 · ID 0701,0x4AE38
 0x2B0A6,0x2B0A9,Message slot 4 · ID FFFF,0x4AE72
 0x2B0A6,0x2B0A9,Message slot 5 · ID FFFF,0x4AEAC
@@ -2259,6 +2260,11 @@ First,Last inclusive,Annotation,Related file byte
 0x2B0FA,0x2B0FD,Indexed base · data at 4B11C,0x4B11C
 0x2B102,0x2B105,Indexed base · data at 4B11D,0x4B11D
 0x2B10A,0x2B10D,Indexed base · data at 4B11E,0x4B11E
+0x2B114,0x2B117,Index for slot 1 · ID 00C7,0x4B116
+0x2B114,0x2B117,Index for slot 2 · ID 00DD,0x4B120
+0x2B114,0x2B117,Index for slot 3 · ID 0701,0x4B12A
+0x2B114,0x2B117,Index for slot 4 · ID FFFF,0x4B134
+0x2B114,0x2B117,Index for slot 5 · ID FFFF,0x4B13E
 0x2B12A,0x2B12D,Index for slot 10 · ID 00F2,0x4B170
 0x2B12A,0x2B12D,Index for slot 11 · ID 00F3,0x4B17A
 0x2B12A,0x2B12D,Index for slot 12 · ID 0700,0x4B184
@@ -2276,14 +2282,30 @@ First,Last inclusive,Annotation,Related file byte
 0x2B148,0x2B14B,Indexed base · data at 4B11C,0x4B11C
 0x2B150,0x2B153,Indexed base · data at 4B11D,0x4B11D
 0x2B158,0x2B15B,Indexed base · data at 4B11E,0x4B11E
+0x2B162,0x2B165,Index for slot 10 · ID 00F2,0x4B170
+0x2B162,0x2B165,Index for slot 11 · ID 00F3,0x4B17A
+0x2B162,0x2B165,Index for slot 12 · ID 0700,0x4B184
+0x2B162,0x2B165,Index for slot 13 · ID FFFF,0x4B18E
+0x2B162,0x2B165,Index for slot 14 · ID FFFF,0x4B198
+0x2B162,0x2B165,Index for slot 15 · ID FFFF,0x4B1A2
+0x2B162,0x2B165,Index for slot 6 · ID 00C6,0x4B148
+0x2B162,0x2B165,Index for slot 7 · ID 00CF,0x4B152
+0x2B162,0x2B165,Index for slot 8 · ID 00E5,0x4B15C
+0x2B162,0x2B165,Index for slot 9 · ID 00F0,0x4B166
 0x2B206,0x2B207,Message slot 1 · ID 00C7,0x4ADC4
-0x2B206,0x2B207,Message slot 2 · ID 00DD · fields,0x4AE0A
-0x2B206,0x2B207,Message slot 2 · ID 00DD · header,0x4ADFE
+0x2B206,0x2B207,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
 0x2B206,0x2B207,Message slot 3 · ID 0701,0x4AE38
 0x2B206,0x2B207,Message slot 4 · ID FFFF,0x4AE72
 0x2B206,0x2B207,Message slot 5 · ID FFFF,0x4AEAC
+0x2B214,0x2B217,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B224,0x2B225,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
 0x2B28A,0x2B28D,Indexed base · data at 4B116,0x4B116
 0x2B29E,0x2B2A1,Indexed base · data at 4B117,0x4B117
+0x2B2B0,0x2B2B3,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B306,0x2B309,Message slot 2 · ID 00DD · ECU coolant and RPM · header,0x4ADFE
+0x2B324,0x2B327,Message slot 2 · ID 00DD · ECU coolant and RPM · header,0x4ADFE
+0x2B34E,0x2B351,Message slot 2 · ID 00DD · ECU coolant and RPM · header,0x4ADFE
+0x2B358,0x2B35B,Message slot 2 · ID 00DD · ECU coolant and RPM · header,0x4ADFE
 0x2B40C,0x2B40F,Fixed · Status reporting for event 39,0x46594
 0x2B410,0x2B411,Branch on zero after reading 46594,0x46594
 0x2B42C,0x2B42F,Message slot 10 · ID 00F2,0x4AFC6
@@ -2306,9 +2328,21 @@ First,Last inclusive,Annotation,Related file byte
 0x2B4E0,0x2B4E3,Message slot 7 · ID 00CF,0x4AF1E
 0x2B4E0,0x2B4E3,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x2B4E0,0x2B4E3,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x2B59C,0x2B59F,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B5C0,0x2B5C3,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B612,0x2B615,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B62A,0x2B62D,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B638,0x2B63B,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B64C,0x2B64F,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B654,0x2B657,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B658,0x2B659,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B65C,0x2B65F,Message slot 2 · ID 00DD · ECU coolant and RPM · fields,0x4AE0A
+0x2B734,0x2B737,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x2B744,0x2B747,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x2B75E,0x2B761,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x2BCAC,0x2BCAF,Fixed · CAN and input source configuration,0x4A799
 0x2BCB0,0x2BCB1,Branch on zero after reading 4A799,0x4A799
+0x2BCB2,0x2BCB5,Message slot 2 · ID 00DD · ECU coolant and RPM · header,0x4ADFE
 0x2BD30,0x2BD33,Address word · FC02,0x00DD6
 0x2BD40,0x2BD43,Address word · FC02,0x00DD6
 0x2BD50,0x2BD53,Address word · FC04,0x00DD8
@@ -2805,6 +2839,9 @@ First,Last inclusive,Annotation,Related file byte
 0x30E5E,0x30E61,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x30E66,0x30E69,Fixed · Movement detection speed,0x4A30C
 0x30E66,0x30E69,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x30E78,0x30E7B,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x30E8C,0x30E8F,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x30ED4,0x30ED7,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x30EDA,0x30EDD,Fixed · Road speed plausibility branch,0x4A2CD
 0x30EDE,0x30EDF,Branch on zero after reading 4A2CD,0x4A2CD
 0x30F00,0x30F03,Fixed · Road speed plausibility branch,0x4A2CD
@@ -3293,6 +3330,36 @@ First,Last inclusive,Annotation,Related file byte
 0x36772,0x36773,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x36786,0x36789,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x367B6,0x367B7,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x36BAA,0x36BAD,Index for slot 1 · ID 00C7,0x4B116
+0x36BAA,0x36BAD,Index for slot 10 · ID 00F2,0x4B170
+0x36BAA,0x36BAD,Index for slot 11 · ID 00F3,0x4B17A
+0x36BAA,0x36BAD,Index for slot 12 · ID 0700,0x4B184
+0x36BAA,0x36BAD,Index for slot 13 · ID FFFF,0x4B18E
+0x36BAA,0x36BAD,Index for slot 14 · ID FFFF,0x4B198
+0x36BAA,0x36BAD,Index for slot 15 · ID FFFF,0x4B1A2
+0x36BAA,0x36BAD,Index for slot 2 · ID 00DD,0x4B120
+0x36BAA,0x36BAD,Index for slot 3 · ID 0701,0x4B12A
+0x36BAA,0x36BAD,Index for slot 4 · ID FFFF,0x4B134
+0x36BAA,0x36BAD,Index for slot 5 · ID FFFF,0x4B13E
+0x36BAA,0x36BAD,Index for slot 6 · ID 00C6,0x4B148
+0x36BAA,0x36BAD,Index for slot 7 · ID 00CF,0x4B152
+0x36BAA,0x36BAD,Index for slot 8 · ID 00E5,0x4B15C
+0x36BAA,0x36BAD,Index for slot 9 · ID 00F0,0x4B166
+0x36C10,0x36C11,Index for slot 1 · ID 00C7,0x4B116
+0x36C10,0x36C11,Index for slot 10 · ID 00F2,0x4B170
+0x36C10,0x36C11,Index for slot 11 · ID 00F3,0x4B17A
+0x36C10,0x36C11,Index for slot 12 · ID 0700,0x4B184
+0x36C10,0x36C11,Index for slot 13 · ID FFFF,0x4B18E
+0x36C10,0x36C11,Index for slot 14 · ID FFFF,0x4B198
+0x36C10,0x36C11,Index for slot 15 · ID FFFF,0x4B1A2
+0x36C10,0x36C11,Index for slot 2 · ID 00DD,0x4B120
+0x36C10,0x36C11,Index for slot 3 · ID 0701,0x4B12A
+0x36C10,0x36C11,Index for slot 4 · ID FFFF,0x4B134
+0x36C10,0x36C11,Index for slot 5 · ID FFFF,0x4B13E
+0x36C10,0x36C11,Index for slot 6 · ID 00C6,0x4B148
+0x36C10,0x36C11,Index for slot 7 · ID 00CF,0x4B152
+0x36C10,0x36C11,Index for slot 8 · ID 00E5,0x4B15C
+0x36C10,0x36C11,Index for slot 9 · ID 00F0,0x4B166
 0x36D18,0x36D19,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x36D3E,0x36D41,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x370AE,0x370B1,Address word · FC43,0x00DE8

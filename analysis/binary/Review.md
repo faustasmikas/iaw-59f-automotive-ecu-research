@@ -41,6 +41,10 @@ The largest remaining range is [43FCE–44005](Viewer.html#43FCE), 56 bytes betw
 
 ## What the linked records show
 
+### CAN output
+
+The [second transmit record](Viewer.html#4AE0A) prepares seven bytes for standard ID `0x0DD`. Its third byte normally holds coolant temperature plus 40. Its seventh byte normally holds RPM shifted right by five, giving 32 RPM steps. Both updates have exceptions. The [CAN study](../can/README.md) follows the conditions and relates the ID to the HW023 record. Timing and actual 1808 traffic still need measurement.
+
 ### Road speed and fuel level
 
 The largest discovery is a block of records beginning at [4ADC4](Viewer.html#4ADC4), with a separate [index at 4B116](Viewer.html#4B116). The five 58-byte records end just before 4AEE6. Ten 56-byte records follow, then fifteen 10-byte index entries. Each record ends with its zero-based position. The corresponding index uses a one-based slot number twice and agrees on ID, type and declared length. The two arrays and index occupy 1,000 bytes. Four were already recorded as reads at 4AE06–4AE09, leaving **996 newly classified bytes**.

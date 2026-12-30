@@ -142,6 +142,10 @@ for p in (ROOT / "downloads").glob("*.zip"):
     COUNTS["archives"] += 1
     if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
+    if p.name == "59F_CAN_1.0.zip":
+        from pack_can import package as can_package
+        check(p.read_bytes() == can_package(), "CAN study package matches DBC, guides, checker and examples")
+        COUNTS["CAN study packages"] += 1
     if p.name == "59F_KWP_ID_1.0.zip":
         from pack_kwp_id import package
         check(p.read_bytes() == package(), "KWP ID package matches source, tests and guide")
@@ -167,7 +171,8 @@ for p in (ROOT / "downloads").glob("*.zip"):
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 22 and COUNTS["Lab binaries"] == 20 and COUNTS["KWP ID packages"] == 1
+check(COUNTS["archives"] == 23 and COUNTS["Lab binaries"] == 20 and COUNTS["KWP ID packages"] == 1
+      and COUNTS["CAN study packages"] == 1
       and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):

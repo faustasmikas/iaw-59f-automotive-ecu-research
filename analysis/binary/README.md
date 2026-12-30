@@ -78,7 +78,9 @@ The [existing C16x model](../../calibration/HW303_1812/Research/c16.py) supplies
 
 The first two groups total 153,516 bytes (49.32% of the file). Static paths can include unreachable branches. Indirect jumps and data mixed into program space can change this estimate. None of these groups proves what ran on a physical ECU.
 
-[sites.csv](sites.csv) contains **4,141 annotations at 3,588 distinct instructions**, covering **13,762 unique program bytes**, 4.42% of the file or 7.52% of the program estimate. These relate to fixed reads, indexed bases, lookups, axes, diagnostic conversions, test branches, record selection and selected landmarks. They overlap the program classes. The instruction links identify local uses. Understanding the enclosing function requires more evidence. Counting XDF storage and these annotated instruction bytes together gives 38,356 bytes (12.32% of the file).
+[sites.csv](sites.csv) contains **4,208 annotations at 3,614 distinct instructions**, covering **13,860 unique program bytes**, 4.45% of the file or 7.58% of the program estimate. These relate to fixed reads, indexed bases, lookups, axes, diagnostic conversions, test branches, record selection and selected landmarks. They overlap the program classes. The instruction links identify local uses. Understanding the enclosing function requires more evidence. Counting XDF storage and these annotated instruction bytes together gives 38,454 bytes (12.35% of the file).
+
+Use **CAN output** for the [coolant and RPM record](Viewer.html#4AE0A), **Speed input** and **Fuel level** for the two received messages. The [CAN study](../can/README.md) includes the provisional timing, an offline DBC and a checker for saved voltage traces.
 
 ### Other data and possible fill
 

@@ -1,5 +1,7 @@
 # Download index
 
+[Download 59F CAN study 1.0](59F_CAN_1.0.zip) for the provisional [1812 CAN database](../analysis/can/IAW59F_M3_HW303_1812.dbc), offline Hantek TXT checker, two synthetic example channels, tests and guides. [First capture](../analysis/can/README.md) · [Firmware evidence](../analysis/can/Evidence.md). No 1808 CAN traffic has been verified.
+
 [Download the HW303 binary explorer](../analysis/binary/Viewer.html) and open it locally. [Coverage](../analysis/binary/coverage.csv) · [Ranges](../analysis/binary/ranges.csv) · [Original gaps by offset](../analysis/binary/review.csv) · [Gap review](../analysis/binary/Review.md) · [Switch candidates](../analysis/binary/switches.csv) · [Instruction annotations](../analysis/binary/sites.csv) · [Read the evidence](../analysis/binary/README.md). The viewer shows the included 1812-0MZ reference.
 
 The [Fiat pinout explorer](../wiring/Fiat2000/Explorer.html) shows both connector views, pin directions and the original diagrams. [Print the four-page guide](../wiring/Fiat2000/Pinout.pdf) or download the [76 pins and case](../wiring/Fiat2000/pins.csv) and [71 test conditions](../wiring/Fiat2000/checks.csv). Check [the variant limits](../wiring/Fiat2000/README.md) before using any voltages.

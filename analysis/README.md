@@ -4,6 +4,7 @@ Download the HTML page you want and open it locally. The pages contain their ref
 
 | Page | Data | Use |
 |---|---|---|
+| [CAN on HW303](can/README.md) | [DBC](can/IAW59F_M3_HW303_1812.dbc) · [Evidence](can/Evidence.md) · [Hantek checker](../downloads/59F_CAN_1.0.zip) | Compare saved voltage traces with the 1812 output for coolant and engine speed and the two inputs for speed and fuel level |
 | [Binary explorer](binary/Viewer.html) | [Coverage](binary/README.md) · [Gap review](binary/Review.md) · [Ranges](binary/ranges.csv) | Inspect the 1812 M3 file by offset, compare definitions and trace the 84 original gaps to code, patterns and remaining unknowns |
 | [Load calculator](59F_HW303_Load.html) | [288 points](59F_1812_load_grid.csv) | Estimate the steady-input 1812 load and the contributions of nearby spark and fuel cells |
 | [Main fuel divisor](46BA0.md) | [Grid and curves](59F_1812_fuel_divisor.csv) · [chart](59F_1812_fuel_divisor.png) | Follow the 1812 throttle ceiling, feedback bypass and speed selection at `0x46BA0` |

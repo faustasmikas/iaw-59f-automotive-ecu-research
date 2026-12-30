@@ -211,6 +211,15 @@ def revisit(d, variants, ops, ranges, marker, observations):
     check(0x367EA,'da03ecff')
     check(0x36D18,'992f f0e8 0881 b92e 08d1')
     check(0x36D3C,'a8dc e4cd0100')
+    # Data prepared by the ECU for message object 2. See analysis/can/check.py
+    # for the cross-check against the two OBD signals, timer and HW023.
+    check(0x2B114,'da03 48ab')
+    check(0x2B214,'da03 ecff')
+    check(0x2B2B0,'da03 e4aa')
+    check(0x2B62A,'f3f6 eddb 4964 3d03 f78e 65db 0d04 f3f2 a4db f7f2 65db')
+    check(0x2B64C,'f3f2 a2d3 4926 2d06 f2fc 6adc 7c5c f02c f7f4 6adb db00')
+    check(0x2B734,'f3f2 94db 8af1 0170 0d02 e112 0d01 e102 f7f2 7edb')
+    check(0x30E78,'c2f8 7fdb c2fc 26dd 208c f3f2 7fdb 43f2 26dd 9d02 06f8 0001')
     # Two independent links between the input records and engine data paths.
     check(0x30C6C,'f3f299a7 ea304a4e')
     check(0x30E4A,'f2f87cdb c4800200 e0a9 f6f80efe d110 5b99 cc00 f60770dc')
@@ -259,13 +268,26 @@ def revisit(d, variants, ops, ranges, marker, observations):
         if not first:
             assert 0x4AD96 + 56*(i+1) == start and extra+4 == start+18
             refs += [0x36764,0x36772]
-        if tag == 0xE5:
+        if tag == 0xDD:
+            assert i == 1 and width == 7 and word(d,extra,4)-0x4000 == 0x2B59C
+            assert slots[:6] == [(0xDB8E,1),(0xDB8F,1),(0xDB65,1),(0xDB66,1),(0xDB68,2),(0xDB6A,1)]
+            name += ' · ECU coolant and RPM'
+            detail = ('ECU output, 7 bytes. Third byte is coolant + 40, forced to zero in DBED state 4. '
+                      'Second byte bit 2 signals DBED nonzero. Last byte is the low byte of RPM shifted '
+                      'right 5 (32 RPM steps). State D3A2 = 6 skips the RPM update. '
+                      'Timing estimate about 50 ms. No physical capture.')
+            refs += [0x2B214,0x2B224,0x2B2B0,0x2B59C,0x2B5C0,0x2B612,0x2B62A,
+                     0x2B638,0x2B64C,0x2B654,0x2B658,0x2B65C,0x1E5FC,0x1E678]
+            links += [0x7E6,0x7F4]
+        elif tag == 0xE5:
             assert i == 7 and slots[:3] == [(0xDB7C,2),(0xDB94,1),(0xDB7F,1)]
             name += ' · road speed'
             detail = ('The first two received bytes form a big-endian word at RAM DB7C. '
                       'The M3 path divides it by 10 and stores the quotient at DC70 for OBD PID 0D. '
-                      'M5 and M7 have the same records but select another path at 4A799. No physical bus capture.')
+                      'Third byte bit 7 feeds the status path. Fourth byte changes are counted modulo 256. '
+                      'M5 and M7 select another path at 4A799. No physical bus capture.')
             refs += [0x36D18,0x36D3E,0x36786,0x30C6C,0x30E4A,0x30E5E,0x30E66,0x1E69A]
+            refs += [0x2B734,0x2B744,0x30E78,0x30E8C,0x30ED4]
             links += [0x4A799,0x4A30C,0x7F6]
         elif tag == 0xF0:
             assert i == 8 and slots[4:6] == [(0xDB96,1),(0xDB82,1)] and sum(x[1] for x in slots[:5]) == 5
@@ -279,18 +301,25 @@ def revisit(d, variants, ops, ranges, marker, observations):
         # Two already-known direct operands split slot 2. Preserve their bytes.
         if i == 1:
             assert start + 8 == 0x4AE06
-            claim(start, start+8, 'message', name + ' · header', detail, refs, [index, 0x4AE06, 0x4AE0A])
-            claim(start+12, start+step, 'message', name + ' · fields', detail, refs, [index,start])
+            assert word(d,0x4AE06,4) == 49
+            claim(start, start+8, 'message', name + ' · header', detail,
+                  [0x2B068,0x2B306,0x2B324,0x2B34E,0x2B358,0x2BCB2], [index, 0x4AE06, 0x4AE0A])
+            claim(start+12, start+step, 'message', name + ' · fields', detail, refs, links+[start])
             for r in ranges:
                 if r['a'] in (0x4AE06, 0x4AE08):
                     assert r['k'] == 'read' and r['b'] - r['a'] == 2
-                    r['note'] += ' This word lies inside the second 58-byte record at 4ADFE.'
+                    r['note'] = ('Also read directly at 1BB96–1BB9A. This pair of words is the 32-bit '
+                                 'scheduling interval for CAN ID 00DD. A delay of 49 on a two-count tick '
+                                 'suggests about 50 ms. See 4ADFE.')
                     r['links'].append(start)
         else:
             claim(start, start+step, 'message', name, detail, refs, links)
+        direction = 'ECU transmit' if first else 'ECU receive'
+        config = f'{direction}, standard 11-bit ID' if tag != 0xFFFF else 'Unused entry'
+        assert d[index+7] == d[index+9] == 0
         claim(index, index+10, 'message', f'Index for slot {i+1} · ID {tag:04X}',
-              f'Two copies of slot {i+1}, ID {tag:04X}, type {int(first)} and length {width}. Matches the record at {start:05X}.',
-              [0x2B0DC if first else 0x2B12A], [start])
+              f'{config}. Two copies of slot {i+1}, ID {tag:04X}, type {int(first)} and length {width}. Matches the record at {start:05X}.',
+              [0x2B0DC,0x2B114,0x36BAA,0x36C10] if first else [0x2B12A,0x2B162,0x36BAA,0x36C10], [start])
 
     check(0x1D2F2, 'd4480600 d4580800')
     check(0x1D1AC, '46f91500')

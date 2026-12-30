@@ -1,0 +1,35 @@
+VERSION "59F.M3 HW303 1812-0MZ | passive study 1 | unverified on 1808"
+
+NS_ :
+    CM_
+
+BS_:
+
+BU_: Engine1812 UnknownSource Monitor
+
+BO_ 221 EngineStatus1812: 7 Engine1812
+ SG_ CoolantStateNonzero : 10|1@1+ (1,0) [0|1] "" Monitor
+ SG_ CoolantCandidate : 16|8@1+ (1,-40) [-40|215] "degC" Monitor
+ SG_ EngineSpeedFloor : 48|8@1+ (32,0) [0|8160] "rpm" Monitor
+
+BO_ 229 RoadSpeed1812: 4 UnknownSource
+ SG_ RoadSpeed : 7|16@0+ (0.1,0) [0|6553.5] "km/h" Engine1812
+ SG_ SpeedStatusBit : 23|1@1+ (1,0) [0|1] "" Engine1812
+ SG_ MovementCounterRaw : 24|8@1+ (1,0) [0|255] "count" Engine1812
+
+BO_ 240 FuelInput1812: 8 UnknownSource
+ SG_ LevelStatusBit : 32|1@1+ (1,0) [0|1] "" Engine1812
+ SG_ LevelRaw : 40|8@1+ (1,0) [0|255] "count" Engine1812
+
+CM_ "Passive interpretation of the 1812-0MZ reference. No physical capture. Bounds show field capacity only. Unspecified bits, senders and periods are unresolved. Do not generate traffic from this file.";
+CM_ BO_ 221 "0x0DD. The engine ECU prepares these fields. The selected code path, network and schedule must be verified.";
+CM_ SG_ 221 CoolantStateNonzero "Second byte bit 2. DBED is nonzero. This bit alone cannot distinguish state 4.";
+CM_ SG_ 221 CoolantCandidate "DBED state 4 forces raw zero. A displayed -40 may therefore be a substituted value.";
+CM_ SG_ 221 EngineSpeedFloor "Last byte is low8(RPM >> 5) when updated. State D3A2 == 6 skips the update. Resolution 32 rpm.";
+CM_ BO_ 229 "0x0E5. Expected input. UnknownSource is a placeholder for an unconfirmed transmitter.";
+CM_ SG_ 229 RoadSpeed "Big-endian speed. The ECU divides the word by ten with integer truncation before PID 0D.";
+CM_ SG_ 229 SpeedStatusBit "Third byte bit 7 feeds DB7E. Set can enter a conditional diagnostic path. Do not rely on speed when flagged.";
+CM_ SG_ 229 MovementCounterRaw "Fourth byte. The ECU differences this byte modulo 256 under selected conditions. Distance per count unknown.";
+CM_ BO_ 240 "0x0F0. Expected input. UnknownSource is a placeholder for an unconfirmed transmitter.";
+CM_ SG_ 240 LevelStatusBit "Fifth byte bit 0 feeds DB81. Full validity rules unverified.";
+CM_ SG_ 240 LevelRaw "Sixth byte feeds DB82. Internal counts only. No percent or litre conversion established.";

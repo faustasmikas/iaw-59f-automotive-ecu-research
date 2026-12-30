@@ -220,7 +220,7 @@ function init(){
   let btn=document.createElement('button');btn.dataset.group=id;btn.innerHTML=dot(id==='marked'?'#755394':K[k][2])+name;
   btn.onclick=()=>applyFilter($('filter').value===id?'':id);$('legend').append(btn);
  }
- $('quick').innerHTML=[[0,'Vectors'],[0x14046,'Startup'],[0x43f96,'ID'],[0x4440c,'Spark'],[0x46ba0,'Fuel'],[0x4a622,'RPM axis'],[0x4a2a0,'Limiter'],[0x4866a,'Unresolved switch'],[0x4ab8b,'Group A6'],[0x4af56,'Speed input'],[0x4af8e,'Fuel level']].map(([a,label])=>chip(a,label)).join('');
+ $('quick').innerHTML=[[0,'Vectors'],[0x14046,'Startup'],[0x43f96,'ID'],[0x4440c,'Spark'],[0x46ba0,'Fuel'],[0x4a622,'RPM axis'],[0x4a2a0,'Limiter'],[0x4866a,'Unresolved switch'],[0x4ab8b,'Group A6'],[0x4ae0a,'CAN output'],[0x4af56,'Speed input'],[0x4af8e,'Fuel level']].map(([a,label])=>chip(a,label)).join('');
 }
 function paint(){
  const f=$('filter').value,q=$('search').value.trim();
