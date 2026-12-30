@@ -4,6 +4,7 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 
 | Version | Download | Source and notes | Purpose |
 |---|---|---|---|
+| 0.10 | [ZIP](../downloads/59F_Lab_0.10.zip) | [CAN + OBD](0.10/CAN.md) · [Sketch](0.10/Can59S3) · [Source and tests](0.10/source) | One CSV from an S3 and optional KKL. [Paired scope results](../bench/can/README.md). USB hardware untested. |
 | 0.9 | [ZIP](../downloads/59F_Lab_0.9.zip) | [Session log](0.9/README.md#session-log-on-the-spare) · [Source and tests](0.9/source) | [Physical results](../bench/1808-0MZ-lab09.md). Session accepted, header refused twice. Diagnostics and local trace viewer |
 | 0.8.1 | [ZIP](../downloads/59F_Lab_0.8.1.zip) | [Instructions](0.8.1/README.md) · [Physical pin 7 results](../bench/1808-0MZ-lab081.md) · [Source and tests](0.8.1/source) | One fixed rate per isolated KKL echo test or the original sweep. Rate-specific JSON exports. No new ECU operations. |
 | 0.8 | [ZIP](../downloads/59F_Lab_0.8.zip) | [Readme](0.8/README.md) · [Interface study](0.8/Interface.md) · [Source and tests](0.8/source) | Powered KKL cable echo and optional scope measurements with ECU disconnected. No new flash request or EEPROM transfer. |
@@ -15,7 +16,7 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 | 0.2 | [ZIP](../downloads/59F_Lab_0.2.zip) | [Readme](0.2/README.md) · [Go and HTML](0.2/source) | Compares independent files and removes simulated memory operations |
 | 0.1 | [ZIP](../downloads/59F_Lab_0.1.zip) | [Readme](0.1/README.md) · [Go and HTML](0.1/source) | First experiment with a virtual memory bank and sample reference. Label any output as simulated |
 
-**Known 0.4–0.9 limitation.** A [later physical scan](../bench/1808-0MZ-guzzi.md#faults-and-controls) contained three counted faults followed by an extra P1300-like record. These versions reject this layout. Save the scan JSON for review if this happens. A count error is distinct from an empty fault list.
+**Known 0.4–0.10 limitation.** A [later physical scan](../bench/1808-0MZ-guzzi.md#faults-and-controls) contained three counted faults followed by an extra P1300-like record. These versions reject this layout. Save the scan JSON for review if this happens. A count error is distinct from an empty fault list.
 
 ## Python diagnostic companion
 
@@ -25,7 +26,7 @@ The [59F KWP ID check](kwp-id/README.md) reproduces the opening Start and ID exc
 
 All versions serve a local browser interface. Versions 0.1–0.3 only request identification on the cable. Version 0.4 adds two separate read-only experiments for one isolated bench ECU. It can ask for faults or poll a supported subset of 13 standard OBD parameters. A [later physical 1808 test](../bench/1808-0MZ-lab04.md) matched eight faults and logged ten channels. Three advertised PIDs were unavailable. The 0.4 ZIP and its manual retain the original release-time evidence.
 
-Versions 0.5 through 0.9 can try a fixed memory read on an exact 1808-0MZ ID match. The [bench ECU](../bench/1808-0MZ-lab05.md) declined the service in three 0.5 reports and [two 0.9 reports](../bench/1808-0MZ-lab09.md). Skip repeats on this setup. The original 0.5 archive retains the earlier test instructions for reproducibility. No release clears codes, writes ECU memory, reads ECU EEPROM or provides a complete flash backup. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
+Versions 0.5 through 0.10 can try a fixed memory read on an exact 1808-0MZ ID match. The [bench ECU](../bench/1808-0MZ-lab05.md) declined the service in three 0.5 reports and [two 0.9 reports](../bench/1808-0MZ-lab09.md). Skip repeats on this setup. The original 0.5 archive retains the earlier test instructions for reproducibility. No release clears codes, writes ECU memory, reads ECU EEPROM or provides a complete flash backup. No ESP32 is needed. A KKL cable is needed for the live trial. File analysis works offline. Closing the terminal ends the local server. On Linux, grant execute permission to the Linux binary after extraction. On Windows, the builds are unsigned. Source builds are described in each version's readme.
 
 [How to distinguish identity, flash and EEPROM](../docs/memory.md) · [ST10 evidence](0.3/ST10_compatibility.md) · [KKL and memory access evidence](0.3/Decoder_Evidence.md)
 

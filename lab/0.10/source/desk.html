@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>59F Lab 0.10 · Diagnostics and flash read</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#f1f5f4;font:15px/1.5 system-ui,sans-serif}
+header{background:#102f3a;color:white}.container{max-width:1070px;margin:auto;padding:24px}
+h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:20px;letter-spacing:-.45px;margin-bottom:6px}h3{font-size:16px;margin-bottom:6px}
+header .container,.line,.actions,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,header .container{justify-content:space-between}header small{color:#c4dfdf}.tag{font-size:11px;letter-spacing:1.55px;font-weight:720;color:#15756b;text-transform:uppercase}
+header .tag{color:#8ed8ca}
+nav{margin:0 0 18px;gap:5px;border-bottom:1px solid #cdd9d7}button,select,.file{border:1px solid #bdcecf;padding:10px 14px;font:620 14px system-ui;background:white;border-radius:7px;cursor:pointer;color:#133a45}
+nav button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 15px}
+nav button[aria-pressed=true]{border-bottom-color:#12756b;color:#00665d}
+button:hover,.file:hover{background:#e5f4ef}button.primary{background:#087469;color:white;border-color:#087469}button.primary:hover{background:#086157}
+button:disabled,select:disabled{opacity:.52;cursor:default}
+small,.hint{color:#526a71;font-size:13px}small{display:block}section{margin-bottom:16px;padding:21px;border:1px solid #d5e0de;border-radius:12px;background:white;min-width:0}
+.actions{margin-top:15px;gap:9px}.note{background:#fff2df;color:#7a400c;padding:12px 16px;border:1px solid #f1dbb9;border-radius:9px;margin-bottom:16px;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{border:1px solid #dae3e1;background:#f7faf9;border-radius:8px;margin-top:12px;padding:14px;min-width:0;overflow-wrap:anywhere}
+pre,.mono{font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:12px 0 0;padding:15px;border-radius:8px;background:#12313c;color:#c2f2e7}
+input[type=file]{font:14px system-ui;max-width:100%;margin:8px 0}
+input[type=checkbox]{accent-color:#087469;width:16px;height:16px;vertical-align:-3px}
+select{max-width:100%}.check{margin-top:14px;display:block;font-size:14px}
+#serials{padding:0;list-style:none}li{margin:6px 0}
+#serials li{border:1px solid #dee8e7;border-radius:7px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.summary{font-size:17px;font-weight:650}summary{font-weight:620;cursor:pointer}
+details{margin-top:16px}details p{margin:8px 0}.pill{background:#dff3ea;color:#075b50;border-radius:12px;font-size:12px;display:inline-block;padding:4px 10px;font-weight:650}
+footer{padding:4px 0 16px;color:#546a72;font-size:13px}[hidden]{display:none!important}.warning{color:#a34810}
+@media(max-width:700px){.split{display:block}.container{padding:14px}section{padding:15px}nav button{padding:10px 5px;font-size:13px}.actions{gap:7px}.actions button{padding:9px}#serials li{display:block}.line{gap:8px}}
+
+.report{background:#f1f7f6;color:#12313c;border:1px solid #d5e0de;min-height:74px}
+.notice{color:#874411;background:#fff2df;border-color:#f1dbb9}
+h2{font-size:19px}
+#result{overflow-wrap:anywhere}
+section,select,button{max-width:100%}
+#port{width:100%}
+input[type=file]{font-size:13px;width:100%}
+#verdict{margin-top:0}
+#checks details{border-top:1px solid #d5e0de;padding-top:12px}
+@media(max-width:700px){h1{font-size:23px}#serials li{overflow-wrap:anywhere}pre{font-size:12px}.split>section{width:100%}}
+.cover{display:flex;width:100%;height:13px;border-radius:4px;overflow:hidden;gap:2px;margin:9px 0}.cover span{flex-basis:0}#hxbars details{margin-top:7px}#hxbars summary{font-size:13px}
+body{background:#f2f5f8;color:#142e40;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+header{background:#0b2637}header .container{justify-content:flex-start;gap:26px;padding-block:19px}
+.container{max-width:1120px;padding-top:16px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;flex-wrap:wrap}
+.brand h1{font-size:25px;letter-spacing:-.9px}.brand span{color:#8fbdc7;font-weight:650;font-size:13px}
+.unit{display:flex;align-items:center;gap:12px;border-left:1px solid #446074;padding-left:22px;font-size:14px}
+#mode{margin-left:auto;font-size:13px;color:#c6d6df;display:flex;gap:8px;align-items:center}#mode:before{content:"";width:8px;height:8px;background:#95aab6;border-radius:50%}#mode.busy:before{background:#33dbc4}
+nav{gap:12px;margin-bottom:20px}nav button{padding:10px 12px 14px;color:#496173}nav button[aria-pressed=true]{color:#056958}
+section{box-shadow:0 2px 3px #162b4504;border-color:#dbe3eb;padding:22px 24px}
+h2{font-size:20px;margin-top:3px}.hint,small{font-size:14px;line-height:1.55}.tag{color:#0a7065;letter-spacing:1.25px}
+button,select{font-family:inherit}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3593a5;outline-offset:3px}
+button:disabled{background:#ecf0f3!important;border-color:#dbe3e9!important;color:#667888;opacity:.85}
+input[type=file]{font-size:14px;margin:15px 0 0;overflow:hidden;text-overflow:ellipsis}
+input::file-selector-button{padding:10px 14px;border:1px solid #bdcecf;border-radius:7px;background:#f8fafc;color:#153a4a;font:600 14px system-ui;cursor:pointer;margin-right:10px}
+#port{width:355px;max-width:100%;min-width:0}#setup details{font-size:13px;color:#4f6979;margin-top:12px}#setup .check{margin-top:14px}
+#result,#faultMsg{margin-top:12px}.problem{color:#984010!important;font-weight:600}.success{color:#066052!important}
+.dataGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px}
+.dataGrid:not(:empty),#codes:not(:empty),#plot{margin-top:16px}
+.cell{background:#f6f9fb;border:1px solid #e1e9ee;padding:13px 15px;border-radius:9px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;text-align:left;gap:4px}
+.cell span{color:#526a77;font-size:13px;font-weight:500}.cell b,.dtc strong,.meter{font:600 16px/1.5 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.cell b{color:#102d41}.cell[aria-pressed=true]{background:#effbf7;border-color:#1d8477}
+button.cell b{font-size:20px}.cell small{font-size:12px}.dtc{display:grid;grid-template-columns:105px 1fr auto;align-items:center;gap:8px;border-top:1px solid #e1e9ee;padding:12px 0}
+.dtc strong{color:#80511c}.meter{font-family:inherit;font-weight:600;background:#f2f6f9;border-radius:8px;padding:12px 16px;margin-top:16px;font-size:14px}
+#plot{border:1px solid #dfe7ed;border-radius:10px;padding:16px}#trend{display:block;width:100%;margin-top:10px}
+#stopLive{color:#a53f20}details pre{max-height:290px;overflow:auto}footer{font-size:13px}
+@media(max-width:750px){.unit{display:none}.container{padding:14px}section{padding:17px}nav{gap:2px;flex-wrap:nowrap;overflow-x:auto}nav button{font-size:13px;padding:10px;white-space:nowrap}header .container{gap:10px}.brand h1{font-size:22px}.dataGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{padding:10px}.cell b,button.cell b{font-size:15px}.dtc{grid-template-columns:64px 1fr}.dtc small{grid-column:2}.meter{overflow-wrap:anywhere}#port{width:100%}#setup .brand{width:100%}}
+#flash .step{display:flex;flex-direction:column;align-items:flex-start}
+#flash .step p{margin-bottom:18px}
+#flash .step .actions{margin-top:auto}
+#flash .tag{font-variant-numeric:tabular-nums}
+#flash .mono,#flashMsg,#flashDigest{overflow-wrap:anywhere}
+#flashProgress{display:block;width:100%;height:10px;border:none;accent-color:#077a70;margin:14px 0}
+#flashProgress::-webkit-progress-bar{background:#e5edf1;border-radius:6px}
+#flashProgress::-webkit-progress-value{background:#078172;border-radius:6px}
+#flashProgress.failed{accent-color:#b55017}
+#flashProgress.failed::-webkit-progress-value{background:#b55017}
+#flashTitle{margin:0}#flashMeta{font-variant-numeric:tabular-nums;color:#4b6170;font-size:14px}
+#flashStop{border-color:#d6a093;color:#9e3b1b}
+#flashHint{margin-top:8px}#flashEvidence{margin-top:16px;border-top:1px solid #e1e9ee;padding-top:16px}
+#flashEvidence .actions{margin-top:0}#flashDigest{margin-top:10px;font-size:12px}
+#flashHistory{min-width:0}#flashPick{max-width:100%}
+#connectionPanel>small,#connectionHint,#headerSummary:not(:empty){display:block;margin-top:12px}
+#experiment{margin-bottom:20px}
+#experiment>p{margin:12px 0}
+@media(max-width:730px){#flashEvidence{align-items:flex-start}#flashHistory{width:100%}}
+#rxPanel{border-top:3px solid #148477}
+#rxPanel h2{margin-bottom:5px}
+#rxPanel .line{align-items:flex-start}
+#rxPanel .actions{gap:9px}
+#rxPanel .hint{max-width:76ch}
+#rxPanel .map{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px;margin:18px 0 7px}
+#rxPanel .map span{display:grid;place-items:center;min-height:31px;border-radius:4px;background:#d3e2ec;color:#275269;font:650 12px ui-monospace,monospace}
+#rxPanel .map .gap{grid-column:span 4;background:repeating-linear-gradient(120deg,#f3f5f8,#f3f5f8 5px,#e6ebf0 5px,#e6ebf0 8px);color:#516473}
+#rxPanel .map.done span:not(.gap){background:#12796d;color:white}
+#rxPanel .legend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#425969}
+#rxPanel details{margin-top:16px}
+#rxPanel .file input{width:1px;height:1px;opacity:0;position:absolute;margin:0}
+#rxPanel .file:focus-within{outline:2px solid #12796d}
+#rxPanel .file{cursor:pointer}
+#rxSummary:not(:empty){margin-top:17px;padding:13px;border-radius:7px;background:#edf7f4;color:#135b54;overflow-wrap:anywhere}
+#rxSummary.bad:not(:empty){background:#fff1e0;color:#873917}
+#rxInfo small{margin-top:9px}
+#rxInfo ul{margin:8px 0 0;padding-left:22px;font-size:14px}
+#rxInfo pre{font-size:12px}
+@media(max-width:600px){#rxPanel .map{gap:2px}#rxPanel .map span{font-size:10px}#rxPanel .line{gap:8px}#rxPanel .legend{font-size:12px}}
+#echoPanel{border-top:3px solid #0b8174}
+#echoPanel .isolate{background:#fff4e4;border-radius:6px;color:#783c0d;padding:10px 13px;margin:12px 0}
+#echoGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#echoGrid article{background:#f1f6fa;padding:13px;border-radius:7px;min-width:0}
+#echoGrid b{font-size:18px}#echoGrid small{display:block}
+#echoGrid strong{display:block;color:#546a72;font-size:14px;margin:6px 0}
+#echoGrid strong.good{color:#056555}#echoGrid strong.bad{color:#954211}
+#echoGrid input{width:100%;margin:7px 0;padding:7px;border-radius:5px;border:1px solid #b5c5ce;font:inherit}
+#echoGrid input:invalid{border-color:#b23e15}
+#echoGrid label,#echoGrid output{font-size:13px;display:block}
+#echoGrid output{color:#14635f;min-height:1.55em}
+#echoResult:not(:empty){margin-top:12px}
+@media(max-width:700px){#echoGrid{grid-template-columns:1fr}}
+#echoPicker{margin-top:16px;justify-content:flex-start}
+#echoPicker select{font-weight:600;min-width:190px}
+#echoAdvice{margin-top:8px;display:block}
+#echoGrid article.skip{opacity:.63}
+
+#session .journal{border-top:1px solid #dfe9e8;margin:16px 0}
+#session details{overflow-wrap:anywhere}
+#session .journal details{margin:0;padding:10px 0;border-bottom:1px solid #dfe9e8}
+#session .journal summary{font:600 14px/1.65 system-ui;cursor:pointer}
+#session pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#session .plan{display:grid;grid-template-columns: minmax(0,1fr) auto;gap:12px;align-items:end}
+#sessionPlan{display:block;width:100%;margin-top:5px}
+#sessionSteps:empty,#offlineSteps:empty{border:none;margin:0}
+#session pre.track{padding:10px 14px;margin:12px 0}
+@media(max-width:620px){#session .plan{grid-template-columns:1fr}}
+
+nav button{padding-inline:11px}
+#capture .ports{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:15px 0}
+#capture label{font-size:14px}
+#capture select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
+#capture .stats{background:#11343e;color:#b9d8d8;border-radius:9px;display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;padding:16px;gap:12px;font-size:13px}
+#capture .stats b{display:block;color:#a6f5db;font-size:24px;font-variant-numeric:tabular-nums}
+#capture .scroll{overflow:auto;max-height:380px;margin-top:8px}
+#capture table{border-collapse:collapse;font-size:14px;width:100%}
+#capture td,#capture th{text-align:left;padding:9px 8px;white-space:nowrap;border-bottom:1px solid #e1ecea;font-variant-numeric:tabular-nums}
+#capture th{background:#eff6f5;color:#3b5f67;font-size:12px;position:sticky;top:0}
+#capture td:first-child,#canRows td:nth-child(4),#canLocation{font:13px ui-monospace,monospace}
+#capture td:last-child{white-space:normal;min-width:170px}
+#canLocation{overflow-wrap:anywhere;margin-top:8px}
+#canProblem,.hasLoss{color:#9e3b17;font-weight:650}
+#capture .caution{margin-top:10px;padding:10px 12px;background:#fff2dc;border-left:3px solid #c57d17;font-size:14px}
+@media(max-width:600px){#capture .stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="container">
+<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#33dbc4"/><path d="M5 22h7l4-11 6 19 4-13 3 5h6" stroke="#09273a" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3"/></svg><h1>59F Lab</h1><span>0.10</span></div>
+<div class="unit"><b>IAW 59F.M3</b> <small>HW303 &nbsp; / &nbsp; 1808-0MZ target</small></div>
+<div id="mode" role="status">Port closed</div>
+</div></header>
+<main class="container">
+<nav aria-label="Workspace"><button data-tab="cable" aria-pressed="true">Cable &amp; ID</button><button data-tab="capture" aria-pressed="false">CAN + OBD</button><button data-tab="session" aria-pressed="false">Session log</button><button data-tab="flash" aria-pressed="false">Flash read</button><button data-tab="faults" aria-pressed="false">Fault codes</button><button data-tab="live" aria-pressed="false">Live data</button><button data-tab="checks" aria-pressed="false">Check readback</button><button data-tab="hx" aria-pressed="false">ST10 HEX</button></nav>
+<section id="setup">
+<div class="line"><div class="brand"><label for="port"><b>KKL port</b></label><select id="port" aria-label="Serial port"><option value="">Choose KKL port</option></select><button id="refresh">Refresh list</button></div><span class="tag">Diagnostics · 10,400 baud · 8N1</span></div>
+<label class="check"><input type="checkbox" id="ok"> I verified the wiring and selected the KKL port for one isolated bench ECU.</label>
+<details><summary id="devcount">USB devices</summary><ul id="serials"></ul><p class="hint">Listing devices leaves the port closed. The USB bridge and COM port may appear separately. Select the COM port. Leave the FTDI settings unchanged. A USB identifier alone cannot confirm cable authenticity or communication.</p></details>
+</section>
+<div id="cable">
+<div class="split">
+<section><div class="tag">Bench connection</div><h2>Check the ECU connection</h2>
+<p class="hint">Close other diagnostic tools. Compare three IDs in one session, or read once for a detailed ID log.</p>
+<div class="actions"><button id="connection" class="primary" disabled>Test connection</button><button id="identify" disabled>Read ECU ID once</button></div>
+<small id="connectionHint">The three-read test requires FTDI 0403:6001 and the 1808-0MZ target.</small></section>
+<section><div class="tag">Offline review</div><h2>Open a saved ID</h2>
+<p class="hint">Recheck the recorded messages in a 59F Lab ID JSON file. No cable or bench power needed.</p>
+<input id="log" type="file" aria-label="Saved ID JSON" accept=".json"></section></div>
+<section id="echoPanel">
+<div class="line"><div><div class="tag">Powered KKL only · FTDI 0403:6001</div><h2>Check K-Line echo</h2></div>
+<svg aria-hidden="true" width="116" height="32" viewBox="0 0 116 32"><path d="M1 25H115M1 7H115" stroke="#bfd3df" stroke-dasharray="3 3"/><path d="M1 7h10v18h10V7h10v18h10V7h10v18h10V7h10v18h10V7h10v18h10V7h14" fill="none" stroke="#087666" stroke-width="2.5"/></svg></div>
+<p class="isolate"><b>Unplug the ECU and vehicle completely.</b> Use only USB and the cable’s verified power pins on an isolated bench socket. Never connect this test to an ECU.</p>
+<p class="hint">With power off, verify the OBD socket numbering. For a standard 12 V KKL use fused, current-limited +12 V on 16 and ground on 4 and 5. Leave pin 7 open except for an optional high-impedance scope. Apply power after checking polarity.</p>
+<div id="echoPicker" class="line"><label for="echoMode"><b>Transmission</b></label>
+<select id="echoMode"><option value="all">All three rates</option><option value="10400">10,400 baud only</option><option value="38400">38,400 baud only</option><option value="62000">62,000 baud only</option></select></div>
+<small id="echoAdvice"></small>
+<div id="echoGrid"></div>
+<p class="hint">Lab sends 24 fixed bytes per rate and stops at the first discrepancy. Echo alone cannot prove pin 7 timing or ECU support.</p>
+<details><summary>Optional oscilloscope check</summary><p>Use a voltage-rated 10× probe on OBD pin 7 with its ground at the common bench negative. Trigger on the first falling edge. Each burst begins with sixteen 0x55 characters. Measure from one falling edge to the sixth falling edge in the alternating part, a total of 5 cycles or 10 bits. Enter the duration in microseconds after the run. Select a single rate before arming the scope. Save each report and waveform before changing the selection.</p></details>
+<label class="check"><input type="checkbox" id="echoOnly" disabled> The ECU and vehicle are physically unplugged. Only the powered KKL and optional scope are connected.</label>
+<div class="actions"><button id="echoRun" class="primary" disabled>Run cable echo</button><button id="echoSave" hidden>Save echo JSON</button></div>
+<div class="hint" id="echoResult" role="status"></div>
+</section>
+<section id="usbPanel">
+<div class="tag">USB only &nbsp; / &nbsp; FTDI 0403:6001</div>
+<h2>Check Decoder baud rates</h2>
+<p class="hint">Use the KKL cable with only its USB plug connected. Lab asks the serial driver for 10,400 and 62,000 baud, reads the settings back and attempts to restore them. It sends no data.</p>
+<label class="check"><input type="checkbox" id="usbOnly"> I disconnected the OBD plug, ECU and external power. Only USB is connected.</label>
+<div class="actions"><button id="usbTest" disabled>Check driver rates</button><button id="usbSave" hidden>Save rate report</button></div>
+<div class="hint" id="usbResult" role="status"></div>
+</section>
+<section id="connectionPanel" hidden>
+<div class="line"><h2>Connection test</h2><button id="saveConnection" disabled>Save connection JSON</button></div>
+<div id="connectionMsg" class="hint" role="status"></div>
+<div class="dataGrid" id="connectionSteps"></div>
+<small>Only the diagnostic link is tested. The report omits raw ECU replies and USB serial numbers.</small>
+</section>
+<section><div class="line"><h2>Detailed ID record</h2><button id="save" disabled>Save ID JSON</button></div>
+<div id="result" class="hint" role="status">Read or open an ID to see the ECU details.</div>
+<div id="identity" class="dataGrid"></div>
+<details id="tracebox" hidden><summary>Private communication trace</summary><pre id="trace"></pre></details>
+<small style="margin-top:12px">Keep saved logs private. Identification does not confirm flash or EEPROM access.</small></section>
+</div>
+<div id="session" hidden>
+<section>
+<div class="tag">Spare ECU · 1808-0MZ · FTDI 0403:6001</div>
+<h2>Record a diagnostic session</h2>
+<p class="hint">Use the spare on the isolated, powered bench. Lab checks the ECU ID before requesting normal session 81. One test runs per confirmation.</p>
+<div class="plan"><label><b>Test</b>
+<select id="sessionPlan">
+<option value="header">Session 81 + first 32 bytes</option>
+<option value="present">Compare ID + tester present</option>
+<option value="present01">Tester present with option 01</option>
+<option value="records">65 known local measurements</option>
+</select></label>
+<div class="actions"><button id="sessionStart" class="primary" disabled>Run test</button><button id="sessionStop" hidden>Stop</button></div></div>
+<pre id="sessionPath" class="track"></pre><small id="sessionInfo"></small>
+</section>
+<section>
+<div class="line"><h2>Exchange log</h2><button id="sessionSave" disabled>Save private JSON</button></div>
+<p id="sessionStatus" role="status" class="hint">Select the KKL port and confirm the bench. No messages sent.</p>
+<div class="journal" id="sessionSteps"></div>
+<small>Expand a row for raw TX, RX, echo and validated payload. Save the private file before another test. It may contain ECU identifiers or memory data.</small>
+</section>
+<section><div class="tag">Offline only · no serial traffic</div>
+<h2>Inspect an existing trace</h2>
+<p class="hint">Open a Lab session JSON or text with alternating TX and RX lines of complete hex frames. Includes session changes, tester present and transfer services 34–37. Imported frames cannot be transmitted.</p>
+<label class="file">Open trace<input id="sessionFile" type="file" accept=".json,.log,.txt"></label>
+<p id="offlineStatus" role="status" class="hint"></p><div class="journal" id="offlineSteps"></div>
+</section></div>
+<div id="flash" hidden>
+<div class="note"><b>1808-0MZ bench result · 0 bytes read.</b> The tested ECU replied 7F 23 11 in all three trials. The normal session does not support this service. Keep the existing KKL setup and skip further identical checks.</div>
+<section id="rxPanel">
+<div class="line"><div><div class="tag">Decoder v5.5 &nbsp; / &nbsp; Offline</div>
+<h2>Flash receiver</h2></div><button id="rxDemo" class="primary">Run receiver test</button></div>
+<p class="hint">Check how Lab assembles 15 sections and catches damaged records. Use the built-in test or replay an existing HW303 image. Neither option connects to the ECU.</p>
+<div class="map" id="rxMap" aria-label="Proposed Decoder layout, one 16 KiB section, a 64 KiB gap, then 14 sections"></div>
+<div class="legend"><span>240 KiB of payload</span><span>64 KiB of local padding</span><span>304 KiB file layout</span></div>
+<div class="actions"><label class="file">Replay BIN or ORI<input type="file" id="rxFile" accept=".bin,.ori" aria-label="Replay HW303 image"></label>
+<small>311,296 bytes · keeps the original unchanged</small></div>
+<details id="rxAdvanced"><summary>Import separated data records</summary>
+<p class="hint">For development only. Choose one or two ordered streams of 4,245 data records each. Exclude commands, echoes and control messages. See Decoder.md for the assumed format. Order and origin cannot be verified.</p>
+<input type="file" id="rxRecords" aria-label="Separated data streams" multiple>
+</details>
+<div role="status" id="rxSummary"></div>
+<div id="rxInfo" hidden>
+<small id="rxIdentity"></small>
+<ul id="rxChecks"></ul>
+<details><summary>File offsets and section digests</summary><pre id="rxTable"></pre></details>
+<div class="actions"><button id="rxSave">Save receiver report</button>
+<button id="rxFirst" hidden>Save first 16 KiB</button><button id="rxRest" hidden>Save remaining 224 KiB</button></div>
+<small>Offline evidence only. No physical flash read, EEPROM contents or verified CPU addresses.</small>
+</div></section>
+<section>
+<div class="tag">Offline · Lab 0.5–0.10</div>
+<h2>Review a refused header read</h2>
+<p class="hint">Choose up to ten header JSON files. Lab checks the ECU identification, cable echo and first negative reply without opening a port.</p>
+<input id="headerLogs" type="file" accept=".json" multiple aria-label="Header reports">
+<div id="headerSummary" class="hint" role="status"></div>
+<div class="dataGrid" id="headerResults"></div>
+</section>
+<details id="experiment"><summary>Experimental reader · unsupported on the tested 1808-0MZ</summary>
+<p class="hint">For an isolated spare only. The addresses come from the 1812 reference. No export is a recovery image.</p>
+<div class="split">
+<section class="step">
+<div class="tag">01 &nbsp; / &nbsp; 80 bytes · 0x047F80–0x047FCF</div>
+<h2>Check flash header</h2>
+<p class="hint">Lab confirms Fiat 55181132 over K-Line, reads the candidate header twice and compares it with the live ID. It stops at the first failure.</p>
+<div class="actions"><button id="checkFlash" class="primary" disabled>Check flash header</button><small>Up to 15 seconds</small></div>
+</section>
+<section class="step">
+<div class="tag">02 &nbsp; / &nbsp; 29,216 bytes · 0x048000–0x04F21F</div>
+<h2>Read calibration area</h2>
+<p class="hint">Read the candidate range in both directions. Each block must match at the same address. Keep the bench supply stable for several minutes.</p>
+<div class="actions"><button id="readFlash" class="primary" disabled>Read calibration</button><small id="flashGate">Check the header first.</small></div>
+</section>
+</div>
+<section>
+<div class="line"><h2 id="flashTitle">Read progress</h2><div class="brand"><span id="flashMeta">Waiting for a run</span><button id="flashStop" hidden>Stop read</button></div></div>
+<progress id="flashProgress" aria-label="Bytes received across both passes" max="160" value="0"></progress>
+<div id="flashMsg" class="hint" role="status">Select the KKL port and confirm the bench setup above to start.</div>
+<small id="flashHint">The tool keeps four recent runs in this tab. Save the private report even if the ECU declines.</small>
+<div id="flashEvidence" hidden>
+<div class="line">
+<div id="flashHistory"><select id="flashPick" aria-label="Recent flash runs"></select></div>
+<div class="actions"><button id="saveFlash">Save report JSON</button><button id="saveFlashHex" hidden>Save partial HEX</button><button id="saveFlashBin" hidden>Save calibration BIN</button></div>
+</div>
+<div id="flashDigest" class="mono" hidden></div>
+<details id="flashBox"><summary>Private communication trace</summary><pre id="flashTrace"></pre></details>
+</div>
+</section>
+<details><summary>What does this test cover?</summary>
+<p>Lab uses a fixed KWP2000 ReadMemoryByAddress request in the normal diagnostic session. The tested 1808 refused that service. A refusal ends the run without retries, switching sessions or sending a write.</p>
+<p>The addressed HEX keeps the gap after the header empty. A calibration BIN starts at the proposed CPU address 0x048000. It has no header. Do not use the 1812 XDF directly on this partial file or program either export.</p>
+</details>
+</details>
+</div>
+<div id="faults" hidden>
+<div class="split">
+<section><div class="tag">Fiat diagnostics · experimental</div>
+<h2>Read fault codes</h2><p class="hint">Checks for a 59F.M3 HW303 ID, then requests the fault list once. Status bytes are shown as received. No clearing or resets.</p>
+<div class="actions"><button id="scan" class="primary" disabled>Read faults once</button></div></section>
+<section><div class="tag">Offline review</div><h2>Open an AlfaOBD log</h2><p class="hint">Compare fault lists in an English IAW Info log, in file order. The original log stays in this browser.</p>
+<input id="alfa" type="file" aria-label="AlfaOBD Info log" accept=".log,.txt"></section>
+</div>
+<section><div class="line"><h2>Scan results</h2><button id="saveFault" disabled>Save scan JSON</button></div>
+<div id="faultMsg" class="hint" role="status">No scan selected.</div>
+<div class="actions" id="scanChoice" hidden><label for="whichScan">Recorded scan</label><select id="whichScan"></select></div>
+<div id="codes"></div>
+<details id="faultBox" hidden><summary>Private communication trace</summary><pre id="faultTrace"></pre></details>
+<p class="hint" style="margin-top:12px">An open circuit on a disconnected loom can set a code. A single scan cannot confirm that a part has failed.</p>
+</section></div>
+<div id="live" hidden>
+<section>
+<div class="line"><div><div class="tag">OBD Mode 01 · experimental</div><h2>Live sensor data</h2></div>
+<div class="brand"><label for="sweeps">Capture</label><select id="sweeps"><option value="1">One sweep</option><option value="10">10 sweeps</option><option value="30">30 sweeps</option><option value="60">60 sweeps</option></select>
+<button id="startLive" class="primary" disabled>Start capture</button><button id="stopLive" hidden>Stop</button></div></div>
+<p class="hint">Use only with one bench ECU. A functional request checks the supported PIDs first. Sensors are sampled in sequence, at most one sweep per second. A new run replaces the previous capture.</p>
+<div class="line meter"><div id="liveMsg" role="status">Ready for a first sweep.</div><small id="sampleCount">0 readings</small></div>
+<div id="readings" class="dataGrid"></div>
+<div id="plot" hidden><div class="line"><b id="plotTitle"></b><small id="plotStats"></small></div>
+<svg id="trend" viewBox="0 0 860 164" role="img" aria-label="Selected reading over elapsed time"></svg></div>
+<div class="actions"><button id="csv" disabled>Save CSV</button><button id="saveLive" disabled>Save trace JSON</button><small>CSV contains timed measurements. Keep the trace private.</small></div>
+<details id="liveBox" hidden><summary>Private communication trace</summary><pre id="liveTrace"></pre></details>
+</section>
+<div class="note"><b>Interpreting the signals</b> · OBD load is a percentage. The 1,000–9,000 fuel and ignition axes use separate internal counts. Narrowband oxygen voltages cannot measure a wideband air–fuel ratio. Blank or rejected readings are never filled with zero.</div>
+</div>
+<div id="checks" hidden>
+<section>
+<div class="line"><h2>Compare a file with an independent read</h2><select id="bank" aria-label="Memory type"><option value="flash">Flash</option><option value="eeprom">EEPROM</option></select></div>
+<p class="hint">Choose raw binary files with the same format and coverage. For Intel HEX, use ST10 HEX. After programming with a separate supported tool, use the intended image as A and the fresh readback as B.</p>
+<div id="link" class="box"></div>
+<div class="split" style="margin-top:18px">
+<div style="min-width:0"><label for="first"><b>A · Original or intended image</b></label><input type="file" id="first"><pre id="a" class="report">Waiting for file A</pre></div>
+<div style="min-width:0"><label for="second"><b>B · Independent readback</b></label><input type="file" id="second"><pre id="b" class="report">Waiting for file B</pre></div></div>
+<div class="line" style="margin:22px 0 10px"><h2>Byte comparison</h2><button id="export" disabled>Save report</button></div><pre id="verdict" class="report" role="status">Choose both files to compare bytes.</pre>
+<details><summary>What the comparison can establish</summary>
+<p>Byte equality only covers what the source tool exported. A file may include padding or omit memory. SHA-256 identifies a file. It cannot verify the ECU’s programming checksum.</p>
+<p>The flash parser checks one 304 KiB layout from the Decoder installer. Other layouts stay unclassified. The EEPROM check compares raw bytes without assuming a capacity. Counters or learned values may change between reads.</p>
+<p>Keep the original files unchanged. Never use a 0.1 simulated download or installer image as a recovery backup.</p>
+</details><div class="actions"><button id="clear">Clear files</button><small>File contents stay in this browser.</small></div>
+</section>
+</div>
+<div id="hx" hidden>
+<section>
+<div class="line"><div><div class="tag">ST10Flasher · Intel HEX</div><h2>Check flash coverage</h2></div><button id="hxout" disabled>Save report</button></div>
+<p class="hint">Open a HEX file to see which addresses it actually contains. Compare two reads even if the record lengths or line endings differ.</p>
+<div class="split" style="margin-top:16px">
+<div style="min-width:0"><label for="hx1"><b>A · Intel HEX export</b></label><input id="hx1" type="file" accept=".hex,.ihex,.h86,.ihx"><pre id="hxa" class="report">Waiting for file A</pre></div>
+<div style="min-width:0"><label for="hx2"><b>B · Second HEX or 304 KiB reference</b></label><input id="hx2" type="file"><pre id="hxb" class="report">Optional comparison</pre></div>
+</div>
+<h3 style="margin-top:18px">Address comparison</h3>
+<pre id="hxd" class="report" role="status">No file selected.</pre>
+<div id="layout" hidden>
+<h3 style="margin-top:20px">A · ST10F269 coverage hypothesis</h3>
+<p class="warning">HW303 is listed with the ST10F168. These F269 layouts cannot establish whether a factory HW303 dump is complete.</p>
+<p class="hint">ST documents two possible locations for the first 32 KiB. Each row is an alternative, so never add their totals. The exact CPU in the donor remains unverified.</p>
+<div id="hxbars"></div>
+</div>
+<details><summary>What is being compared?</summary>
+<p>HEX exports are compared at their recorded addresses. Gaps remain missing. Data outside a candidate map is reported separately. An address match does not establish that the flash was actually read or can be restored.</p>
+<p>For a 304 KiB reference the comparison tests the working assumption that file offset zero corresponds to CPU address 0x04000. It excludes the usual 64 KiB padding interval. No data are filled in or relocated. A matching subset cannot establish compatibility.</p>
+<p>HEX record checksums check file integrity only. The ECU programming checksum and external EEPROM are outside this review.</p></details>
+<div class="actions"><button id="hxclear">Clear files</button><small>Offline file check · No serial activity</small></div>
+</section>
+</div>
+<div id="capture" hidden>
+<section>
+<div class="line"><div><div class="tag">ESP32-S3 · USB · Receive only</div><h2>CAN + OBD recorder</h2></div><button id="canRefresh">Refresh ports</button></div>
+<p class="caution"><b>Keep the TJA1050 off the measured 59F pair.</b> Use the 3.3 V receive circuit in CAN.md. The bench sketch records attempts without sending an ACK.</p>
+<div class="ports">
+<label>ESP32-S3 · 921600<select id="canPort"></select></label>
+<label>KKL · 10400<select id="canKKL"></select></label>
+<label>OBD readings<select id="canSet"><option value="focus">RPM, coolant, speed</option><option value="all">All supported Lab PIDs</option></select></label>
+<label>Stop after<select id="canMinutes"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
+</div>
+<label class="check"><input type="checkbox" id="canOK"> I verified the receiver, common ground and USB ports. Any KKL connection goes to an isolated bench ECU.</label>
+<div class="actions"><button id="canStart" class="primary" disabled>Start recording</button><button id="canStop" hidden>Stop and save</button><b id="canState" role="status">Ready</b></div>
+<p id="canProblem" role="alert"></p>
+<div class="stats"><div>Elapsed<b id="canClock">0:00</b></div><div>CAN records<b id="canCount">0</b></div><div>Of which no ACK<b id="canAttempts">0</b></div><div>OBD samples<b id="obdCount">0</b></div></div>
+<p class="hint" id="canHealth"></p>
+<p id="canLocation"></p><p class="hint">Keep the console open. Recording continues if this page closes. Reopen the local URL to stop it.</p>
+</section>
+<section>
+<div class="line"><h2>Latest CAN data</h2><span class="hint" id="canShown"></span></div>
+<div class="scroll"><table><thead><tr><th>ID / type</th><th>Result</th><th>DLC</th><th>Data · hex</th><th>Count</th><th>Δ ms</th><th>Age</th><th>1812 hypothesis</th></tr></thead><tbody id="canRows"></tbody></table></div>
+<p class="hint">Δ uses the last two S3 timestamps for this ID and type. Retries can dominate the interval. Interpretations need independent checks on 1808.</p>
+</section>
+<section><div class="line"><h2>Latest KKL data</h2><span id="obdState" class="hint"></span></div>
+<div class="scroll"><table><thead><tr><th>PID</th><th>Signal</th><th>Reading</th><th>Age</th><th>Detail</th></tr></thead><tbody id="obdRows"></tbody></table></div>
+<p class="hint">PC arrival times share one timeline. USB buffering and sequential OBD requests introduce delay.</p>
+</section></div>
+<footer>Local session · Experimental diagnostics, calibration reads and offline checks. No ECU writes or EEPROM access. Close the console to quit.</footer>
+</main><script>
+'use strict';
+const $=s=>document.getElementById(s), key=location.hash.slice(1);
+const hex=n=>'0x'+n.toString(16).toUpperCase().padStart(5,'0');
+const bytes=n=>n.toLocaleString('en-US')+' bytes';
+const note=(s,x)=>$(s).textContent=x;
+const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+const known={'7b8161b0187d2e5478d73c1e828f3677dce9b3cd03c3bd4e0851fe7d98b1f983':'59F.M3 HW303 · 1812-0MZ','b68598f66f7e3f13799c26a957a2b90a047900f3b78f3d440b608bebb66193e4':'59F.M2 HW303 · 1812-0F5','ba18e970a0e72a4e44b9563f09a00ccb03200269c34f69840b9a59ed89c0bd21':'59F.M5 HW303 · 1812-0YZ','735665e3ac97792cc6f05500c3a867775a23f33c27cc388e884a55e6917f46da':'59F.M7 HW303 · 1812-0YZ'};
+known['eb332fde5e44e9d354220e212329474142501bd1d34711cabfcfc602a315d848']='59F.M1 HW304 · 1808-06B';
+async function api(path,port='',body=null){
+ const headers={'X-Lab-Key':key,'X-Port':port};
+ if(path==='connection'&&$('ok').checked)headers['X-Bench-Verified']='yes';
+ const r=await fetch('/'+path,{method:'POST',headers,body});
+ if(!r.ok)throw Error((await r.text()).trim());
+ return r.json()
+}
+function save(name,data){
+ const el=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+ el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function showSetup(){
+ const tab=document.querySelector('nav button[aria-pressed=true]').dataset.tab;
+ $('setup').hidden=['checks','hx','capture'].includes(tab)||(tab==='flash'&&!$('experiment').open)
+}
+$('experiment').ontoggle=()=>{
+ if(flashController&&!$('experiment').open)$('experiment').open=true;
+ showSetup()
+};
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+ for(const b of document.querySelectorAll('nav button')){
+  b.setAttribute('aria-pressed',String(b===button));$(b.dataset.tab).hidden=b!==button
+ }
+ showSetup()
+});
+let record=null,working=false
+/* DIAGNOSTICS */
+/* FLASH */
+/* DECODER */
+/* CONNECTION */
+/* SESSION */
+/* CAPTURE */
+function enable(){
+ canControls();
+ const locked=working||$('echoOnly').checked||!$('ok').checked||!$('port').value;
+ for(const id of ['identify','scan','startLive'])$(id).disabled=locked;
+ const supported=$('port').selectedOptions[0]?.dataset.usb==='0403:6001';
+ $('echoMode').disabled=working;
+ $('echoOnly').disabled=working||!supported||$('ok').checked||$('usbOnly').checked;
+ $('echoRun').disabled=$('echoOnly').disabled||!$('echoOnly').checked;
+ $('usbOnly').disabled=working||!supported||$('ok').checked||$('echoOnly').checked;
+ $('usbTest').disabled=$('usbOnly').disabled||!$('usbOnly').checked;
+ $('ok').disabled=working||$('usbOnly').checked||$('echoOnly').checked;
+ $('connection').disabled=locked||!supported;
+ $('saveConnection').disabled=working||!lastLink;
+ note('connectionHint',!$('port').value||supported?'The three-read test requires FTDI 0403:6001 and the 1808-0MZ target.':'The selected port has no matching FTDI 0403:6001 ID. Check your adapter.');
+ for(const id of ['port','log','refresh','sweeps','alfa','headerLogs'])$(id).disabled=working;
+ for(const b of document.querySelectorAll('nav button'))b.disabled=working;
+ $('stopLive').hidden=!controller;$('startLive').hidden=!!controller;
+ $('save').disabled=!record||working;
+ $('saveFault').disabled=!faultReport||working;
+ $('saveLive').disabled=working||!events.length;
+ $('csv').disabled=working||!samples.length;
+ sessionControls(locked||!supported);
+ flashControls(locked);
+}
+$('ok').onchange=enable;$('port').onchange=()=>{$('ok').checked=false;clearRates();enable()}
+async function refresh(){
+ clearRates();
+ working=true;$('ok').checked=false;$('port').replaceChildren(new Option('Choose KKL port',''));enable();
+ try{
+  const list=await api('ports')||[];fillCapturePorts(list);$('serials').replaceChildren();
+  note('devcount',list.length?'USB devices · '+list.length+(list.length===1?' entry':' entries'):'USB devices · No serial ports found');
+  if(!list.length)note('serials','Connect the cable and refresh. Offline tools remain available.');
+  for(const d of list){
+   const el=document.createElement('li'),cap=document.createElement('div'),id=document.createElement('span');
+   cap.textContent=(d.Port||'USB')+' · '+d.Name;id.className='pill';id.textContent=d.USB||'No USB ID';
+   el.append(cap,id);$('serials').append(el);
+   if(d.Port){const opt=new Option(d.Port+' · '+d.Name,d.Port);opt.dataset.usb=d.USB;$('port').add(opt)}
+  }
+ }catch(e){note('serials',e.message);note('devcount','Cannot list USB devices');$('serials').parentElement.open=true}finally{working=false;enable()}
+}
+const target={Part:'55181132',Hardware:'IAW59FHW303',Family:'59FM3',Software:'18080MZ'};
+const fields=['Hardware','Family','Software','Part'];
+const format=r=>fields.map(k=>r[k]||'—').join('  ·  ');
+const getID=()=>record&&!record.Error&&record.IDSize===61?Object.fromEntries(fields.map(k=>[k,record[k]||''])):null;
+function conflicting(a,b){
+ return fields.filter(k=>a[k]&&b[k]&&a[k]!==b[k])
+}
+async function session(f){
+ if(working||(!f&&$('identify').disabled))return;
+ working=true;clearID();enable();if(!f)statusLabel('Reading ID');
+ message('result',f?'Checking saved responses…':'Waiting for the ECU…');
+ try{
+  if(f&&f.size>16384)throw Error('Choose a 59F Lab ID JSON log under 16 KiB');
+  renderID(f?await api('review-id','',f):await api('identify',$('port').value));
+ }catch(e){message('result',e.message,'problem')}
+ finally{working=false;$('log').value='';$('ok').checked=false;statusLabel('Port closed');enable()}
+}
+$('refresh').onclick=refresh;
+$('identify').onclick=()=>session(null);
+$('log').onchange=()=>{let file=$('log').files[0];if(file)session(file)};
+$('save').onclick=()=>save('59F-ID.json',JSON.stringify(record,null,2));
+function header(raw){
+ const field=(i,n)=>String.fromCharCode(...raw.subarray(i,i+n)).replace(/[\x00 ]+$/g,'');
+ if(raw.length!==311296)return null;
+ const x={Hardware:field(0x43fb8,11),Family:field(0x43fc8,6),Software:field(0x43f96,10),Part:field(0x43fa4,11)};
+ if(!/^IAW59FHW\d{3}$/.test(x.Hardware)||!/^59F[A-Z0-9]{2}$/.test(x.Family)
+   ||!/^\d{4}[A-Z0-9]{3}$/.test(x.Software)||!/^\d{8,11}$/.test(x.Part))return null;
+ return x;
+}
+function diff(a,b){
+ let changed=0,ranges=[],runs=0,prev=-2;
+ for(let i=0;i<Math.max(a.length,b.length);i++){
+  if(a[i]===b[i])continue;
+  changed++;
+  if(i!==prev+1){runs++;if(runs<=8)ranges.push([i,i])}
+  else if(runs<=8)ranges[runs-1][1]=i;
+  prev=i
+ }
+ return {changed,runs,firstRangesInclusive:ranges.map(([l,h])=>[hex(l),hex(h)]),lengthsEqual:a.length===b.length};
+}
+async function inspect(file,raw,mode,sessionID){
+ const sha256=await hash(raw), id=header(raw), flags=[], notes=[];
+ const reference=known[sha256]||null;
+ let padding=null;
+ if(reference)flags.push('Exact installer reference · '+reference+(sha256.startsWith('7b8161b0')?' · also the 0.1 flash example':''));
+ if(/simulat/i.test(file.name))flags.push('Filename marked as simulated');
+ if(raw.every(b=>b===raw[0]))flags.push('Only one byte value throughout the file');
+ else if(raw.every((v,i)=>v===i%251))flags.push('Matches the 0.1 generated test pattern');
+ if(mode==='flash'){
+   if(raw.length===311296){
+    const text=(at,n)=>String.fromCharCode(...raw.subarray(at,at+n)).trim();
+    if(text(0x43fd0,11)==='55181132'&&text(0x43fe7,11)==='18080MZ'&&(!id||id.Part!=='55181132'||id.Software!=='18080MZ')){
+      flags.push('Conflicting identification blocks. The secondary 1808 text cannot establish a valid backup.');
+    }
+   }
+   if(raw.length===29216)flags.push('Size matches a Lab calibration-only export. There is no ECU ID in that format. Verify the associated HEX and JSON.');
+   else if(!id)flags.push('Unrecognized flash layout. No ID comparison possible.');
+   else{
+     const wrong=conflicting(target,id);
+     if(wrong.length)flags.push('Differs from 1808-0MZ project target in '+wrong.join(', '));
+     const wrongLive=sessionID?conflicting(sessionID,id):[];
+     if(wrongLive.length)flags.push('Differs from session ID in '+wrongLive.join(', '));
+     else if(sessionID)notes.push(fields.every(k=>sessionID[k])?'All four ID fields agree with the session.':'Session ID incomplete. Only available fields compared.');
+     padding=raw.subarray(0x4000,0x14000).every(b=>b===0);
+     notes.push(padding?'64 KiB of zeros at 0x04000–0x13FFF. This area may be padding.':'The usual 64 KiB zero interval contains data. Its source is unknown.');
+   }
+ }else{
+    if(id||reference)flags.push('Recognizable flash image selected as EEPROM');
+    notes.push('EEPROM size and layout unverified. Comparing bytes only.')
+ }
+ return {bytes:raw.length,sha256,reference,id,zeroInterval:padding,flags,notes}
+}
+function display(key,v){
+ const out=[bytes(v.bytes),v.id?format(v.id):'',...v.flags.map(m=>'Warning · '+m),...v.notes,'SHA-256',v.sha256];
+ note(key,out.filter(Boolean).join('\n'));
+ $(key).classList.toggle('notice',v.flags.length>0)
+}
+let version=0,report=null;
+async function compare(){
+ const token=++version,mode=$('bank').value,sessionID=getID(),arr=[],items=[];
+ report=null;$('export').disabled=true;$('verdict').classList.remove('notice');
+ note('link',sessionID?record.Stage+' · '+format(sessionID)+' · '+record.Time:'No ID record loaded. Project target only · IAW59FHW303  /  59FM3  /  18080MZ');
+ note('verdict','Choose both files to compare bytes.');
+ for(let key of ['a','b']){$(key).classList.remove('notice');note(key,'Waiting for file '+key.toUpperCase())}
+ try{
+ for(const [i,el] of ['first','second'].entries()){
+   const file=$(el).files[0], k=i?'b':'a';
+   if(!file)continue;
+   if(!file.size||file.size>4*1024*1024)throw Error('File '+k.toUpperCase()+' must be nonempty and at most 4 MiB.');
+   note(k,'Checking bytes…');
+   const raw=new Uint8Array(await file.arrayBuffer());
+   if(token!==version)return;
+   if(/\.(hex|h86|ihex|ihx)$/i.test(file.name)||/^\s*:[0-9a-f]{10}/i.test(new TextDecoder().decode(raw.slice(0,40))))throw Error('Intel HEX detected. Use the ST10 HEX tab for address-based comparison.');
+   const obj=await inspect(file,raw,mode,sessionID);
+   if(token!==version)return;
+   items[i]=obj;arr[i]=raw;display(k,obj)
+ }
+ if(!arr[0]&&!arr[1])return;
+ const pair=arr[0]&&arr[1]?diff(...arr):null;
+ if(pair){
+   const flags=items.some(v=>v.flags.length);
+   const lines=[pair.changed?bytes(pair.changed)+' differ across '+pair.runs+' range(s).':'Both selected files contain identical bytes.'];
+   if(!pair.lengthsEqual)lines.push('Lengths differ. Unpaired bytes count as differences.');
+   if(pair.runs)lines.push('First differences · inclusive file offsets',...pair.firstRangesInclusive.map(([l,h])=>l===h?l:l+' – '+h));
+   if(flags)lines.push('Review the file warnings above.');
+   lines.push('This result cannot certify a complete backup or approve a write.');
+   note('verdict',lines.join('\n'));$('verdict').classList.toggle('notice',!!(flags||pair.changed))
+ }
+ report={tool:'59F Lab 0.10',time:new Date().toISOString(),mode,target,sessionID,sessionTime:sessionID?record.Time:null,source:sessionID?record.Stage:null,A:items[0]||null,B:items[1]||null,comparison:pair,scope:'File comparison only. No ECU memory transfer or ECU checksum validation.'};
+ $('export').disabled=false
+ }catch(e){if(token===version){note('verdict',e.message);$('verdict').classList.add('notice')}}
+}
+function clearFiles(){$('first').value='';$('second').value='';compare()}
+$('bank').onchange=$('clear').onclick=clearFiles;
+$('first').onchange=$('second').onchange=compare;
+$('export').onclick=()=>{if(report)save('59F-'+report.mode+'-check.json',JSON.stringify(report,null,2))};
+// Address-only comparison for Intel HEX. No device I/O and no firmware export.
+const hxLimit=0x50000, sampleHash='a0b509355093c3fe6ed275e43d3bd18e1d342005b64dacc4572ac8aa2c97fc99';
+function parseHex(raw){
+ const data=new Uint8Array(hxLimit),seen=new Uint8Array(hxLimit);
+ const lines=new TextDecoder('utf-8',{fatal:true}).decode(raw).split(/\r\n|\n|\r/);
+ let base=0,ended=false,total=0,duplicates=0,records=0,startRecords=0;
+ for(let k=0;k<lines.length;k++){
+  const t=lines[k].trim();
+  if(!t)continue;
+  const fail=reason=>{throw Error('Line '+(k+1)+' · '+reason)};
+  if(ended)fail('Record after end of file');
+  if(t.length<11||t.length>521||!/^:(?:[\da-fA-F]{2})+$/.test(t))fail('Expected an Intel HEX record');
+  const rec=Uint8Array.from(t.slice(1).match(/../g),s=>parseInt(s,16));
+  const n=rec[0],off=rec[1]*256+rec[2],type=rec[3];
+  if(rec.length!==n+5)fail('Byte count mismatch');
+  if(rec.reduce((x,v)=>x+v,0)%256)fail('Record checksum mismatch');
+  if(type>5)fail('Unsupported record type');
+  if(type!==0&&(off!==0||n!==[0,0,2,4,2,4][type]))fail('Invalid control record');
+  if(type===1){ended=true;continue}
+  if(type===2||type===4){base=(rec[4]*256+rec[5])*(type===2?16:65536);continue}
+  if(type===3||type===5){startRecords++;continue}
+  if(off+n>65536)fail('Data crosses a 64 KiB boundary. Export separate records.');
+  if(base+off+n>hxLimit)fail('Address outside the 0x00000–0x4FFFF inspection window');
+  records++;
+  for(let j=0;j<n;j++){
+   const p=base+off+j,v=rec[4+j];
+   if(seen[p]){
+    if(data[p]!==v)fail('Conflicting data at '+hex(p));
+    duplicates++
+   }else{data[p]=v;seen[p]=1;total++}
+  }
+ }
+ if(!ended)throw Error('Missing end-of-file record');
+ if(!total)throw Error('No data records');
+ return {data,seen,total,duplicates,records,startRecords}
+}
+function addressRanges(seen){
+ const first=[];let count=0;
+ for(let p=0;p<seen.length;){
+  if(!seen[p]){p++;continue}
+  const low=p;while(p<seen.length&&seen[p])p++;
+  if(first.length<10)first.push([hex(low),hex(p-1)]);
+  count++
+ }
+ return {count,firstInclusive:first}
+}
+function layoutStats(mem,base){
+ let covered=0;
+ const parts=[[base,0x4000],[base+0x4000,0x2000],[base+0x6000,0x2000],[0x18000,0x8000],[0x20000,0x10000],[0x30000,0x10000],[0x40000,0x10000]].map(([p,n],block)=>{
+  const present=mem.seen.subarray(p,p+n).reduce((a,v)=>a+v,0);
+  covered+=present;
+  return {block,start:hex(p),end:hex(p+n-1),present,length:n}
+ });
+ return {base:hex(base),covered,missing:262144-covered,outside:mem.total-covered,parts}
+}
+function refMap(raw){
+ if(raw.length!==311296||!header(raw))throw Error('B must be Intel HEX or a recognized 304 KiB IAW 59F reference');
+ if(!raw.subarray(0x4000,0x14000).every(x=>x===0))throw Error('Unexpected nonzero data in the reference gap. Refusing to omit it.');
+ const data=new Uint8Array(hxLimit),seen=new Uint8Array(hxLimit);
+ data.set(raw,0x4000);seen.fill(1,0x4000,0x8000);seen.fill(1,0x18000);
+ return {data,seen,total:245760}
+}
+function addressDiff(a,b){
+ let shared=0,different=0,onlyA=0,onlyB=0;
+ const offsets=[];
+ for(let i=0;i<hxLimit;i++){
+  if(a.seen[i]&&b.seen[i]){
+   shared++;
+   if(a.data[i]!==b.data[i]){
+    different++;if(offsets.length<8)offsets.push(hex(i))
+   }
+  }else if(a.seen[i])onlyA++;else if(b.seen[i])onlyB++;
+ }
+ return {shared,different,onlyA,onlyB,firstDifferentAddresses:offsets}
+}
+async function fileMap(f,allowRaw){
+ if(!f.size||f.size>4*1024*1024)throw Error('Choose a nonempty file up to 4 MiB');
+ const buf=new Uint8Array(await f.arrayBuffer()),sha256=await hash(buf);
+ const assumed=!!(allowRaw&&header(buf));
+ const m=assumed?refMap(buf):parseHex(buf);
+ const info={type:assumed?'304 KiB · assumed alignment':'Intel HEX',sha256,fileBytes:f.size,uniqueDataBytes:m.total,ranges:addressRanges(m.seen),notes:[]};
+ if(assumed){
+  info.id=header(buf);
+  info.notes.push('Testing +0x04000 offset. Zero gap excluded.');
+  if(known[sha256])info.notes.push('Exact installer reference · '+known[sha256]);
+ }else{
+  info.dataRecords=m.records;info.duplicateBytes=m.duplicates;info.entryRecords=m.startRecords;
+  info.f269Hypotheses=[layoutStats(m,0),layoutStats(m,65536)];
+  const canonical=new Uint8Array(2*hxLimit);canonical.set(m.seen);canonical.set(m.data,hxLimit);
+  info.coverageAndDataSHA256=await hash(canonical);
+  if(sha256===sampleHash||info.coverageAndDataSHA256==='941bd91efb81bb5be083e6f8d2cd6327d9d80ff124d50bd98edd98c3713f212e')info.notes.push('STSW-ST10004 example application. Do not program this into the ECU.');
+  if(m.duplicates)info.notes.push(bytes(m.duplicates)+' duplicated with identical values.');
+  if(info.f269Hypotheses.every(x=>x.missing))info.notes.push('Incomplete coverage in both ST10F269 layouts.');
+  if(info.f269Hypotheses.every(x=>x.outside))info.notes.push('Neither candidate layout covers every recorded address.');
+  let first=-1,same=true;
+  for(let i=0;i<hxLimit;i++)if(m.seen[i]){if(first<0)first=m.data[i];else if(first!==m.data[i]){same=false;break}}
+  if(same)info.notes.push('Only one byte value across all records.');
+ }
+ return {m,info,assumed}
+}
+function showFile(k,v){
+ const i=v.info,r=i.ranges;
+ note(k,[i.type+' · '+bytes(i.uniqueDataBytes)+' represented',i.id?format(i.id):i.dataRecords+' data records · checksums valid',...i.notes,r.count+(r.count===1?' range':' ranges')+(r.count>10?' · first 10':''),...r.firstInclusive.map(a=>a.join(' – ')),'SHA-256 · file',i.sha256].join('\n'));
+ $(k).classList.toggle('notice',i.notes.length>0)
+}
+function drawMaps(arr){
+ const wrap=$('hxbars');wrap.replaceChildren();
+ for(const x of arr){
+  const block=document.createElement('div');block.className='box';
+  const title=document.createElement('b');title.textContent='Low bank at '+x.base+' · '+x.covered.toLocaleString('en-US')+' / 262,144 bytes';
+  const bar=document.createElement('div');bar.className='cover';
+  for(const p of x.parts){
+   const el=document.createElement('span');
+   el.style.flexGrow=p.length;el.style.background='linear-gradient(to right,#087469 '+(100*p.present/p.length)+'%,#d1dfdf 0%)';
+   el.title='Block '+p.block+' · '+p.start+'–'+p.end+' · '+p.present+' / '+p.length;bar.append(el)
+  }
+  const cap=document.createElement('small');cap.textContent=bytes(x.missing)+' missing · '+bytes(x.outside)+' outside this layout';
+  const d=document.createElement('details'),sum=document.createElement('summary'),pre=document.createElement('pre');
+  sum.textContent='Block totals';pre.textContent=x.parts.map(p=>p.block+'   '+p.start+'–'+p.end+'   '+p.present+' / '+p.length).join('\n');
+  d.append(sum,pre);block.append(title,bar,cap,d);wrap.append(block)
+ }
+ $('layout').hidden=false
+}
+let hexVersion=0,hreport=null;
+async function reviewHex(){
+ const token=++hexVersion;hreport=null;$('hxout').disabled=true;$('layout').hidden=true;
+ note('hxa','Waiting for file A');note('hxb','Optional comparison');
+ for(const k of ['hxa','hxb','hxd'])$(k).classList.remove('notice');
+ const fa=$('hx1').files[0],fb=$('hx2').files[0];
+ if(!fa){note('hxd',fb?'Choose file A first.':'No file selected.');return}
+ let key='hxa';note('hxd','Checking records…');
+ try{
+  const a=await fileMap(fa,false);if(token!==hexVersion)return;
+  showFile('hxa',a);drawMaps(a.info.f269Hypotheses);
+  key='hxb';
+  const b=fb?await fileMap(fb,true):null;if(token!==hexVersion)return;
+  const cmp=b?addressDiff(a.m,b.m):null;
+  if(b){
+   showFile('hxb',b);
+   const v=cmp,lines=[];
+   const same=v.shared>0&&!v.different&&!v.onlyA&&!v.onlyB;
+   if(b.assumed)lines.push('Conditional comparison · Decoder offset hypothesis');
+   lines.push(!v.shared?'No shared addresses.':same?'Same represented addresses and data.':v.different?'Data differ at shared addresses.':'Shared bytes agree. Coverage differs.');
+   lines.push('Shared · '+bytes(v.shared)+'  /  Different · '+bytes(v.different),'Only A · '+bytes(v.onlyA)+'  /  Only B · '+bytes(v.onlyB));
+   if(v.different)lines.push('First differences · '+v.firstDifferentAddresses.join(', '));
+   lines.push('This checks represented bytes only. No write decision is made.');
+   note('hxd',lines.join('\n'));$('hxd').classList.toggle('notice',!same||b.assumed)
+  }else note('hxd','File A parsed. Add B for a comparison.');
+  hreport={tool:'59F Lab 0.10',time:new Date().toISOString(),scope:'File coverage only. No hardware connection. Flash model unconfirmed.',A:a.info,B:b?.info||null,comparison:cmp};
+  $('hxout').disabled=false
+ }catch(e){if(token===hexVersion){note(key,e.message);$(key).classList.add('notice');note('hxd','Cannot compare these inputs. Check the file format and errors above.')}}
+}
+$('hx1').onchange=$('hx2').onchange=reviewHex;
+$('hxout').onclick=()=>{if(hreport)save('59F-HEX-report.json',JSON.stringify(hreport,null,2))};
+$('hxclear').onclick=()=>{$('hx1').value='';$('hx2').value='';reviewHex()};
+
+compare();refresh().then(()=>loggerUpdate());
+</script></body></html>

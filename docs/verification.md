@@ -71,7 +71,7 @@ For [lambda and spark](../analysis/speeduino/README.md), run `python3 -B analysi
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source lab/0.8/source lab/0.8.1/source lab/0.9/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source lab/0.8/source lab/0.8.1/source lab/0.9/source lab/0.10/source
 do
   (
     cd "$dir" &&
@@ -87,6 +87,19 @@ The [release readmes](../lab/README.md) include build commands. Run the separate
 ### Python KWP ID
 
 Run `python3 -B tools/pack_kwp_id.py --check` to execute the offline tests and compare the [package](../downloads/59F_KWP_ID_1.0.zip) with its source and manifest. On Linux with pySerial 3.5, run `python3 -B lab/kwp-id/test_virtual_port.py -v` for four additional virtual serial tests. The [bench report](../bench/1808-0MZ-kwp-start.md) covers the original transcript and previously captured 59F Lab files. See [offline replay](../lab/kwp-id/README.md#offline-replay) to repeat the ID check on a private log.
+
+### Lab 0.10 USB CAN + KKL
+
+The [scope report](../bench/can/README.md) uses paired physical voltages. The Arduino decoder is also built on the host for a waveform replay. The browser test uses two Linux pseudoterminals and synthetic OBD samples. It checks the heartbeat gate, concurrent recording, dropped lines, absence of outgoing serial data on CAN, browser reload, operator stop and heartbeat loss. Run from the repository root with Go, Python, g++, Chromium and Python Playwright. Arduino CLI uses the ESP32 core 3.3.7.
+
+```sh
+python3 -B tools/check_lab010_can.py --cpp
+python3 -B tools/test_lab010_ui.py
+python3 -B tools/pack_lab010.py
+arduino-cli compile --fqbn esp32:esp32:esp32s3 lab/0.10/Can59S3
+```
+
+The hardware, Windows runtime and analog receiver remain untested. The [wiring and usage guide](../lab/0.10/CAN.md) distinguishes attempts from controller frames.
 
 ### Lab 0.9 session log
 

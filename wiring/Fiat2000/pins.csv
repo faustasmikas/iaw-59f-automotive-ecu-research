@@ -56,7 +56,7 @@ B16,Diagnostic link,Link,5,Multi Function Control Module,White/Red,Diagnostic li
 B17,Ignition switch,Supply in,4,Ignition On Fuse 16 (7.5A),Orange,Ignition via F16,Positive together with B4,Switched input in this sheet. Powering both inputs together on the bench did not test switching separately.
 B18,Fan relay 2 with A/C / Fan relay 2,Output,3,Engine Coolant Blower Motor Relay,White/Green,Fan control,No pin-specific result,Relay 2 for high speed in the two-relay example. Check the installed system before assuming a second speed.
 B19,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
-B20,CAN bus,Bus,4,Multi Function Control Module,Red/White,CAN to M01 C37,No pin-specific result,"CAN pair identified. Polarity, bus termination and the source of vehicle speed remain open on the HW303 donor."
+B20,CAN bus,Bus,4,Multi Function Control Module,Red/White,CAN to M01 C37,No pin-specific result,"Scoped B20 CANH rises 0.02 to 4.13 V on dominant. About 50 kbit/s on the bench. Leave TJA1050 and 120 ohms disconnected. Verify donor loom."
 B21,Unlisted,,,Signal Earth Lambda 2 Post Cat,Green,Rear signal return,No pin-specific result,Earlier Punto PDF lists the second oxygen sensor here. Check whether the rear sensor and loom are fitted.
 B22,Oxygen sensor,Input,3,Signal Lambda 1 pre Cat,Yellow,Front signal,No pin-specific result,Fluctuation applies at hot idle with a working oxygen sensor. Check the return at B32.
 B23,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
@@ -65,7 +65,7 @@ B25,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check th
 B26,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
 B27,A/C pressure switch,Unspecified,2,AC Refig Pressure Switch,White /Black,A/C circuit,No pin-specific result,The sheet associates this pin with the A/C pressure switch. No logic levels or direction are specified.
 B28,A/C pressure switch,Unspecified,2,AC Refig Pressure Switch,White/Green,A/C circuit,No pin-specific result,The sheet associates this pin with the A/C pressure switch. No logic levels or direction are specified.
-B29,CAN bus,Bus,5,Multi Function Control Module,Red/White,CAN to M01 C36,No pin-specific result,"CAN pair identified. Polarity, bus termination and the source of vehicle speed remain open on the HW303 donor."
+B29,CAN bus,Bus,5,Multi Function Control Module,Red/White,CAN to M01 C36,No pin-specific result,"Scoped B29 CANL falls 4.92 to 0.78 V on dominant. About 50 kbit/s on the bench. Leave TJA1050 and 120 ohms disconnected. Verify donor loom."
 B30,Unlisted,,,Unlisted,,Not shown in comparison,No pin-specific result,Check the actual cavity. An omitted entry does not establish that it is unused.
 B31,Unlisted,,,Signal Lambda 2 Post Cat,Yellow,Rear signal,No pin-specific result,Earlier Punto PDF lists the second oxygen sensor here. Check whether the rear sensor and loom are fitted.
 B32,Oxygen sensor,Ground symbol,3,Signal Earth Lambda 1 pre Cat,Green,Front signal return,No pin-specific result,Check the oxygen sensor return separately from the shield on B34.

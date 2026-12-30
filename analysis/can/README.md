@@ -1,15 +1,15 @@
-# 59F CAN study 1.0
+# 59F CAN study 1.1
 
-**Start with a scope.** The flash provides a provisional decoder and a rate to check. A capture from the actual car or bench establishes which messages appear, their timing and the electrical interface. You do not need a capture of a flash programmer for this work.
+**[The paired Hantek recordings](../../bench/can/README.md)** show B20 rising and B29 falling during dominant bits. They support 50 kbit/s and a CRC-valid `0x0DD` DLC 7 attempt with no ACK on the isolated 59F. The measured 2.54 ms retry spacing cannot establish a normal update period. See [59F Lab 0.10](../../lab/0.10/CAN.md) for logging CAN and K-Line together. The ZIP includes the measured voltage-only CSVs and graph under bench/.
 
 > [!WARNING]
-> AI-assisted research. Check the wiring independently. No 59F CAN traffic has been measured here. These files only interpret saved data. They cannot read flash or EEPROM. Do not generate traffic from the incomplete definitions.
+> AI-assisted research. Check the wiring independently. The split idle levels suggest fault-tolerant CAN. Keep the high-speed TJA1050 and 120 Ω termination disconnected from the measured pair. These files only interpret saved data. They cannot read flash or EEPROM. Do not generate traffic from the incomplete definitions.
 
 The file studied is the **IAW 59F.M3 HW303 1812-0MZ**, Fiat 71736339, from an installer. The project ECU identifies as **1808-0MZ**, Fiat 55181132. A verified 1808 binary is still missing. The [firmware evidence](Evidence.md) includes an independent comparison with 59F.M3 HW023 3804-ML4.
 
 ## What to look for
 
-Start with **50 kbit/s, Classical CAN, 11-bit identifiers**. These are predictions. Byte indexes in this guide start at zero. DLC is the payload length.
+Start with **50 kbit/s, Classical CAN, 11-bit identifiers**. Only the rate and 0x0DD frame layout have bench support so far. Byte indexes in this guide start at zero. DLC is the payload length.
 
 | ID | Direction at the 1812 ECU | DLC | Provisional interpretation |
 |---|---|---:|---|
@@ -23,7 +23,7 @@ Load [the DBC](IAW59F_M3_HW303_1812.dbc) in a CAN log viewer. It labels eight fi
 
 ## First capture with the Hantek 1008C
 
-1. Check connector orientation and trace the pair on the unpowered, unplugged donor loom. **B20 and B29 are candidates.** The [wiring references](../../wiring/README.md) disagree on polarity. Keep the working KKL on B16 for diagnostics only. It has no CAN interface.
+1. Check connector orientation and trace the pair on the unpowered, unplugged donor loom. **The measured bench pins are B20 CANH and B29 CANL.** Check independently on another unit. The [wiring references](../../wiring/README.md) disagree on polarity. Keep the working KKL on B16 for diagnostics only. It has no CAN interface.
 2. Before powering a fused, current-limited bench, check the scope ground path, including USB and any earth connection. Use high-impedance probes. Both ground clips go to the same verified bench ground. **Never clip a ground lead to either CAN wire.** Use an appropriate differential probe if the ground path is uncertain. Keep coils, injectors and pump disconnected on the bench. Leave the existing vehicle termination alone.
 3. If the pair is verified, use CH1 and CH2 for the two wires in the **same acquisition**. Record which channel was on which pin. Use DC coupling and a range that safely covers the measured voltages. Start with **500 µs/div** and an edge trigger on activity, with roughly 10–20% pre-trigger. Ten divisions give a 5 ms window, enough for a triggered frame. At 4,000 points this is 16 samples per bit at 50 kbit/s. Confirm the per-channel sample count and rate. A randomly timed 5 ms record can miss a 50 ms message.
 4. Save the two voltage TXT channels, plus the timebase, probe settings and bench connections. A single channel can also be checked. Two separate power cycles cannot be subtracted. One trace can test the bit timing. To measure a period, use a longer timestamped capture that still resolves the bits or a compatible listen-only logger.
@@ -61,4 +61,4 @@ For comparison, record normal K-Line RPM and coolant alongside several CAN sampl
 
 ## Reproduce the tests
 
-Run `py test_scope.py -v` in the extracted folder. The four original K-Line negative controls run only in a repository checkout. The distribution contains simulated voltages and no vehicle logs. See the [firmware notes](Evidence.md) for the DBC and timing checks.
+Run `py test_scope.py -v` in the extracted folder. The four original K-Line negative controls run only in a repository checkout. The distribution includes separate simulated examples and paired bench voltages. See the [firmware notes](Evidence.md) for the DBC and timing checks.

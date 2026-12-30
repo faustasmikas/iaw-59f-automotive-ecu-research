@@ -4,6 +4,8 @@
 
 **Already tested the 1808?** The [five refused reads](../bench/1808-0MZ-lab09.md) included two attempts with an explicit normal session. No further cable or identification tests are needed to explain these replies.
 
+**Adding CAN to a working KKL setup?** See [59F Lab 0.10](../lab/0.10/CAN.md). The S3 is a second USB receiver. Keep the KKL on B16. B20 and B29 show split idle voltages, so leave the high-speed TJA1050 disconnected.
+
 ## ESP32 as a KKL replacement
 
 An **ESP32-C3** has enough serial hardware for a custom bench adapter. Lab 0.9 has no ESP32 adapter mode. Neither an unmodified C3 nor an S3 development board connects directly to the automotive K-Line. This assessment is based on the Lab 0.9 source and chip documentation. No ESP32 adapter has been built or tested against the HW303 1808-0MZ.

@@ -1,5 +1,7 @@
 # Bench studies
 
+[Paired CAN captures](can/README.md) support 50 kbit/s and B20 CANH, B29 CANL. The ECU repeats 0x0DD with no ACK. See [Lab 0.10](../lab/0.10/CAN.md) for the separate USB logger.
+
 The [first HW303 1808-0MZ identification test](1808-0MZ.md) covers a physical ECU and KKL cable. It records power, reported connections, a validated 59F Lab ID reply, fault codes and the limits of the test.
 
 The [Lab 0.8.1 Hantek 1008C captures](1808-0MZ-lab081.md) verify both faster rates at OBD pin 7. The powered cable transmitted four complete 24-byte patterns with the ECU disconnected.

@@ -1,5 +1,7 @@
 # Fiat 2000 pin voltages and signal directions
 
+**Later bench measurement.** [The Hantek traces](../../bench/can/README.md) show B20 rising (CANH) and B29 falling (CANL) during a dominant bit. The historical chart omits polarity and rate. The interactive cautions now include the separate scope evidence.
+
 [Offline explorer](Explorer.html) · [Print four A4 pages](Pinout.pdf) · [Pin comparison](pins.csv) · [All test conditions](checks.csv) · [Punto loom notes](../README.md)
 
 **Use this sheet to identify circuits.** Its header gives Fiat and 2000. The model field is blank, and no engine code, ECU family, hardware or software version is visible. The Punto 188 1.2 8V project ECU is an IAW 59F.M3 HW303 1808-0MZ, Fiat 55181132. The only physical results in these files concern [that ECU's diagnostic connection](../../bench/1808-0MZ.md). The voltage table and waveforms come from the supplied reference.

@@ -1,6 +1,6 @@
 # What the flash reveals about CAN
 
-These are static findings and offline tests. The electrical layer, observed bit rate, activity, identifiers, sender nodes and update periods of the physical 1808-0MZ are **unmeasured**. The project still needs independent [flash and EEPROM backups](../../docs/memory.md). No programming tool traffic is required to observe normal CAN.
+**Bench update.** [The Hantek measurements](../../bench/can/README.md) support 50 kbit/s and a seven-byte 0x0DD attempt on the project bench. B20 rises and B29 falls on a dominant bit. The ACK slot stays recessive. Signal scaling, a specific transceiver part, normal scheduling and traffic from other modules still require independent confirmation. The results below describe the 1812 file. The project still needs independent [flash and EEPROM backups](../../docs/memory.md).
 
 The [M3 HW303 1812-0MZ reference](../../firmware/59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin) is the 311,296-byte installer image, SHA-256 `7b8161b0187d2e5478d73c1e828f3677dce9b3cd03c3bd4e0851fe7d98b1f983`. Its modification history is unknown. All program and table positions here are hexadecimal file offsets in that representation. RAM and peripheral registers use CPU addresses. Payload byte indexes start at zero.
 

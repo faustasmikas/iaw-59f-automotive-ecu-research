@@ -6,11 +6,13 @@
 
 ## Checking CAN without adding a transceiver
 
-The [CAN capture guide](../analysis/can/README.md) describes how to check a verified pair with the Hantek 1008C. The [1812 timing calculation](../analysis/can/Evidence.md#rate-estimate) suggests 50 kbit/s. Bit rate alone cannot establish the electrical layer or the polarity of B20 and B29. Keep the existing termination unchanged. The voltages and operation on the project 1808 remain unmeasured.
+The static printouts and original project sketch predate these measurements. Use the updated explorer or CSV comments for the scoped pin assignments.
+
+[Paired Hantek measurements](../bench/can/README.md) show **B20 CANH** (0.02 V recessive, 4.13 V dominant) and **B29 CANL** (4.92 V recessive, 0.78 V dominant) on the measured unit, matching a 50 kbit/s CAN attempt. This resembles ISO 11898-3. Keep the TJA1050 and any 120 Ω bridge disconnected from these pins. [59F Lab receive circuit](../lab/0.10/CAN.md) · [Capture guide](../analysis/can/README.md)
 
 ### rusEFI Proteus and the Punto Mk2
 
-**Custom telemetry looks feasible. The built-in FIAT dashboard setting sends a different message.** This comparison uses published Proteus v0.7 hardware, rusEFI source and the 59F.M3 HW303 **1812-0MZ** installer image. Neither a Proteus board nor the **1808-0MZ** donor network has been tested here.
+**Custom telemetry looks feasible. The built-in FIAT dashboard setting sends a different message.** This comparison uses published Proteus v0.7 hardware, rusEFI source and the 59F.M3 HW303 **1812-0MZ** installer image. The isolated ECU has now been scoped. The complete donor network and Proteus board remain untested. The split idle levels argue against directly connecting a high-speed Proteus CAN port.
 
 | Check | Finding |
 |---|---|
@@ -121,7 +123,7 @@ See [HW303 memory support](../docs/memory.md#io-terminal-on-hw303) for the manuf
 | B4 and B17 | Both were powered in the working test. The Punto PDF lists B4 as battery via fuse 18 and B17 as ignition via fuse 16, both 7.5 A on that drawing. Verify them independently and retain the correct protection. |
 | B10, B34 and case | All were grounded simultaneously during the test. B10 is undocumented in the Punto PDF. B34 is a lambda screen. Neither pin is established as a power return. Locate the original ground eyelet and return before using a new harness. |
 | B16 | The operator used B16 for K-Line and obtained valid ECU responses. The Punto PDF says multifunction module. Confirm the vehicle route to diagnostic connector pin 7. On a standard OBD socket 4 and 5 are grounds and 16 is supply. Those socket numbers do not identify ECU pins. |
-| B20 and B29 | Candidate CAN pair. Both are red/white on the PDF. Verify endpoints, polarity and bus topology before connecting anything. |
+| B20 and B29 | B20 rises (CANH) and B29 falls (CANL) on the scoped ECU. Both are red/white on the PDF. Verify endpoints, polarity and bus topology before connecting anything. |
 | A13, A14, A22, A20, A29 | The Punto PDF labels three wires VSS. The Fiat 2000 chart and Doblò diagram support A13 MAP, A14 IAT and A22 reference. They differ over A20 and A29 for the return. Check the intake plug directly. |
 | A9, A17, A18, A19 | The Fiat 2000 stepper entries bracket A9/A18 and A17/A19. The earlier comparison suggested A9/A19 and A17/A18. Establish actual winding pairs on the disconnected motor. |
 | A20, A24, A32 | The sketch omits the cam signal. Trace the cam and throttle connectors. Related wiring suggests cam return, signal and supply respectively. Check shared connections. |

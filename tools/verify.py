@@ -80,7 +80,7 @@ def check_lab(path, entries, version):
     root = ROOT / "lab" / version
     source = {p.relative_to(root).as_posix(): digest(p.read_bytes())
               for p in root.rglob("*") if p.is_file() and p.suffix in
-              {".md", ".go", ".mod", ".html", ".js", ".txt", ".py"}}
+              {".md", ".go", ".mod", ".html", ".js", ".txt", ".py", ".ino", ".h"}}
     programs = {"59FLab-Windows-x64.exe": b"MZ", "59FLab-linux-amd64": b"\x7fELF"}
     prefix = f"59F_Lab_{version}/"
     expected = set(source) | set(programs)
@@ -140,9 +140,9 @@ check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
     COUNTS["archives"] += 1
-    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip"}:
+    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip", "59F_Lab_0.10.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
-    if p.name == "59F_CAN_1.0.zip":
+    if p.name == "59F_CAN_1.1.zip":
         from pack_can import package as can_package
         check(p.read_bytes() == can_package(), "CAN study package matches DBC, guides, checker and examples")
         COUNTS["CAN study packages"] += 1
@@ -171,9 +171,9 @@ for p in (ROOT / "downloads").glob("*.zip"):
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 23 and COUNTS["Lab binaries"] == 20 and COUNTS["KWP ID packages"] == 1
+check(COUNTS["archives"] == 25 and COUNTS["Lab binaries"] == 22 and COUNTS["KWP ID packages"] == 1
       and COUNTS["CAN study packages"] == 1
-      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9")),
+      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9", "0.10")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
     check(ET.parse(p).getroot().tag == "XDFFORMAT", p)
@@ -204,6 +204,9 @@ for pin, row in zip(pins, comparison):
     if row["59M photo label (translated)"] != "n.c.":
         COUNTS["59M labelled pins"] += 1
 check(COUNTS["59M labelled pins"] == 30, "motorcycle pin count")
+for pin, expected in (("B20", "CANH"), ("B29", "CANL")):
+    row = next(r for r in comparison if r["Cavity"] == pin)
+    check(expected in row["Punto loom check"], pin + " measured polarity")
 check({r["Cavity"] for r in comparison
        if r["59F HW303 18080MZ diagnostic bench only"] != "No pin-specific result"}
       == {"B4", "B10", "B16", "B17", "B34"}, "Punto diagnostic bench pins")

@@ -56,7 +56,7 @@ B16,White/Red,Multi Function Control Module,K-Line candidate,Diagnostic line,Gre
 B17,Orange,Ignition On Fuse 16 (7.5A),Ignition feed,Ignition via F16,Grey / frame,Main relay +12 V,Positive together with B4,Positive with B4 during ID test.
 B18,White/Green,Engine Coolant Blower Motor Relay,Fan relay 2,Fan control,Grey / frame,n.c.,No pin-specific result,Check relay and fan speed.
 B19,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
-B20,Red/White,Multi Function Control Module,CAN low candidate,CAN to M01 C37,Grey / frame,CAN (+),No pin-specific result,Fiat polarity unresolved. See B29.
+B20,Red/White,Multi Function Control Module,CAN low candidate,CAN to M01 C37,Grey / frame,CAN (+),No pin-specific result,Scoped B20 CANH rises 0.02 to 4.13 V on dominant. See bench/can/. Check donor polarity independently.
 B21,Green,Signal Earth Lambda 2 Post Cat,Unassigned,Rear signal return,Grey / frame,n.c.,No pin-specific result,Trace sensor return if fitted.
 B22,Yellow,Signal Lambda 1 pre Cat,Pre-cat lambda signal,Front signal,Grey / frame,n.c.,No pin-specific result,Trace sensor signal and B32.
 B23,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
@@ -65,7 +65,7 @@ B25,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specif
 B26,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
 B27,White /Black,AC Refig Pressure Switch,A/C request,A/C circuit,Grey / frame,n.c.,No pin-specific result,Check equipment and request path.
 B28,White/Green,AC Refig Pressure Switch,First pressure request,A/C circuit,Grey / frame,Start button,No pin-specific result,No Fiat starter input established.
-B29,Red/White,Multi Function Control Module,CAN high candidate,CAN to M01 C36,Grey / frame,CAN (−),No pin-specific result,Fiat polarity unresolved. See B20.
+B29,Red/White,Multi Function Control Module,CAN high candidate,CAN to M01 C36,Grey / frame,CAN (−),No pin-specific result,Scoped B29 CANL falls 4.92 to 0.78 V on dominant. See bench/can/. Check donor polarity independently.
 B30,,Unlisted,Unassigned,Not shown in comparison,Grey / frame,n.c.,No pin-specific result,Inspect actual cavity before use.
 B31,Yellow,Signal Lambda 2 Post Cat,Unassigned,Rear signal,Grey / frame,n.c.,No pin-specific result,Trace sensor signal if fitted.
 B32,Green,Signal Earth Lambda 1 pre Cat,Pre-cat lambda return,Front signal return,Grey / frame,n.c.,No pin-specific result,Separate signal return from shield.
