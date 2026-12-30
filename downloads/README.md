@@ -14,6 +14,7 @@ Choose a ZIP below and use GitHub's download button. Extract each package in a s
 
 | Package | Contents |
 |---|---|
+| [59F KWP ID 1.0](59F_KWP_ID_1.0.zip) · [guide](../lab/kwp-id/README.md) · [bench evidence](../bench/1808-0MZ-kwp-start.md) | Python diagnostic ID only, offline log replay and tests. The script has passed virtual serial tests. Physical Windows use remains unverified. |
 | [FIRE 1.2 Speeduino VE](Speeduino_59F_VE.zip) · [method](../analysis/VE.md) | 24 × 12 estimate, detailed data, offline viewer and separate 16 × 16 VE1 table with comparison CSV. No validated tune or ignition map |
 | [FIRE 1.2 Speeduino lambda and spark](Speeduino_59F_targets.zip) · [method](../analysis/speeduino/README.md) | 1812 estimates on the VE1 axes. Choose either lambda or AFR and a separate spark table. Includes the 24 × 12 projections, cell audit and offline viewer. |
 | [59F Lab 0.9](59F_Lab_0.9.zip) · [spare ECU results](../bench/1808-0MZ-lab09.md) | Windows x64, Linux amd64, source and tests. Diagnostics work. Both header tests returned zero bytes. Skip repeats. Offline trace review only for programming and transfer services. |

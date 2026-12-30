@@ -67,6 +67,10 @@ done
 
 The [release readmes](../lab/README.md) include build commands. Run the separate [bench tests](../bench/Bench59/README.md) from the bench directory with its Python dependencies installed. The six tests use synthetic signals.
 
+### Python KWP ID
+
+Run `python3 -B tools/pack_kwp_id.py --check` to execute the offline tests and compare the [package](../downloads/59F_KWP_ID_1.0.zip) with its source and manifest. On Linux with pySerial 3.5, run `python3 -B lab/kwp-id/test_virtual_port.py -v` for four additional virtual serial tests. The [bench report](../bench/1808-0MZ-kwp-start.md) covers the original transcript and previously captured 59F Lab files. See [offline replay](../lab/kwp-id/README.md#offline-replay) to repeat the ID check on a private log.
+
 ### Lab 0.9 session log
 
 The [0.9 guide](../lab/0.9/README.md#session-log-on-the-spare) lists the exact scope. Run these from the repository root with Go 1.22 or later, Linux amd64, Python 3.10 or later, Playwright and Chromium.

@@ -19,6 +19,8 @@ For each memory, keep two independently acquired files and [record their coverag
 
 [Both 0.9 header runs on the spare](../bench/1808-0MZ-lab09.md) returned the same refusal as 0.5 after explicitly requesting normal session 81. The ECU acknowledged the session in all five 0.9 logs. The other three logs contain only diagnostics. The 65 measurement IDs and widths match the [previously successful records](../bench/1808-0MZ-pf1c.csv). No evidence maps those records to ECU EEPROM. Do not repeat these tests for memory access.
 
+The [later Python transcript](../bench/1808-0MZ-kwp-start.md) contains 11 starts with malformed requests and no valid acknowledgement. It establishes no new memory session, denial or power-switch requirement. The [Python ID check](../lab/kwp-id/README.md) is for isolating that framing problem.
+
 ### Decoder v5.5 receiver in Lab 0.7
 
 The [v5.5 receive and file study](../lab/0.7/Decoder.md) explains the 304 KiB representation. The PC inserts 64 KiB of zeros between the first 16 KiB and the remaining 224 KiB of payload. Treat these as file positions. The physical coverage remains unverified. Lab now checks each of the 4,245 modelled data records offline, including each section’s short last record. The four 1812 HW303 files passed replay. No incoming stream from a physical 1808 has been obtained.

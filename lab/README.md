@@ -17,6 +17,10 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 
 **Known 0.4–0.9 limitation.** A [later physical scan](../bench/1808-0MZ-guzzi.md#faults-and-controls) contained three counted faults followed by an extra P1300-like record. These versions reject this layout. Save the scan JSON for review if this happens. A count error is distinct from an empty fault list.
 
+## Python diagnostic companion
+
+The [59F KWP ID check](kwp-id/README.md) reproduces the opening Start and ID exchanges in Python. [Download the script and tests](../downloads/59F_KWP_ID_1.0.zip) or [review the apparent power-on response](../bench/1808-0MZ-kwp-start.md). Existing Lab releases are unchanged. Use the companion only to check the Python connection or replay a raw ID log.
+
 ## Scope
 
 All versions serve a local browser interface. Versions 0.1–0.3 only request identification on the cable. Version 0.4 adds two separate read-only experiments for one isolated bench ECU. It can ask for faults or poll a supported subset of 13 standard OBD parameters. A [later physical 1808 test](../bench/1808-0MZ-lab04.md) matched eight faults and logged ten channels. Three advertised PIDs were unavailable. The 0.4 ZIP and its manual retain the original release-time evidence.

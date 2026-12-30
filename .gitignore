@@ -7,5 +7,6 @@ Thumbs.db
 /captures/
 /backups/
 **/session*.json
+**/59F-kwp-id-*.json
 lab/*/59FLab-*
 lab/*/source/kkllab59*
