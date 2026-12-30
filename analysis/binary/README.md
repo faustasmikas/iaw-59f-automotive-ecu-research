@@ -1,8 +1,10 @@
 # How much of the HW303 binary is defined?
 
-[Download the offline viewer](Viewer.html) · [Coverage by class](coverage.csv) · [All ranges](ranges.csv) · [Switch candidates](switches.csv) · [Instruction annotations](sites.csv)
+[Download the offline viewer](Viewer.html) · [Original gap review](Review.md) · [Review by offset](review.csv) · [Coverage by class](coverage.csv) · [All ranges](ranges.csv) · [Switch candidates](switches.csv) · [Instruction annotations](sites.csv)
 
 **7.90% of the entire 304 KiB file has an XDF definition. The figure rises to 90.36% within the main calibration study window.** These figures measure storage coverage. The project still has many unverified function names and units. There is no defensible percentage for fully understood engine behaviour.
+
+**319 bytes remain unclassified** across 76 ranges. The [first inventory](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/tree/d87d713cbf21dc7ebb47059b368ed92c5b077176/analysis/binary) left 3,462 bytes in 84 gaps. The [review](Review.md) ties 2,920 of those bytes to code or records and identifies 223 more by tentative patterns. The BIN and XDF are unchanged.
 
 The viewer embeds the exact [M3 reference](../../calibration/HW303_1812/Reference/IAW59F_M3_HW303_1812-0MZ_71736339.bin), **IAW 59F.M3 HW303 1812-0MZ**, Fiat 71736339. It came from an installer. Its factory status is unknown. The project car has **1808-0MZ**, Fiat 55181132. A verified full read of that ECU is still missing. Offsets here are zero-based, inclusive file positions in the 311,296-byte export. EEPROM and any bytes outside this file are excluded. Other dump lengths require a separate layout check.
 
@@ -13,26 +15,28 @@ Save the HTML and open it locally or use the [interactive menu](../../interactiv
 - Start at [46BA0](Viewer.html#46BA0), the main fuel divisor. Select a cell to inspect its raw value, row, column and associated breakpoints. The X and Y buttons open the shared axes. The instruction link goes to the call at [3DD16](Viewer.html#3DD16). Purple corners identify annotated instructions.
 - [4440C](Viewer.html#4440C) is the main spark map. [4A622](Viewer.html#4A622) is the 24-point RPM axis used by 26 objects. [4A2A0](Viewer.html#4A2A0) is the primary speed threshold. [43F96](Viewer.html#43F96) shows the software ID.
 - **Coverage report** shows a disjoint count for every class in the selected window. Choose a class to open matching ranges. Selecting a link outside the calibration window restores the whole-file view. The window limits the summary and search. Hex pages can include adjacent bytes for context.
+- **Original gaps** shows the earlier 3,462 bytes and the new evidence for each part. Select **Unclassified** for the remaining 319 bytes or **Differing and unclassified** for just four positions that vary between the references. The result arrows step between matches. Use **Calibration window** to restrict the counts and results to that area.
+- Select [0081E](Viewer.html#0081E) to follow the last Mode 01 jump, [4AB8B](Viewer.html#4AB8B) for the diagnostic group A6, [4AF56](Viewer.html#4AF56) for road speed and [4AF8E](Viewer.html#4AF8E) for fuel level.
 - **Switches** filters the branch candidates. The inspector reports the condition for taking a branch. **Annotated code** filters the program references. One instruction can have several annotations. The inspector also shows the byte from M2, M3, M5 and M7 at the same file offset.
 - Use the arrow keys after selecting a hex byte. Pages advance by 256 bytes on desktop or 128 on narrow screens. Range buttons jump to adjacent classified spans. The 16-bit preview reads from the selected offset, even in the middle of a cell. Use the cell value for the XDF interpretation.
 
 ## Accounting for the whole file
 
-Each byte appears once in [ranges.csv](ranges.csv). There are 2,465 spans. Counts use the exact bytes before rounding. Groups in the viewer can be filtered in several ways, so only the rows of the coverage report should be summed.
+Each byte appears once in [ranges.csv](ranges.csv). There are 2,693 spans. Counts use the exact bytes before rounding. Sum the class rows once. The historical review, cross-file differences and instruction lists overlap the main counts.
 
 | Primary classification | Bytes | File share | Evidence limits |
 |---|---:|---:|---|
 | XDF storage | 24,594 | 7.901% | 1,441 non-overlapping objects |
-| Additional records, vectors, text and patterns | 2,909 | 0.934% | Includes 1,248 bytes of inferred record patterns and 17 bytes read for unclear purposes |
+| Additional records, vectors, text and patterns | 6,056 | 1.945% | Includes both referenced data and inferred layouts |
 | Estimated program region | 182,920 | 58.761% | Includes 29,404 bytes supported only by linear decoding |
 | Common zero window | 65,536 | 21.053% | File offsets 04000–13FFF in the four 1812 exports |
-| Other possible fill | 31,875 | 10.239% | Six residual zero runs selected by a length rule |
-| Unclassified remainder | 3,462 | 1.112% | No assigned class beyond contextual notes |
+| Other possible fill | 31,871 | 10.238% | Six residual zero runs after excluding four referenced bytes |
+| Unclassified remainder | 319 | 0.102% | 76 ranges with context but no supported classification |
 | **Total** | **311,296** | **100%** | |
 
-**The 1.11% remainder does not mean 98.89% of the ECU is understood.** The unknowns also include what many instructions do, the meaning of individual record fields, the purpose of long runs of zeros and which proposed labels hold under real operating conditions.
+**Unclassified means the inventory cannot yet assign a structure or use to a byte.** Many classified bytes still have unknown functions. The program estimate includes code whose behaviour is unclear. A repeated zero can be a runtime input, and a matched table layout can still lack physical units.
 
-The main window is **44026–4AA68** as defined in the [original findings](../../calibration/HW303_1812/Findings.md). Of 27,203 bytes, the XDF covers 24,580. The 2,623 remaining bytes comprise 2,416 possible fill bytes, 199 unclassified bytes, seven bytes with fixed reads and a single extra switch candidate. Three XDF objects at 4AD56, 4B1AC and 4B21C account for 14 more bytes outside the window. The window is a research boundary, not a physical flash sector.
+The main window is **44026–4AA68** as defined in the [original findings](../../calibration/HW303_1812/Findings.md). Of 27,203 bytes, the XDF covers 24,580. The 2,623 remaining bytes comprise 2,416 possible fill bytes, 105 unclassified bytes and 102 bytes with other evidence. Those 102 bytes include 46 new linked bytes, 48 inferred bytes, seven previously identified fixed reads and one extra switch candidate. Three XDF objects at 4AD56, 4B1AC and 4B21C account for 14 more bytes outside the window. This research boundary has no established connection to physical flash sectors.
 
 ### Inside the XDF
 
@@ -74,11 +78,13 @@ The [existing C16x model](../../calibration/HW303_1812/Research/c16.py) supplies
 
 The first two groups total 153,516 bytes (49.32% of the file). Static paths can include unreachable branches. Indirect jumps and data mixed into program space can change this estimate. None of these groups proves what ran on a physical ECU.
 
-[sites.csv](sites.csv) contains **3,688 annotations at 3,292 distinct instructions**, covering **12,706 unique program bytes**, 4.08% of the file or 6.95% of the program estimate. These relate to fixed reads, indexed bases, lookups, axes, diagnostic conversions, test branches and selected landmarks. They overlap the program classes. A known operand or call site describes a specific instruction, not the enclosing function. Counting XDF storage and these annotated instruction bytes together gives 37,300 bytes (11.98% of the file).
+[sites.csv](sites.csv) contains **4,141 annotations at 3,588 distinct instructions**, covering **13,762 unique program bytes**, 4.42% of the file or 7.52% of the program estimate. These relate to fixed reads, indexed bases, lookups, axes, diagnostic conversions, test branches, record selection and selected landmarks. They overlap the program classes. The instruction links identify local uses. Understanding the enclosing function requires more evidence. Counting XDF storage and these annotated instruction bytes together gives 38,356 bytes (12.32% of the file).
 
 ### Other data and possible fill
 
-The extra evidence covers 512 vector bytes, 496 bytes of [RAM defaults](../../calibration/HW303_1812/Evidence/Learned_defaults.csv), 434 fixed and diagnostic record bytes, 201 bytes of identification, checksum pairs and text, 17 bytes with fixed references, the unresolved 4866A byte and 1,248 bytes of inferred patterns. The patterns include 113 six-byte rows at 00200 and two lists of small IDs and potential code pointers at 004E8 and 0057E. Their destinations match instruction boundaries. Their detailed uses are unverified.
+The original 2,909 bytes include 512 vector bytes, 496 bytes of [RAM defaults](../../calibration/HW303_1812/Evidence/Learned_defaults.csv), 434 fixed and diagnostic record bytes, 201 bytes of identification, checksum pairs and text, 17 bytes with fixed references, the unresolved 4866A byte and 1,248 bytes first identified by pattern. The latter include 113 six-byte rows at 00200 and two ID lists at 004E8 and 0057E. The original classification of these lists is retained for comparison. The review found further support for 0057E in the individual and grouped diagnostic lookups.
+
+The review adds 3,143 bytes from the old gaps and four bytes from the previous fill estimate. See the [reconciliation and field evidence](Review.md) for the breakdown. Jump-table targets are annotations. The three historical program traversal classes stay fixed for comparison.
 
 The gap is consistent with the [304 KiB layout study](../../calibration/HW303_checksum/README.md). After reserving all higher-priority claims, the builder looks for remaining runs of at least 64 consecutive 00 or FF bytes identical across the four files. The threshold is an analysis choice. The six matches are all zeros. The four images share one program and M5 and M7 share a calibration. Agreement is not independent hardware verification. **No fill candidate establishes safe free space.** The zero prefix at 00A64 and the zero correction tables have separate RAM-copy evidence and remain classified as data.
 

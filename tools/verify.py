@@ -238,6 +238,25 @@ for row in byte_ranges:
 check((end, xdf_bytes, main_bytes) == (0x4C000, 24594, 24580), "HW303 XDF byte coverage")
 check(len(read_csv("analysis/binary/switches.csv")) == 129, "HW303 switch candidates")
 COUNTS["HW303 classified ranges"] = len(byte_ranges)
+review = read_csv("analysis/binary/review.csv")
+by_first = {r["First"]:r for r in byte_ranges}
+classes, prior, positions = Counter(), {}, set()
+for line in review:
+    lo, hi = (int(line[k],16) for k in ("Original first","Original last inclusive"))
+    start, stop = (int(line[k],16) for k in ("First","Last inclusive"))
+    check(lo <= start <= stop <= hi and prior.get((lo,hi),lo) == start, "HW303 original gap continuity")
+    prior[lo,hi] = stop+1
+    classes[line["Evidence"]] += stop+1-start
+    current = by_first[line["First"]]
+    check(all(current[k] == line[k] for k in ("Last inclusive","Bytes","Class","Name","Description")),
+          "HW303 review row differs from inventory")
+    for offset in line["Positions varying across 1812 files"].split():
+        check(start <= int(offset,16) <= stop, "HW303 cross-file difference outside row")
+        positions.add(offset)
+check(len(prior) == 84 and all(b+1==end for (a,b),end in prior.items()), "HW303 original gap coverage")
+check(classes == {"Linked":2920,"Inferred":223,"Unclassified":319} and len(positions) == 21,
+      "HW303 gap evidence totals")
+COUNTS["HW303 original gaps"] = len(prior)
 check(len(read_csv("analysis/59F_1812_load_grid.csv")) == 288, "load grid")
 check(len(read_csv("analysis/59F_1812_VE_detail.csv")) == 288, "VE detail")
 matrix = list(csv.reader((ROOT / "analysis/59F_1812_VE.csv").read_text().splitlines()))

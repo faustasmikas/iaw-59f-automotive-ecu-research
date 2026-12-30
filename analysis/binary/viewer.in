@@ -39,6 +39,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visib
 .stat .caps{display:flex;align-items:center;gap:6px}
 .dot{display:inline-block;width:10px;height:10px;flex-shrink:0;border-radius:3px;border:1px solid #0001}
 #plot{position:relative;background:#edf1f3;border:1px solid #c9d7dd}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#pins i{position:absolute;display:block;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid white;box-shadow:0 0 0 1px #162c3440}
+#pinNote{margin:2px 0;color:var(--muted);font-size:12px}
 canvas{display:block;width:100%;height:clamp(106px,12vw,162px);image-rendering:pixelated;cursor:crosshair}
 #cursor{position:absolute;height:13px;width:13px;border:2px solid white;box-shadow:0 0 0 1.5px #132631,inset 0 0 0 1px #132631;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
 #plotInfo{font-size:12px;margin:5px 0;color:var(--muted);gap:4px}
@@ -46,13 +49,23 @@ canvas{display:block;width:100%;height:clamp(106px,12vw,162px);image-rendering:p
 .legend{gap:3px 11px;margin-top:8px}
 .legend button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:2px;font:550 12px system-ui}
 .legend button[aria-pressed=true]{box-shadow:0 0 0 1px var(--ink)}
+.review{margin-top:11px;padding:10px 12px;border-radius:7px;background:#f0f5f6}
+.review p{font-size:13px;color:#3a525c}
+.review .tabs{margin-top:8px;gap:6px}
+.review button{font-size:12px;padding:5px 8px}
+.review button strong{font-family:var(--mono)}
+.review .diff{color:#874906}
+.review .diff[aria-pressed=true]{color:white}
 #toolbar{margin:14px 0 10px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px}
 #search,#filter{width:100%;min-width:0}
 #addr{width:106px;font-family:var(--mono)}
 .head{margin-bottom:12px}
 .head button,.toolbar button{font-size:13px}
 #msg{color:#9e3f19;font-weight:650}
-#matches{margin-bottom:10px;display:flex;gap:6px;align-items:center}
+#matches{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#matches button{padding:6px 10px}
+#matches #count{font-size:12px}
+@media(max-width:570px){#matches #found{flex-basis:100%;order:-1}#matches #count{margin-right:auto}}
 #found{min-width:0;flex:1;font-family:var(--mono);font-size:13px}
 #matches[hidden], [hidden]{display:none!important}
 #workspace{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:12px}
@@ -79,6 +92,11 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 .numbers b{display:block;font:700 15px var(--mono)}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
 .chips button,.marker button{padding:4px 7px;font:600 12px var(--mono);color:#006450;background:#f0f8f6;border:1px solid #b5d6cd}
+.chips .off{color:#586570;background:#f2f4f5;border-color:#cdd5da}
+.chips .current{outline:2px solid #007460}
+#inspect .excerpt{border-left:3px solid #b77c28;padding:3px 8px;margin:9px 0;background:#fff7e8}
+#inspect .excerpt p{margin:2px 0;font-size:12px;color:#6b490a}
+#inspect details{margin:6px 0}
 .secondary{font-size:13px}
 footer{padding:14px 2px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 dialog{max-width:min(95vw,840px);max-height:92vh;width:100%;border:1px solid var(--line);color:inherit;border-radius:12px;padding:0}
@@ -107,19 +125,21 @@ summary{cursor:pointer;font-weight:600}
 <div class="row"><div><h3 id="caption">Flash file</h3><p class="note">Installer reference 71736339 · The 1808-0MZ donor remains unread.</p></div>
 <div class="tabs"><button id="all" aria-pressed="true">Whole file</button><button id="cal" aria-pressed="false">Calibration window</button></div></div>
 <div id="stats"></div>
-<div id="plot"><canvas id="map" aria-label="Byte overview. Click a region to inspect it or use the hex address controls below."></canvas><i id="cursor"></i></div>
+<div id="plot"><canvas id="map" aria-label="Byte overview. Click a region to inspect it or use the hex address controls below."></canvas><div id="pins" aria-hidden="true"></div><i id="cursor"></i></div>
 <div id="plotInfo" class="row num"><b id="lo"></b><span id="hover"></span><b id="hi"></b></div>
+<p id="pinNote" hidden>Dots enlarge nearby matches. Use the result arrows to inspect adjacent positions separately.</p>
 <div id="legend" class="legend"></div>
+<div id="review" class="review" hidden></div>
 </section>
 <div id="toolbar">
 <input id="search" type="search" placeholder="Find maps, signals, switches or code…" aria-label="Search labels and notes">
 <select id="filter" aria-label="Filter visible ranges"></select>
 <form class="jump" id="jump"><input id="addr" autocomplete="off" spellcheck="false" aria-label="Hexadecimal file offset"><button type="submit" class="primary">Go to hex</button><button type="button" id="back" title="Previous selection">Back</button></form>
 </div>
-<div id="matches" hidden><span id="count" class="num"></span><select id="found" aria-label="Matching ranges and instructions"></select><button id="reset">Clear</button></div>
+<div id="matches" hidden><span id="count" class="num"></span><select id="found" aria-label="Matching ranges and instructions"></select><button id="prevHit" aria-label="Previous result" title="Previous result">‹</button><button id="nextHit" aria-label="Next result" title="Next result">›</button><button id="reset">Clear</button></div>
 <p id="msg" role="status"></p>
 <div id="workspace">
-<section class="panel" id="hex"><div class="head"><h3>Hex bytes</h3><div class="tabs"><button id="prev" title="Previous page">− Page</button><button id="next" title="Next page">+ Page</button><button id="prior" title="Previous byte range">‹ Range</button><button id="later" title="Next byte range">Range ›</button></div></div>
+<section class="panel" id="hex"><div class="head"><h3>Hex bytes</h3><div class="tabs"><button id="prev" title="Previous page">− Page</button><button id="next" title="Next page">+ Page</button><button id="prevRange" title="Previous byte range">‹ Range</button><button id="later" title="Next byte range">Range ›</button></div></div>
 <div id="rows" aria-label="Hexadecimal bytes"></div>
 <div class="endnotes"><small>Underlines mark the selected range. Purple corners mark annotated instructions. Select a byte or use the arrow keys to move.</small>
 <div class="chips" id="quick"></div></div></section>
@@ -129,6 +149,7 @@ summary{cursor:pointer;font-weight:600}
 </main>
 <dialog id="report"><div class="head"><h2>Which bytes have definitions?</h2><button id="close">Close</button></div><section>
 <p id="basis"></p>
+<div id="gapReport" class="review"></div>
 <div id="totals"></div>
 <h3>How to interpret the colours</h3>
 <p><b>XDF</b> counts each calibration byte once, even when many maps use the same axis. Some function names come from HW023. No switch has been bench-validated here.</p>
@@ -143,7 +164,7 @@ summary{cursor:pointer;font-weight:600}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const {key:K,ranges:R,marks:M,sha,size:N,split,window:W,data,tails}=JSON.parse($('payload').textContent);
+const {key:K,ranges:R,marks:M,sha,size:N,split,window:W,data,tails,observed}=JSON.parse($('payload').textContent);
 const decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 const bytes=decode(data), variants=Object.fromEntries(Object.entries(tails).map(([k,s])=>[k,decode(s)]));
 const hex=(n,l=5)=>n.toString(16).toUpperCase().padStart(l,'0'),h=n=>hex(n,2),fmt=n=>n.toLocaleString('en-US');
@@ -164,23 +185,42 @@ for(const m of M)for(let i=m[0];i<m[0]+m[1];i++){
 const region=a=>R[owners[a]], canvas=$('map'),ctx=canvas.getContext('2d');
 const code=['root','call','linear'],gates=['gate','proposed','open','othergate'];
 const xdf=Object.keys(K).filter(k=>K[k][1]==='XDF');
-const filters={xdf,program:code,switches:gates,zero:['gap','fill'],uncertain:['unknown'],surfaces:['map','curve'],identified:['vector','meta','default','data','read','pattern']};
-const groups=[['xdf','XDF objects','map'],['surfaces','Maps and curves','curve'],['axis','Axes','axis'],['scalar','Scalars','scalar'],['switches','Switches','gate'],['program','Program','root'],['marked','Annotated code','pattern'],['identified','Other data','meta'],['zero','Gap and fill','gap'],['unknown','Unknown','unknown']];
+const filters={xdf,program:code,switches:gates,zero:['gap','fill'],surfaces:['map','curve'],identified:Object.keys(K).filter(k=>K[k][1]==='Other evidence')};
+const reviewKeys={prior:'Original gaps',linked:'Linked',shaped:'Inferred',unknown:'Unclassified',changed:'Differing bytes',openDiff:'Differing and unclassified'};
+const groups=[['xdf','XDF objects','map'],['surfaces','Maps and curves','curve'],['axis','Axes','axis'],['scalar','Scalars','scalar'],['switches','Switches','gate'],['program','Program','root'],['marked','Annotated code','pattern'],['identified','Other data','meta'],['zero','Gap and fill','gap'],['unknown','Unclassified','unknown'],['prior','Original gaps','shaped']];
 
 let lo=0,hi=N,width=1024,addr=0x46BA0,cols=16,base=0,historyList=[],hits=[],sizes={};
-const mode=()=>lo>0, pct=n=>(100*n/(hi-lo)).toFixed(n&&100*n/(hi-lo)<0.1?4:2)+'%';
+const mode=()=>lo>0, pct=n=>(100*n/(hi-lo)).toFixed(n&&100*n/(hi-lo)<1?4:2)+'%';
 const valid=a=>Number.isInteger(a)&&a>=0&&a<N;
 const keysFor=f=>filters[f]||[f];
+const isDiff=f=>f==='changed'||f==='openDiff';
+function inFilter(r,f){
+ if(!f)return true;
+ if(f==='prior')return !!r.prior;
+ if(f==='linked')return r.evidence==='Linked';
+ if(isDiff(f))return r.different?.length&&(f==='changed'||r.k==='unknown');
+ return keysFor(f).includes(r.k);
+}
+function gapSummary(f=''){
+ const counts=Object.fromEntries(Object.keys(reviewKeys).map(k=>[k,0])),originals=new Set();
+ for(const r of R)if(r.prior&&r.b>lo&&r.a<hi){
+  originals.add(r.prior[0]);
+  for(const key in counts)if(inFilter(r,key))counts[key]+=isDiff(key)?r.different.filter(a=>lo<=a&&a<hi).length:Math.min(r.b,hi)-Math.max(r.a,lo);
+ }
+ return '<p><b>'+fmt(counts.prior)+' bytes in '+originals.size+' original gaps.</b> Linked bytes have code or record evidence. Inferred layouts still need confirmation. Differences compare four 1812 files and overlap these counts.</p><div class="tabs">'+
+ Object.entries(reviewKeys).map(([key,title])=>'<button data-review="'+key+'" class="'+(isDiff(key)?'diff':'')+'" aria-pressed="'+(key===f)+'">'+title+' <strong>'+fmt(counts[key])+' B</strong></button>').join('')+'</div>';
+}
 function init(){
  $('sha').textContent='SHA-256  '+sha;
  $('filter').add(new Option('All byte classes',''));
  for(const [id,name] of groups)if(filters[id]||id==='marked')$('filter').add(new Option(name,id));
+ for(const [k,name] of Object.entries(reviewKeys))if(!K[k])$('filter').add(new Option(name,k));
  for(const [k,[name]] of Object.entries(K))$('filter').add(new Option(name,k));
  for(const [id,name,k] of groups){
   let btn=document.createElement('button');btn.dataset.group=id;btn.innerHTML=dot(id==='marked'?'#755394':K[k][2])+name;
   btn.onclick=()=>applyFilter($('filter').value===id?'':id);$('legend').append(btn);
  }
- $('quick').innerHTML=[[0,'Vectors'],[0x14046,'Startup'],[0x43f96,'ID'],[0x4440c,'Spark'],[0x46ba0,'Fuel'],[0x4a622,'RPM axis'],[0x4a2a0,'Limiter'],[0x4866a,'Unresolved switch']].map(([a,label])=>chip(a,label)).join('');
+ $('quick').innerHTML=[[0,'Vectors'],[0x14046,'Startup'],[0x43f96,'ID'],[0x4440c,'Spark'],[0x46ba0,'Fuel'],[0x4a622,'RPM axis'],[0x4a2a0,'Limiter'],[0x4866a,'Unresolved switch'],[0x4ab8b,'Group A6'],[0x4af56,'Speed input'],[0x4af8e,'Fuel level']].map(([a,label])=>chip(a,label)).join('');
 }
 function paint(){
  const f=$('filter').value,q=$('search').value.trim();
@@ -189,7 +229,7 @@ function paint(){
  ctx.fillStyle='#f0f4f5';ctx.fillRect(0,0,width,canvas.height);
  for(const [i,r] of R.entries()){
   if(r.b<=lo||r.a>=hi)continue;
-  ctx.fillStyle=f==='marked'||((f||q)&&!match.has(i))?'#e0e7eb':K[r.k][2];
+  ctx.fillStyle=f==='marked'||isDiff(f)||((f||q)&&!match.has(i))?K[r.k][2]+'28':K[r.k][2];
   let p=Math.max(lo,r.a)-lo, end=Math.min(hi,r.b)-lo;
   while(p<end){let len=Math.min(width-p%width,end-p);ctx.fillRect(p%width,Math.floor(p/width),len,1);p+=len}
  }
@@ -197,7 +237,15 @@ function paint(){
   ctx.fillStyle='#755394';
   for(const [a] of hits){for(let j=0;j<marked.get(a)[0][1];j++)ctx.fillRect((a+j-lo)%width,Math.floor((a+j-lo)/width),1,1)}
  }
+ if(isDiff(f))for(const [a] of hits){
+  ctx.fillStyle=K[region(a).k][2];ctx.fillRect((a-lo)%width,Math.floor((a-lo)/width),1,1);
+ }
+ const pins=hits.length>0&&(f in reviewKeys||hits.length<=100);
+ $('pinNote').hidden=!pins;
+ $('pins').innerHTML=pins?hits.map(([a])=>'<i style="left:'+((a-lo)%width+.5)*100/width+'%;top:'+(Math.floor((a-lo)/width)+.5)*100/canvas.height+'%;background:'+K[region(a).k][2]+'"></i>').join(''):'';
  for(const btn of $('legend').children)btn.setAttribute('aria-pressed',btn.dataset.group===f);
+ $('review').hidden=!(f in reviewKeys);
+ if(!$('review').hidden)$('review').innerHTML=gapSummary(f);
 }
 function summary(){
  const n=hi-lo;
@@ -207,11 +255,12 @@ function summary(){
  $('lo').textContent=hex(lo);$('hi').textContent=hex(hi-1);
  $('all').setAttribute('aria-pressed',!mode());$('cal').setAttribute('aria-pressed',mode());
  const sum=keys=>keys.reduce((s,k)=>s+sizes[k],0);
- let stats=mode()?[['XDF coverage',xdf,'map'],['Other evidence',['read','othergate'],'meta'],['Possible fill',['fill'],'fill'],['Unclassified',['unknown'],'unknown']]:
- [['XDF coverage',xdf,'map'],['Other evidence',[...filters.identified,'othergate'],'meta'],['Program estimate',code,'root'],['Gap + possible fill',['gap','fill'],'gap'],['Unclassified',['unknown'],'unknown']];
+ let stats=mode()?[['XDF coverage',xdf,'map'],['Other evidence',filters.identified,'meta'],['Possible fill',['fill'],'fill'],['Unclassified',['unknown'],'unknown']]:
+ [['XDF coverage',xdf,'map'],['Other evidence',filters.identified,'meta'],['Program estimate',code,'root'],['Gap + possible fill',['gap','fill'],'gap'],['Unclassified',['unknown'],'unknown']];
  $('stats').classList.toggle('zoom',mode());
  $('stats').innerHTML=stats.map(([name,keys,k])=>'<div class="stat"><div class="caps">'+dot(K[k][2])+name+'</div><strong>'+pct(sum(keys))+'</strong><small>'+fmt(sum(keys))+' B</small></div>').join('');
  $('basis').textContent=fmt(n)+' bytes from 0x'+hex(lo)+' to 0x'+hex(hi-1)+', inclusive. Each byte belongs to one class. Percentages are rounded.';
+ $('gapReport').innerHTML=gapSummary();
  $('markerStats').textContent=mode()?'Instruction annotations are visible in Whole file.':'Annotated code overlays '+fmt(marked.size)+' unique bytes ('+pct(marked.size)+'). It identifies specific instructions connected to this research. It does not imply full understanding of the enclosing functions.';
  let body='';
  for(const group of new Set(Object.values(K).map(v=>v[1]))){
@@ -231,16 +280,21 @@ function filter(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value,match=keysFor(f);
  hits=[];
  if(q||f){
-  for(const r of R)if(r.b>lo&&r.a<hi&&(!f||match.includes(r.k))&&
-   (!q||[hex(r.a),r.title,r.note,r.obj?.category,K[r.k][0]].join(' ').toLowerCase().includes(q)))hits.push([Math.max(lo,r.a),r.title]);
+  for(const r of R)if(r.b>lo&&r.a<hi&&inFilter(r,f)){
+   const label=[r.title,r.note,r.obj?.category,K[r.k][0],r.evidence].join(' ').toLowerCase();
+   for(const a of isDiff(f)?r.different:[Math.max(lo,r.a)]){
+    if(a>=lo&&a<hi&&(!q||label.includes(q)||hex(a).toLowerCase().includes(q)))hits.push([a,r.title]);
+   }
+  }
   if(q||f==='marked')for(const [i,,s] of M)if(i>=lo&&i<hi&&(!f||f==='marked'||match.includes(region(i).k))&&s.toLowerCase().includes(q))hits.push([i,'Code · '+s]);
  }
  $('matches').hidden=!q&&!f;
- $('count').textContent=hits.length+' matches';
+ $('count').textContent=hits.length+(isDiff(f)?' byte positions':(f in reviewKeys?' ranges':' matches'));
  $('found').replaceChildren(...hits.map(([a,t])=>new Option(hex(a)+'  '+t,a)));
  $('found').disabled=!hits.length;
  paint();
  if(hits.length)go(hits[0][0]);
+ else updateHitButtons();
 }
 function applyFilter(f){$('search').value='';$('filter').value=f;filter()}
 function pointer(){
@@ -250,6 +304,14 @@ function pointer(){
 }
 function at(e){
  let box=canvas.getBoundingClientRect();
+ if(!$('pinNote').hidden){
+  let best=81,pin;
+  for(const [a] of hits){
+   const dx=e.clientX-box.x-((a-lo)%width+.5)*box.width/width,dy=e.clientY-box.y-(Math.floor((a-lo)/width)+.5)*box.height/canvas.height;
+   if(dx*dx+dy*dy<best){best=dx*dx+dy*dy;pin=a}
+  }
+  if(pin!==undefined)return pin;
+ }
  return Math.min(hi-1,lo+Math.floor((e.clientX-box.x)*width/box.width)+width*Math.floor((e.clientY-box.y)*canvas.height/box.height));
 }
 function chip(a,name){return '<button data-go="'+a+'" title="'+esc(region(a).title)+'">'+esc(name||hex(a))+'</button>'}
@@ -257,12 +319,46 @@ function readInt(a,w,s){
  if(a+w>N)return '—';
  return new DataView(bytes.buffer)[(s?'getInt':'getUint')+(w*8)](a,true)
 }
+function evidence(r){
+ let html='';
+ if(r.prior){
+  const [a,b]=r.prior;
+  html+='<div class="excerpt"><p><b>'+r.evidence+'</b> · original gap '+hex(a)+'–'+hex(b-1)+' ('+fmt(b-a)+' B)</p>'+
+    (r.different.length?'<p>'+r.different.length+' byte position'+(r.different.length===1?'':'s')+' in this range differ'+(r.different.length===1?'s':'')+' across the four files.</p>':'')+'</div>';
+ }
+ if(r.targets){
+  const j=(addr-r.a)>>1,t=r.targets[j],index=(r.firstIndex||0)+j;
+  html+='<div class="chips">Index '+h(index)+' · word '+hex(readInt(r.a+2*j,2,false),4)+' '+chip(t,'Jump to '+hex(t))+'</div>';
+ }
+ if(r.members){
+  html+='<p class="micro">Select an ID to see its handler. Widths come from the 1808 bench. Grey entries have a clear bit in the 1812 mask.</p><div class="chips">';
+  html+=r.members.map(([id,n,rec],i)=>'<button data-go="'+rec+'" class="'+(n?'':'off ')+(addr===r.a+i?'current':'')+'" title="Record '+hex(rec)+'">'+h(id)+' · '+(n?n+' B':'off')+'</button>').join('');
+  const id=r.members[addr-r.a][0],a=0x48696+(id>>3);
+  html+='</div><div class="chips">'+chip(a,'ID '+h(id)+' · mask '+hex(a)+' bit '+(id%8))+'</div>';
+ }
+ if(r.localMask){
+  html+='<p class="micro">One bit per ID. The 1808 column shows the separate bench result.</p><table><thead><tr><th>Local ID</th><th>Bit</th><th>1812</th><th>1808</th></tr></thead><tbody>';
+  for(let bit=0;bit<8;bit++){
+   const id=(addr-r.a)*8+bit,n=observed[id];
+   html+='<tr><td>'+h(id)+'</td><td>'+bit+'</td><td>'+((bytes[addr]>>bit)&1)+'</td><td>'+(n===undefined?'Untested':n?n+' B':'NRC 12')+'</td></tr>';
+  }
+  html+='</tbody></table>';
+ }
+ if(r.sites?.length)html+='<div class="chips">Code sites '+r.sites.map(i=>chip(i)).join('')+'</div>';
+ return html;
+}
 function inspect(){
  const r=region(addr), o=r.obj,k=K[r.k],links=r.links||[],num=(name,val)=>'<div><span class="caps">'+name+'</span><b>'+val+'</b></div>';
  $('inspect').style.borderColor=k[2];
  let html='<div class="result"><span class="caps">'+esc(k[0])+'</span><span class="frag">'+hex(r.a)+'–'+hex(r.b-1)+' · '+fmt(r.b-r.a)+' B</span></div>';
  html+='<h2 style="margin-top:10px">'+esc(r.title)+'</h2><p>'+esc(r.note)+'</p>';
- for(const [i,n,label,dest] of marked.get(addr)||[]){
+ html+=evidence(r);
+ const sites=marked.get(addr)||[];
+ if(sites.length>3){
+  const [i,n]=sites[0];
+  html+='<div class="marker"><b>'+hex(i)+' · '+sites.length+' related entries</b><p class="num">'+[...bytes.slice(i,i+n)].map(h).join(' ')+'</p><div class="chips">'+
+    sites.map(([,,label,dest])=>dest===null?esc(label):chip(dest,hex(dest)+' · '+label)).join('')+'</div></div>';
+ }else for(const [i,n,label,dest] of sites){
   html+='<div class="marker"><b>'+hex(i)+' · '+esc(label)+'</b><p class="num">'+[...bytes.slice(i,i+n)].map(h).join(' ')+'</p>'+(dest!=null?chip(dest,'Related data · '+hex(dest)):'')+'</div>';
  }
  if(o){
@@ -282,7 +378,8 @@ function inspect(){
  if(r.tests?.length){
   html+='<hr><h3>Byte tested by a branch</h3><p class="secondary">Load site and condition for taking the branch. This alone does not establish the enabled state.</p><div class="chips">'+r.tests.map(([a,t])=>chip(a,hex(a)+' · '+t)).join('')+'</div>';
  }
- if(links.length)html+='<div class="chips">Related offsets '+links.map(i=>chip(i)).join('')+'</div>';
+ const related=links.filter(a=>!r.targets?.includes(a));
+ if(related.length)html+='<div class="chips">Related offsets '+related.map(i=>chip(i)).join('')+'</div>';
  html+='<hr><div class="row"><h3>Byte at 0x'+hex(addr)+'</h3><code>'+bytes[addr].toString(2).padStart(8,'0')+'</code></div>';
  html+='<div class="numbers">'+num('Hex',h(bytes[addr]))+num('U8',bytes[addr])+num('U16 LE',readInt(addr,2,false))+num('S16 LE',readInt(addr,2,true))+'</div>';
  html+='<p class="micro">Word previews start at the selected byte, even across a field boundary.</p>';
@@ -310,7 +407,7 @@ function drawHex(){
  }
  $('rows').innerHTML=html;
  $('prev').disabled=base===0;$('next').disabled=base+size>=N;
- $('prior').disabled=!r.a;$('later').disabled=r.b===N;
+ $('prevRange').disabled=!r.a;$('later').disabled=r.b===N;
 }
 function go(a,push=true){
  if(!valid(a)){$('msg').textContent='Enter a hexadecimal offset from 00000 through 4BFFF.';return}
@@ -320,24 +417,46 @@ function go(a,push=true){
  addr=a;$('addr').value=hex(a);$('back').disabled=!historyList.length;
  if(!$('matches').hidden){
   const idx=hits.findIndex(x=>x[0]===a);
-  $('found').selectedIndex=idx>=0?idx:hits.findIndex(x=>x[0]===region(a).a);
+  $('found').selectedIndex=idx>=0||isDiff($('filter').value)?idx:hits.findIndex(x=>x[0]===region(a).a);
+  updateHitButtons();
  }
  pointer();drawHex();inspect();
 }
-$('all').onclick=()=>{setScope(false);go(addr)};
-$('cal').onclick=()=>{setScope(true);go(addr>=lo&&addr<hi?addr:0x46BA0)};
+function updateHitButtons(){
+ const i=$('found').selectedIndex;
+ $('prevHit').disabled=i<=0;
+ $('nextHit').disabled=!hits.length||i===hits.length-1;
+}
+function moveHit(step){
+ const i=$('found').selectedIndex+step;
+ if(i>=0&&i<hits.length){
+  go(hits[i][0]);
+  $('found').selectedIndex=i;
+  updateHitButtons();
+ }
+}
+function changeScope(cal){
+ const key=$('filter').value;
+ setScope(cal);
+ go(addr>=lo&&addr<hi?addr:0x46BA0);
+ if(key in reviewKeys)applyFilter(key);
+}
+$('all').onclick=()=>changeScope(false);
+$('cal').onclick=()=>changeScope(true);
 $('search').oninput=filter;$('filter').onchange=filter;$('reset').onclick=()=>applyFilter('');
-$('found').onchange=e=>go(Number(e.target.value));
+$('found').onchange=()=>moveHit(0);
+$('prevHit').onclick=()=>moveHit(-1);$('nextHit').onclick=()=>moveHit(1);
 $('coverage').onclick=()=>$('report').showModal();$('close').onclick=()=>$('report').close();
 $('jump').onsubmit=e=>{e.preventDefault();const s=$('addr').value.trim();go(/^(0x)?[0-9a-f]{1,6}$/i.test(s)?parseInt(s,16):NaN)};
 $('back').onclick=()=>{if(historyList.length)go(historyList.pop(),false)};
 $('prev').onclick=()=>go(Math.max(addr-16*cols,0));$('next').onclick=()=>go(Math.min(N-1,addr+16*cols));
-$('prior').onclick=()=>go(R[owners[addr]-1].a);$('later').onclick=()=>go(region(addr).b);
+$('prevRange').onclick=()=>go(R[owners[addr]-1].a);$('later').onclick=()=>go(region(addr).b);
 canvas.onclick=e=>go(at(e));canvas.onmousemove=e=>{let i=at(e);if(valid(i))$('hover').textContent=hex(i)+' · '+region(i).title};
 canvas.onmouseleave=pointer;
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
+ if(b.dataset.review){$('report').close();applyFilter(b.dataset.review)}
  if(b.dataset.class){$('report').close();applyFilter(b.dataset.class)}
  if(b.dataset.go!==undefined){
   const focus=$('rows').contains(b);
@@ -355,5 +474,6 @@ window.addEventListener('resize',()=>{if((innerWidth<=570)!==(cols===8))drawHex(
 const initial=location.hash.slice(1);
 if(/^[0-9a-f]{1,5}$/i.test(initial)&&valid(parseInt(initial,16)))addr=parseInt(initial,16);
 init();setScope(false);go(addr);
+if(Object.hasOwn(reviewKeys,initial))applyFilter(initial);
 </script>
 </body></html>

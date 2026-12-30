@@ -128,7 +128,11 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x001F8,0x001FB,4,Other evidence,Vector entries,Vector slot 126,Far transfer to a program entry. Interrupt assignment unverified.,,,
 0x001FC,0x001FF,4,Other evidence,Vector entries,Vector slot 127,Far transfer to a program entry. Interrupt assignment unverified.,,,
 0x00200,0x004A5,678,Other evidence,Record patterns · inferred,113 repeated six-byte records,"Each starts with 05 00, then two words resembling a RAM address and size. Purpose unverified.",,,
-0x004A6,0x004E7,66,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x004A6,0x004A7,2,Unresolved,Unclassified bytes,Unclassified at 004A6,Two zeros separate the 113 repeated records from the next jump table.,,,
+0x004A8,0x004B1,10,Other evidence,Bounded jump tables,Jump table at 004A8,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x004B2,0x004C7,22,Other evidence,Bounded jump tables,Jump table at 004B2,"11 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x004C8,0x004D7,16,Other evidence,Bounded jump tables,Jump table at 004C8,"8 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x004D8,0x004E7,16,Other evidence,Bounded jump tables,Jump table at 004D8,"8 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
 0x004E8,0x004ED,6,Other evidence,Record patterns · inferred,Possible dispatch record 10,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
 0x004EE,0x004F3,6,Other evidence,Record patterns · inferred,Possible dispatch record 2C,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
 0x004F4,0x004F9,6,Other evidence,Record patterns · inferred,Possible dispatch record 21,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
@@ -150,82 +154,97 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x00554,0x00559,6,Other evidence,Record patterns · inferred,Possible dispatch record 08,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
 0x0055A,0x0055F,6,Other evidence,Record patterns · inferred,Possible dispatch record 09,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
 0x00560,0x00565,6,Other evidence,Record patterns · inferred,Possible record terminator,FF followed by five zero bytes at the end of the repeated pattern.,,,
-0x00566,0x0057D,24,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
-0x0057E,0x00583,6,Other evidence,Record patterns · inferred,Possible dispatch record 30,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00584,0x00589,6,Other evidence,Record patterns · inferred,Possible dispatch record 31,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0058A,0x0058F,6,Other evidence,Record patterns · inferred,Possible dispatch record 32,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00590,0x00595,6,Other evidence,Record patterns · inferred,Possible dispatch record 33,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00596,0x0059B,6,Other evidence,Record patterns · inferred,Possible dispatch record 34,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0059C,0x005A1,6,Other evidence,Record patterns · inferred,Possible dispatch record 35,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005A2,0x005A7,6,Other evidence,Record patterns · inferred,Possible dispatch record 36,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005A8,0x005AD,6,Other evidence,Record patterns · inferred,Possible dispatch record 37,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005AE,0x005B3,6,Other evidence,Record patterns · inferred,Possible dispatch record 38,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005B4,0x005B9,6,Other evidence,Record patterns · inferred,Possible dispatch record 39,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005BA,0x005BF,6,Other evidence,Record patterns · inferred,Possible dispatch record 3A,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005C0,0x005C5,6,Other evidence,Record patterns · inferred,Possible dispatch record 3B,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005C6,0x005CB,6,Other evidence,Record patterns · inferred,Possible dispatch record 3C,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005CC,0x005D1,6,Other evidence,Record patterns · inferred,Possible dispatch record 3D,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005D2,0x005D7,6,Other evidence,Record patterns · inferred,Possible dispatch record 3E,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005D8,0x005DD,6,Other evidence,Record patterns · inferred,Possible dispatch record 3F,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005DE,0x005E3,6,Other evidence,Record patterns · inferred,Possible dispatch record 40,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005E4,0x005E9,6,Other evidence,Record patterns · inferred,Possible dispatch record 41,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005EA,0x005EF,6,Other evidence,Record patterns · inferred,Possible dispatch record 42,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005F0,0x005F5,6,Other evidence,Record patterns · inferred,Possible dispatch record 43,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005F6,0x005FB,6,Other evidence,Record patterns · inferred,Possible dispatch record 44,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x005FC,0x00601,6,Other evidence,Record patterns · inferred,Possible dispatch record 45,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00602,0x00607,6,Other evidence,Record patterns · inferred,Possible dispatch record 46,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00608,0x0060D,6,Other evidence,Record patterns · inferred,Possible dispatch record 47,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0060E,0x00613,6,Other evidence,Record patterns · inferred,Possible dispatch record 48,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00614,0x00619,6,Other evidence,Record patterns · inferred,Possible dispatch record 49,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0061A,0x0061F,6,Other evidence,Record patterns · inferred,Possible dispatch record 4A,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00620,0x00625,6,Other evidence,Record patterns · inferred,Possible dispatch record 4B,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00626,0x0062B,6,Other evidence,Record patterns · inferred,Possible dispatch record 4C,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0062C,0x00631,6,Other evidence,Record patterns · inferred,Possible dispatch record 4D,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00632,0x00637,6,Other evidence,Record patterns · inferred,Possible dispatch record 4E,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00638,0x0063D,6,Other evidence,Record patterns · inferred,Possible dispatch record 50,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0063E,0x00643,6,Other evidence,Record patterns · inferred,Possible dispatch record 51,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00644,0x00649,6,Other evidence,Record patterns · inferred,Possible dispatch record 52,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0064A,0x0064F,6,Other evidence,Record patterns · inferred,Possible dispatch record 53,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00650,0x00655,6,Other evidence,Record patterns · inferred,Possible dispatch record 54,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00656,0x0065B,6,Other evidence,Record patterns · inferred,Possible dispatch record 55,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0065C,0x00661,6,Other evidence,Record patterns · inferred,Possible dispatch record 56,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00662,0x00667,6,Other evidence,Record patterns · inferred,Possible dispatch record 57,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00668,0x0066D,6,Other evidence,Record patterns · inferred,Possible dispatch record 58,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0066E,0x00673,6,Other evidence,Record patterns · inferred,Possible dispatch record 59,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00674,0x00679,6,Other evidence,Record patterns · inferred,Possible dispatch record 5A,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0067A,0x0067F,6,Other evidence,Record patterns · inferred,Possible dispatch record 5B,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00680,0x00685,6,Other evidence,Record patterns · inferred,Possible dispatch record 5C,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00686,0x0068B,6,Other evidence,Record patterns · inferred,Possible dispatch record 5D,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0068C,0x00691,6,Other evidence,Record patterns · inferred,Possible dispatch record 5E,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00692,0x00697,6,Other evidence,Record patterns · inferred,Possible dispatch record 5F,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00698,0x0069D,6,Other evidence,Record patterns · inferred,Possible dispatch record 60,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0069E,0x006A3,6,Other evidence,Record patterns · inferred,Possible dispatch record 61,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006A4,0x006A9,6,Other evidence,Record patterns · inferred,Possible dispatch record 62,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006AA,0x006AF,6,Other evidence,Record patterns · inferred,Possible dispatch record 63,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006B0,0x006B5,6,Other evidence,Record patterns · inferred,Possible dispatch record 64,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006B6,0x006BB,6,Other evidence,Record patterns · inferred,Possible dispatch record 65,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006BC,0x006C1,6,Other evidence,Record patterns · inferred,Possible dispatch record 66,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006C2,0x006C7,6,Other evidence,Record patterns · inferred,Possible dispatch record 67,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006C8,0x006CD,6,Other evidence,Record patterns · inferred,Possible dispatch record 68,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006CE,0x006D3,6,Other evidence,Record patterns · inferred,Possible dispatch record 69,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006D4,0x006D9,6,Other evidence,Record patterns · inferred,Possible dispatch record 6A,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006DA,0x006DF,6,Other evidence,Record patterns · inferred,Possible dispatch record 6B,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006E0,0x006E5,6,Other evidence,Record patterns · inferred,Possible dispatch record 6C,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006E6,0x006EB,6,Other evidence,Record patterns · inferred,Possible dispatch record 6D,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006EC,0x006F1,6,Other evidence,Record patterns · inferred,Possible dispatch record 6E,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006F2,0x006F7,6,Other evidence,Record patterns · inferred,Possible dispatch record 6F,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006F8,0x006FD,6,Other evidence,Record patterns · inferred,Possible dispatch record 70,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x006FE,0x00703,6,Other evidence,Record patterns · inferred,Possible dispatch record 71,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00704,0x00709,6,Other evidence,Record patterns · inferred,Possible dispatch record 72,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0070A,0x0070F,6,Other evidence,Record patterns · inferred,Possible dispatch record 73,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00710,0x00715,6,Other evidence,Record patterns · inferred,Possible dispatch record 74,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00716,0x0071B,6,Other evidence,Record patterns · inferred,Possible dispatch record 75,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0071C,0x00721,6,Other evidence,Record patterns · inferred,Possible dispatch record 76,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00722,0x00727,6,Other evidence,Record patterns · inferred,Possible dispatch record 77,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x00728,0x0072D,6,Other evidence,Record patterns · inferred,Possible dispatch record 78,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
-0x0072E,0x00733,6,Other evidence,Record patterns · inferred,Possible dispatch record 79,A small ID followed by a segmented address matching an instruction boundary. Use unverified.,,,
+0x00566,0x00569,4,Other evidence,Inferred layout in original gaps,Possible pointer to the 004E8 records,The program passes 00566 and page 1. Its first two words fit the offset and page of the preceding ID list. The enclosing record length is unknown.,,,
+0x0056A,0x0057D,20,Unresolved,Unclassified bytes,Unclassified at 0056A,The preceding four bytes resemble a pointer. No length or field types established for the following 20 bytes.,,,
+0x0057E,0x00583,6,Other evidence,Record patterns · inferred,Local diagnostic ID 30,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00584,0x00589,6,Other evidence,Record patterns · inferred,Local diagnostic ID 31,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0058A,0x0058F,6,Other evidence,Record patterns · inferred,Local diagnostic ID 32,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00590,0x00595,6,Other evidence,Record patterns · inferred,Local diagnostic ID 33,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00596,0x0059B,6,Other evidence,Record patterns · inferred,Local diagnostic ID 34,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0059C,0x005A1,6,Other evidence,Record patterns · inferred,Local diagnostic ID 35,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005A2,0x005A7,6,Other evidence,Record patterns · inferred,Local diagnostic ID 36,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005A8,0x005AD,6,Other evidence,Record patterns · inferred,Local diagnostic ID 37,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005AE,0x005B3,6,Other evidence,Record patterns · inferred,Local diagnostic ID 38,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005B4,0x005B9,6,Other evidence,Record patterns · inferred,Local diagnostic ID 39,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005BA,0x005BF,6,Other evidence,Record patterns · inferred,Local diagnostic ID 3A,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005C0,0x005C5,6,Other evidence,Record patterns · inferred,Local diagnostic ID 3B,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005C6,0x005CB,6,Other evidence,Record patterns · inferred,Local diagnostic ID 3C,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005CC,0x005D1,6,Other evidence,Record patterns · inferred,Local diagnostic ID 3D,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005D2,0x005D7,6,Other evidence,Record patterns · inferred,Local diagnostic ID 3E,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005D8,0x005DD,6,Other evidence,Record patterns · inferred,Local diagnostic ID 3F,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005DE,0x005E3,6,Other evidence,Record patterns · inferred,Local diagnostic ID 40,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005E4,0x005E9,6,Other evidence,Record patterns · inferred,Local diagnostic ID 41,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005EA,0x005EF,6,Other evidence,Record patterns · inferred,Local diagnostic ID 42,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005F0,0x005F5,6,Other evidence,Record patterns · inferred,Local diagnostic ID 43,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005F6,0x005FB,6,Other evidence,Record patterns · inferred,Local diagnostic ID 44,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x005FC,0x00601,6,Other evidence,Record patterns · inferred,Local diagnostic ID 45,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00602,0x00607,6,Other evidence,Record patterns · inferred,Local diagnostic ID 46,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00608,0x0060D,6,Other evidence,Record patterns · inferred,Local diagnostic ID 47,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0060E,0x00613,6,Other evidence,Record patterns · inferred,Local diagnostic ID 48,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00614,0x00619,6,Other evidence,Record patterns · inferred,Local diagnostic ID 49,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0061A,0x0061F,6,Other evidence,Record patterns · inferred,Local diagnostic ID 4A,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00620,0x00625,6,Other evidence,Record patterns · inferred,Local diagnostic ID 4B,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00626,0x0062B,6,Other evidence,Record patterns · inferred,Local diagnostic ID 4C,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0062C,0x00631,6,Other evidence,Record patterns · inferred,Local diagnostic ID 4D,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00632,0x00637,6,Other evidence,Record patterns · inferred,Local diagnostic ID 4E,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00638,0x0063D,6,Other evidence,Record patterns · inferred,Local diagnostic ID 50,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0063E,0x00643,6,Other evidence,Record patterns · inferred,Local diagnostic ID 51,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00644,0x00649,6,Other evidence,Record patterns · inferred,Local diagnostic ID 52,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0064A,0x0064F,6,Other evidence,Record patterns · inferred,Local diagnostic ID 53,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00650,0x00655,6,Other evidence,Record patterns · inferred,Local diagnostic ID 54,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00656,0x0065B,6,Other evidence,Record patterns · inferred,Local diagnostic ID 55,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0065C,0x00661,6,Other evidence,Record patterns · inferred,Local diagnostic ID 56,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00662,0x00667,6,Other evidence,Record patterns · inferred,Local diagnostic ID 57,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00668,0x0066D,6,Other evidence,Record patterns · inferred,Local diagnostic ID 58,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0066E,0x00673,6,Other evidence,Record patterns · inferred,Local diagnostic ID 59,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00674,0x00679,6,Other evidence,Record patterns · inferred,Local diagnostic ID 5A,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0067A,0x0067F,6,Other evidence,Record patterns · inferred,Local diagnostic ID 5B,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00680,0x00685,6,Other evidence,Record patterns · inferred,Local diagnostic ID 5C,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00686,0x0068B,6,Other evidence,Record patterns · inferred,Local diagnostic ID 5D,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0068C,0x00691,6,Other evidence,Record patterns · inferred,Local diagnostic ID 5E,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00692,0x00697,6,Other evidence,Record patterns · inferred,Local diagnostic ID 5F,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00698,0x0069D,6,Other evidence,Record patterns · inferred,Local diagnostic ID 60,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0069E,0x006A3,6,Other evidence,Record patterns · inferred,Local diagnostic ID 61,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006A4,0x006A9,6,Other evidence,Record patterns · inferred,Local diagnostic ID 62,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006AA,0x006AF,6,Other evidence,Record patterns · inferred,Local diagnostic ID 63,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006B0,0x006B5,6,Other evidence,Record patterns · inferred,Local diagnostic ID 64,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006B6,0x006BB,6,Other evidence,Record patterns · inferred,Local diagnostic ID 65,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006BC,0x006C1,6,Other evidence,Record patterns · inferred,Local diagnostic ID 66,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006C2,0x006C7,6,Other evidence,Record patterns · inferred,Local diagnostic ID 67,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006C8,0x006CD,6,Other evidence,Record patterns · inferred,Local diagnostic ID 68,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006CE,0x006D3,6,Other evidence,Record patterns · inferred,Local diagnostic ID 69,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006D4,0x006D9,6,Other evidence,Record patterns · inferred,Local diagnostic ID 6A,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006DA,0x006DF,6,Other evidence,Record patterns · inferred,Local diagnostic ID 6B,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006E0,0x006E5,6,Other evidence,Record patterns · inferred,Local diagnostic ID 6C,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006E6,0x006EB,6,Other evidence,Record patterns · inferred,Local diagnostic ID 6D,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006EC,0x006F1,6,Other evidence,Record patterns · inferred,Local diagnostic ID 6E,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006F2,0x006F7,6,Other evidence,Record patterns · inferred,Local diagnostic ID 6F,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006F8,0x006FD,6,Other evidence,Record patterns · inferred,Local diagnostic ID 70,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x006FE,0x00703,6,Other evidence,Record patterns · inferred,Local diagnostic ID 71,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00704,0x00709,6,Other evidence,Record patterns · inferred,Local diagnostic ID 72,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0070A,0x0070F,6,Other evidence,Record patterns · inferred,Local diagnostic ID 73,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00710,0x00715,6,Other evidence,Record patterns · inferred,Local diagnostic ID 74,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00716,0x0071B,6,Other evidence,Record patterns · inferred,Local diagnostic ID 75,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0071C,0x00721,6,Other evidence,Record patterns · inferred,Local diagnostic ID 76,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00722,0x00727,6,Other evidence,Record patterns · inferred,Local diagnostic ID 77,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x00728,0x0072D,6,Other evidence,Record patterns · inferred,Local diagnostic ID 78,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
+0x0072E,0x00733,6,Other evidence,Record patterns · inferred,Local diagnostic ID 79,Six-byte ID and handler record. The single and grouped measurement paths search the same list. The first link points to the handler. Signal meaning requires separate evidence.,,,
 0x00734,0x00739,6,Other evidence,Record patterns · inferred,Possible record terminator,FF followed by five zero bytes at the end of the repeated pattern.,,,
-0x0073A,0x007DB,162,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x0073A,0x0073D,4,Other evidence,Diagnostic lists and groups,Diagnostic group A0 descriptor,"Group ID, member count 10 and a little-endian pointer to the list at 4AB58.",,,
+0x0073E,0x00741,4,Other evidence,Diagnostic lists and groups,Diagnostic group A1 descriptor,"Group ID, member count 10 and a little-endian pointer to the list at 4AB62.",,,
+0x00742,0x00745,4,Other evidence,Diagnostic lists and groups,Diagnostic group A2 descriptor,"Group ID, member count 9 and a little-endian pointer to the list at 4AB6C.",,,
+0x00746,0x00749,4,Other evidence,Diagnostic lists and groups,Diagnostic group A3 descriptor,"Group ID, member count 11 and a little-endian pointer to the list at 4AB75.",,,
+0x0074A,0x0074D,4,Other evidence,Diagnostic lists and groups,Diagnostic group A4 descriptor,"Group ID, member count 7 and a little-endian pointer to the list at 4AB80.",,,
+0x0074E,0x00751,4,Other evidence,Diagnostic lists and groups,Diagnostic group A5 descriptor,"Group ID, member count 4 and a little-endian pointer to the list at 4AB87.",,,
+0x00752,0x00755,4,Other evidence,Diagnostic lists and groups,Diagnostic group A6 descriptor,"Group ID, member count 10 and a little-endian pointer to the list at 4AB8B.",,,
+0x00756,0x00759,4,Other evidence,Diagnostic lists and groups,Diagnostic group A7 descriptor,"Group ID, member count 4 and a little-endian pointer to the list at 4AB95.",,,
+0x0075A,0x0075A,1,Other evidence,Diagnostic lists and groups,Group list terminator,The loop advances four bytes at a time and stops on ID FF.,,,
+0x0075B,0x0075D,3,Other evidence,Inferred layout in original gaps,Possible remainder of the terminator,Three zeros after FF complete a four-byte descriptor. No use of the other fields established.,,,
+0x0075E,0x0079B,62,Other evidence,Diagnostic lists and groups,Supplementary diagnostic words,"31 words, including placeholders. 27 match the companion list after the first 42 fault codes. Four adjacent positions use 1170 here and 0170 there.",,,
+0x0079C,0x007A9,14,Other evidence,Bounded jump tables,Jump table at 0079C,"7 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x007AA,0x007BB,18,Other evidence,Bounded jump tables,Jump table at 007AA,"9 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x007BC,0x007CB,16,Other evidence,Bounded jump tables,Jump table at 007BC,"8 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x007CC,0x007DB,16,Other evidence,Bounded jump tables,Jump table at 007CC,"8 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
 0x007DC,0x007DD,2,Other evidence,Fixed and diagnostic records,OBD PID 00 dispatch,Near handler entry for Mode 01. Some entries share a default target.,,,
 0x007DE,0x007DF,2,Other evidence,Fixed and diagnostic records,OBD PID 01 dispatch,Near handler entry for Mode 01. Some entries share a default target.,,,
 0x007E0,0x007E1,2,Other evidence,Fixed and diagnostic records,OBD PID 02 dispatch,Near handler entry for Mode 01. Some entries share a default target.,,,
@@ -259,33 +278,144 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x00818,0x00819,2,Other evidence,Fixed and diagnostic records,OBD PID 1E dispatch,Near handler entry for Mode 01. Some entries share a default target.,,,
 0x0081A,0x0081B,2,Other evidence,Fixed and diagnostic records,OBD PID 1F dispatch,Near handler entry for Mode 01. Some entries share a default target.,,,
 0x0081C,0x0081D,2,Other evidence,Fixed and diagnostic records,OBD PID 20 dispatch,Near handler entry for Mode 01. Some entries share a default target.,,,
-0x0081E,0x00A63,582,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x0081E,0x0081F,2,Other evidence,Bounded jump tables,OBD PID 21 dispatch,Last entry of the Mode 01 table at 007DC. The handler reads the distance-source selector at 48669.,,,
+0x00820,0x0083B,28,Other evidence,Bounded jump tables,Jump table at 00820,"14 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x0083C,0x0084B,16,Other evidence,Bounded jump tables,Jump table at 0083C,"8 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x0084C,0x0085F,20,Other evidence,Bounded jump tables,Jump table at 0084C,"10 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00860,0x00871,18,Other evidence,Bounded jump tables,Jump table at 00860,"9 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00872,0x00897,38,Other evidence,Bounded jump tables,Jump table at 00872,"19 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00898,0x008AD,22,Other evidence,Bounded jump tables,Jump table at 00898,"11 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x008AE,0x008C3,22,Other evidence,Bounded jump tables,Jump table at 008AE,"11 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x008C4,0x008CD,10,Other evidence,Bounded jump tables,Jump table at 008C4,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x008CE,0x008DF,18,Other evidence,Bounded jump tables,Jump table at 008CE,"9 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x008E0,0x008EF,16,Other evidence,Bounded jump tables,Jump table at 008E0,"8 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x008F0,0x008F7,8,Other evidence,Additional RAM copy sources,Four zero words reused at four destinations,"Four copies target RAM D8D4, D8DC, D8E4 and D8EC. Each copies eight bytes.",,,
+0x008F8,0x00905,14,Other evidence,Bounded jump tables,Jump table at 008F8,"7 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00906,0x009CD,200,Other evidence,Address tables and fields,Fifty pairs of RAM addresses,"100 consecutive address words from E65A to E6BD. A loop uses offsets 0 and 2, advances four bytes per iteration and checks against 50.",,,
+0x009CE,0x009F3,38,Other evidence,Bounded jump tables,Jump table at 009CE,"19 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x009F4,0x00A03,16,Other evidence,Bounded jump tables,Jump table at 009F4,"8 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A04,0x00A0D,10,Other evidence,Bounded jump tables,Jump table at 00A04,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A0E,0x00A17,10,Other evidence,Bounded jump tables,Jump table at 00A0E,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A18,0x00A21,10,Other evidence,Bounded jump tables,Jump table at 00A18,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A22,0x00A2B,10,Other evidence,Bounded jump tables,Jump table at 00A22,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A2C,0x00A35,10,Other evidence,Bounded jump tables,Jump table at 00A2C,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A36,0x00A3F,10,Other evidence,Bounded jump tables,Jump table at 00A36,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A40,0x00A49,10,Other evidence,Bounded jump tables,Jump table at 00A40,"5 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A4A,0x00A57,14,Other evidence,Bounded jump tables,Jump table at 00A4A,"7 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
+0x00A58,0x00A63,12,Other evidence,Bounded jump tables,Jump table at 00A58,"6 little-endian offsets, including repeated destinations. The selected word supplies the near jump target. Selector meaning unresolved.",,,
 0x00A64,0x00AA3,64,Other evidence,Fixed and diagnostic records,RAM initialization prefix,"Zero bytes preceding the learned tables, copied toward E2D0. Individual fields unresolved.",,,
 0x00AA4,0x00B33,144,Other evidence,RAM initializer tables,Coolant-dependent learned multiplier,"9 × 8 u16 initial cells copied to RAM E310. These are initial values, not the live adaptations.",,,
 0x00B34,0x00BB3,128,Other evidence,RAM initializer tables,Learned fuel multiplier,"8 × 8 u16 initial cells copied to RAM E3A0. These are initial values, not the live adaptations.",,,
-0x00BB4,0x00BB5,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x00BB4,0x00BB5,2,Other evidence,Additional RAM copy sources,Final bytes of RAM copy · E420,The routine copies 169 words from 00A64 into RAM E2D0. This span reaches E421. Individual fields unresolved.,,,
 0x00BB6,0x00C35,128,Other evidence,RAM initializer tables,Rear feedback correction,"8 × 8 s16 initial cells copied to RAM E422. These are initial values, not the live adaptations.",,,
-0x00C36,0x00CDB,166,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x00C36,0x00C39,4,Other evidence,Additional RAM copy sources,Final bytes of RAM copy · E4A2,The routine copies 66 words from 00BB6 into RAM E422. This span reaches E4A5. Individual fields unresolved.,,,
+0x00C3A,0x00C3F,6,Other evidence,Additional RAM copy sources,Six-byte record initializer,Three words copied to a computed destination. One loop initializes 42 records at a six-byte stride.,,,
+0x00C40,0x00C43,4,Other evidence,Additional RAM copy sources,Two words copied to E5EA,Two page-one reads followed by stores at RAM E5EA and E5EC. Field meanings unresolved.,,,
+0x00C44,0x00C47,4,Other evidence,Additional RAM copy sources,Two words copied to E5EE,Two page-one reads followed by stores at RAM E5EE and E5F0. Field meanings unresolved.,,,
+0x00C48,0x00C6B,36,Other evidence,Additional RAM copy sources,RAM copy source · E5F2,The routine copies 18 words from 00C48 into RAM E5F2. This span reaches E615. Individual fields unresolved.,,,
+0x00C6C,0x00C71,6,Other evidence,Additional RAM copy sources,RAM copy source · E616,The routine copies 3 words from 00C6C into RAM E616. This span reaches E61B. Individual fields unresolved.,,,
+0x00C72,0x00C77,6,Other evidence,Additional RAM copy sources,RAM copy source · E61C,The routine copies 3 words from 00C72 into RAM E61C. This span reaches E621. Individual fields unresolved.,,,
+0x00C78,0x00C7F,8,Other evidence,Additional RAM copy sources,RAM copy source · E622,The routine copies 4 words from 00C78 into RAM E622. This span reaches E629. Individual fields unresolved.,,,
+0x00C80,0x00C87,8,Other evidence,Additional RAM copy sources,RAM copy source · E62A,The routine copies 4 words from 00C80 into RAM E62A. This span reaches E631. Individual fields unresolved.,,,
+0x00C88,0x00C8B,4,Other evidence,Additional RAM copy sources,Two words copied to E632,Two page-one reads followed by stores at RAM E632 and E634. Field meanings unresolved.,,,
+0x00C8C,0x00CDB,80,Other evidence,Additional RAM copy sources,RAM copy source · E6D6,The routine copies 40 words from 00C8C into RAM E6D6. This span reaches E725. Individual fields unresolved.,,,
 0x00CDC,0x00CF3,24,Other evidence,RAM initializer tables,"Knock correction, channel 0","4 × 3 s16 initial cells copied to RAM E75E. These are initial values, not the live adaptations.",,,
 0x00CF4,0x00D0B,24,Other evidence,RAM initializer tables,"Knock correction, channel 1","4 × 3 s16 initial cells copied to RAM E776. These are initial values, not the live adaptations.",,,
 0x00D0C,0x00D23,24,Other evidence,RAM initializer tables,"Knock correction, channel 2","4 × 3 s16 initial cells copied to RAM E78E. These are initial values, not the live adaptations.",,,
 0x00D24,0x00D3B,24,Other evidence,RAM initializer tables,"Knock correction, channel 3","4 × 3 s16 initial cells copied to RAM E7A6. These are initial values, not the live adaptations.",,,
-0x00D3C,0x00E21,230,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x00D3C,0x00D3D,2,Other evidence,Additional RAM copy sources,Final bytes of RAM copy · E7BE,The routine copies 49 words from 00CDC into RAM E75E. This span reaches E7BF. Individual fields unresolved.,,,
+0x00D3E,0x00D43,6,Other evidence,Additional RAM copy sources,RAM copy source · E7C4,The routine copies 3 words from 00D3E into RAM E7C4. This span reaches E7C9. Individual fields unresolved.,,,
+0x00D44,0x00D45,2,Other evidence,Address tables and fields,Address word · F95A,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00D46,0x00D47,2,Other evidence,Address tables and fields,Address word · F958,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00D48,0x00D49,2,Other evidence,Address tables and fields,Address word · F956,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00D4A,0x00D4B,2,Other evidence,Inferred layout in original gaps,Possible address word · F954,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00D4C,0x00D53,8,Other evidence,Inferred layout in original gaps,Possible address group · F71C,"4 words differing by 32, as in nearby indexed groups. No matching load established.",,,
+0x00D54,0x00D5B,8,Other evidence,Address tables and fields,Indexed address group · F720,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D5C,0x00D63,8,Other evidence,Address tables and fields,Indexed address group · F726,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D64,0x00D6B,8,Other evidence,Address tables and fields,Indexed address group · F724,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D6C,0x00D73,8,Other evidence,Address tables and fields,Indexed address group · F722,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D74,0x00D7B,8,Other evidence,Address tables and fields,Indexed address group · F723,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D7C,0x00D83,8,Other evidence,Address tables and fields,Indexed address group · F71E,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D84,0x00D87,4,Other evidence,Inferred layout in original gaps,Possible address group · F79C,"2 words differing by 32, as in nearby indexed groups. No matching load established.",,,
+0x00D88,0x00D8B,4,Other evidence,Address tables and fields,Indexed address group · F79E,A page-one word lookup starts here. The 2 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D8C,0x00D93,8,Other evidence,Address tables and fields,Indexed address group · F982,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D94,0x00D9B,8,Other evidence,Address tables and fields,Indexed address group · F97E,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00D9C,0x00DA3,8,Other evidence,Address tables and fields,Indexed address group · F97C,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00DA4,0x00DAB,8,Other evidence,Address tables and fields,Indexed address group · F97A,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00DAC,0x00DB3,8,Other evidence,Address tables and fields,Indexed address group · F978,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00DB4,0x00DBB,8,Other evidence,Address tables and fields,Indexed address group · F976,A page-one word lookup starts here. The 4 address values differ by 32. The grouping follows the repeating stride. Individual channels unassigned.,,,
+0x00DBC,0x00DC3,8,Other evidence,Inferred layout in original gaps,Possible address group · F974,"4 words differing by 32, as in nearby indexed groups. No matching load established.",,,
+0x00DC4,0x00DC5,2,Other evidence,Address tables and fields,Address word · FC12,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DC6,0x00DC7,2,Other evidence,Inferred layout in original gaps,Possible address word · FC0E,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00DC8,0x00DC9,2,Other evidence,Inferred layout in original gaps,Possible address word · FC0B,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00DCA,0x00DCB,2,Other evidence,Address tables and fields,Address word · FC0A,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DCC,0x00DCD,2,Other evidence,Inferred layout in original gaps,Possible address word · FC0C,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00DCE,0x00DCF,2,Other evidence,Address tables and fields,Address word · FC10,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DD0,0x00DD1,2,Other evidence,Address tables and fields,Address word · FC09,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DD2,0x00DD3,2,Other evidence,Address tables and fields,Address word · FC08,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DD4,0x00DD5,2,Other evidence,Address tables and fields,Address word · FC14,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DD6,0x00DD7,2,Other evidence,Address tables and fields,Address word · FC02,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DD8,0x00DD9,2,Other evidence,Address tables and fields,Address word · FC04,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DDA,0x00DDB,2,Other evidence,Inferred layout in original gaps,Possible address word · FC00,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00DDC,0x00DDD,2,Other evidence,Inferred layout in original gaps,Possible address word · FC40,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00DDE,0x00DDF,2,Other evidence,Address tables and fields,Address word · FC50,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DE0,0x00DE1,2,Other evidence,Address tables and fields,Address word · FC4E,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DE2,0x00DE3,2,Other evidence,Address tables and fields,Address word · FC48,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DE4,0x00DE5,2,Other evidence,Address tables and fields,Address word · FC47,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DE6,0x00DE7,2,Other evidence,Address tables and fields,Address word · FC46,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DE8,0x00DE9,2,Other evidence,Address tables and fields,Address word · FC43,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DEA,0x00DEB,2,Other evidence,Address tables and fields,Address word · FC42,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DEC,0x00DED,2,Other evidence,Inferred layout in original gaps,Possible address word · FC60,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00DEE,0x00DEF,2,Other evidence,Address tables and fields,Address word · FC6C,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DF0,0x00DF1,2,Other evidence,Address tables and fields,Address word · FC68,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DF2,0x00DF3,2,Other evidence,Address tables and fields,Address word · FC66,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DF4,0x00DF5,2,Other evidence,Address tables and fields,Address word · FC64,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DF6,0x00DF7,2,Other evidence,Address tables and fields,Address word · FC62,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DF8,0x00DF9,2,Other evidence,Inferred layout in original gaps,Possible address word · FC80,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00DFA,0x00DFB,2,Other evidence,Address tables and fields,Address word · FC84,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DFC,0x00DFD,2,Other evidence,Address tables and fields,Address word · FC82,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00DFE,0x00DFF,2,Other evidence,Inferred layout in original gaps,Possible address word · FCA0,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00E00,0x00E01,2,Other evidence,Address tables and fields,Address word · FCA2,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E02,0x00E03,2,Other evidence,Inferred layout in original gaps,Possible address word · FDB4,This word resembles nearby address constants. No matching page-one load established.,,,
+0x00E04,0x00E05,2,Other evidence,Address tables and fields,Address word · FDB6,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E06,0x00E07,2,Other evidence,Address tables and fields,Address word · FDB7,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E08,0x00E09,2,Other evidence,Address tables and fields,Address word · FDB8,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E0A,0x00E0B,2,Other evidence,Address tables and fields,Address word · FDB9,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E0C,0x00E0D,2,Other evidence,Address tables and fields,Address word · FDBA,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E0E,0x00E0F,2,Other evidence,Address tables and fields,Address word · FDBB,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E10,0x00E11,2,Other evidence,Address tables and fields,Address word · FDBC,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E12,0x00E13,2,Other evidence,Address tables and fields,Address word · FDBD,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E14,0x00E15,2,Other evidence,Address tables and fields,Address word · FDC2,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E16,0x00E17,2,Other evidence,Address tables and fields,Address word · FDC3,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E18,0x00E19,2,Other evidence,Address tables and fields,Address word · FDC4,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E1A,0x00E1B,2,Other evidence,Address tables and fields,Address word · FDC6,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E1C,0x00E1D,2,Other evidence,Address tables and fields,Address word · FDC8,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E1E,0x00E1F,2,Other evidence,Address tables and fields,Address word · FDCC,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
+0x00E20,0x00E21,2,Other evidence,Address tables and fields,Address word · FDD2,An explicit page-one load reads this word. The value falls within the same address range as adjacent entries. Exact peripheral assignment unresolved.,,,
 0x00E22,0x00E36,21,Other evidence,"ID, checksum and text fields",Timer text,IT_TIMER_free_running,,,
-0x00E37,0x00E37,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x00E37,0x00E37,1,Other evidence,Inferred layout in original gaps,Possible string terminator,A zero immediately follows printable text. No runtime use established.,,,
 0x00E38,0x00E86,79,Other evidence,"ID, checksum and text fields",Comment area text,Array di 79 bytes + 1 a disposizione per commenti.......HE_NOTE-HE_NOTE-HE_NOTE,,,
-0x00E87,0x00E95,15,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x00E87,0x00E87,1,Other evidence,Inferred layout in original gaps,Possible string terminator,A zero immediately follows printable text. No runtime use established.,,,
+0x00E88,0x00E95,14,Unresolved,Unclassified bytes,Unclassified at 00E88,Fourteen bytes follow the comment field. The next long run of zeros begins at 00E96.,,,
 0x00E96,0x03FDF,12618,Unresolved,Other possible fill,Possible fill · repeated 00,At least 64 identical 00 or FF bytes across the four files after removing prior claims. No proof this region is unused.,,,
-0x03FE0,0x03FFF,32,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x03FE0,0x03FFF,32,Unresolved,Unclassified bytes,Unclassified at 03FE0,"Last 32 bytes before the shared 64 KiB zero window. A short sequence resembles a loop, but no program entry is established.",,,
 0x04000,0x13FFF,65536,Unresolved,Zero-filled file gap,64 KiB zero window,All four 1812 exports contain zeros here. File layout evidence only. Physical coverage and free space are unknown.,,,
-0x14000,0x14003,4,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x14000,0x14003,4,Unresolved,Unclassified bytes,Unclassified at 14000,Four zero bytes separate the common zero window from the first startup jump.,,,
 0x14004,0x14005,2,Program estimate,Code · vector traversal,ST10 application code,"Static path from a vector, following direct transfers and fall-through.",,,
-0x14006,0x14045,64,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x14006,0x14009,4,Other evidence,Inferred layout in original gaps,Startup tag candidate,The printable bytes 21FZ follow the jump over 64 bytes. Field meaning unresolved.,,,
+0x1400A,0x1400D,4,Unresolved,Unclassified bytes,Unclassified at 1400A,Four bytes between the printable startup tag and the possible range pairs. The startup jump skips them.,,,
+0x1400E,0x14015,8,Other evidence,Inferred layout in original gaps,Possible startup range 1,"Two little-endian 32-bit values, 18004 and 2FFF4. A start and length would end at 47FF8 exclusive in CPU space. Interpretation unverified.",,,
+0x14016,0x1401D,8,Other evidence,Inferred layout in original gaps,Possible startup range 2,"Two little-endian 32-bit values, 0D004 and 02D2C. A start and length would end at 0FD30 exclusive in CPU space. Interpretation unverified.",,,
+0x1401E,0x14025,8,Other evidence,Inferred layout in original gaps,Possible startup range 3,"Two little-endian 32-bit values, 48004 and 07FF0. A start and length would end at 4FFF4 exclusive in CPU space. Interpretation unverified.",,,
+0x14026,0x1402D,8,Other evidence,Inferred layout in original gaps,Possible startup range 4,"Two little-endian 32-bit values, 04000 and 4BFFC. A start and length would end at 4FFFC exclusive in CPU space. Interpretation unverified.",,,
+0x1402E,0x14045,24,Unresolved,Unclassified bytes,Unclassified at 1402E,The startup jump skips these 24 zero bytes before resuming at 14046.,,,
 0x14046,0x141B1,364,Program estimate,Code · vector traversal,ST10 application code,"Static path from a vector, following direct transfers and fall-through.",,,
 0x141B2,0x141FF,78,Unresolved,Other possible fill,Possible fill · repeated 00,At least 64 identical 00 or FF bytes across the four files after removing prior claims. No proof this region is unused.,,,
-0x14200,0x14209,10,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x14200,0x14203,4,Other evidence,Other referenced fields,First four-byte comparison field,Two four-iteration loops read the same field on page 6. The second compares against 4BFEC.,,,
+0x14204,0x14207,4,Other evidence,Other referenced fields,Second four-byte comparison field,The first four-iteration loop reads this field together with 14200.,,,
+0x14208,0x14209,2,Unresolved,Unclassified bytes,Unclassified at 14208,A little-endian interpretation gives 14. The following text occupies 16 bytes. No length relationship established.,,,
 0x1420A,0x14219,16,Other evidence,"ID, checksum and text fields",Startup text,5A    PTP1  1234,,,
-0x1421A,0x1421B,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x1421A,0x1421B,2,Unresolved,Unclassified bytes,Unclassified at 1421A,Two bytes between the startup text and the next decoded program block.,,,
 0x1421C,0x14295,122,Program estimate,Code · vector traversal,ST10 application code,"Static path from a vector, following direct transfers and fall-through.",,,
 0x14296,0x142A9,20,Program estimate,Code · linear decode only,Possible application code,Instruction boundaries fit the program layout. No path found in either traversal. Data may be mixed in.,,,
 0x142AA,0x142D5,44,Program estimate,Code · vector traversal,ST10 application code,"Static path from a vector, following direct transfers and fall-through.",,,
@@ -794,31 +924,38 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x40A74,0x40B35,194,Program estimate,Code · additional call targets,ST10 application code,Additional code reached when direct call targets in the linear decode are used as entry points.,,,
 0x40B36,0x43F77,13378,Unresolved,Other possible fill,Possible fill · repeated 00,At least 64 identical 00 or FF bytes across the four files after removing prior claims. No proof this region is unused.,,,
 0x43F78,0x43F7B,4,Other evidence,"ID, checksum and text fields",Header marker,AA 55 CC 33 precedes header fields.,,,
-0x43F7C,0x43F85,10,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x43F7C,0x43F80,5,Unresolved,Unclassified bytes,Unclassified at 43F7C,Immediately after the header marker. Byte 43F80 differs between versions and precedes the four-byte field read at 2D664.,,,
+0x43F81,0x43F84,4,Other evidence,Other referenced fields,Four-byte header input,"The program walks four bytes starting at page 11 hex, offset 3F81. Three positions differ among the reference files. Encoding unresolved.",,,
+0x43F85,0x43F85,1,Unresolved,Unclassified bytes,Unclassified at 43F85,AA lies between the four-byte header input and the first stored checksum pair.,,,
 0x43F86,0x43F89,4,Other evidence,"ID, checksum and text fields",Stored checksum pair,Big-endian value 1AB8 and complement E547. Agreement does not validate the flash.,,,
-0x43F8A,0x43F8C,3,Unresolved,Unclassified bytes,Unclassified bytes,"Identification and header area, excluded from editing.",,,
+0x43F8A,0x43F8C,3,Unresolved,Unclassified bytes,Unclassified at 43F8A,Two FF bytes and 55 lie between the stored checksum pair and the ISO identification bytes.,,,
 0x43F8D,0x43F91,5,Other evidence,"ID, checksum and text fields",ISO identification bytes,0D 07 8F 19 91 also appears in the 1808 diagnostic ID. This match alone does not identify a build.,,,
 0x43F92,0x43F95,4,Other evidence,"ID, checksum and text fields",Header marker,AA 55 CC 33 precedes header fields.,,,
 0x43F96,0x43F9C,7,Other evidence,"ID, checksum and text fields",Software ID,18120MZ,,,
-0x43F9D,0x43F9F,3,Unresolved,Unclassified bytes,Unclassified bytes,"Identification and header area, excluded from editing.",,,
+0x43F9D,0x43F9F,3,Other evidence,Other referenced fields,Software ID · trailing spaces,"The program processes 10 bytes beginning at 43F96, including these space characters.",,,
 0x43FA0,0x43FA3,4,Other evidence,"ID, checksum and text fields",Header marker,AA 55 CC 33 precedes header fields.,,,
 0x43FA4,0x43FAB,8,Other evidence,"ID, checksum and text fields",Fiat drawing number,71736339,,,
-0x43FAC,0x43FAF,4,Unresolved,Unclassified bytes,Unclassified bytes,"Identification and header area, excluded from editing.",,,
+0x43FAC,0x43FAE,3,Other evidence,Other referenced fields,Fiat number · trailing spaces,"The program processes 11 bytes beginning at 43FA4, including these space characters.",,,
+0x43FAF,0x43FAF,1,Unresolved,Unclassified bytes,Unclassified at 43FAF,One space beyond the eleven-byte Fiat number scan. No separate use established.,,,
 0x43FB0,0x43FB3,4,Other evidence,"ID, checksum and text fields",Stored checksum pair,Little-endian value 1AB8 and complement E547. Agreement does not validate the flash.,,,
-0x43FB4,0x43FB7,4,Unresolved,Unclassified bytes,Unclassified bytes,"Identification and header area, excluded from editing.",,,
+0x43FB4,0x43FB7,4,Unresolved,Unclassified bytes,Unclassified at 43FB4,Two FF and two zero bytes before the hardware ID.,,,
 0x43FB8,0x43FC2,11,Other evidence,"ID, checksum and text fields",Hardware ID,IAW59FHW303,,,
-0x43FC3,0x43FC7,5,Unresolved,Unclassified bytes,Unclassified bytes,"Identification and header area, excluded from editing.",,,
+0x43FC3,0x43FC6,4,Unresolved,Unclassified bytes,Unclassified at 43FC3,Four spaces after the eleven characters tested at 2027C. The check resumes at 43FC7.,,,
+0x43FC7,0x43FC7,1,Other evidence,Other referenced fields,Header byte tested after hardware ID,A separate zero check reads this byte after checking the eleven hardware ID characters. Meaning unclear.,,,
 0x43FC8,0x43FCC,5,Other evidence,"ID, checksum and text fields",Family,59FM3,,,
-0x43FCD,0x44005,57,Unresolved,Unclassified bytes,Unclassified bytes,"Identification and header area, excluded from editing.",,,
+0x43FCD,0x43FCD,1,Other evidence,Other referenced fields,Family · trailing spaces,"The program processes 6 bytes beginning at 43FC8, including these space characters.",,,
+0x43FCE,0x44005,56,Unresolved,Unclassified bytes,Unclassified at 43FCE,A 42-byte FF run and 14 further bytes separate the family field from the secondary software text. The 64-byte fill rule does not apply.,,,
 0x44006,0x4401F,26,Other evidence,"ID, checksum and text fields",Secondary software text,S38080MZ 11191115AF S1812,,,
-0x44020,0x44025,6,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x44020,0x44025,6,Unresolved,Unclassified bytes,Unclassified at 44020,Six zeros after the secondary software text and before the calibration study window.,,,
 0x44026,0x44026,1,XDF,Switch · proposed role,Adaptive fuel correction gate,Controls both the update routine and application of the learned pressure and RPM table to the pulse command.,u8,HW023 transfer,Direct read
 0x44027,0x44027,1,XDF,Switch · proposed role,Coolant adaptation gate,Enables a second learned table below the configured coolant threshold.,u8,HW023 transfer,Direct read
 0x44028,0x44029,2,XDF,Other scalars,Coolant adaptation threshold,Chooses when the secondary pressure and coolant table can participate. Raw minus 40 gives degrees C.,u16,HW023 transfer,Direct read
 0x4402A,0x44069,64,XDF,Indexed and discrete data,Fuel adaptation class codes,Class selector for fuel learning. The code rounds MAP and speed to the nearest breakpoint indices before choosing this byte. Class records have a 12-byte stride.,u8,Reviewed HW303,Indexed read
-0x4406A,0x44075,12,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4406A,0x44075,12,Other evidence,Inferred layout in original gaps,Learning weight layout · row 0,Fits the six-word stride used at 1506A. All four class grids select only rows 1 and 2. This row has no demonstrated selection and stays outside the XDF.,,,
 0x44076,0x4408D,24,XDF,Indexed and discrete data,Fuel learning weights by class,"Two rows of learning weights. The code indexes records from 0x4406A. Row labels 1 and 2 are the selected classes, and the column labels are source indices.",u16,Reviewed HW303,Class stride
-0x4408E,0x440B1,36,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4408E,0x44099,12,Other evidence,Inferred layout in original gaps,Learning weight layout · row 3,Fits the six-word stride used at 1506A. All four class grids select only rows 1 and 2. This row has no demonstrated selection and stays outside the XDF.,,,
+0x4409A,0x440A5,12,Other evidence,Inferred layout in original gaps,Learning weight layout · row 4,Fits the six-word stride used at 1506A. All four class grids select only rows 1 and 2. This row has no demonstrated selection and stays outside the XDF.,,,
+0x440A6,0x440B1,12,Other evidence,Inferred layout in original gaps,Learning weight layout · row 5,Fits the six-word stride used at 1506A. All four class grids select only rows 1 and 2. This row has no demonstrated selection and stays outside the XDF.,,,
 0x440B2,0x440B3,2,XDF,Other scalars,Fuel learning factor tolerance,Tolerance for the magnitude of the difference between two fuel factors before allowing an update.,u16,HW023 transfer,Direct read
 0x440B4,0x440B5,2,XDF,Other scalars,Near cell learning weight,Propagation weight for a nearby cell when neither coordinate is two positions away from the source.,u16,HW023 transfer,Direct read
 0x440B6,0x440B7,2,XDF,Other scalars,Outer cell learning weight,Selected when either grid offset equals plus or minus two.,u16,HW023 transfer,Indexed read
@@ -875,7 +1012,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x442DE,0x442DE,1,XDF,Switch · proposed role,Second fan output check,Enables the second fan status path. Another condition uses 0x442EC.,u8,HW023 transfer,Direct read
 0x442DF,0x442DF,1,XDF,Switch · proposed role,MIL output status check,Controls the status reporting branch associated with the malfunction indicator output.,u8,HW023 transfer,Direct read
 0x442E0,0x442E0,1,XDF,Switch · proposed role,Idle control output check,Selects the idle actuator status branch associated with P0505.,u8,HW023 transfer,Direct read
-0x442E1,0x442E1,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x442E1,0x442E1,1,Unresolved,Unclassified bytes,Unclassified at 442E1,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x442E2,0x442E2,1,XDF,Switch · proposed role,Front heater status checks,Controls checks of the first heater associated with P0135. This is separate from the voltage compensation used for the command.,u8,HW023 transfer,Direct read
 0x442E3,0x442E3,1,XDF,Switch · proposed role,Rear heater status checks,Controls checks of the second heater associated with P0141. Heater control and feedback checks use separate parameters.,u8,HW023 transfer,Direct read
 0x442E4,0x442E4,1,XDF,Switch · proposed role,Fuel pump relay output check,A separate coil diagnostic also tests this option.,u8,HW023 transfer,Direct read
@@ -885,20 +1022,20 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x442E8,0x442E8,1,XDF,Switch · unresolved role,Block test branch,Tests this byte before a loop of 64 memory reads. The exact test purpose remains open.,u8,HW303 observation,Direct read
 0x442E9,0x442E9,1,XDF,Switch · reviewed role,P0604 status branch,Gate before the index 32 status call. The base record is P0604.,u8,HW303 observation,Direct read
 0x442EA,0x442EA,1,XDF,Switch · reviewed role,P0601 status branch,Gates a saved status and the index 34 status call. The base record is P0601.,u8,HW303 observation,Direct read
-0x442EB,0x442EB,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x442EB,0x442EB,1,Unresolved,Unclassified bytes,Unclassified at 442EB,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x442EC,0x442EC,1,XDF,Switch · proposed role,Second fan status qualification,An additional condition used when storing or clearing the second fan status.,u8,HW023 transfer,Direct read
 0x442ED,0x442ED,1,XDF,Other scalars,Heater output settling delay,After a heater output changes state the status check waits for this count. Both heater channels use this value.,u8,HW023 transfer,Direct read
 0x442EE,0x442EF,2,XDF,Other scalars,Front heater upper feedback boundary,The first heater status routine compares the readback from input 117 with this upper limit and the present output state.,u16,HW023 transfer,Direct read
 0x442F0,0x442F1,2,XDF,Other scalars,Front heater lower feedback boundary,Lower readback threshold paired with 0x442EE in the P0135 status path. Units are raw converter counts.,u16,HW023 transfer,Direct read
 0x442F2,0x442F3,2,XDF,Other scalars,Rear heater upper feedback boundary,Upper readback threshold in the second heater status path. The current heater output state affects the result.,u16,HW023 transfer,Direct read
 0x442F4,0x442F5,2,XDF,Other scalars,Rear heater lower feedback boundary,Lower readback threshold paired with 0x442F2 in the P0141 status path.,u16,HW023 transfer,Direct read
-0x442F6,0x442FB,6,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x442F6,0x442FB,6,Unresolved,Unclassified bytes,Unclassified at 442F6,Contains 55 AA at 442F9. This two-byte pattern alone cannot identify a marker or calibration value.,,,
 0x442FC,0x4430B,16,XDF,Breakpoint axes,Engine RPM - 8 points,Engine speed coordinate in RPM. The locator reads this sequence in ascending order.,u16,HW023 transfer,ROM locator
 0x4430C,0x4440B,256,XDF,Grid maps,Timing in modes 1 and 2,Coolant and low-speed timing used at the start of the spark calculation in these operating modes.,s16,HW023 transfer,Interpolation
 0x4440C,0x4464B,576,XDF,Grid maps,Main spark advance by calculated load and RPM,Two signed lookups use calculated load and engine RPM. The timing output at PID 0E supports tenths of a degree. The map scale remains provisional because corrections intervene.,s16,Reviewed HW303,Interpolation
 0x4464C,0x44653,8,XDF,Breakpoint axes,Calculated load (raw) - 4 points,Alternate ignition surface load breakpoints. The locator receives the calculated load stored at DBCA.,u16,Reviewed HW303,ROM locator
 0x44654,0x44654,1,XDF,Switch · reviewed role,Alternate spark table gate,Branch selector read before the four-column timing lookup. A zero value selects the other path in this build.,u8,Reviewed HW303,Direct read
-0x44655,0x44655,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x44655,0x44655,1,Unresolved,Unclassified bytes,Unclassified at 44655,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x44656,0x44715,192,XDF,Grid maps,Alternate spark advance by calculated load and RPM,Four-column signed timing surface with a separate load scale. Selection depends on 0x44654. There is no confirmed full-throttle label for this branch.,s16,Reviewed HW303,Interpolation
 0x44716,0x44745,48,XDF,Curves,"Spark by derived speed, flag set",One of two signed timing curves selected before the common lookup at 0x18E16. The input is adjusted speed.,s16,Reviewed HW303,Selected pointer
 0x44746,0x448C5,384,XDF,Grid maps,Pressure and coolant spark correction,Signed term added to the selected derived-speed timing curve before blending.,s16,HW023 transfer,Interpolation
@@ -943,7 +1080,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x44E5A,0x44E79,32,XDF,Breakpoint axes,RPM difference - signed 16 points,Signed offsets relative to the speed reference. The program rebases these points in RAM for the unsigned locator. Labels show the stored signed differences.,s16,Reviewed HW303,RAM locator
 0x44E7A,0x44E89,16,XDF,Curves,Pressure ceiling for spark upper offset,The smaller of this lookup and the selected upper offset feeds the timing window.,u16,HW023 transfer,Interpolation
 0x44E8A,0x44E8A,1,XDF,Switch · proposed role,Ratio timing correction gate,Zero skips the transition test after throttle and other entry conditions.,u8,HW023 transfer,Direct read
-0x44E8B,0x44E8B,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x44E8B,0x44E8B,1,Unresolved,Unclassified bytes,Unclassified at 44E8B,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x44E8C,0x44E8D,2,XDF,Other scalars,Timing transition minimum count,The code increments it in the throttle history routine.,u16,HW023 transfer,Direct read
 0x44E8E,0x44E8F,2,XDF,Other scalars,Time since low throttle entry,The counter restarts on entry into throttle state 1.,u16,HW023 transfer,Direct read
 0x44E90,0x44E91,2,XDF,Other scalars,Timing transition throttle change test,The routine compares the current TPS minus the count saved five updates earlier with this signed threshold.,s16,HW023 transfer,Direct read
@@ -984,7 +1121,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x458F2,0x458F3,2,XDF,Other scalars,Startup ignition coolant upper boundary,Exclusive upper boundary for the startup ignition temperature comparison. See the adjacent lower boundary at 0x458F0.,u16,Reviewed HW303,Direct read
 0x458F4,0x458F5,2,XDF,Other scalars,Minimum intake temperature for early spark,The saved intake temperature must be above this value on the startup activation path. Also used in a separate early spark ceiling test.,u16,HW023 transfer,Direct read
 0x458F6,0x458F6,1,XDF,Switch · proposed role,Startup spark auxiliary input option,The optional input can inhibit startup timing when the associated condition is active.,u8,HW023 transfer,Direct read
-0x458F7,0x458F7,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x458F7,0x458F7,1,Unresolved,Unclassified bytes,Unclassified at 458F7,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x458F8,0x458F9,2,XDF,Other scalars,Received-input ignition retard limit,Ceiling on the spark reduction associated with a received input. The specific physical input remains unresolved.,u16,HW023 transfer,Direct read
 0x458FA,0x458FB,2,XDF,Other scalars,Received-input retard increment,The ECU subtracts this term from the working timing angle.,u16,HW023 transfer,Direct read
 0x458FC,0x458FD,2,XDF,Other scalars,Received-input retard decrement,Step toward zero when the received request clears in an eligible operating state.,u16,HW023 transfer,Direct read
@@ -1118,7 +1255,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x45D58,0x45D58,1,XDF,Other scalars,Temperature blend entry threshold,The blended temperature byte must exceed this setting before state 4 is entered. Physical scale unresolved.,u8,HW023 transfer,Direct read
 0x45D59,0x45D59,1,XDF,Other scalars,Minimum blended temperature,Lower exclusive bound on the weighted temperature for the eligibility calculation.,u8,HW023 transfer,Direct read
 0x45D5A,0x45D5A,1,XDF,Other scalars,Temperature blend drop threshold,The signed difference of the starting blend minus the current blend must be below this unsigned byte to pass the recheck.,u8,HW023 transfer,Direct read
-0x45D5B,0x45D5B,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x45D5B,0x45D5B,1,Unresolved,Unclassified bytes,Unclassified at 45D5B,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x45D5C,0x45D7B,32,XDF,Curves,Oxygen feedback startup count,Coolant selects the second counter limit during oxygen feedback initialization.,u16,HW023 transfer,Interpolation
 0x45D7C,0x45D9B,32,XDF,Curves,Oxygen feedback initial wait,Coolant sets the minimum count before the routine tests the sensor level.,u16,HW023 transfer,Interpolation
 0x45D9C,0x45D9D,2,XDF,Other scalars,Front oxygen transition count,Transition threshold for states 32 and 64 and the associated P0130 status evaluation. This setting also appears in the upstream transition routine.,u16,HW023 transfer,Direct read
@@ -1164,7 +1301,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4617C,0x4617C,1,XDF,Switch · proposed role,Upstream control eligibility flag,Failing this check clears the state and reloads the entry counter.,u8,HW023 transfer,Direct read
 0x4617D,0x4617D,1,XDF,Switch · proposed role,Alternate feedback entry path,Permits an additional entry path based on transition count under selected operating conditions.,u8,HW023 transfer,Direct read
 0x4617E,0x4617E,1,XDF,Switch · proposed role,Upstream feedback input selector,Selects the current upstream signal or an alternate stored signal.,u8,HW023 transfer,Direct read
-0x4617F,0x4617F,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4617F,0x4617F,1,Unresolved,Unclassified bytes,Unclassified at 4617F,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x46180,0x46181,2,XDF,Other scalars,Alternate entry transition limit,On the 0x4617D path the difference between the current front transition count and its saved word is compared with this limit.,u16,HW023 transfer,Direct read
 0x46182,0x46183,2,XDF,Other scalars,Alternate trim blend weight,The two products are separately divided by 1000.,u16,HW023 transfer,Direct read
 0x46184,0x46185,2,XDF,Other scalars,Alternate trim window width,Width added to the blended lower bound before the upper limit is applied.,u16,HW023 transfer,Direct read
@@ -1184,7 +1321,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x461FE,0x46201,4,XDF,Other scalars,High-load oxygen exit delay,Time before returning from the high-load oxygen feedback condition after the load flag clears.,u32,HW023 transfer,Direct read
 0x46202,0x46203,2,XDF,Other scalars,Extra transition trim subtraction,Subtracted from the running trim and added to the pending adjustment when the transition delay term is positive.,u16,HW023 transfer,Direct read
 0x46204,0x46204,1,XDF,Switch · proposed role,Rear feedback eligibility,A nonzero value allows the speed and pressure window checks after the operating state and other conditions are met.,u8,HW023 transfer,Direct read
-0x46205,0x46205,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x46205,0x46205,1,Unresolved,Unclassified bytes,Unclassified at 46205,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x46206,0x46207,2,XDF,Other scalars,Rear feedback event margin,Added to the upstream switching counter to set a future boundary. The test compares the running count with that stored value.,u16,HW023 transfer,Direct read
 0x46208,0x46209,2,XDF,Other scalars,Rear feedback high load wait,Initial countdown for the rear feedback branch entered under high load.,u16,HW023 transfer,Direct read
 0x4620A,0x4620B,2,XDF,Other scalars,Rear feedback second high load wait,Loads the countdown when high load persists and the related feedback state equals 8.,u16,HW023 transfer,Direct read
@@ -1255,9 +1392,9 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4658E,0x4658F,2,XDF,Other scalars,Purge four-channel delay,Waiting count used after all four channel conditions are present.,u16,HW023 transfer,Direct read
 0x46590,0x46591,2,XDF,Other scalars,Purge correction size threshold,Maximum correction size tested on the outer fuel adaptation branches.,u16,HW023 transfer,Direct read
 0x46592,0x46592,1,XDF,Other scalars,Purge state selection,Configuration byte with distinct comparisons to 1 and 4 in the purge eligibility and correction routines.,u8,HW023 transfer,Direct read
-0x46593,0x46593,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x46593,0x46593,1,Unresolved,Unclassified bytes,Unclassified at 46593,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x46594,0x46594,1,XDF,Switch · reviewed role,Status reporting for event 39,Two paths test this byte before the event 39 call. The base record contains U1601. The input source remains unresolved.,u8,HW303 observation,Direct read
-0x46595,0x46595,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x46595,0x46595,1,Unresolved,Unclassified bytes,Unclassified at 46595,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x46596,0x465AD,24,XDF,Breakpoint axes,RPM above reference - 12 points,Positive speed excess used by the idle decay and transition paths. The first point represents zero excess.,u16,Reviewed HW303,ROM locator
 0x465AE,0x465BD,16,XDF,Breakpoint axes,Absolute RPM error - 8 points,Magnitude of an idle controller error. Curves 0x46862 and 0x46872 use a different sample from 0x46A54 and 0x46A64.,u16,HW023 transfer,ROM locator
 0x465BE,0x465DD,32,XDF,Curves,Initial idle RPM addition,Initial idle speed addition selected by coolant before it decays.,u16,HW023 transfer,Interpolation
@@ -1432,7 +1569,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x46B7A,0x46B89,16,XDF,Curves,Rolling idle pressure threshold,Road speed selects a pressure difference threshold used in the rolling idle counter logic.,u16,HW023 transfer,Interpolation
 0x46B8A,0x46B93,10,XDF,Curves,Road speed threshold by state,Compares the threshold with vehicle speed before the pressure-difference routine.,u16,HW023 transfer,Interpolation
 0x46B94,0x46B94,1,XDF,Switch · proposed role,Rolling idle correction gate,Selection for the rolling idle branch. The earlier strategy clears related counters in the zero mode.,u8,HW023 transfer,Direct read
-0x46B95,0x46B95,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x46B95,0x46B95,1,Unresolved,Unclassified bytes,Unclassified at 46B95,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x46B96,0x46B97,2,XDF,Other scalars,Rolling pressure threshold fallback,Compares against the reference minus the selected pressure path.,u16,HW023 transfer,Direct read
 0x46B98,0x46B99,2,XDF,Other scalars,Normal idle command ceiling,Normal pair at 0x46B98. The command limit uses the first word of the record selected by the pointer at DF9C.,u16,Reviewed HW303,Record pointer
 0x46B9A,0x46B9B,2,XDF,Other scalars,Normal idle speed ceiling,Second word of the normal pair. Caps the normal idle speed request.,u16,Reviewed HW303,Record pointer
@@ -1530,7 +1667,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x476AC,0x476CB,32,XDF,Curves,Pulse denominator by pressure change,Input uses a pressure change plus 10000. A second call uses a fixed coordinate. The filtered result multiplies the denominator.,u16,HW023 transfer,Interpolation
 0x476CC,0x476CD,2,XDF,Other scalars,Pulse denominator filter,The stored result is shifted right eight bits.,u16,HW023 transfer,Direct read
 0x476CE,0x476CF,2,XDF,Other scalars,Mode 8 fixed fuel divisor,Fixed replacement for the combined fuel divisor in mode 8.,u16,HW023 transfer,Direct read
-0x476D0,0x476D1,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x476D0,0x476D1,2,Unresolved,Unclassified bytes,Unclassified at 476D0,2 zero bytes between classified ranges. Alignment is possible. No role established.,,,
 0x476D2,0x476E1,16,XDF,Breakpoint axes,Mean knock term + 32767 - 8 points,The program adds 32767 to the mean correction before calculating the coordinate used at 0x476E2.,u16,Reviewed HW303,ROM locator
 0x476E2,0x476F1,16,XDF,Curves,Fuel factor by mean channel correction,Multiplier on the fuel divisor selected by mean correction. The earlier calculation divided the result by 10000.,s16,HW023 transfer,Interpolation
 0x476F2,0x476F2,1,XDF,Other scalars,Fuel factor elapsed count,Delay before applying the bound from 0x47006. The physical time base is unverified.,u8,HW023 transfer,Direct read
@@ -1565,7 +1702,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x48044,0x48045,2,XDF,Other scalars,Actuator states 5 to 7 drive interval,Interval for the intermediate actuator state group.,u16,HW023 transfer,Direct read
 0x48046,0x48047,2,XDF,Other scalars,Actuator selected drive interval,Interval for the alternative actuator state group.,u16,HW023 transfer,Direct read
 0x48048,0x48048,1,XDF,Switch · reviewed role,Idle error magnitude branch,This byte gates a magnitude calculation at 0x182E8. The effect on diagnostic reporting was not established in HW303.,u8,Reviewed HW303,Direct read
-0x48049,0x4804B,3,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x48049,0x4804B,3,Unresolved,Unclassified bytes,Unclassified at 48049,The last two bytes give 40 as a little-endian word. A comparable location at 38436 in HW023 has an idle diagnostic label. No HW303 read confirmed.,,,
 0x4804C,0x4806B,32,XDF,Breakpoint axes,Idle actuator request - 16 points,Idle actuator request selects a coordinate with 16 breakpoints. The physical unit remains unresolved.,u16,Reviewed HW303,ROM locator
 0x4806C,0x4808B,32,XDF,Curves,Idle actuator position curve,Limits at 0x48020 and 0x48022 are applied afterward.,u16,HW023 transfer,Interpolation
 0x4808C,0x480BB,48,XDF,Curves,Idle position check lower load,Calculated load must be strictly above this RPM-dependent threshold to enter the position check.,u16,HW023 transfer,Interpolation
@@ -1583,7 +1720,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x48398,0x48399,2,XDF,Other scalars,Startup ignition coolant boundary,Chooses the dispatch path for 0x48390. Both branches use the same timing word.,u16,HW023 transfer,Direct read
 0x4839A,0x483B9,32,XDF,Curves,Ignition speed estimate gain by RPM difference,Speed estimate gain for ignition scheduling. The code interpolates against the rebased RPM difference and uses a divisor of 1000 in the calculation. This replaces a scalar in the older layout.,u16,Reviewed HW303,Interpolation
 0x483BA,0x483BA,1,XDF,Switch · reviewed role,Ignition scheduling mode selector,Selects the conditional ignition scheduling branch after the RPM check at 0x483BC. Other conditions can affect the result.,u8,Reviewed HW303,Direct read
-0x483BB,0x483BB,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x483BB,0x483BB,1,Unresolved,Unclassified bytes,Unclassified at 483BB,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x483BC,0x483BD,2,XDF,Other scalars,Ignition scheduling speed threshold,The scheduling branch compares engine speed here before reading the selector at 0x483BA. This word is 250 RPM in the reference.,u16,HW303 observation,Direct read
 0x483BE,0x483BF,2,XDF,Other scalars,Ignition high speed branch threshold,Compared to engine speed before the channel state test at 0x1ACD2. This boundary serves a separate branch from the engine limiter.,u16,HW303 observation,Direct read
 0x483C0,0x483C1,2,XDF,Other scalars,Ignition difference threshold,A difference calculated in the event path is compared with this word. Its physical unit is unresolved.,u16,HW303 observation,Direct read
@@ -1596,7 +1733,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x483CE,0x483CF,2,XDF,Other scalars,Alternate zero comparison,On the argument-dependent branch the pulse must exceed this count and pass another test to remain nonzero.,u16,HW023 transfer,Direct read
 0x483D0,0x483D1,2,XDF,Other scalars,Mode-dependent pulse gain,Multiplies the pulse by this value divided by 1000 when the associated mode is active.,u16,HW023 transfer,Direct read
 0x483D2,0x483D3,2,XDF,Other scalars,Pulse scheduling division input,Word loaded into R12 at 0x1B352 before a pulse scheduling call. The adjacent word is excluded because this read is 16 bits.,u16,Reviewed HW303,Direct read
-0x483D4,0x483D5,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x483D4,0x483D5,2,Unresolved,Unclassified bytes,Unclassified at 483D4,2 zero bytes between classified ranges. Alignment is possible. No role established.,,,
 0x483D6,0x483ED,24,XDF,Breakpoint axes,Pressure difference (raw) - 12 points,Pressure difference shared by the pulse gain and pulse offset curves. The unit is unresolved.,u16,Reviewed HW303,ROM locator
 0x483EE,0x48405,24,XDF,Curves,Pulse gain by pressure difference,The input combines reference and manifold pressure.,u16,HW023 transfer,Interpolation
 0x48406,0x48425,32,XDF,Curves,Pulse addition by battery voltage,Added to an already nonzero injector command. The scheduler supports 2 us per count. At 14 V the 143-count addition is 0.286 ms.,u16,HW023 transfer,Interpolation
@@ -1614,13 +1751,13 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4860A,0x48629,32,XDF,Curves,Accumulated pulse threshold by coolant,The earlier strategy doubles and scales this input before comparing it with a pulse-dependent product.,u16,HW023 transfer,Interpolation
 0x4862A,0x4863B,18,XDF,Curves,Coolant snapshot gain for pulse threshold,Scales both the pulse and the accumulated threshold.,u16,HW023 transfer,Interpolation
 0x4863C,0x4863D,2,XDF,Other scalars,Reported pulse accumulation divisor,Multiplies elapsed time in the denominator of the accumulated pulse calculation.,u16,HW023 transfer,Direct read
-0x4863E,0x48655,24,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4863E,0x48655,24,Unresolved,Unclassified bytes,Unclassified at 4863E,"As twelve little-endian words, four zeros, four 1000s and four zeros. The HW023 file repeats this pattern at 3A436 with reversed word byte order. No indexed use established.",,,
 0x48656,0x48657,2,XDF,Other scalars,Pulse accumulator decrement,Subtracted from the running pulse accumulator when enough has accumulated. Otherwise the routine clears the accumulator.,u16,Reviewed HW303,Direct read
 0x48658,0x48659,2,XDF,Other scalars,Injection phase slew limit,Caps changes in the requested injection phase between consecutive calculations.,u16,HW023 transfer,Direct read
 0x4865A,0x4865A,1,XDF,Switch · proposed role,Pulse scheduling window check,"Along with a mode above 2, permits a window test of the pending pulse relative to the current crank position.",u8,HW023 transfer,Direct read
-0x4865B,0x4865B,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4865B,0x4865B,1,Unresolved,Unclassified bytes,Unclassified at 4865B,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4865C,0x4865C,1,XDF,Switch · reviewed role,Pulse accumulator selection,One path adds the requested pulse to the 32-bit accumulator. The other path clears it.,u8,Reviewed HW303,Direct read
-0x4865D,0x4865D,1,Unresolved,Unclassified bytes,Unclassified bytes,Diagnostic service data or alignment. Masks and unrelated selectors are outside the definition.,,,
+0x4865D,0x4865D,1,Unresolved,Unclassified bytes,Unclassified at 4865D,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4865E,0x4865F,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
 0x48660,0x48661,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
 0x48662,0x48665,4,XDF,Indexed and discrete data,Mode 01 supported PID list,Bit masks for the first 32 Mode 01 PIDs. The code fetches all four bytes individually. The M3 bytes are BE 3E B8 11.,u8,Reviewed HW303,Direct read
@@ -1631,12 +1768,17 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4866A,0x4866A,1,Other evidence,Unresolved switch outside XDF,Diagnostic branch byte,Three byte loads followed by zero tests. The effect remains unresolved. Excluded from the XDF.,,,
 0x4866B,0x4866B,1,XDF,Switch · reviewed role,Trim diagnostic variant,Diagnostic reporting variant. In one path entries 40 and 41 can obtain a different code. The byte has additional readers.,u8,Reviewed HW303,Direct read
 0x4866C,0x48695,42,XDF,Indexed and discrete data,Diagnostic summary inclusion by event,The summary loop walks 42 bytes in parallel with the event index and checks the corresponding record when this byte is nonzero.,u8,HW303 observation,Record pointer
-0x48696,0x486BB,38,Unresolved,Unclassified bytes,Unclassified bytes,Diagnostic service data or alignment. Masks and unrelated selectors are outside the definition.,,,
-0x486BC,0x486BC,1,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
+0x48696,0x486B5,32,Other evidence,Bit masks,Local measurement availability,"One bit per local ID, least significant bit first. All 75 tested IDs agree with the 1808 bench outcomes. Bit values for untested IDs have no physical validation.",,,
+0x486B6,0x486B8,3,Other evidence,Bit masks,Diagnostic record inclusion bits,The small IDs in the 21-record lookup reach these three bytes. A separate path handles the high IDs. No engine-control meaning established.,,,
+0x486B9,0x486BB,3,Unresolved,Unclassified bytes,Unclassified at 486B9,The confirmed low record IDs only need the preceding three mask bytes. The next separate read starts at 486BC.,,,
+0x486BC,0x486BC,1,Other evidence,Fixed reads · purpose unclear,High diagnostic ID selection,The high-ID path uses a separate byte after subtracting 78 hex from the ID. The low-ID table starts at 486B6.,,,
 0x486BD,0x486BD,1,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
-0x486BE,0x486C7,10,Unresolved,Unclassified bytes,Unclassified bytes,Diagnostic service data or alignment. Masks and unrelated selectors are outside the definition.,,,
+0x486BE,0x486C3,6,Other evidence,Bit masks,Diagnostic code list selection,A bit test accompanies the 42-entry code lookup at 4ACFE. Six bytes cover 42 indices. No assignment to the six spare bits.,,,
+0x486C4,0x486C5,2,Unresolved,Unclassified bytes,Unclassified at 486C4,A 42-position mask needs six bytes. No further index was established for these two zeros.,,,
+0x486C6,0x486C6,1,Other evidence,Bit masks,Additional code list selection,A second test indexes this byte for eight additional positions. Individual effects unverified.,,,
+0x486C7,0x486C7,1,Unresolved,Unclassified bytes,Unclassified at 486C7,Eight additional positions fit within 486C6. No further index established.,,,
 0x486C8,0x486C8,1,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
-0x486C9,0x486CB,3,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x486C9,0x486CB,3,Unresolved,Unclassified bytes,Unclassified at 486C9,3 zero bytes between classified ranges. Alignment is possible. No role established.,,,
 0x486CC,0x486CD,2,XDF,Other scalars,Heater reference voltage,Both heater calculations use the ratio of this reference to supply voltage twice before limiting the output.,u16,HW023 transfer,Direct read
 0x486CE,0x486CF,2,XDF,Other scalars,Heater feedback filter,Common smoothing coefficient for the two feedback calculations. Separate states are kept for each heater.,u16,HW023 transfer,Direct read
 0x486D0,0x486D3,4,XDF,Other scalars,Heater sequencing delay,Shared elapsed interval used before moving the two heater output sequences forward. Supply and channel status checks also apply.,u32,HW023 transfer,Direct read
@@ -1663,7 +1805,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x48898,0x48899,2,XDF,Other scalars,Heater feedback test delay,Elapsed-time threshold used for heater feedback checks in state 5.,u16,HW023 transfer,Direct read
 0x4889A,0x4889B,2,XDF,Other scalars,Heater supply upper threshold,The code reads a word 462 bytes beyond 0x486CC.,u16,HW023 transfer,Direct read
 0x4889C,0x4889C,1,XDF,Other scalars,Heater calculation input,The heater routines zero-extend this byte as the third argument to a shared calculation. Its physical scale is unresolved.,u8,HW303 observation,Direct read
-0x4889D,0x4889D,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4889D,0x4889D,1,Unresolved,Unclassified bytes,Unclassified at 4889D,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4889E,0x4889F,2,XDF,Other scalars,Catalyst partial window minimum,Minimum elapsed count for considering a partially completed monitor window.,u16,HW023 transfer,Direct read
 0x488A0,0x488A1,2,XDF,Other scalars,Catalyst second stage transition count,Change in upstream event count required for the second-stage transition.,u16,HW023 transfer,Direct read
 0x488A2,0x488A3,2,XDF,Other scalars,Catalyst first stage transition count,Required difference in rear sensor event count before starting the second stage.,u16,HW023 transfer,Direct read
@@ -1682,7 +1824,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4897C,0x489B7,60,XDF,Indexed and discrete data,Catalyst test threshold by bin,Retains the smallest visited threshold for the event comparison. A zero cell also fails an eligibility test.,u16,HW023 transfer,Indexed read
 0x489B8,0x489B8,1,XDF,Switch · proposed role,Catalyst monitor gate,Checked after updating the model. The evaluation branch also requires the runtime monitor flag.,u8,HW023 transfer,Direct read
 0x489B9,0x489BE,6,XDF,Indexed and discrete data,Catalyst test by speed ratio class,Class-dependent qualification byte for the catalyst monitor. The labels are internal speed ratio classes.,u8,HW023 transfer,Indexed read
-0x489BF,0x489C0,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x489BF,0x489C0,2,Unresolved,Unclassified bytes,Unclassified at 489BF,2 zero bytes between classified ranges. Alignment is possible. No role established.,,,
 0x489C1,0x489C1,1,XDF,Switch · proposed role,Catalyst upstream input selector,Zero selects the direct front sensor reading. The other branch uses its averaging path.,u8,HW023 transfer,Direct read
 0x489C2,0x489C3,2,XDF,Other scalars,Catalyst accumulation requirement,The ECU multiplies this word by 100 for an additional condition before calling the monitor evaluation routines.,u16,HW023 transfer,Direct read
 0x489C4,0x489C5,2,XDF,Other scalars,Catalyst sample minimum,Minimum count before computing the event fraction for the catalyst monitor.,u16,HW023 transfer,Direct read
@@ -1727,7 +1869,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x48A30,0x48A30,1,XDF,Other scalars,Minimum intake temperature for activity test,Minimum intake temperature used in qualifying the trim test.,u8,HW023 transfer,Direct read
 0x48A31,0x48A31,1,XDF,Switch · proposed role,P1171 clamp result flag,Checked before the upper and lower dwell paths write their respective diagnostic status.,u8,HW023 transfer,Direct read
 0x48A32,0x48A32,1,XDF,Switch · proposed role,P0170 threshold result flag,Controls the status contribution of the low and high learned trim comparisons.,u8,HW023 transfer,Direct read
-0x48A33,0x48A33,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x48A33,0x48A33,1,Unresolved,Unclassified bytes,Unclassified at 48A33,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x48A34,0x48A35,2,XDF,Other scalars,Lower clamp state 8 count,Count of lower clamp observations required during the qualifying state 8 window.,u16,HW023 transfer,Direct read
 0x48A36,0x48A37,2,XDF,Other scalars,Lower clamp state 8 window,At this accepted count the routine clears the state 8 observation count and restarts the window.,u16,HW023 transfer,Direct read
 0x48A38,0x48A39,2,XDF,Other scalars,Misfire state entry coolant minimum,Coolant must exceed this word on the event matched by 0x4A2D5. The elapsed and operating state checks follow.,u16,HW023 transfer,Direct read
@@ -1794,7 +1936,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x49232,0x49232,1,XDF,Other scalars,Ignition history offset,The six-slot ring reads the Boolean ignition change result this many observations back.,u8,HW023 transfer,Direct read
 0x49233,0x49233,1,XDF,Other scalars,Misfire history weight A,Weights the retained channel term. The update divides the two weighted terms by the sum of 0x49233 and 0x49234.,u8,HW023 transfer,Direct read
 0x49234,0x49234,1,XDF,Other scalars,Misfire history weight B,Weights the second channel term. The two weight bytes also form the denominator of the update.,u8,HW023 transfer,Direct read
-0x49235,0x49235,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x49235,0x49235,1,Unresolved,Unclassified bytes,Unclassified at 49235,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x49236,0x49237,2,XDF,Other scalars,Speed band sampling coolant minimum,The speed band routine requires coolant above this word in status 1024 along with its other conditions. Original threshold is 70 deg C.,u16,HW023 transfer,Direct read
 0x49238,0x49273,60,XDF,Indexed and discrete data,Front oxygen test threshold by bin,A zero cell fails entry. During a test the ECU keeps the smallest observed threshold and checks the measured quantity against it.,u16,HW023 transfer,Indexed read
 0x49274,0x492AF,60,XDF,Indexed and discrete data,Front oxygen upper test bound,The largest visited signed cell sets the upper bound for the monitor comparison.,s16,HW023 transfer,Indexed read
@@ -1815,9 +1957,9 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x49300,0x49301,2,XDF,Other scalars,Oxygen test RPM stability limit,Absolute RPM change must be less than this word for the stable-condition branch.,u16,HW023 transfer,Direct read
 0x49302,0x49303,2,XDF,Other scalars,Oxygen test pressure stability limit,Maximum absolute change allowed on the stable-condition branch.,u16,HW023 transfer,Direct read
 0x49304,0x49304,1,XDF,Switch · proposed role,Front oxygen rate denominator selector,Selects the counter used by the front sensor monitor.,u8,HW023 transfer,Direct read
-0x49305,0x49305,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x49305,0x49305,1,Unresolved,Unclassified bytes,Unclassified at 49305,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x49306,0x49306,1,XDF,Switch · proposed role,Rear oxygen state check,Selects additional state transition checks in the rear oxygen signal monitor.,u8,HW023 transfer,Direct read
-0x49307,0x49307,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x49307,0x49307,1,Unresolved,Unclassified bytes,Unclassified at 49307,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x49308,0x49309,2,XDF,Other scalars,Rear oxygen transition allowance,Added to the transition count for the extended checks. It is also compared directly on the P0136 reporting path.,u16,HW023 transfer,Direct read
 0x4930A,0x4930B,2,XDF,Other scalars,High rear signal reload A,Initial count for the high input branch of the rear signal monitor.,u16,HW023 transfer,Direct read
 0x4930C,0x4930D,2,XDF,Other scalars,Low rear signal reload A,Initial count for the low input branch of the rear signal monitor.,u16,HW023 transfer,Direct read
@@ -1865,7 +2007,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x49418,0x4941B,4,XDF,Other scalars,Diagnostic readiness interval,Both words are loaded into the elapsed-time comparison after the speed test. The timer unit is unresolved.,u32,HW303 observation,Direct read
 0x4941C,0x494ED,210,XDF,Indexed and discrete data,Monitor masks by diagnostic event,For each selected event the code combines five bytes using bitwise OR. The 42 rows use the same event index as the diagnostic record tables. Individual bit meanings are unresolved.,u8,HW303 observation,Indexed read
 0x494EE,0x49515,40,XDF,Indexed and discrete data,Additional monitor mask rows,Eight additional five-byte masks are combined by the second loop. Row numbers are selection indices. No diagnostic code assignment has been made.,u8,HW303 observation,Indexed read
-0x49516,0x49517,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x49516,0x49517,2,Unresolved,Unclassified bytes,Unclassified at 49516,"The first byte is 00 in M2 and 01 in M3, M5 and M7. The preceding eight five-byte monitor rows end at 49515. There is no confirmed branch for this byte.",,,
 0x49518,0x49518,1,XDF,Switch · proposed role,Monitor initialization and result control,The monitor manager tests this configuration at initialization and when updating its result bits.,u8,HW023 transfer,Direct read
 0x49519,0x49519,1,XDF,Other scalars,Monitor 1 event delay,Maximum preliminary count for monitor events before updating the result bits.,u8,HW023 transfer,Direct read
 0x4951A,0x49523,10,XDF,Indexed and discrete data,Shared scaled load bin edges,Five boundaries select six rows for the catalyst and front oxygen tests. A value equal to an edge stays in the lower bin.,u16,HW023 transfer,Pointer
@@ -1878,7 +2020,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x49536,0x49536,1,XDF,Other scalars,Monitor record counter limit,When a qualifying record counter reaches this byte the manager clears its counter and status and calls two update routines.,u8,HW023 transfer,Direct read
 0x49537,0x49537,1,XDF,Other scalars,Cold monitor inhibition threshold,With the original value 33 the threshold is minus 7 deg C.,u8,HW023 transfer,Direct read
 0x49538,0x49539,2,XDF,Other scalars,Pressure reference monitor threshold,Reference pressure below this setting sets the same inhibition flag.,u16,HW023 transfer,Direct read
-0x4953A,0x4953D,4,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4953A,0x4953D,4,Other evidence,Other referenced fields,Four-byte indexed constants,The index is masked with 3 before a byte lookup. The result is XORed into a working byte. Purpose unresolved.,,,
 0x4953E,0x4953F,2,XDF,Other scalars,State transition comparison A,The state dispatcher tests a word in RAM against this boundary. The signal identity is unresolved.,u16,HW303 observation,Direct read
 0x49540,0x49541,2,XDF,Other scalars,State transition comparison B,Compared to the same input word in a separate state of the dispatcher.,u16,HW303 observation,Direct read
 0x49542,0x49543,2,XDF,Other scalars,State transition interval A,Elapsed-time test applied after comparison A. Timer units are unresolved.,u16,HW303 observation,Direct read
@@ -1998,13 +2140,13 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A264,0x4A265,2,XDF,Other scalars,Pressure transition interval,Elapsed threshold before the next pressure transition.,u16,HW023 transfer,Direct read
 0x4A266,0x4A267,2,XDF,Other scalars,Upstream oxygen ADC gain,Multiplies the corrected ADC reading before division by 1000 and the signed offset. The result feeds PID 14.,s16,HW023 transfer,Direct read
 0x4A268,0x4A269,2,XDF,Other scalars,Upstream oxygen ADC offset,Signed addition to the converted reading before negative values are clipped to zero.,s16,HW023 transfer,Direct read
-0x4A26A,0x4A26D,4,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A26A,0x4A26D,4,Unresolved,Unclassified bytes,Unclassified at 4A26A,4 zero bytes between classified ranges. Alignment is possible. No role established.,,,
 0x4A26E,0x4A26F,2,XDF,Other scalars,Shared oxygen ADC high threshold,Both oxygen input checks compare the unscaled ADC reading with this limit after heater state 5 is reached.,u16,HW023 transfer,Direct read
 0x4A270,0x4A271,2,XDF,Other scalars,Upstream averaging release RPM,Below this speed the four-sample averaging path returns to the current reading. The 7000 value belongs to oxygen sampling.,u16,HW023 transfer,Direct read
 0x4A272,0x4A273,2,XDF,Other scalars,Upstream averaging entry RPM,Above this speed the ECU primes the four-sample history with the current reading. The flag at 0x4617E selects its use in feedback.,u16,HW023 transfer,Direct read
 0x4A274,0x4A275,2,XDF,Other scalars,Downstream oxygen ADC gain,Scales the corrected converter count by the gain divided by 1000. The output supplies PID 15.,s16,HW023 transfer,Direct read
 0x4A276,0x4A277,2,XDF,Other scalars,Downstream oxygen ADC offset,Signed addition after scaling the downstream reading. Negative results become zero.,s16,HW023 transfer,Direct read
-0x4A278,0x4A27B,4,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A278,0x4A27B,4,Unresolved,Unclassified bytes,Unclassified at 4A278,4 zero bytes between classified ranges. Alignment is possible. No role established.,,,
 0x4A27C,0x4A27C,1,XDF,Other scalars,Pressure update mode byte,Default mode for the pressure update. Other logic can override it.,u8,HW023 transfer,Direct read
 0x4A27D,0x4A27D,1,XDF,Switch · proposed role,Pressure and actuator source selector,Affects the actuator coordinate of 0x4A02E and the source of the pressure update.,u8,HW023 transfer,Direct read
 0x4A27E,0x4A27E,1,XDF,Other scalars,Throttle input range reporting,Supplies the range check enable for the throttle signal immediately before the P0120 report.,u8,HW023 transfer,Direct read
@@ -2024,7 +2166,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A290,0x4A291,2,XDF,Other scalars,Short crank period boundary,The crank interval check takes its short-period branch when the interval is below this value. Units are timer counts.,u16,Reviewed HW303,Direct read
 0x4A292,0x4A293,2,XDF,Other scalars,Long crank period boundary,The crank interval check takes its long-period branch above this count. This comparison uses period counts rather than RPM.,u16,Reviewed HW303,Direct read
 0x4A294,0x4A294,1,XDF,Other scalars,Crank startup event allowance,The startup test increments this byte by one before comparing it to the event counter.,u8,Reviewed HW303,Direct read
-0x4A295,0x4A295,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A295,0x4A295,1,Unresolved,Unclassified bytes,Unclassified at 4A295,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A296,0x4A297,2,XDF,Other scalars,Filtered RPM comparison margin,Speed margin loaded at initialization. The ECU uses it in comparisons of the filtered speed and reference terms.,u16,Reviewed HW303,Direct read
 0x4A298,0x4A29B,4,XDF,Other scalars,Crank check minimum interval,Lower bound on elapsed time between pressure changes. The rising and falling branches treat equality differently.,u32,HW023 transfer,Direct read
 0x4A29C,0x4A29F,4,XDF,Other scalars,Crank check maximum interval,Upper bound on elapsed time between pressure changes in the P0335 check. Time units are unresolved.,u32,HW023 transfer,Direct read
@@ -2070,7 +2212,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A308,0x4A30B,4,XDF,Other scalars,Low road speed recovery delay,Elapsed comparison while speed is above 0x4A2F8 to clear the low speed fault state.,u32,HW023 transfer,Direct read
 0x4A30C,0x4A30D,2,XDF,Other scalars,Movement detection speed,Both speed source branches compare their result with this threshold. A value at or above the threshold can assert the movement flag.,u16,Reviewed HW303,Direct read
 0x4A30E,0x4A30E,1,XDF,Switch · reviewed role,Overspeed diagnostic gate,Gates the diagnostic comparison at 0x3180C. The speed limiter uses a separate state machine.,u8,Reviewed HW303,Direct read
-0x4A30F,0x4A30F,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A30F,0x4A30F,1,Unresolved,Unclassified bytes,Unclassified at 4A30F,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A310,0x4A311,2,XDF,Other scalars,Overspeed diagnostic threshold (P0219),Diagnostic speed threshold used with the gate at 0x4A30E and a persistence counter. Its reference value is 6600 RPM.,u16,Reviewed HW303,Direct read
 0x4A312,0x4A313,2,XDF,Other scalars,P0219 counter reload,Reloads the persistence counter when the speed diagnostic has returned below its upper condition.,u16,Reviewed HW303,Direct read
 0x4A314,0x4A315,2,XDF,Other scalars,RPM change filter divisor,Averages a two-sample speed difference with the previous filtered value. The history weight is this divisor minus one.,u16,HW023 transfer,Direct read
@@ -2080,7 +2222,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A31C,0x4A31D,2,XDF,Other scalars,Ratio learning delay weight,Multiplied by the smallest observation weight across the active slots and divided by 1000. This term can extend 0x4A2C4.,u16,HW023 transfer,Direct read
 0x4A31E,0x4A32B,14,XDF,Indexed and discrete data,Speed ratio reference defaults,Initialization copies seven words into the RAM array at E736. The reference count at 0x4A2CA is five. The last two storage slots contain zero.,u16,Reviewed HW303,Indexed read
 0x4A32C,0x4A32D,2,XDF,Other scalars,Speed ratio match tolerance,The magnitude of the difference from a reference is multiplied by 1000 and divided by that reference. A value below this setting qualifies for the match.,u16,Reviewed HW303,Direct read
-0x4A32E,0x4A335,8,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A32E,0x4A335,8,Unresolved,Unclassified bytes,Unclassified at 4A32E,"Four possible words read 20, 15, 40 and 400. The HW023 file has the same values at 3D48A. The older labels for the first two have no matching HW303 read here.",,,
 0x4A336,0x4A337,2,XDF,Other scalars,Fixed ratio lower limit,The alternative derives the limit from the first reference minus 0x4A33C.,u16,HW023 transfer,Direct read
 0x4A338,0x4A339,2,XDF,Other scalars,Fixed ratio upper limit,First upper boundary used by the fixed ratio classifier.,u16,HW023 transfer,Direct read
 0x4A33A,0x4A33B,2,XDF,Other scalars,Fixed ratio return limit,Second upper boundary used by the fixed ratio classifier.,u16,HW023 transfer,Direct read
@@ -2099,9 +2241,9 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A354,0x4A354,1,XDF,Switch · proposed role,Ratio calculation method,The road speed source and ratio mode are set separately.,u8,HW023 transfer,Direct read
 0x4A355,0x4A355,1,XDF,Switch · proposed role,Direct speed input jump filter,Selects the jump and hold logic for the direct speed source.,u8,HW023 transfer,Direct read
 0x4A356,0x4A356,1,XDF,Other scalars,Road speed slew limit,Limits positive and negative changes of the road speed estimate before it is saved.,u8,HW023 transfer,Direct read
-0x4A357,0x4A357,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A357,0x4A357,1,Unresolved,Unclassified bytes,Unclassified at 4A357,The matching interval in HW023 contains a crank reference selector. No selector use is established here.,,,
 0x4A358,0x4A358,1,XDF,Other scalars,Direct speed jump threshold,The magnitude of a change from the held speed must exceed this value to start the jump hold.,u8,HW023 transfer,Direct read
-0x4A359,0x4A359,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A359,0x4A359,1,Unresolved,Unclassified bytes,Unclassified at 4A359,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A35A,0x4A35D,4,XDF,Other scalars,Direct speed jump hold time,The direct speed filter can keep the earlier speed until this interval expires. Time units are unresolved.,u32,HW023 transfer,Direct read
 0x4A35E,0x4A361,4,XDF,Other scalars,Input A startup poll limit,Upper bound for an elapsed-count comparison during the startup input sampling loop. The electrical input pin remains unidentified.,u32,Reviewed HW303,Direct read
 0x4A362,0x4A365,4,XDF,Other scalars,Input A sample interval,Interval used together with the count at 0x4A366 by the input sampling logic.,u32,Reviewed HW303,Direct read
@@ -2129,25 +2271,25 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A3A2,0x4A3A2,1,XDF,Switch · proposed role,Conditional crank phase change,Allows a phase change on one of the synchronization branches. Other conditions can also select the change.,u8,HW023 transfer,Direct read
 0x4A3A3,0x4A3A3,1,XDF,Switch · reviewed role,Power steering input monitor,"Selects the monitor branch associated with event 31, whose base diagnostic code is P0550. Other conditions also apply.",u8,Reviewed HW303,Direct read
 0x4A3A4,0x4A3A4,1,XDF,Switch · reviewed role,Cam signal plausibility check,The cam monitor reads this option after the general cam input configuration at 0x4A79A.,u8,Reviewed HW303,Direct read
-0x4A3A5,0x4A3A5,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A3A5,0x4A3A5,1,Unresolved,Unclassified bytes,Unclassified at 4A3A5,The byte between a one-byte field and a four-byte field differs from the aligned location at 3D523 in HW023. No label transferred.,,,
 0x4A3A6,0x4A3A9,4,XDF,Other scalars,Input bits 2 and 3 debounce,The routine tests both words of this elapsed-time limit before accepting a combined input change.,u32,Reviewed HW303,Direct read
 0x4A3AA,0x4A3AA,1,XDF,Switch · unresolved role,Discrete input state control,Selects a timed input state machine. An electrical input function has not been established.,u8,Reviewed HW303,Direct read
 0x4A3AB,0x4A3AB,1,XDF,Switch · reviewed role,Steering switch polarity,Applies a polarity change to the discrete input before comparison. The received-data branch has separate handling.,u8,Reviewed HW303,Direct read
 0x4A3AC,0x4A3AC,1,XDF,Switch · reviewed role,Fuel level status selection,Selects status handling in the fuel level routines. This byte is tested together with the separate input configuration at 0x4A79C.,u8,Reviewed HW303,Direct read
-0x4A3AD,0x4A3AD,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A3AD,0x4A3AD,1,Unresolved,Unclassified bytes,Unclassified at 4A3AD,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A3AE,0x4A3AF,2,XDF,Other scalars,Fuel level hysteresis half-width,Added to and subtracted from the level midpoint at 0x4A3B2 to form two switching thresholds.,u16,Reviewed HW303,Direct read
-0x4A3B0,0x4A3B1,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A3B0,0x4A3B1,2,Unresolved,Unclassified bytes,Unclassified at 4A3B0,"As a little-endian word this reads 0 in M2 and M3, 348 in M5 and M7. HW023 labels the aligned word at 3D3B0. The traced HW303 fuel-level comparison reads 4A3AE and 4A3B2, skipping this word.",,,
 0x4A3B2,0x4A3B3,2,XDF,Other scalars,Fuel level midpoint,Centre of the fuel level switching band. The two thresholds in the M3 reference are 160 and 200 internal units.,u16,Reviewed HW303,Direct read
 0x4A3B4,0x4A3B5,2,XDF,Other scalars,Fuel switch stability time,Interval used to qualify the fuel switch condition before updating the stored level.,u16,Reviewed HW303,Direct read
 0x4A3B6,0x4A3B7,2,XDF,Other scalars,Fuel switch initial test interval,Initial observation interval for the fuel switch. The logic also checks the change count at 0x4A3BA.,u16,Reviewed HW303,Direct read
 0x4A3B8,0x4A3B9,2,XDF,Other scalars,Fuel status startup interval,Time argument on the alternate branch with 0x4A3AC clear.,u16,HW023 transfer,Direct read
 0x4A3BA,0x4A3BB,2,XDF,Other scalars,Fuel switch change count,Number of changes used in the fuel input startup decision. The associated base event is P0460.,u16,Reviewed HW303,Direct read
 0x4A3BC,0x4A3BC,1,XDF,Switch · unresolved role,Temporary temperature status gate,Controls a timed status branch at 0x33BFC. The active branch uses the interval at 0x442CA. The specific output function is provisional.,u8,Reviewed HW303,Direct read
-0x4A3BD,0x4A3BD,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A3BD,0x4A3BD,1,Unresolved,Unclassified bytes,Unclassified at 4A3BD,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A3BE,0x4A3BF,2,XDF,Other scalars,High coolant status threshold,The delayed high-coolant condition can be set above this temperature.,u16,HW023 transfer,Direct read
 0x4A3C0,0x4A3C1,2,XDF,Other scalars,High coolant status release margin,The temperature flag clears when coolant plus this margin falls below 0x4A3BE. Other conditions can also clear it.,u16,HW023 transfer,Direct read
 0x4A3C2,0x4A3C5,4,XDF,Other scalars,High coolant status delay,Counter delay before evaluating the first high temperature report in state 4.,u32,HW023 transfer,Direct read
-0x4A3C6,0x4A3C6,1,Unresolved,Unclassified bytes,Unclassified bytes,Contains an unreferenced 120 and zero padding. Earlier report boundaries were omitted.,,,
+0x4A3C6,0x4A3C6,1,Unresolved,Unclassified bytes,Unclassified at 4A3C6,Value 78 hex at the edge of a long zero run. A wider field could extend into that run.,,,
 0x4A3C7,0x4A429,99,Unresolved,Other possible fill,Possible fill · repeated 00,At least 64 identical 00 or FF bytes across the four files after removing prior claims. No proof this region is unused.,,,
 0x4A42A,0x4A449,32,XDF,Curves,Knock spark correction floor,The timing calculation adds this channel term in mode 8.,s16,HW023 transfer,Interpolation
 0x4A44A,0x4A469,32,XDF,Curves,Alternate knock spark correction,Alternate signed correction selected instead of the usual per-channel calculation.,s16,HW023 transfer,Interpolation
@@ -2174,11 +2316,11 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A53C,0x4A543,8,XDF,Curves,Positive knock adaptation reference,Compared with the nonnegative channel term multiplied by 100. The difference feeds the update calculation.,s16,HW023 transfer,Interpolation
 0x4A544,0x4A54B,8,XDF,Curves,Negative knock adaptation reference,The negative branch subtracts 100 times the channel term from this RPM-dependent signed value.,s16,HW023 transfer,Interpolation
 0x4A54C,0x4A54C,1,XDF,Switch · proposed role,Channel correction calculation gate,When clear the routine skips the lookup path and clears the per-channel results. Other monitoring code is separate.,u8,HW023 transfer,Direct read
-0x4A54D,0x4A54D,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A54D,0x4A54D,1,Unresolved,Unclassified bytes,Unclassified at 4A54D,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A54E,0x4A54E,1,XDF,Switch · proposed role,Knock adaptation update gate,Qualifies the call that checks channel stability and the load and RPM windows.,u8,HW023 transfer,Direct read
 0x4A54F,0x4A54F,1,XDF,Switch · proposed role,Knock live term selector,Selects whether the current channel correction contributes to the final sum.,u8,HW023 transfer,Direct read
 0x4A550,0x4A550,1,XDF,Switch · proposed role,Knock learned term selector,Controls whether the learned channel bank is included before applying the signed speed floor.,u8,HW023 transfer,Direct read
-0x4A551,0x4A551,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A551,0x4A551,1,Unresolved,Unclassified bytes,Unclassified at 4A551,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A552,0x4A571,32,XDF,Curves,Knock sampling window offset,The scheduler negates this RPM-based offset for one timer edge. The second edge also includes the limited width.,u16,HW023 transfer,Interpolation
 0x4A572,0x4A591,32,XDF,Curves,Knock sampling window width,Requested width for the second timer edge. The code clips the sum of offset and width to 0x4A592.,u16,HW023 transfer,Interpolation
 0x4A592,0x4A593,2,XDF,Other scalars,Knock sampling window limit,Upper bound for the sum of the window offset and width. Timer units are retained.,u16,HW023 transfer,Direct read
@@ -2193,7 +2335,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A5A4,0x4A5A5,2,XDF,Other scalars,P0325 test speed threshold,Speed boundary used with the calculated load threshold before accumulating the knock signal.,u16,HW023 transfer,Direct read
 0x4A5A6,0x4A5A7,2,XDF,Other scalars,P0325 test load threshold,Calculated load boundary used with engine speed to qualify the signal sum test.,u16,HW023 transfer,Direct read
 0x4A5A8,0x4A5A8,1,XDF,Other scalars,P0325 sample window count,Resets the diagnostic counter and evaluates the accumulated signal at this count.,u8,HW023 transfer,Direct read
-0x4A5A9,0x4A5A9,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A5A9,0x4A5A9,1,Unresolved,Unclassified bytes,Unclassified at 4A5A9,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A5AA,0x4A5AA,1,XDF,Switch · proposed role,P0325 result reporting,The accumulation and reporting conditions are separate.,u8,HW023 transfer,Direct read
 0x4A5AB,0x4A5AB,1,XDF,Switch · proposed role,P1325 result reporting,Selects the conditional P1325 report following the knock channel signal checks.,u8,HW023 transfer,Direct read
 0x4A5AC,0x4A5AD,2,XDF,Other scalars,Knock interface timer period argument,Timer setup parameter for the knock interface. A hardware time conversion has not been verified.,u16,HW023 transfer,Direct read
@@ -2206,11 +2348,11 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A5B8,0x4A5B9,2,XDF,Other scalars,Knock test stored sample limit,The routine checks a stored channel value against this word before an elapsed-time test.,u16,HW303 observation,Direct read
 0x4A5BA,0x4A5BB,2,XDF,Other scalars,Knock test difference limit,Compared with the magnitude of the difference between successive reference values.,u16,HW303 observation,Direct read
 0x4A5BC,0x4A5BC,1,XDF,Other scalars,Knock test count boundary,Compared with a byte counter in the reference sample path.,u8,HW303 observation,Direct read
-0x4A5BD,0x4A5BD,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A5BD,0x4A5BD,1,Unresolved,Unclassified bytes,Unclassified at 4A5BD,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A5BE,0x4A5C1,4,XDF,Other scalars,State transition pulse ramp interval,The elapsed count divided by this duration yields a 0 to 1000 factor.,u32,HW023 transfer,Direct read
 0x4A5C2,0x4A5C5,4,XDF,Other scalars,Transition wait in state 2 or after 16,Waiting interval for the pulse transition branch in state 2 or after state 16.,u32,HW023 transfer,Direct read
 0x4A5C6,0x4A5C9,4,XDF,Other scalars,State 8 alternate wait,Alternate elapsed-time limit on the state 8 branch after selected prior states.,u32,HW023 transfer,Direct read
-0x4A5CA,0x4A5CB,2,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A5CA,0x4A5CB,2,Unresolved,Unclassified bytes,Unclassified at 4A5CA,2 zero bytes between classified ranges. Alignment is possible. No role established.,,,
 0x4A5CC,0x4A5CD,2,XDF,Other scalars,Oxygen response timeout,The comparison can end the current test stage.,u16,HW023 transfer,Direct read
 0x4A5CE,0x4A5CF,2,XDF,Other scalars,First test fuel divisor factor,The main fuel calculation multiplies its divisor by this value divided by 1000 before later corrections.,u16,HW023 transfer,Direct read
 0x4A5D0,0x4A5D1,2,XDF,Other scalars,Second test fuel divisor factor,Alternate fuel divisor contribution during the monitor sequence. The exit path restores the nominal factor.,u16,HW023 transfer,Direct read
@@ -2218,7 +2360,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A5D4,0x4A5D5,2,XDF,Other scalars,Test pressure override,Second word in a set of three test inputs passed to the idle override routine. Its physical interpretation remains provisional.,u16,Reviewed HW303,Direct read
 0x4A5D6,0x4A5D7,2,XDF,Other scalars,Test idle RPM override,Third override argument. A nonzero request can replace the normal filtered idle speed term.,u16,HW023 transfer,Direct read
 0x4A5D8,0x4A5D8,1,XDF,Switch · proposed role,Oxygen response request mask,Several idle and oxygen conditions are also required for the response check.,u8,HW023 transfer,Direct read
-0x4A5D9,0x4A5D9,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A5D9,0x4A5D9,1,Unresolved,Unclassified bytes,Unclassified at 4A5D9,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A5DA,0x4A5F9,32,XDF,Breakpoint axes,TPS (raw counts) - 16 points,The OBD percent conversion is separate. The motorcycle TPS angle scale is unverified here.,u16,HW023 transfer,ROM locator
 0x4A5FA,0x4A611,24,XDF,Breakpoint axes,Calculated load - 12 points,"Calculated engine load used by the main spark and fuel surfaces. The 12 stored numbers are the internal load scale. No conversion to MAP, TPS or percent is established.",u16,Reviewed HW303,ROM locator
 0x4A612,0x4A621,16,XDF,Breakpoint axes,Calculated load (raw) - 8 points,Second calculated load coordinate. The eight points use the same load input as the 12-point coordinate at 0x4A5FA.,u16,Reviewed HW303,ROM locator
@@ -2239,7 +2381,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A780,0x4A78F,16,XDF,Breakpoint axes,Idle actuator position - 8 points,Eight actuator position points used with throttle for the pressure model correction at 0x4A02E.,u16,Reviewed HW303,ROM locator
 0x4A790,0x4A791,2,XDF,Other scalars,Vehicle speed conversion factor,Scales the direct road speed and ratio calculations.,u16,HW023 transfer,Direct read
 0x4A792,0x4A792,1,XDF,Switch · reviewed role,Vehicle speed processing configuration,Read before a call to the vehicle speed update and by ignition logic. The input source is also affected by 0x4A799.,u8,Reviewed HW303,Direct read
-0x4A793,0x4A793,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A793,0x4A793,1,Unresolved,Unclassified bytes,Unclassified at 4A793,A single 01 between other fields. No matching byte load followed by a zero test. A switch role is unproven.,,,
 0x4A794,0x4A794,1,XDF,Switch · proposed role,Power steering input configuration,Enables processing of the switch associated with P0550. Idle logic checks the same byte.,u8,HW023 transfer,Direct read
 0x4A795,0x4A795,1,XDF,Switch · reviewed role,Upstream oxygen channel configuration,Input processing and heater routines for the front oxygen channel test this configuration byte.,u8,Reviewed HW303,Direct read
 0x4A796,0x4A796,1,XDF,Switch · reviewed role,Downstream oxygen channel configuration,"Input processing, heater checks and monitoring for the second oxygen channel test this configuration byte.",u8,Reviewed HW303,Direct read
@@ -2247,9 +2389,9 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4A798,0x4A798,1,XDF,Switch · proposed role,Downstream heater configuration,Controls the second heater path and its P0141 diagnostic. The oxygen signal channel has a separate flag.,u8,HW023 transfer,Direct read
 0x4A799,0x4A799,1,XDF,Switch · reviewed role,CAN and input source configuration,"Affects several input branches, including the road speed path at 0x30C6C. A stored byte alone cannot confirm vehicle wiring or pin assignment.",u8,Reviewed HW303,Direct read
 0x4A79A,0x4A79A,1,XDF,Switch · reviewed role,Cam input configuration,Affects the cam plausibility path. Event 10 normally maps to P0340. One branch substitutes P1340 when this option is zero.,u8,Reviewed HW303,Direct read
-0x4A79B,0x4A79B,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A79B,0x4A79B,1,Unresolved,Unclassified bytes,Unclassified at 4A79B,A single 01 between other fields. No matching byte load followed by a zero test. A switch role is unproven.,,,
 0x4A79C,0x4A79C,1,XDF,Switch · reviewed role,Fuel level input configuration,Qualifies the fuel level input. The related selection at 0x4A3AC is also read by the fuel level and diagnostic paths.,u8,Reviewed HW303,Direct read
-0x4A79D,0x4A79D,1,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4A79D,0x4A79D,1,Unresolved,Unclassified bytes,Unclassified at 4A79D,One zero byte between classified ranges. Alignment is possible. No role established.,,,
 0x4A79E,0x4A79F,2,XDF,Other scalars,Event update speed A,Upper speed for an event-dependent refresh condition. A second event path uses 0x4A7A0.,u16,Reviewed HW303,Direct read
 0x4A7A0,0x4A7A1,2,XDF,Other scalars,Spark update speed on event 3,One ignition branch checks this flag before calling the main timing routine.,u16,HW023 transfer,Direct read
 0x4A7A2,0x4A7A3,2,XDF,Other scalars,Fuel update speed on events 1 and 2,The pulse calculation can reuse a previous result when the flag is clear.,u16,HW023 transfer,Direct read
@@ -2311,9 +2453,50 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4AA64,0x4AA65,2,XDF,Other scalars,Transition timer count,Elapsed count for the additional RPM comparison. No time conversion assumed.,u16,HW023 transfer,Direct read
 0x4AA66,0x4AA67,2,XDF,Other scalars,Rolling condition lower entry speed,Road speed must exceed this value before the throttle and RPM tests.,u16,HW023 transfer,Direct read
 0x4AA68,0x4AA68,1,XDF,Switch · proposed role,High throttle startup branch,On the state initialization path a nonzero value and throttle state 2 permit the special entry routine.,u8,HW023 transfer,Direct read
-0x4AA69,0x4AAA5,61,Unresolved,Unclassified bytes,Unclassified bytes,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",,,
+0x4AA69,0x4AA6B,3,Unresolved,Unclassified bytes,Unclassified at 4AA69,Three bytes separate the final main-window object and the segmented code pointers.,,,
+0x4AA6C,0x4AA6F,4,Other evidence,Address tables and fields,Segmented code pointer 0,Four-byte entry in the array indexed at 14334. The destination 3D776 is a decoded instruction boundary.,,,
+0x4AA70,0x4AA73,4,Other evidence,Address tables and fields,Segmented code pointer 1,Four-byte entry in the array indexed at 14334. The destination 3D7D0 is a decoded instruction boundary.,,,
+0x4AA74,0x4AA77,4,Other evidence,Address tables and fields,Segmented code pointer 2,Four-byte entry in the array indexed at 14334. The destination 3D7B2 is a decoded instruction boundary.,,,
+0x4AA78,0x4AA7B,4,Other evidence,Address tables and fields,Segmented code pointer 3,Four-byte entry in the array indexed at 14334. The destination 3D6C6 is a decoded instruction boundary.,,,
+0x4AA7C,0x4AA7F,4,Other evidence,Address tables and fields,Segmented code pointer 4,Four-byte entry in the array indexed at 14334. The destination 3D718 is a decoded instruction boundary.,,,
+0x4AA80,0x4AA83,4,Other evidence,Address tables and fields,Segmented code pointer 5,Four-byte entry in the array indexed at 14334. The destination 3D846 is a decoded instruction boundary.,,,
+0x4AA84,0x4AA87,4,Other evidence,Address tables and fields,Segmented code pointer 6,Four-byte entry in the array indexed at 14334. The destination 3BFA8 is a decoded instruction boundary.,,,
+0x4AA88,0x4AA8B,4,Other evidence,Address tables and fields,Segmented code pointer 7,Four-byte entry in the array indexed at 14334. The destination 3D49A is a decoded instruction boundary.,,,
+0x4AA8C,0x4AA8D,2,Unresolved,Unclassified bytes,Unclassified at 4AA8C,Two bytes after eight code pointers. The indexed word sequence starts at 4AA8E.,,,
+0x4AA8E,0x4AAA5,24,Other evidence,Other referenced fields,Twelve-word indexed sequence,"The index is doubled for a word fetch, incremented and compared with 12. The neighboring word is fetched separately.",,,
 0x4AAA6,0x4AAA7,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
-0x4AAA8,0x4AC6B,452,Unresolved,Unclassified bytes,Unclassified bytes,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",,,
+0x4AAA8,0x4AB03,92,Other evidence,Address tables and fields,Shared data address block,The base is saved at RAM DE74. Field accesses extend through offsets 58 and 5A hex. Most words resemble RAM pointers. Individual field types are unverified.,,,
+0x4AB04,0x4AB57,84,Other evidence,Other referenced fields,Fourteen six-byte records,An index and two RAM address words. The loop computes a six-byte stride and compares the counter with 14.,,,
+0x4AB58,0x4AB61,10,Other evidence,Diagnostic lists and groups,Diagnostic group A0 members,10 member IDs. The 1812 M3 mask admits 9. Their individually observed 1808 widths total 18 bytes. Group response length is a prediction only.,,,
+0x4AB62,0x4AB6B,10,Other evidence,Diagnostic lists and groups,Diagnostic group A1 members,10 member IDs. The 1812 M3 mask admits 10. Their individually observed 1808 widths total 18 bytes. Group response length is a prediction only.,,,
+0x4AB6C,0x4AB74,9,Other evidence,Diagnostic lists and groups,Diagnostic group A2 members,9 member IDs. The 1812 M3 mask admits 9. Their individually observed 1808 widths total 18 bytes. Group response length is a prediction only.,,,
+0x4AB75,0x4AB7F,11,Other evidence,Diagnostic lists and groups,Diagnostic group A3 members,11 member IDs. The 1812 M3 mask admits 11. Their individually observed 1808 widths total 22 bytes. Group response length is a prediction only.,,,
+0x4AB80,0x4AB86,7,Other evidence,Diagnostic lists and groups,Diagnostic group A4 members,7 member IDs. The 1812 M3 mask admits 7. Their individually observed 1808 widths total 12 bytes. Group response length is a prediction only.,,,
+0x4AB87,0x4AB8A,4,Other evidence,Diagnostic lists and groups,Diagnostic group A5 members,4 member IDs. The 1812 M3 mask admits 4. Their individually observed 1808 widths total 4 bytes. Group response length is a prediction only.,,,
+0x4AB8B,0x4AB94,10,Other evidence,Diagnostic lists and groups,Diagnostic group A6 members,10 member IDs. The 1812 M3 mask admits 8. Their individually observed 1808 widths total 11 bytes. A6 also returned 11 bytes on the 1808 bench. Signal meanings remain open.,,,
+0x4AB95,0x4AB98,4,Other evidence,Diagnostic lists and groups,Diagnostic group A7 members,4 member IDs. The 1812 M3 mask admits 4. Their individually observed 1808 widths total 4 bytes. Group response length is a prediction only.,,,
+0x4AB99,0x4AB99,1,Unresolved,Unclassified bytes,Unclassified at 4AB99,One zero after the last group member. The descriptor counts stop just before this byte.,,,
+0x4AB9A,0x4ABA3,10,Other evidence,Diagnostic lists and groups,Diagnostic record 00,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABA4,0x4ABAD,10,Other evidence,Diagnostic lists and groups,Diagnostic record 01,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABAE,0x4ABB7,10,Other evidence,Diagnostic lists and groups,Diagnostic record 02,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABB8,0x4ABC1,10,Other evidence,Diagnostic lists and groups,Diagnostic record 03,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABC2,0x4ABCB,10,Other evidence,Diagnostic lists and groups,Diagnostic record 04,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABCC,0x4ABD5,10,Other evidence,Diagnostic lists and groups,Diagnostic record 05,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABD6,0x4ABDF,10,Other evidence,Diagnostic lists and groups,Diagnostic record 06,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABE0,0x4ABE9,10,Other evidence,Diagnostic lists and groups,Diagnostic record 08,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABEA,0x4ABF3,10,Other evidence,Diagnostic lists and groups,Diagnostic record 09,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABF4,0x4ABFD,10,Other evidence,Diagnostic lists and groups,Diagnostic record 0A,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4ABFE,0x4AC07,10,Other evidence,Diagnostic lists and groups,Diagnostic record 0B,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC08,0x4AC11,10,Other evidence,Diagnostic lists and groups,Diagnostic record 0C,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC12,0x4AC1B,10,Other evidence,Diagnostic lists and groups,Diagnostic record 0D,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC1C,0x4AC25,10,Other evidence,Diagnostic lists and groups,Diagnostic record 0E,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC26,0x4AC2F,10,Other evidence,Diagnostic lists and groups,Diagnostic record 0F,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC30,0x4AC39,10,Other evidence,Diagnostic lists and groups,Diagnostic record 10,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC3A,0x4AC43,10,Other evidence,Diagnostic lists and groups,Diagnostic record 11,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC44,0x4AC4D,10,Other evidence,Diagnostic lists and groups,Diagnostic record 14,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC4E,0x4AC57,10,Other evidence,Diagnostic lists and groups,Diagnostic record 7D,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC58,0x4AC61,10,Other evidence,Diagnostic lists and groups,Diagnostic record 7E,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
+0x4AC62,0x4AC6B,10,Other evidence,Diagnostic lists and groups,Diagnostic record 7F,The program searches 21 records by ID. The last four bytes hold a segmented code pointer. Intermediate fields are only partly understood.,,,
 0x4AC6C,0x4AC6D,2,Other evidence,Fixed and diagnostic records,P0120 · list1 entry 0,Diagnostic code list. Base record only,,,
 0x4AC6E,0x4AC6F,2,Other evidence,Fixed and diagnostic records,P0105 · list1 entry 1,Diagnostic code list. Base record only,,,
 0x4AC70,0x4AC71,2,Other evidence,Fixed and diagnostic records,P0130 · list1 entry 2,Diagnostic code list. Base record only,,,
@@ -2356,7 +2539,7 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4ACBA,0x4ACBB,2,Other evidence,Fixed and diagnostic records,U1601 · list1 entry 39,Diagnostic code list. Base record only,,,
 0x4ACBC,0x4ACBD,2,Other evidence,Fixed and diagnostic records,P1171 · list1 entry 40,Diagnostic code list. Alternate fetch if the diagnostic variant branch is taken. See 1ED34.,,,
 0x4ACBE,0x4ACBF,2,Other evidence,Fixed and diagnostic records,P0170 · list1 entry 41,Diagnostic code list. Alternate fetch if the diagnostic variant branch is taken. See 1ED4E.,,,
-0x4ACC0,0x4ACFD,62,Unresolved,Unclassified bytes,Unclassified bytes,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",,,
+0x4ACC0,0x4ACFD,62,Other evidence,Diagnostic lists and groups,Parallel list of 31 diagnostic words,The alternate base uses page 13 hex and offset 2CC0. The same indexed paths serve this list and 0075E. 27 of 31 words match. Individual event meanings remain open.,,,
 0x4ACFE,0x4ACFF,2,Other evidence,Fixed and diagnostic records,P0120 · list2 entry 0,Diagnostic code list. Base record only,,,
 0x4AD00,0x4AD01,2,Other evidence,Fixed and diagnostic records,P0105 · list2 entry 1,Diagnostic code list. Base record only,,,
 0x4AD02,0x4AD03,2,Other evidence,Fixed and diagnostic records,P0130 · list2 entry 2,Diagnostic code list. Base record only,,,
@@ -2402,16 +2585,58 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4AD52,0x4AD53,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
 0x4AD54,0x4AD55,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
 0x4AD56,0x4AD57,2,XDF,Indexed and discrete data,Coil feedback correction indices,The channel group selects one of two indices for the feedback calculation. These two bytes replace separate coil index scalars on HW023.,u8,HW303 observation,Indexed read
-0x4AD58,0x4AE05,174,Unresolved,Unclassified bytes,Unclassified bytes,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",,,
-0x4AE06,0x4AE07,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
-0x4AE08,0x4AE09,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved.,,,
-0x4AE0A,0x4B1AB,930,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4AD58,0x4AD59,2,Unresolved,Unclassified bytes,Unclassified at 4AD58,The next eight monitor bit indices start at 4AD5A. Neither byte is part of that lookup.,,,
+0x4AD5A,0x4AD61,8,Other evidence,Other referenced fields,Eight monitor bit indices,Each byte chooses a bit for the test ahead of combining the corresponding five-byte monitor mask.,,,
+0x4AD62,0x4AD71,16,Other evidence,Additional RAM copy sources,Repeated eight-word initialization,Eight words copied into E228 and E248 by the same helper. The contents include four 1000s. Field units unresolved.,,,
+0x4AD72,0x4AD75,4,Other evidence,Other referenced fields,4-byte comparison field,The caller supplies this base and a count of 4 to a shared byte comparison routine. Field meaning unassigned.,,,
+0x4AD76,0x4AD7A,5,Other evidence,Other referenced fields,5-byte comparison field,The caller supplies this base and a count of 5 to a shared byte comparison routine. Field meaning unassigned.,,,
+0x4AD7B,0x4AD7B,1,Unresolved,Unclassified bytes,Unclassified at 4AD7B,One zero beyond the five-byte comparison field. No role established.,,,
+0x4AD7C,0x4AD9B,32,Other evidence,Inferred layout in original gaps,Indexed byte sequence at 4AD7C,A byte read at the base is followed by a bit test. The next indexed base is 32 bytes away. Exact index range and function unconfirmed.,,,
+0x4AD9C,0x4ADBB,32,Other evidence,Inferred layout in original gaps,Indexed byte sequence at 4AD9C,A byte read at the base is followed by a bit test. The next indexed base is 32 bytes away. Exact index range and function unconfirmed.,,,
+0x4ADBC,0x4ADC3,8,Other evidence,Bit masks,Single-bit masks in descending order,"Index masked with 7. The eight values select one bit each, from 80 to 01 hex.",,,
+0x4ADC4,0x4ADFD,58,Other evidence,Message records and index,Message slot 1 · ID 00C7,"58-byte record, declared length 7. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4ADFE,0x4AE05,8,Other evidence,Message records and index,Message slot 2 · ID 00DD · header,"58-byte record, declared length 7. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4AE06,0x4AE07,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved. This word lies inside the second 58-byte record at 4ADFE.,,,
+0x4AE08,0x4AE09,2,Other evidence,Fixed reads · purpose unclear,Fixed operand outside the XDF,Read by application code. The function or enclosing record is unresolved. This word lies inside the second 58-byte record at 4ADFE.,,,
+0x4AE0A,0x4AE37,46,Other evidence,Message records and index,Message slot 2 · ID 00DD · fields,"58-byte record, declared length 7. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4AE38,0x4AE71,58,Other evidence,Message records and index,Message slot 3 · ID 0701,"58-byte record, declared length 2. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4AE72,0x4AEAB,58,Other evidence,Message records and index,Message slot 4 · ID FFFF,"58-byte record, declared length 8. FFFF entry with an empty field list. The runtime loop stops at the first FFFF.",,,
+0x4AEAC,0x4AEE5,58,Other evidence,Message records and index,Message slot 5 · ID FFFF,"58-byte record, declared length 8. FFFF entry with an empty field list. The runtime loop stops at the first FFFF.",,,
+0x4AEE6,0x4AF1D,56,Other evidence,Message records and index,Message slot 6 · ID 00C6,"56-byte record, declared length 7. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4AF1E,0x4AF55,56,Other evidence,Message records and index,Message slot 7 · ID 00CF,"56-byte record, declared length 6. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4AF56,0x4AF8D,56,Other evidence,Message records and index,Message slot 8 · ID 00E5 · road speed,The first two received bytes form a big-endian word at RAM DB7C. The M3 path divides it by 10 and stores the quotient at DC70 for OBD PID 0D. M5 and M7 have the same records but select another path at 4A799. No physical bus capture.,,,
+0x4AF8E,0x4AFC5,56,Other evidence,Message records and index,Message slot 9 · ID 00F0 · fuel level,"The sixth byte goes to DB82. With DD7F clear, the selected M3 path multiplies it by 10 and compares the result with 180 ± 20. The fifth byte supplies a status bit. No tank percentage or physical bus capture is available.",,,
+0x4AFC6,0x4AFFD,56,Other evidence,Message records and index,Message slot 10 · ID 00F2,"56-byte record, declared length 1. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4AFFE,0x4B035,56,Other evidence,Message records and index,Message slot 11 · ID 00F3,"56-byte record, declared length 0. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4B036,0x4B06D,56,Other evidence,Message records and index,Message slot 12 · ID 0700,"56-byte record, declared length 4. Field lengths add up to the listed byte count. The signal meanings are unresolved.",,,
+0x4B06E,0x4B0A5,56,Other evidence,Message records and index,Message slot 13 · ID FFFF,"56-byte record, declared length 7. FFFF entry with an empty field list. The runtime loop stops at the first FFFF.",,,
+0x4B0A6,0x4B0DD,56,Other evidence,Message records and index,Message slot 14 · ID FFFF,"56-byte record, declared length 8. FFFF entry with an empty field list. The runtime loop stops at the first FFFF.",,,
+0x4B0DE,0x4B115,56,Other evidence,Message records and index,Message slot 15 · ID FFFF,"56-byte record, declared length 8. FFFF entry with an empty field list. The runtime loop stops at the first FFFF.",,,
+0x4B116,0x4B11F,10,Other evidence,Message records and index,Index for slot 1 · ID 00C7,"Two copies of slot 1, ID 00C7, type 1 and length 7. Matches the record at 4ADC4.",,,
+0x4B120,0x4B129,10,Other evidence,Message records and index,Index for slot 2 · ID 00DD,"Two copies of slot 2, ID 00DD, type 1 and length 7. Matches the record at 4ADFE.",,,
+0x4B12A,0x4B133,10,Other evidence,Message records and index,Index for slot 3 · ID 0701,"Two copies of slot 3, ID 0701, type 1 and length 2. Matches the record at 4AE38.",,,
+0x4B134,0x4B13D,10,Other evidence,Message records and index,Index for slot 4 · ID FFFF,"Two copies of slot 4, ID FFFF, type 1 and length 8. Matches the record at 4AE72.",,,
+0x4B13E,0x4B147,10,Other evidence,Message records and index,Index for slot 5 · ID FFFF,"Two copies of slot 5, ID FFFF, type 1 and length 8. Matches the record at 4AEAC.",,,
+0x4B148,0x4B151,10,Other evidence,Message records and index,Index for slot 6 · ID 00C6,"Two copies of slot 6, ID 00C6, type 0 and length 7. Matches the record at 4AEE6.",,,
+0x4B152,0x4B15B,10,Other evidence,Message records and index,Index for slot 7 · ID 00CF,"Two copies of slot 7, ID 00CF, type 0 and length 6. Matches the record at 4AF1E.",,,
+0x4B15C,0x4B165,10,Other evidence,Message records and index,Index for slot 8 · ID 00E5,"Two copies of slot 8, ID 00E5, type 0 and length 4. Matches the record at 4AF56.",,,
+0x4B166,0x4B16F,10,Other evidence,Message records and index,Index for slot 9 · ID 00F0,"Two copies of slot 9, ID 00F0, type 0 and length 8. Matches the record at 4AF8E.",,,
+0x4B170,0x4B179,10,Other evidence,Message records and index,Index for slot 10 · ID 00F2,"Two copies of slot 10, ID 00F2, type 0 and length 1. Matches the record at 4AFC6.",,,
+0x4B17A,0x4B183,10,Other evidence,Message records and index,Index for slot 11 · ID 00F3,"Two copies of slot 11, ID 00F3, type 0 and length 0. Matches the record at 4AFFE.",,,
+0x4B184,0x4B18D,10,Other evidence,Message records and index,Index for slot 12 · ID 0700,"Two copies of slot 12, ID 0700, type 0 and length 4. Matches the record at 4B036.",,,
+0x4B18E,0x4B197,10,Other evidence,Message records and index,Index for slot 13 · ID FFFF,"Two copies of slot 13, ID FFFF, type 0 and length 7. Matches the record at 4B06E.",,,
+0x4B198,0x4B1A1,10,Other evidence,Message records and index,Index for slot 14 · ID FFFF,"Two copies of slot 14, ID FFFF, type 0 and length 8. Matches the record at 4B0A6.",,,
+0x4B1A2,0x4B1AB,10,Other evidence,Message records and index,Index for slot 15 · ID FFFF,"Two copies of slot 15, ID FFFF, type 0 and length 8. Matches the record at 4B0DE.",,,
 0x4B1AC,0x4B1B3,8,XDF,Indexed and discrete data,Synchronization selection by event,Two synchronization bytes per event index. Both columns are read at adjacent displacements. Physical cylinder numbering is unresolved.,u8,Reviewed HW303,Indexed read
 0x4B1B4,0x4B1B5,2,Other evidence,Fixed and diagnostic records,Knock adaptation pointer 0,RAM address E75E for this channel. Linked to the corresponding default cells.,,,
 0x4B1B6,0x4B1B7,2,Other evidence,Fixed and diagnostic records,Knock adaptation pointer 1,RAM address E776 for this channel. Linked to the corresponding default cells.,,,
 0x4B1B8,0x4B1B9,2,Other evidence,Fixed and diagnostic records,Knock adaptation pointer 2,RAM address E78E for this channel. Linked to the corresponding default cells.,,,
 0x4B1BA,0x4B1BB,2,Other evidence,Fixed and diagnostic records,Knock adaptation pointer 3,RAM address E7A6 for this channel. Linked to the corresponding default cells.,,,
-0x4B1BC,0x4B207,76,Unresolved,Unclassified bytes,Unclassified bytes,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",,,
+0x4B1BC,0x4B1CF,20,Other evidence,Other referenced fields,"Five ID, mask and address records",Five four-byte entries with IDs 39 through 3D hex. The routine compares the first byte and uses a mask and word address.,,,
+0x4B1D0,0x4B1DD,14,Other evidence,Other referenced fields,Fixed record with ID 39,One of four separately referenced 14-byte records. The eighth byte matches a neighboring ID. The word at offset two is 1000.,,,
+0x4B1DE,0x4B1EB,14,Other evidence,Other referenced fields,Fixed record with ID 3A,One of four separately referenced 14-byte records. The eighth byte matches a neighboring ID. The word at offset two is 1000.,,,
+0x4B1EC,0x4B1F9,14,Other evidence,Other referenced fields,Fixed record with ID 3B,One of four separately referenced 14-byte records. The eighth byte matches a neighboring ID. The word at offset two is 1000.,,,
+0x4B1FA,0x4B207,14,Other evidence,Other referenced fields,Fixed record with ID 3C,One of four separately referenced 14-byte records. The eighth byte matches a neighboring ID. The word at offset two is 1000.,,,
 0x4B208,0x4B209,2,Other evidence,Fixed and diagnostic records,Fixed record 0 at 4B208,First four-channel reference vector,,,
 0x4B20A,0x4B20B,2,Other evidence,Fixed and diagnostic records,Fixed record 1 at 4B208,First four-channel reference vector,,,
 0x4B20C,0x4B20D,2,Other evidence,Fixed and diagnostic records,Fixed record 2 at 4B208,First four-channel reference vector,,,
@@ -2429,7 +2654,9 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4B221,0x4B221,1,Other evidence,Fixed and diagnostic records,Fixed record 1 at 4B220,Paired output index vector,,,
 0x4B222,0x4B222,1,Other evidence,Fixed and diagnostic records,Fixed record 2 at 4B220,Paired output index vector,,,
 0x4B223,0x4B223,1,Other evidence,Fixed and diagnostic records,Fixed record 3 at 4B220,Paired output index vector,,,
-0x4B224,0x4B247,36,Unresolved,Unclassified bytes,Unclassified bytes,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",,,
+0x4B224,0x4B22C,9,Other evidence,Other referenced fields,Hardware setup arguments,"Base passed to 34676. The routine reads bytes at offsets 0, 1, 6, 7 and 8, and a 32-bit value at offset 2.",,,
+0x4B22D,0x4B22D,1,Unresolved,Unclassified bytes,Unclassified at 4B22D,One zero after the last observed setup field at offset eight from 4B224.,,,
+0x4B22E,0x4B247,26,Other evidence,Inferred layout in original gaps,Thirteen possible ID and index pairs,The first bytes form two increasing runs. All second bytes are distinct and below 16. A reader has not been identified.,,,
 0x4B248,0x4B24D,6,Other evidence,Fixed and diagnostic records,Fixed record 0 at 4B248,"Event records. Column 0 is the event reference, columns 1 to 4 are channel selectors, column 5 has no confirmed read.",,,
 0x4B24E,0x4B253,6,Other evidence,Fixed and diagnostic records,Fixed record 1 at 4B248,"Event records. Column 0 is the event reference, columns 1 to 4 are channel selectors, column 5 has no confirmed read.",,,
 0x4B254,0x4B259,6,Other evidence,Fixed and diagnostic records,Fixed record 2 at 4B248,"Event records. Column 0 is the event reference, columns 1 to 4 are channel selectors, column 5 has no confirmed read.",,,
@@ -2460,7 +2687,8 @@ First,Last inclusive,Bytes,Group,Class,Name,Description,Format,Role evidence,Acc
 0x4B2AD,0x4B2AD,1,Other evidence,Fixed and diagnostic records,Fixed record 1 at 4B2AC,Event references used at startup. The routine also calculates differences relative to 60 and 120.,,,
 0x4B2AE,0x4B2AE,1,Other evidence,Fixed and diagnostic records,Fixed record 2 at 4B2AC,Event references used at startup. The routine also calculates differences relative to 60 and 120.,,,
 0x4B2AF,0x4B2AF,1,Other evidence,Fixed and diagnostic records,Fixed record 3 at 4B2AC,Event references used at startup. The routine also calculates differences relative to 60 and 120.,,,
-0x4B2B0,0x4B2B3,4,Unresolved,Unclassified bytes,Unclassified bytes,"Fixed program tables, pointers, routing or fill. Only selected well-supported indexed fields are in the XDF.",,,
+0x4B2B0,0x4B2B3,4,Unresolved,Unclassified bytes,Unclassified at 4B2B0,The same four values as 4B2AC in a different order. No direct read of this copy established.,,,
 0x4B2B4,0x4B2B6,3,Other evidence,"ID, checksum and text fields",Trailing tag,5AF,,,
-0x4B2B7,0x4BFEF,3385,Unresolved,Other possible fill,Possible fill · repeated 00,At least 64 identical 00 or FF bytes across the four files after removing prior claims. No proof this region is unused.,,,
-0x4BFF0,0x4BFFF,16,Unresolved,Unclassified bytes,Unclassified bytes,"No specific role assigned. May contain constants, embedded tables, alignment or code.",,,
+0x4B2B7,0x4BFEB,3381,Unresolved,Other possible fill,Possible fill · repeated 00,At least 64 identical 00 or FF bytes across the four files after removing prior claims. No proof this region is unused.,,,
+0x4BFEC,0x4BFEF,4,Other evidence,Other referenced fields,Referenced zeros at the end of the fill estimate,A four-iteration loop reads page 13 hex at offset 3FEC and compares with 14200. Previously counted as possible fill. Runtime reachability untested.,,,
+0x4BFF0,0x4BFFF,16,Unresolved,Unclassified bytes,Unclassified at 4BFF0,"The final 16 bytes contain four FF, eight zeros and four FF. The comparison at 2A4EC ends just before this range.",,,

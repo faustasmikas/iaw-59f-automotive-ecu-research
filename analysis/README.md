@@ -4,7 +4,7 @@ Download the HTML page you want and open it locally. The pages contain their ref
 
 | Page | Data | Use |
 |---|---|---|
-| [Binary explorer](binary/Viewer.html) | [Coverage](binary/README.md) · [Ranges](binary/ranges.csv) | Inspect the 1812 M3 file by offset, compare definitions and see where code reads the data |
+| [Binary explorer](binary/Viewer.html) | [Coverage](binary/README.md) · [Gap review](binary/Review.md) · [Ranges](binary/ranges.csv) | Inspect the 1812 M3 file by offset, compare definitions and trace the 84 original gaps to code, patterns and remaining unknowns |
 | [Load calculator](59F_HW303_Load.html) | [288 points](59F_1812_load_grid.csv) | Estimate the steady-input 1812 load and the contributions of nearby spark and fuel cells |
 | [Main fuel divisor](46BA0.md) | [Grid and curves](59F_1812_fuel_divisor.csv) · [chart](59F_1812_fuel_divisor.png) | Follow the 1812 throttle ceiling, feedback bypass and speed selection at `0x46BA0` |
 | [Volumetric efficiency](59F_HW303_VE.html) | [24 × 12 CSV](59F_1812_VE.csv) · [calculation](59F_1812_VE_detail.csv) | [VE guide and Speeduino 16 × 16 projection](VE.md). Absolute air-mass scale is inferred |

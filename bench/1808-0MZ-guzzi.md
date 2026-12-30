@@ -59,6 +59,10 @@ All 602 pairs passed frame length and additive checksum checks in both direction
 * **Measurement support.** The apps requested 75 distinct service 21 local identifiers. The ECU returned data for 65. It declined `36 62 63 64 65 66 69 6A 6D 7A` (hex) with `7F 21 12`. Two were tried in both programs. The [sanitized table](1808-0MZ-pf1c.csv) gives counts and data lengths without private readings.
 * **Transfer from the 1812 reference.** For all 75 queried identifiers, the result agreed with the corresponding bit at file offset `0x48696 + (identifier >> 3)` in the 1812 M3 image, bit `identifier & 7`. All 64 enabled identifiers in the 30–7F range were seen, plus A6. This is strong evidence for shared diagnostic coverage. It does not establish identical firmware, calibration offsets, units or memory layout.
 
+## Group A6
+
+The [1812 diagnostic group review](../analysis/binary/Review.md#diagnostic-groups) identified ten member IDs at 4AB8B. Eight have set bits in the M3 mask. Their individual data fields total eleven bytes. In the 1808 stationary IAWDiag trace, concatenating the eight fields in that order matched all 71 group A6 replies. A separate 59F Lab records run gave the same result with its own individual readings. The two GuzziDiag traces supplied 15 more A6 replies of the correct length without all eight individual fields. These checks do not establish signal units or ordering under changing inputs.
+
 ## Which displayed values are useful?
 
 Local identifiers below are hexadecimal. OBD Mode 01 and Fiat service 21 use separate numbering and conversion rules. These observations refer to an engine stopped on the bench. They cannot establish accuracy across the operating range.

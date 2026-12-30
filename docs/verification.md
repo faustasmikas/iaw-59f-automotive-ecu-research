@@ -12,6 +12,12 @@ python3 -B analysis/binary/test_viewer.py
 python3 -B analysis/binary/test_viewer.py --ui
 ```
 
+The [review](../analysis/binary/Review.md) checks all 84 original gaps, presence and width of diagnostic group members, 284 jump-table destinations, two receive layouts and 512 synthetic fuel-level comparisons. The [review CSV](../analysis/binary/review.csv) preserves the old and new inclusive offsets. The public tests use the published width table. To check the A6 reply content against the original stationary 1808 captures, supply one or both private inputs locally. The script reads only JSON and text log members and reports counts without emitting individual values.
+
+```sh
+python3 -B analysis/binary/test_viewer.py --lab "/path/to/59F-session-records.json" --diagnostics "/path/to/to codex IAWDiag_V0.52.zip"
+```
+
 ## Files and definitions
 
 ```sh

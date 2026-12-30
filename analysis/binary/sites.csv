@@ -1,8 +1,23 @@
 First,Last inclusive,Annotation,Related file byte
+0x14004,0x14005,Possible startup range 1,0x1400E
+0x14004,0x14005,Possible startup range 2,0x14016
+0x14004,0x14005,Possible startup range 3,0x1401E
+0x14004,0x14005,Possible startup range 4,0x14026
 0x14004,0x14005,Startup jump,
+0x14004,0x14005,Startup tag candidate,0x14006
 0x14046,0x14049,Startup register initialization,
+0x14334,0x14337,Segmented code pointer 0,0x4AA6C
+0x14334,0x14337,Segmented code pointer 1,0x4AA70
+0x14334,0x14337,Segmented code pointer 2,0x4AA74
+0x14334,0x14337,Segmented code pointer 3,0x4AA78
+0x14334,0x14337,Segmented code pointer 4,0x4AA7C
+0x14334,0x14337,Segmented code pointer 5,0x4AA80
+0x14334,0x14337,Segmented code pointer 6,0x4AA84
+0x14334,0x14337,Segmented code pointer 7,0x4AA88
 0x14726,0x14729,Indexed base · data at 4AA8E,0x4AA8E
+0x14726,0x14729,Twelve-word indexed sequence,0x4AA8E
 0x1474E,0x14751,Fixed · data at 4AAA6,0x4AAA6
+0x1474E,0x14751,Twelve-word indexed sequence,0x4AA8E
 0x147DE,0x147E1,Fixed · Adaptive fuel correction gate,0x44026
 0x147E2,0x147E5,Branch on zero after reading 44026,0x44026
 0x147F0,0x147F3,Fixed · Upstream oxygen channel configuration,0x4A795
@@ -63,6 +78,10 @@ First,Last inclusive,Annotation,Related file byte
 0x1504E,0x15051,Fixed · Near cell learning weight,0x440B4
 0x15056,0x15059,Indexed base · Fuel adaptation class codes,0x4402A
 0x1506A,0x1506D,Indexed base · data at 4406A,0x4406A
+0x1506A,0x1506D,Learning weight layout · row 0,0x4406A
+0x1506A,0x1506D,Learning weight layout · row 3,0x4408E
+0x1506A,0x1506D,Learning weight layout · row 4,0x4409A
+0x1506A,0x1506D,Learning weight layout · row 5,0x440A6
 0x1506A,0x1506D,Trace · Fuel learning weights by class,0x44076
 0x15078,0x1507B,Indexed base · Engine RPM - 8 points,0x440B8
 0x15084,0x15087,Indexed base · Engine RPM - 8 points,0x440B8
@@ -93,10 +112,12 @@ First,Last inclusive,Annotation,Related file byte
 0x153AE,0x153B1,Fixed · Adaptive fuel multiplier floor,0x440F4
 0x153B4,0x153B7,Fixed · Adaptive fuel multiplier ceiling,0x440F6
 0x153BA,0x153BD,Fixed · Adaptive fuel multiplier ceiling,0x440F6
+0x1542C,0x1542F,Final bytes of RAM copy · E420,0x00BB4
 0x1543C,0x1543F,Fuel adaptation · RAM initializer copy,
 0x15524,0x15527,Fixed · Monitor 107 event ratio,0x4411E
 0x15532,0x15535,Fixed · Rear trim return step,0x44123
 0x1553E,0x15541,Fixed · Rear trim return step,0x44123
+0x15574,0x15577,Final bytes of RAM copy · E4A2,0x00C36
 0x15584,0x15587,Rear feedback · RAM initializer copy,
 0x1559C,0x1559F,Engine speed · DC6A supplied to the locator.,0x4623A
 0x155A2,0x155A5,Engine speed · DC6A supplied to the locator.,0x4623A
@@ -146,11 +167,14 @@ First,Last inclusive,Annotation,Related file byte
 0x15BF0,0x15BF3,Fixed · Monitor 107 sample minimum,0x44121
 0x15C1C,0x15C1F,Fixed · Monitor 107 event ratio,0x4411E
 0x15C30,0x15C33,Fixed · Monitor 107 delayed report count,0x44120
+0x15D3E,0x15D41,Six-byte record initializer,0x00C3A
 0x15E16,0x15E19,Trace · Diagnostic event records - four byte fields,0x44222
 0x15E40,0x15E43,Fixed · Diagnostic status handling - selection A,0x44220
 0x15E44,0x15E45,Branch on zero after reading 44220,0x44220
 0x15F1E,0x15F21,Trace · Diagnostic event records - six byte fields,0x44124
 0x15F24,0x15F27,Trace · Diagnostic event records - four byte fields,0x44222
+0x1600E,0x1600F,Jump table at 004A8,0x004A8
+0x16026,0x16027,Jump table at 004A8,0x004A8
 0x160E2,0x160E5,Fixed · Diagnostic status handling - selection A,0x44220
 0x160E6,0x160E9,Branch on zero after reading 44220,0x44220
 0x161A4,0x161A7,Fixed · Diagnostic status handling - selection A,0x44220
@@ -170,6 +194,7 @@ First,Last inclusive,Annotation,Related file byte
 0x16526,0x16529,Fixed · Diagnostic status handling - selection A,0x44220
 0x1652A,0x1652B,Branch on zero after reading 44220,0x44220
 0x16576,0x16579,Trace · Diagnostic event records - four byte fields,0x44222
+0x165DA,0x165DD,Six-byte record initializer,0x00C3A
 0x1662A,0x1662D,Fixed · Diagnostic status handling - selection A,0x44220
 0x1662E,0x1662F,Branch on zero after reading 44220,0x44220
 0x16A0E,0x16A11,Trace · Diagnostic event records - four byte fields,0x44222
@@ -219,6 +244,9 @@ First,Last inclusive,Annotation,Related file byte
 0x1741A,0x1741D,Fixed · Rear heater lower feedback boundary,0x442F4
 0x1743A,0x1743D,Fixed · Rear heater upper feedback boundary,0x442F2
 0x17454,0x17457,Fixed · Rear heater lower feedback boundary,0x442F4
+0x174A4,0x174A7,Fourteen six-byte records,0x4AB04
+0x174E8,0x174EB,Fourteen six-byte records,0x4AB04
+0x175EE,0x175F1,Fourteen six-byte records,0x4AB04
 0x17626,0x17629,Fixed · Block test branch,0x442E8
 0x1762A,0x1762D,Branch on zero after reading 442E8,0x442E8
 0x176EA,0x176ED,Fixed · P0604 status branch,0x442E9
@@ -271,6 +299,10 @@ First,Last inclusive,Annotation,Related file byte
 0x17D84,0x17D87,Fixed · Idle actuator mode 16 ratio threshold,0x48018
 0x17D88,0x17D8B,Fixed · Idle actuator mode 16 ratio threshold,0x4801A
 0x17D88,0x17D8B,Trace · Idle actuator mode 16 ratio threshold,0x48018
+0x17DAA,0x17DAD,Jump table at 004B2,0x004B2
+0x17DC4,0x17DC5,Jump table at 004B2,0x004B2
+0x17F12,0x17F13,Jump table at 004C8,0x004C8
+0x17F2A,0x17F2B,Jump table at 004C8,0x004C8
 0x17F36,0x17F39,Locator · Idle actuator request - 16 points,0x4804C
 0x17F36,0x17F39,X coordinate · Locator result in R4 for 4806C,0x4804C
 0x17F42,0x17F45,Curve · Idle actuator position curve,0x4806C
@@ -293,6 +325,8 @@ First,Last inclusive,Annotation,Related file byte
 0x180C0,0x180C3,Fixed · Actuator voltage recovery margin,0x4802A
 0x180FA,0x180FD,Fixed · Idle actuator low position threshold,0x4802E
 0x1811E,0x18121,Fixed · Actuator drive interval on transition,0x4802C
+0x1812E,0x1812F,Jump table at 004D8,0x004D8
+0x18144,0x18145,Jump table at 004D8,0x004D8
 0x18146,0x18149,Fixed · Actuator selected drive interval,0x48046
 0x18150,0x18153,Fixed · Actuator default drive interval,0x48042
 0x1815A,0x1815D,Fixed · Actuator states 5 to 7 drive interval,0x48044
@@ -872,6 +906,7 @@ First,Last inclusive,Annotation,Related file byte
 0x1BC10,0x1BC13,Fixed · Pulse accumulator decrement,0x48656
 0x1BC4E,0x1BC51,X coordinate · RAM DFE2 for 48440,0x4A764
 0x1BC52,0x1BC55,Curve · Mode 2 phase by coolant snapshot,0x48440
+0x1BC76,0x1BC79,Possible pointer to the 004E8 records,0x00566
 0x1BCFA,0x1BCFD,Fixed · State 1024 oxygen correction gate,0x45AC9
 0x1BCFE,0x1BCFF,Branch on zero after reading 45AC9,0x45AC9
 0x1BD10,0x1BD13,Fixed · Transition correction initial value,0x45ACC
@@ -900,8 +935,40 @@ First,Last inclusive,Annotation,Related file byte
 0x1BEEE,0x1BEF1,Locator · Biased term (raw) - 4 points,0x45AFE
 0x1BEEE,0x1BEF1,X coordinate · Locator result in R4 for 45B16,0x45AFE
 0x1BEFC,0x1BEFF,Grid · Extra feedback delay after transition,0x45B16
+0x1BF46,0x1BF49,Two words copied to E5EA,0x00C40
+0x1BF4A,0x1BF4D,Two words copied to E5EA,0x00C40
 0x1BF5C,0x1BF5F,Fixed · Transition correction initial value,0x45ACC
+0x1C074,0x1C077,Fiat number · trailing spaces,0x43FAC
+0x1C098,0x1C09B,Fiat number · trailing spaces,0x43FAC
+0x1C0B0,0x1C0B3,Software ID · trailing spaces,0x43F9D
+0x1C0D4,0x1C0D7,Software ID · trailing spaces,0x43F9D
+0x1C0FC,0x1C0FF,Family · trailing spaces,0x43FCD
+0x1C120,0x1C121,Family · trailing spaces,0x43FCD
+0x1C1E4,0x1C1E5,Jump table at 0079C,0x0079C
+0x1C1FA,0x1C1FB,Jump table at 0079C,0x0079C
+0x1C356,0x1C359,Jump table at 007AA,0x007AA
+0x1C36E,0x1C36F,Jump table at 007AA,0x007AA
 0x1C658,0x1C65B,Indexed base · data at 48696,0x48696
+0x1C658,0x1C65B,Local measurement availability,0x48696
+0x1C6D6,0x1C6D9,Local measurement availability,0x48696
+0x1C782,0x1C785,Diagnostic group A0 descriptor,0x0073A
+0x1C782,0x1C785,Diagnostic group A1 descriptor,0x0073E
+0x1C782,0x1C785,Diagnostic group A2 descriptor,0x00742
+0x1C782,0x1C785,Diagnostic group A3 descriptor,0x00746
+0x1C782,0x1C785,Diagnostic group A4 descriptor,0x0074A
+0x1C782,0x1C785,Diagnostic group A5 descriptor,0x0074E
+0x1C782,0x1C785,Diagnostic group A6 descriptor,0x00752
+0x1C782,0x1C785,Diagnostic group A7 descriptor,0x00756
+0x1C7DA,0x1C7DD,Diagnostic group A0 members,0x4AB58
+0x1C7DA,0x1C7DD,Diagnostic group A1 members,0x4AB62
+0x1C7DA,0x1C7DD,Diagnostic group A2 members,0x4AB6C
+0x1C7DA,0x1C7DD,Diagnostic group A3 members,0x4AB75
+0x1C7DA,0x1C7DD,Diagnostic group A4 members,0x4AB80
+0x1C7DA,0x1C7DD,Diagnostic group A5 members,0x4AB87
+0x1C7DA,0x1C7DD,Diagnostic group A6 members,0x4AB8B
+0x1C7DA,0x1C7DD,Diagnostic group A7 members,0x4AB95
+0x1C866,0x1C867,Group list terminator,0x0075A
+0x1C86C,0x1C86F,Group list terminator,0x0075A
 0x1CC60,0x1CC63,Fixed · Diagnostic indication selection,0x49411
 0x1CC64,0x1CC65,Branch on nonzero after reading 49411,0x49411
 0x1CF7E,0x1CF81,Fixed · data at 486C8,0x486C8
@@ -909,8 +976,52 @@ First,Last inclusive,Annotation,Related file byte
 0x1D044,0x1D047,Fixed · Upstream trim upper clamp,0x45DE4
 0x1D052,0x1D055,Fixed · Adaptive fuel multiplier floor,0x440F4
 0x1D056,0x1D059,Fixed · Adaptive fuel multiplier ceiling,0x440F6
+0x1D0E2,0x1D0E5,Diagnostic record inclusion bits,0x486B6
 0x1D0E2,0x1D0E5,Indexed base · data at 486B6,0x486B6
 0x1D10C,0x1D10F,Fixed · data at 486BC,0x486BC
+0x1D160,0x1D163,Diagnostic record inclusion bits,0x486B6
+0x1D192,0x1D195,Diagnostic record 00,0x4AB9A
+0x1D192,0x1D195,Diagnostic record 01,0x4ABA4
+0x1D192,0x1D195,Diagnostic record 02,0x4ABAE
+0x1D192,0x1D195,Diagnostic record 03,0x4ABB8
+0x1D192,0x1D195,Diagnostic record 04,0x4ABC2
+0x1D192,0x1D195,Diagnostic record 05,0x4ABCC
+0x1D192,0x1D195,Diagnostic record 06,0x4ABD6
+0x1D192,0x1D195,Diagnostic record 08,0x4ABE0
+0x1D192,0x1D195,Diagnostic record 09,0x4ABEA
+0x1D192,0x1D195,Diagnostic record 0A,0x4ABF4
+0x1D192,0x1D195,Diagnostic record 0B,0x4ABFE
+0x1D192,0x1D195,Diagnostic record 0C,0x4AC08
+0x1D192,0x1D195,Diagnostic record 0D,0x4AC12
+0x1D192,0x1D195,Diagnostic record 0E,0x4AC1C
+0x1D192,0x1D195,Diagnostic record 0F,0x4AC26
+0x1D192,0x1D195,Diagnostic record 10,0x4AC30
+0x1D192,0x1D195,Diagnostic record 11,0x4AC3A
+0x1D192,0x1D195,Diagnostic record 14,0x4AC44
+0x1D192,0x1D195,Diagnostic record 7D,0x4AC4E
+0x1D192,0x1D195,Diagnostic record 7E,0x4AC58
+0x1D192,0x1D195,Diagnostic record 7F,0x4AC62
+0x1D2F2,0x1D2F5,Diagnostic record 00,0x4AB9A
+0x1D2F2,0x1D2F5,Diagnostic record 01,0x4ABA4
+0x1D2F2,0x1D2F5,Diagnostic record 02,0x4ABAE
+0x1D2F2,0x1D2F5,Diagnostic record 03,0x4ABB8
+0x1D2F2,0x1D2F5,Diagnostic record 04,0x4ABC2
+0x1D2F2,0x1D2F5,Diagnostic record 05,0x4ABCC
+0x1D2F2,0x1D2F5,Diagnostic record 06,0x4ABD6
+0x1D2F2,0x1D2F5,Diagnostic record 08,0x4ABE0
+0x1D2F2,0x1D2F5,Diagnostic record 09,0x4ABEA
+0x1D2F2,0x1D2F5,Diagnostic record 0A,0x4ABF4
+0x1D2F2,0x1D2F5,Diagnostic record 0B,0x4ABFE
+0x1D2F2,0x1D2F5,Diagnostic record 0C,0x4AC08
+0x1D2F2,0x1D2F5,Diagnostic record 0D,0x4AC12
+0x1D2F2,0x1D2F5,Diagnostic record 0E,0x4AC1C
+0x1D2F2,0x1D2F5,Diagnostic record 0F,0x4AC26
+0x1D2F2,0x1D2F5,Diagnostic record 10,0x4AC30
+0x1D2F2,0x1D2F5,Diagnostic record 11,0x4AC3A
+0x1D2F2,0x1D2F5,Diagnostic record 14,0x4AC44
+0x1D2F2,0x1D2F5,Diagnostic record 7D,0x4AC4E
+0x1D2F2,0x1D2F5,Diagnostic record 7E,0x4AC58
+0x1D2F2,0x1D2F5,Diagnostic record 7F,0x4AC62
 0x1D326,0x1D329,Fixed · data at 486BD,0x486BD
 0x1D3A6,0x1D3A9,Fixed · data at 4866A,0x4866A
 0x1D3AA,0x1D3AB,Branch on zero after reading 4866A,0x4866A
@@ -918,12 +1029,17 @@ First,Last inclusive,Annotation,Related file byte
 0x1D452,0x1D453,Branch on zero after reading 4866A,0x4866A
 0x1D4F8,0x1D4FB,Fixed · data at 4866A,0x4866A
 0x1D4FC,0x1D4FD,Branch on zero after reading 4866A,0x4866A
+0x1DB24,0x1DB25,Shared data address block,0x4AAA8
 0x1DBAA,0x1DBAD,Fixed · Trim diagnostic variant,0x4866B
 0x1DBAE,0x1DBAF,Branch on zero after reading 4866B,0x4866B
+0x1E1F2,0x1E1F3,Jump table at 007BC,0x007BC
+0x1E208,0x1E209,Jump table at 007BC,0x007BC
 0x1E272,0x1E275,Fixed · Conditional diagnostic report selection,0x49413
 0x1E276,0x1E279,Branch on zero after reading 49413,0x49413
 0x1E2B0,0x1E2B3,Fixed · Trim diagnostic variant,0x4866B
 0x1E2B4,0x1E2B5,Branch on nonzero after reading 4866B,0x4866B
+0x1E2C2,0x1E2C3,Jump table at 007CC,0x007CC
+0x1E2D8,0x1E2D9,Jump table at 007CC,0x007CC
 0x1E362,0x1E365,Fixed · Mode 01 supported PID list,0x48665
 0x1E362,0x1E365,Trace · Mode 01 supported PID list,0x48662
 0x1E36A,0x1E36D,Fixed · Mode 01 supported PID list,0x48662
@@ -933,6 +1049,8 @@ First,Last inclusive,Annotation,Related file byte
 0x1E372,0x1E375,Trace · Mode 01 supported PID list,0x48662
 0x1E390,0x1E393,Fixed · Mode 01 extended PID support,0x48668
 0x1E3B4,0x1E3B7,Mode 01 response path,
+0x1E3CC,0x1E3CF,OBD PID 21 dispatch,0x0081E
+0x1E3E6,0x1E3E7,OBD PID 21 dispatch,0x0081E
 0x1E3E8,0x1E3EB,Fixed · Mode 01 supported PID list,0x48662
 0x1E3F6,0x1E3F9,Fixed · Mode 01 supported PID list,0x48663
 0x1E3F6,0x1E3F9,Trace · Mode 01 supported PID list,0x48662
@@ -955,6 +1073,7 @@ First,Last inclusive,Annotation,Related file byte
 0x1E662,0x1E663,PID 0C · Engine speed,
 0x1E678,0x1E67B,"Engine speed from RAM DC6A · Shift left two below 16384, emit high byte first",
 0x1E684,0x1E685,PID 0D · Vehicle speed,
+0x1E69A,0x1E69D,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x1E69A,0x1E69D,Vehicle speed from RAM DC70 · U8 saturation,
 0x1E6A6,0x1E6A7,PID 0E · Spark advance output,
 0x1E6A8,0x1E6AB,"Spark advance output from RAM D2C0 · Signed addition of 640 then division by 5, U8 clamp",
@@ -967,20 +1086,34 @@ First,Last inclusive,Annotation,Related file byte
 0x1E7BE,0x1E7C1,Fixed · Mode 01 extended PID support,0x48668
 0x1E7EE,0x1E7F1,Fixed · PID 21 distance source,0x48669
 0x1E7F2,0x1E7F3,Branch on zero after reading 48669,0x48669
+0x1E92A,0x1E92D,Jump table at 00820,0x00820
+0x1E944,0x1E945,Jump table at 00820,0x00820
 0x1EA18,0x1EA1B,Fixed · Upstream trim lower clamp,0x45DE2
 0x1EA1C,0x1EA1F,Fixed · Upstream trim upper clamp,0x45DE4
 0x1EA2E,0x1EA31,Fixed · Adaptive fuel multiplier floor,0x440F4
 0x1EA32,0x1EA35,Fixed · Adaptive fuel multiplier ceiling,0x440F6
+0x1ECE6,0x1ECE9,Supplementary diagnostic words,0x0075E
+0x1ECFA,0x1ECFD,Parallel list of 31 diagnostic words,0x4ACC0
 0x1ED24,0x1ED27,Fixed · Cam input configuration,0x4A79A
 0x1ED28,0x1ED29,Branch on nonzero after reading 4A79A,0x4A79A
 0x1ED3A,0x1ED3D,Fixed · Trim diagnostic variant,0x4866B
 0x1ED3E,0x1ED3F,Branch on nonzero after reading 4866B,0x4866B
+0x1ED42,0x1ED45,Parallel list of 31 diagnostic words,0x4ACC0
 0x1ED54,0x1ED57,Fixed · Trim diagnostic variant,0x4866B
 0x1ED58,0x1ED59,Branch on nonzero after reading 4866B,0x4866B
+0x1ED5C,0x1ED5F,Parallel list of 31 diagnostic words,0x4ACC0
+0x1ED90,0x1ED91,Jump table at 0083C,0x0083C
+0x1EDA8,0x1EDA9,Jump table at 0083C,0x0083C
+0x1EDB2,0x1EDB3,Parallel list of 31 diagnostic words,0x4ACC0
 0x1EDFC,0x1EDFF,Fixed · Trim diagnostic variant,0x4866B
 0x1EE00,0x1EE01,Branch on nonzero after reading 4866B,0x4866B
+0x1EE4C,0x1EE4F,Parallel list of 31 diagnostic words,0x4ACC0
+0x1EF78,0x1EF7B,Jump table at 0084C,0x0084C
+0x1EF92,0x1EF93,Jump table at 0084C,0x0084C
 0x1EFF2,0x1EFF5,Fixed · Shared oxygen ADC high threshold,0x4A26E
 0x1F028,0x1F02B,Fixed · Shared oxygen ADC high threshold,0x4A26E
+0x1F0B8,0x1F0BB,Jump table at 00860,0x00860
+0x1F0D2,0x1F0D3,Jump table at 00860,0x00860
 0x1F12C,0x1F12F,Fixed · Shared oxygen ADC high threshold,0x4A26E
 0x1F160,0x1F163,Fixed · Shared oxygen ADC high threshold,0x4A26E
 0x1F29C,0x1F29F,Fixed · Front oxygen event ratio threshold,0x492F4
@@ -989,13 +1122,19 @@ First,Last inclusive,Annotation,Related file byte
 0x1F322,0x1F325,Fixed · Catalyst event ratio threshold,0x489C8
 0x1F50E,0x1F511,Fixed · data at 48660,0x48660
 0x1F518,0x1F51B,Fixed · data at 4865E,0x4865E
+0x1F800,0x1F803,Jump table at 00872,0x00872
+0x1F81A,0x1F81B,Jump table at 00872,0x00872
 0x1F92C,0x1F92F,Fixed · Service actuator request word,0x442D8
 0x1F990,0x1F993,Fixed · CAN and input source configuration,0x4A799
 0x1F994,0x1F995,Branch on zero after reading 4A799,0x4A799
 0x1FD32,0x1FD35,Fixed · CAN and input source configuration,0x4A799
 0x1FD36,0x1FD37,Branch on zero after reading 4A799,0x4A799
+0x1FE5A,0x1FE5D,Diagnostic code list selection,0x486BE
 0x1FE5A,0x1FE5D,Indexed base · data at 486BE,0x486BE
+0x1FE90,0x1FE93,Additional code list selection,0x486C6
 0x1FE90,0x1FE93,Indexed base · data at 486C6,0x486C6
+0x1FEB6,0x1FEB9,Supplementary diagnostic words,0x0075E
+0x1FEF4,0x1FEF7,Supplementary diagnostic words,0x0075E
 0x1FF34,0x1FF37,Fixed · Trim diagnostic variant,0x4866B
 0x1FF38,0x1FF3B,Branch on nonzero after reading 4866B,0x4866B
 0x1FFD4,0x1FFD7,Fixed · Cam input configuration,0x4A79A
@@ -1004,7 +1143,20 @@ First,Last inclusive,Annotation,Related file byte
 0x20006,0x20007,Branch on zero after reading 4A79A,0x4A79A
 0x20026,0x20029,Fixed · Trim diagnostic variant,0x4866B
 0x2002A,0x2002B,Branch on nonzero after reading 4866B,0x4866B
+0x2003E,0x20041,Diagnostic code list selection,0x486BE
+0x20050,0x20053,Diagnostic code list selection,0x486BE
 0x20050,0x20053,Indexed base · data at 4ACFE,0x4ACFE
+0x20098,0x2009B,Additional code list selection,0x486C6
+0x200B2,0x200B5,Supplementary diagnostic words,0x0075E
+0x200D4,0x200D7,Additional code list selection,0x486C6
+0x200EC,0x200EF,Supplementary diagnostic words,0x0075E
+0x20112,0x20115,Additional code list selection,0x486C6
+0x202A2,0x202A5,Header byte tested after hardware ID,0x43FC7
+0x202B2,0x202B3,Header byte tested after hardware ID,0x43FC7
+0x20650,0x20653,Fixed record with ID 39,0x4B1D0
+0x206CA,0x206CD,Fixed record with ID 3B,0x4B1EC
+0x2070E,0x20711,Fixed record with ID 3A,0x4B1DE
+0x207BA,0x207BD,Fixed record with ID 3C,0x4B1FA
 0x2084E,0x20851,Fixed · Upstream heater configuration,0x4A797
 0x20852,0x20853,Branch on zero after reading 4A797,0x4A797
 0x20862,0x20865,Fixed · Downstream heater configuration,0x4A798
@@ -1018,6 +1170,8 @@ First,Last inclusive,Annotation,Related file byte
 0x208D8,0x208D9,Branch on zero after reading 4A796,0x4A796
 0x208DA,0x208DD,Fixed · Downstream heater configuration,0x4A798
 0x208DE,0x208DF,Branch on nonzero after reading 4A798,0x4A798
+0x208EE,0x208F1,Jump table at 00898,0x00898
+0x20908,0x20909,Jump table at 00898,0x00898
 0x20918,0x2091B,X coordinate · RAM DFE0 for 486DA,0x4A752
 0x2091C,0x2091F,Curve · Upstream heater first time threshold,0x486DA
 0x20938,0x2093B,Fixed · Upstream heater initial command,0x48710
@@ -1042,6 +1196,8 @@ First,Last inclusive,Annotation,Related file byte
 0x20AF8,0x20AFB,Grid · Upstream heater running command,0x48736
 0x20B02,0x20B05,Fixed · Heater reference voltage,0x486CC
 0x20B12,0x20B15,Fixed · Heater reference voltage,0x486CC
+0x20B46,0x20B49,Jump table at 008AE,0x008AE
+0x20B60,0x20B61,Jump table at 008AE,0x008AE
 0x20B70,0x20B73,X coordinate · RAM DFE0 for 487BC,0x4A752
 0x20B74,0x20B77,Curve · Downstream heater first time threshold,0x487BC
 0x20B90,0x20B93,Fixed · Downstream heater initial command,0x487F2
@@ -1124,6 +1280,8 @@ First,Last inclusive,Annotation,Related file byte
 0x214F4,0x214F7,Engine speed · DC6A supplied to the locator.,0x489DE
 0x214F4,0x214F7,Locator · Engine RPM - 8 points,0x489DE
 0x214F4,0x214F7,"Y coordinate · Speed result R6, separate state branches for 488EA",0x489DE
+0x21508,0x21509,Jump table at 008C4,0x008C4
+0x21520,0x21521,Jump table at 008C4,0x008C4
 0x21538,0x2153B,Fixed · Catalyst monitor model by load and RPM,0x488EA
 0x21568,0x2156B,Grid · Catalyst monitor model by load and RPM,0x488EA
 0x21578,0x2157B,Fixed · Alternate model filter coefficient,0x48974
@@ -1154,6 +1312,8 @@ First,Last inclusive,Annotation,Related file byte
 0x21808,0x2180B,Fixed · Upstream trim upper clamp,0x45DE4
 0x2180E,0x21811,Fixed · Catalyst rear signal minimum,0x48976
 0x21814,0x21817,Fixed · Catalyst rear signal maximum,0x48978
+0x21838,0x2183B,Jump table at 008CE,0x008CE
+0x21852,0x21853,Jump table at 008CE,0x008CE
 0x2194A,0x2194D,Fixed · Catalyst monitor current sample gain,0x488AC
 0x21964,0x21967,Indexed base · Catalyst monitor history coefficients,0x488A8
 0x21964,0x21967,Trace · Catalyst monitor history coefficients,0x488A4
@@ -1253,6 +1413,9 @@ First,Last inclusive,Annotation,Related file byte
 0x225B6,0x225B9,Coolant · Consecutive word load and comparison in the same register.,0x48A18
 0x225B6,0x225B9,Fixed · Minimum coolant for trim monitoring,0x48A18
 0x22660,0x22663,Fixed · Trim observation start delay,0x48A1A
+0x22716,0x22719,Two words copied to E5EE,0x00C44
+0x2271A,0x2271D,Two words copied to E5EE,0x00C44
+0x22754,0x22757,RAM copy source · E5F2,0x00C48
 0x227B0,0x227B3,Fixed · Misfire load delay reload,0x48E84
 0x227C0,0x227C3,Fixed · Throttle settling countdown,0x48E88
 0x227C8,0x227CB,Fixed · Operating state exclusion countdown,0x48E86
@@ -1367,6 +1530,8 @@ First,Last inclusive,Annotation,Related file byte
 0x23968,0x2396B,Fixed · Misfire observation entry delay,0x48E8A
 0x2397A,0x2397D,Fixed · First misfire comparison speed limit,0x48F0E
 0x23994,0x23997,Fixed · Second misfire comparison speed limit,0x48F10
+0x239D6,0x239D7,Jump table at 008E0,0x008E0
+0x239EE,0x239EF,Jump table at 008E0,0x008E0
 0x239F0,0x239F3,Fixed · Cam input configuration,0x4A79A
 0x239F4,0x239F7,Branch on nonzero after reading 4A79A,0x4A79A
 0x239F8,0x239FB,Fixed · Cam check status sequence,0x4A2D4
@@ -1455,6 +1620,7 @@ First,Last inclusive,Annotation,Related file byte
 0x246D8,0x246D9,Branch on zero after reading 492FE,0x492FE
 0x24704,0x24707,Indexed base · Front oxygen upper test bound,0x49274
 0x2470C,0x2470F,Indexed base · Front oxygen lower test bound,0x492B0
+0x247B6,0x247B9,RAM copy source · E616,0x00C6C
 0x248B4,0x248B7,Fixed · Rear oxygen lower switching margin,0x49314
 0x248C4,0x248C7,Fixed · Rear oxygen upper switching margin,0x49312
 0x248D6,0x248D9,Fixed · High rear signal reload A,0x4930A
@@ -1491,6 +1657,7 @@ First,Last inclusive,Annotation,Related file byte
 0x24B08,0x24B0B,Fixed · Rear oxygen transition allowance,0x49308
 0x24B2E,0x24B31,Fixed · Low rear signal reload A,0x4930C
 0x24B36,0x24B39,Fixed · Low rear signal reload B,0x49310
+0x24B8E,0x24B91,RAM copy source · E61C,0x00C72
 0x24BB6,0x24BB9,X coordinate · RAM DFD0 for 4931C,0x4A6A2
 0x24BBA,0x24BBD,Curve · Base coil dwell by battery voltage,0x4931C
 0x24BEC,0x24BEF,Indexed base · Coil pair index by event channel,0x4B21C
@@ -1510,7 +1677,9 @@ First,Last inclusive,Annotation,Related file byte
 0x2527A,0x2527D,"Trace · Spark lower offset, pair A",0x44DDA
 0x254FA,0x254FD,Indexed base · data at 4B220,0x4B220
 0x25598,0x2559B,Indexed base · data at 4B220,0x4B220
+0x255AA,0x255AD,Indexed address group · F79E,0x00D88
 0x2562E,0x25631,Indexed base · data at 4B220,0x4B220
+0x2563A,0x2563D,Indexed address group · F79E,0x00D88
 0x256B8,0x256BB,Indexed base · data at 4B220,0x4B220
 0x257A6,0x257A9,"X coordinate · DFE4 in stack slot +4, displaced by a push on second call for 45B74",0x4A776
 0x257A6,0x257A9,"X coordinate · DFE4 in stack slot +4, displaced by a push on second call for 45BC4",0x4A776
@@ -1573,6 +1742,10 @@ First,Last inclusive,Annotation,Related file byte
 0x25D9C,0x25D9F,X coordinate · RAM DFCE for 49386,0x4A682
 0x25DA0,0x25DA3,Curve · Second knock load threshold,0x49386
 0x25DC2,0x25DC5,Fixed · Second knock load release margin,0x493A6
+0x25E04,0x25E07,Four zero words reused at four destinations,0x008F0
+0x25E16,0x25E19,Four zero words reused at four destinations,0x008F0
+0x25E28,0x25E2B,Four zero words reused at four destinations,0x008F0
+0x25E3A,0x25E3D,Four zero words reused at four destinations,0x008F0
 0x25ED0,0x25ED3,Fixed · Coolant estimate ceiling,0x49762
 0x25ED4,0x25ED7,Fixed · Coolant fallback addition,0x49760
 0x25F24,0x25F27,Trace · Fan input transition delays,0x45C44
@@ -1592,6 +1765,8 @@ First,Last inclusive,Annotation,Related file byte
 0x260C0,0x260C3,Trace · Fan output transition delays,0x45C58
 0x26146,0x26149,Fixed · Temperature blend state gate,0x45D56
 0x2614A,0x2614D,Branch on zero after reading 45D56,0x45D56
+0x26160,0x26161,Jump table at 008F8,0x008F8
+0x26178,0x26179,Jump table at 008F8,0x008F8
 0x26196,0x26199,Fixed · Temperature eligibility recheck interval,0x45C60
 0x261BA,0x261BD,Intake temperature · Consecutive word load and comparison in the same register.,0x45D48
 0x261BE,0x261C1,Fixed · Temperature bank intake boundary,0x45D48
@@ -1825,6 +2000,7 @@ First,Last inclusive,Annotation,Related file byte
 0x27996,0x27999,Fixed · High-load oxygen exit delay,0x461FE
 0x2799A,0x2799D,Fixed · High-load oxygen exit delay,0x46200
 0x2799A,0x2799D,Trace · High-load oxygen exit delay,0x461FE
+0x279C8,0x279CB,RAM copy source · E622,0x00C78
 0x27A0E,0x27A11,Trace · Downstream feedback wait,0x46310
 0x27A0E,0x27A11,Trace · Rear feedback maximum RPM,0x4630E
 0x27A0E,0x27A11,Trace · Rear feedback minimum RPM,0x4630C
@@ -1837,6 +2013,7 @@ First,Last inclusive,Annotation,Related file byte
 0x27A7A,0x27A7D,Trace · Rear feedback minimum RPM,0x4630C
 0x27A7A,0x27A7D,Trace · Rear feedback pressure maximum,0x4630A
 0x27A7A,0x27A7D,Trace · Rear feedback pressure minimum,0x46308
+0x27A8A,0x27A8D,RAM copy source · E62A,0x00C80
 0x27ADC,0x27ADF,X coordinate · RAM D9C2 for 4625A,0x4624A
 0x27AE0,0x27AE3,Y coordinate · RAM D9C0 for 4625A,0x4623A
 0x27AE8,0x27AEB,Grid · Downstream feedback scaling,0x4625A
@@ -1882,6 +2059,8 @@ First,Last inclusive,Annotation,Related file byte
 0x28182,0x28185,Locator · Fuel factor (raw) - 8 points,0x4621A
 0x28182,0x28185,X coordinate · Locator result in R4 for 4622A,0x4621A
 0x2818E,0x28191,Curve · Downstream reference offset,0x4622A
+0x28238,0x2823B,Two words copied to E632,0x00C88
+0x2823C,0x2823F,Two words copied to E632,0x00C88
 0x28258,0x2825B,Fixed · Purge adaptation interval,0x46572
 0x28270,0x28273,Coolant · Consecutive word load and comparison in the same register.,0x46570
 0x28274,0x28277,Coolant · Consecutive word load and comparison in the same register.,0x46570
@@ -1953,6 +2132,8 @@ First,Last inclusive,Annotation,Related file byte
 0x28A6C,0x28A6F,Fixed · Purge reference duty,0x46546
 0x28B1C,0x28B1F,Fixed · Conditional diagnostic report selection,0x49413
 0x28B20,0x28B21,Branch on zero after reading 49413,0x49413
+0x28B7A,0x28B7D,Fifty pairs of RAM addresses,0x00906
+0x28B86,0x28B89,Fifty pairs of RAM addresses,0x00906
 0x28C8C,0x28C8F,Fixed · Fuel level status selection,0x4A3AC
 0x28C90,0x28C91,Branch on zero after reading 4A3AC,0x4A3AC
 0x28D0C,0x28D0F,Fixed · Fuel level input configuration,0x4A79C
@@ -1964,6 +2145,8 @@ First,Last inclusive,Annotation,Related file byte
 0x28D32,0x28D35,Fixed · Alternate diagnostic event count,0x49402
 0x28D42,0x28D45,Fixed · Default diagnostic event count,0x49401
 0x28D4E,0x28D51,Fixed · Conditional diagnostic event count,0x49403
+0x28D54,0x28D57,Fifty pairs of RAM addresses,0x00906
+0x28D7A,0x28D7D,Fifty pairs of RAM addresses,0x00906
 0x28E14,0x28E17,Fixed · Conditional diagnostic report selection,0x49413
 0x28E18,0x28E19,Branch on zero after reading 49413,0x49413
 0x28E58,0x28E5B,Fixed · Conditional diagnostic report selection,0x49413
@@ -1977,6 +2160,7 @@ First,Last inclusive,Annotation,Related file byte
 0x29064,0x29067,Fixed · Normal recovery observation count,0x49404
 0x290FE,0x29101,Fixed · Conditional diagnostic report selection,0x49413
 0x29102,0x29103,Branch on zero after reading 49413,0x49413
+0x2914E,0x29151,Fifty pairs of RAM addresses,0x00906
 0x29164,0x29167,Fixed · Diagnostic indication selection,0x49411
 0x29168,0x29169,Branch on nonzero after reading 49411,0x49411
 0x291D0,0x291D3,Fixed · Diagnostic indication selection,0x49411
@@ -2012,9 +2196,12 @@ First,Last inclusive,Annotation,Related file byte
 0x29910,0x29913,Trace · Diagnostic readiness interval,0x49418
 0x29A66,0x29A69,Indexed base · Monitor masks by diagnostic event,0x4941C
 0x29A76,0x29A79,Indexed base · Monitor masks by diagnostic event,0x4941C
+0x29AAA,0x29AAD,Eight monitor bit indices,0x4AD5A
+0x29AF2,0x29AF5,Eight monitor bit indices,0x4AD5A
 0x29AF2,0x29AF5,Indexed base · Additional monitor mask rows,0x494EE
 0x29B66,0x29B69,Fixed · Monitor initialization and result control,0x49518
 0x29B6A,0x29B6D,Branch on zero after reading 49518,0x49518
+0x29BFC,0x29BFF,RAM copy source · E6D6,0x00C8C
 0x29C76,0x29C79,Fixed · Monitor initialization and result control,0x49518
 0x29C7A,0x29C7D,Branch on zero after reading 49518,0x49518
 0x29D86,0x29D89,Fixed · Monitor record counter limit,0x49536
@@ -2028,10 +2215,43 @@ First,Last inclusive,Annotation,Related file byte
 0x29E8A,0x29E8D,Fixed · Monitor initialization and result control,0x49518
 0x29E8E,0x29E91,Branch on zero after reading 49518,0x49518
 0x29EA0,0x29EA3,Fixed · Monitor 1 event delay,0x49519
+0x2A440,0x2A443,Repeated eight-word initialization,0x4AD62
+0x2A44E,0x2A451,Repeated eight-word initialization,0x4AD62
+0x2A4B6,0x2A4B9,First four-byte comparison field,0x14200
+0x2A4C2,0x2A4C5,Second four-byte comparison field,0x14204
+0x2A4E0,0x2A4E3,First four-byte comparison field,0x14200
+0x2A4EC,0x2A4EF,Referenced zeros at the end of the fill estimate,0x4BFEC
+0x2A550,0x2A553,Address word · F956,0x00D48
+0x2A572,0x2A575,Address word · F956,0x00D48
+0x2A5A8,0x2A5AB,Address word · F956,0x00D48
+0x2A60C,0x2A60F,Address word · F958,0x00D46
+0x2A678,0x2A67B,Address word · F95A,0x00D44
+0x2A6C6,0x2A6C9,Address word · F958,0x00D46
+0x2A6F0,0x2A6F3,Address word · F958,0x00D46
 0x2AF50,0x2AF53,Indexed base · data at 4ADBC,0x4ADBC
+0x2AF50,0x2AF53,Single-bit masks in descending order,0x4ADBC
 0x2AF5E,0x2AF61,Indexed base · data at 4AD7C,0x4AD7C
+0x2AF5E,0x2AF61,Indexed byte sequence at 4AD7C,0x4AD7C
 0x2AF7E,0x2AF81,Indexed base · data at 4AD9C,0x4AD9C
+0x2AF7E,0x2AF81,Indexed byte sequence at 4AD9C,0x4AD9C
 0x2AFD4,0x2AFD7,Indexed base · data at 4AD9C,0x4AD9C
+0x2B068,0x2B06B,Message slot 1 · ID 00C7,0x4ADC4
+0x2B068,0x2B06B,Message slot 2 · ID 00DD · fields,0x4AE0A
+0x2B068,0x2B06B,Message slot 2 · ID 00DD · header,0x4ADFE
+0x2B068,0x2B06B,Message slot 3 · ID 0701,0x4AE38
+0x2B068,0x2B06B,Message slot 4 · ID FFFF,0x4AE72
+0x2B068,0x2B06B,Message slot 5 · ID FFFF,0x4AEAC
+0x2B0A6,0x2B0A9,Message slot 1 · ID 00C7,0x4ADC4
+0x2B0A6,0x2B0A9,Message slot 2 · ID 00DD · fields,0x4AE0A
+0x2B0A6,0x2B0A9,Message slot 2 · ID 00DD · header,0x4ADFE
+0x2B0A6,0x2B0A9,Message slot 3 · ID 0701,0x4AE38
+0x2B0A6,0x2B0A9,Message slot 4 · ID FFFF,0x4AE72
+0x2B0A6,0x2B0A9,Message slot 5 · ID FFFF,0x4AEAC
+0x2B0DC,0x2B0DF,Index for slot 1 · ID 00C7,0x4B116
+0x2B0DC,0x2B0DF,Index for slot 2 · ID 00DD,0x4B120
+0x2B0DC,0x2B0DF,Index for slot 3 · ID 0701,0x4B12A
+0x2B0DC,0x2B0DF,Index for slot 4 · ID FFFF,0x4B134
+0x2B0DC,0x2B0DF,Index for slot 5 · ID FFFF,0x4B13E
 0x2B0DC,0x2B0DF,Indexed base · data at 4B116,0x4B116
 0x2B0E2,0x2B0E5,Indexed base · data at 4B117,0x4B117
 0x2B0EA,0x2B0ED,Indexed base · data at 4B118,0x4B118
@@ -2039,6 +2259,16 @@ First,Last inclusive,Annotation,Related file byte
 0x2B0FA,0x2B0FD,Indexed base · data at 4B11C,0x4B11C
 0x2B102,0x2B105,Indexed base · data at 4B11D,0x4B11D
 0x2B10A,0x2B10D,Indexed base · data at 4B11E,0x4B11E
+0x2B12A,0x2B12D,Index for slot 10 · ID 00F2,0x4B170
+0x2B12A,0x2B12D,Index for slot 11 · ID 00F3,0x4B17A
+0x2B12A,0x2B12D,Index for slot 12 · ID 0700,0x4B184
+0x2B12A,0x2B12D,Index for slot 13 · ID FFFF,0x4B18E
+0x2B12A,0x2B12D,Index for slot 14 · ID FFFF,0x4B198
+0x2B12A,0x2B12D,Index for slot 15 · ID FFFF,0x4B1A2
+0x2B12A,0x2B12D,Index for slot 6 · ID 00C6,0x4B148
+0x2B12A,0x2B12D,Index for slot 7 · ID 00CF,0x4B152
+0x2B12A,0x2B12D,Index for slot 8 · ID 00E5,0x4B15C
+0x2B12A,0x2B12D,Index for slot 9 · ID 00F0,0x4B166
 0x2B12A,0x2B12D,Indexed base · data at 4B116,0x4B116
 0x2B130,0x2B133,Indexed base · data at 4B117,0x4B117
 0x2B138,0x2B13B,Indexed base · data at 4B118,0x4B118
@@ -2046,32 +2276,88 @@ First,Last inclusive,Annotation,Related file byte
 0x2B148,0x2B14B,Indexed base · data at 4B11C,0x4B11C
 0x2B150,0x2B153,Indexed base · data at 4B11D,0x4B11D
 0x2B158,0x2B15B,Indexed base · data at 4B11E,0x4B11E
+0x2B206,0x2B207,Message slot 1 · ID 00C7,0x4ADC4
+0x2B206,0x2B207,Message slot 2 · ID 00DD · fields,0x4AE0A
+0x2B206,0x2B207,Message slot 2 · ID 00DD · header,0x4ADFE
+0x2B206,0x2B207,Message slot 3 · ID 0701,0x4AE38
+0x2B206,0x2B207,Message slot 4 · ID FFFF,0x4AE72
+0x2B206,0x2B207,Message slot 5 · ID FFFF,0x4AEAC
 0x2B28A,0x2B28D,Indexed base · data at 4B116,0x4B116
 0x2B29E,0x2B2A1,Indexed base · data at 4B117,0x4B117
 0x2B40C,0x2B40F,Fixed · Status reporting for event 39,0x46594
 0x2B410,0x2B411,Branch on zero after reading 46594,0x46594
+0x2B42C,0x2B42F,Message slot 10 · ID 00F2,0x4AFC6
+0x2B42C,0x2B42F,Message slot 11 · ID 00F3,0x4AFFE
+0x2B42C,0x2B42F,Message slot 12 · ID 0700,0x4B036
+0x2B42C,0x2B42F,Message slot 13 · ID FFFF,0x4B06E
+0x2B42C,0x2B42F,Message slot 14 · ID FFFF,0x4B0A6
+0x2B42C,0x2B42F,Message slot 15 · ID FFFF,0x4B0DE
+0x2B42C,0x2B42F,Message slot 6 · ID 00C6,0x4AEE6
+0x2B42C,0x2B42F,Message slot 7 · ID 00CF,0x4AF1E
+0x2B42C,0x2B42F,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x2B42C,0x2B42F,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x2B4E0,0x2B4E3,Message slot 10 · ID 00F2,0x4AFC6
+0x2B4E0,0x2B4E3,Message slot 11 · ID 00F3,0x4AFFE
+0x2B4E0,0x2B4E3,Message slot 12 · ID 0700,0x4B036
+0x2B4E0,0x2B4E3,Message slot 13 · ID FFFF,0x4B06E
+0x2B4E0,0x2B4E3,Message slot 14 · ID FFFF,0x4B0A6
+0x2B4E0,0x2B4E3,Message slot 15 · ID FFFF,0x4B0DE
+0x2B4E0,0x2B4E3,Message slot 6 · ID 00C6,0x4AEE6
+0x2B4E0,0x2B4E3,Message slot 7 · ID 00CF,0x4AF1E
+0x2B4E0,0x2B4E3,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x2B4E0,0x2B4E3,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x2B75E,0x2B761,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x2BCAC,0x2BCAF,Fixed · CAN and input source configuration,0x4A799
 0x2BCB0,0x2BCB1,Branch on zero after reading 4A799,0x4A799
+0x2BD30,0x2BD33,Address word · FC02,0x00DD6
+0x2BD40,0x2BD43,Address word · FC02,0x00DD6
+0x2BD50,0x2BD53,Address word · FC04,0x00DD8
+0x2BEF8,0x2BEFB,Address word · FC42,0x00DEA
+0x2BF04,0x2BF07,Address word · FC43,0x00DE8
+0x2BF0E,0x2BF11,Address word · FC46,0x00DE6
+0x2BF1E,0x2BF21,Address word · FC46,0x00DE6
+0x2BF2E,0x2BF31,Address word · FC46,0x00DE6
+0x2BF8E,0x2BF91,Address word · FC47,0x00DE4
+0x2BF9A,0x2BF9D,Address word · FC48,0x00DE2
+0x2BFA4,0x2BFA7,Address word · FC4E,0x00DE0
+0x2BFB6,0x2BFB9,Address word · FC50,0x00DDE
+0x2C0D8,0x2C0DB,Indexed address group · F723,0x00D74
 0x2C14A,0x2C14D,Indexed base · Coil pair index by event channel,0x4B21C
 0x2C264,0x2C267,Indexed base · Coil pair index by event channel,0x4B21C
+0x2C276,0x2C279,Indexed address group · F71E,0x00D7C
 0x2C342,0x2C345,Indexed base · Coil pair index by event channel,0x4B21C
 0x2C518,0x2C51B,Indexed base · Coil pair index by event channel,0x4B21C
+0x2C52A,0x2C52D,Indexed address group · F71E,0x00D7C
 0x2C54C,0x2C54F,Indexed base · Coil pair index by event channel,0x4B21C
 0x2C560,0x2C563,Indexed base · data at 4B220,0x4B220
+0x2C6AC,0x2C6AF,Indexed address group · F726,0x00D5C
+0x2C6F2,0x2C6F5,Indexed address group · F723,0x00D74
 0x2C6FE,0x2C701,Indexed base · data at 4B214,0x4B214
 0x2C954,0x2C957,Indexed base · Coil pair index by event channel,0x4B21C
 0x2C96A,0x2C96D,Indexed base · data at 4B220,0x4B220
+0x2CAD6,0x2CAD9,Indexed address group · F726,0x00D5C
+0x2CAE4,0x2CAE7,Indexed address group · F726,0x00D5C
+0x2CC3A,0x2CC3D,Indexed address group · F720,0x00D54
 0x2D202,0x2D205,Indexed base · Coil pair index by event channel,0x4B21C
 0x2D214,0x2D217,Indexed base · data at 4B220,0x4B220
+0x2D2D4,0x2D2D7,Indexed address group · F724,0x00D64
+0x2D2EE,0x2D2F1,Indexed address group · F722,0x00D6C
+0x2D2FC,0x2D2FF,Indexed address group · F723,0x00D74
 0x2D3AC,0x2D3AF,Indexed base · data at 4B214,0x4B214
+0x2D5B6,0x2D5B9,Jump table at 009CE,0x009CE
+0x2D5D0,0x2D5D1,Jump table at 009CE,0x009CE
 0x2D5F2,0x2D5F5,Fixed · Input A sample interval,0x4A362
 0x2D5F6,0x2D5F9,Fixed · Input A sample interval,0x4A364
 0x2D5F6,0x2D5F9,Trace · Input A sample interval,0x4A362
 0x2D5FA,0x2D5FD,Fixed · Input A confirmation count,0x4A366
+0x2D664,0x2D667,Four-byte header input,0x43F81
+0x2D678,0x2D679,Four-byte header input,0x43F81
+0x2D694,0x2D695,Four-byte header input,0x43F81
 0x2D6BE,0x2D6C1,Fixed · CAN and input source configuration,0x4A799
 0x2D6C2,0x2D6C3,Branch on nonzero after reading 4A799,0x4A799
 0x2D894,0x2D897,Fixed · Repeat test interval,0x49548
 0x2D970,0x2D973,Fixed · Repeat test interval,0x49548
+0x2D9B8,0x2D9BB,5-byte comparison field,0x4AD76
 0x2DB4E,0x2DB51,Fixed · CAN and input source configuration,0x4A799
 0x2DB52,0x2DB53,Branch on nonzero after reading 4A799,0x4A799
 0x2DBB0,0x2DBB3,Fixed · CAN and input source configuration,0x4A799
@@ -2082,11 +2368,14 @@ First,Last inclusive,Annotation,Related file byte
 0x2DD16,0x2DD19,Fixed · CAN and input source configuration,0x4A799
 0x2DD1A,0x2DD1B,Branch on nonzero after reading 4A799,0x4A799
 0x2DDE0,0x2DDE3,Fixed · Repeat test interval,0x49548
+0x2DE26,0x2DE29,4-byte comparison field,0x4AD72
 0x2DE34,0x2DE37,Fixed · CAN and input source configuration,0x4A799
 0x2DE38,0x2DE39,Branch on zero after reading 4A799,0x4A799
 0x2DE44,0x2DE47,Fixed · CAN and input source configuration,0x4A799
 0x2DE48,0x2DE49,Branch on zero after reading 4A799,0x4A799
 0x2DF38,0x2DF3B,Fixed · State wait interval,0x49546
+0x2E0AC,0x2E0AD,Jump table at 009F4,0x009F4
+0x2E0C4,0x2E0C5,Jump table at 009F4,0x009F4
 0x2E0CA,0x2E0CD,Fixed · State transition comparison A,0x4953E
 0x2E0DA,0x2E0DD,Fixed · State transition comparison A,0x4953E
 0x2E0E8,0x2E0EB,Fixed · State transition interval A,0x49542
@@ -2099,6 +2388,7 @@ First,Last inclusive,Annotation,Related file byte
 0x2E30C,0x2E30F,Fixed · State transition interval B,0x49544
 0x2E34E,0x2E351,Fixed · CAN and input source configuration,0x4A799
 0x2E352,0x2E355,Branch on nonzero after reading 4A799,0x4A799
+0x2E4D0,0x2E4D3,Four-byte indexed constants,0x4953A
 0x2E4D0,0x2E4D3,Indexed base · data at 4953A,0x4953A
 0x2E50E,0x2E511,Fixed · CAN and input source configuration,0x4A799
 0x2E512,0x2E513,Branch on nonzero after reading 4A799,0x4A799
@@ -2107,6 +2397,10 @@ First,Last inclusive,Annotation,Related file byte
 0x2E654,0x2E655,Branch on zero after reading 4A284,0x4A284
 0x2E660,0x2E663,Fixed · Initial pressure reference,0x4979C
 0x2E668,0x2E66B,Fixed · Pressure reference maximum,0x497B0
+0x2E69E,0x2E69F,Jump table at 00A04,0x00A04
+0x2E6B4,0x2E6B5,Jump table at 00A04,0x00A04
+0x2E6E2,0x2E6E3,Jump table at 00A0E,0x00A0E
+0x2E6F8,0x2E6F9,Jump table at 00A0E,0x00A0E
 0x2E77A,0x2E77D,X coordinate · RAM DFD8 for 49C62,0x4A702
 0x2E77E,0x2E781,Curve · Intake temperature gain,0x49C62
 0x2E78A,0x2E78D,X coordinate · RAM DFDC for 4A14E,0x4A732
@@ -2120,6 +2414,8 @@ First,Last inclusive,Annotation,Related file byte
 0x2E7DE,0x2E7E1,Fixed · Throttle upper reference,0x4965A
 0x2E7F4,0x2E7F7,Fixed · Throttle ADC gain,0x49650
 0x2E856,0x2E859,Fixed · Throttle upper reference,0x4965A
+0x2E870,0x2E871,Jump table at 00A18,0x00A18
+0x2E888,0x2E889,Jump table at 00A18,0x00A18
 0x2E8A0,0x2E8A3,X coordinate · RAM DFD4 for 4954E,0x4A6DA
 0x2E8A4,0x2E8A7,Y coordinate · RAM DFCA for 4954E,0x4A652
 0x2E8AC,0x2E8AF,Grid · Substitute throttle by pressure and RPM,0x4954E
@@ -2186,6 +2482,8 @@ First,Last inclusive,Annotation,Related file byte
 0x2EDFC,0x2EDFF,Fixed · Coolant ADC reference boundary,0x4976A
 0x2EE58,0x2EE5B,Fixed · Coolant ADC difference threshold,0x49768
 0x2EE64,0x2EE67,Fixed · Coolant ADC reference boundary,0x4976A
+0x2EE90,0x2EE91,Jump table at 00A22,0x00A22
+0x2EEA6,0x2EEA7,Jump table at 00A22,0x00A22
 0x2EECA,0x2EECD,Intake temperature · Consecutive word load and comparison in the same register.,0x4976C
 0x2EECE,0x2EED1,Fixed · Coolant fallback selector,0x4976C
 0x2EECE,0x2EED1,Intake temperature · Consecutive word load and comparison in the same register.,0x4976C
@@ -2222,6 +2520,8 @@ First,Last inclusive,Annotation,Related file byte
 0x2F098,0x2F09B,X coordinate · Locator result in R4 for 4972E,0x496EE
 0x2F0A4,0x2F0A7,Curve · Temperature conversion - shared output,0x4972E
 0x2F0D2,0x2F0D5,Fixed · Supply ADC conversion gain,0x49780
+0x2F10E,0x2F10F,Jump table at 00A2C,0x00A2C
+0x2F126,0x2F127,Jump table at 00A2C,0x00A2C
 0x2F138,0x2F13B,Fixed · Supply ADC conversion gain,0x49780
 0x2F148,0x2F14B,"Fixed · Supply filter, flag set",0x49782
 0x2F15A,0x2F15D,Fixed · Voltage fallback in modes 1 and 2,0x4977C
@@ -2312,6 +2612,8 @@ First,Last inclusive,Annotation,Related file byte
 0x2F7CC,0x2F7CF,Fixed · MAP fault timer,0x4978A
 0x2F7D0,0x2F7D3,Fixed · MAP fault timer,0x4978C
 0x2F7D0,0x2F7D3,Trace · MAP fault timer,0x4978A
+0x2F7F8,0x2F7F9,Jump table at 00A36,0x00A36
+0x2F80E,0x2F80F,Jump table at 00A36,0x00A36
 0x2F82A,0x2F82D,Fixed · Fixed pressure fallback,0x49792
 0x2F834,0x2F837,Manifold pressure · A path copies DBAA through DBB0 to DBAE. Other paths filter or replace the pressure.,0x440C8
 0x2F834,0x2F837,Manifold pressure · A path copies DBAA through DBB0 to DBAE. Other paths filter or replace the pressure.,0x4624A
@@ -2346,10 +2648,12 @@ First,Last inclusive,Annotation,Related file byte
 0x2FA4C,0x2FA4F,Fixed · Upstream signal diagnostic gate,0x4A286
 0x2FA50,0x2FA53,Branch on zero after reading 4A286,0x4A286
 0x2FA72,0x2FA75,Fixed · Shared oxygen ADC high threshold,0x4A26E
+0x2FABC,0x2FABF,Shared data address block,0x4AAA8
 0x2FAC4,0x2FAC7,Fixed · Front oxygen transition count,0x45D9C
 0x2FAEE,0x2FAF1,Fixed · Downstream signal diagnostic gate,0x4A287
 0x2FAF2,0x2FAF5,Branch on zero after reading 4A287,0x4A287
 0x2FB1C,0x2FB1F,Fixed · Shared oxygen ADC high threshold,0x4A26E
+0x2FB68,0x2FB6B,Shared data address block,0x4AAA8
 0x2FB70,0x2FB73,Fixed · Rear oxygen transition allowance,0x49308
 0x2FBD8,0x2FBDB,Fixed · Pressure correction branch,0x4A285
 0x2FBDC,0x2FBDF,Branch on zero after reading 4A285,0x4A285
@@ -2485,6 +2789,7 @@ First,Last inclusive,Annotation,Related file byte
 0x30B88,0x30B8B,Trace · Crank check maximum interval,0x4A29C
 0x30C06,0x30C09,Fixed · Crank check pressure event count,0x4A2CE
 0x30C6C,0x30C6F,Fixed · CAN and input source configuration,0x4A799
+0x30C6C,0x30C6F,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x30C70,0x30C73,Branch on nonzero after reading 4A799,0x4A799
 0x30C7C,0x30C7F,Fixed · Vehicle speed conversion factor,0x4A790
 0x30CD6,0x30CD9,Fixed · Movement detection speed,0x4A30C
@@ -2492,9 +2797,14 @@ First,Last inclusive,Annotation,Related file byte
 0x30D50,0x30D53,Fixed · Vehicle speed conversion factor,0x4A790
 0x30D84,0x30D87,Fixed · Road speed plausibility branch,0x4A2CD
 0x30D88,0x30D89,Branch on zero after reading 4A2CD,0x4A2CD
+0x30DD4,0x30DD5,Jump table at 00A40,0x00A40
+0x30DEA,0x30DEB,Jump table at 00A40,0x00A40
 0x30E12,0x30E15,Fixed · Ratio calculation method,0x4A354
 0x30E16,0x30E17,Branch on zero after reading 4A354,0x4A354
+0x30E4A,0x30E4D,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x30E5E,0x30E61,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x30E66,0x30E69,Fixed · Movement detection speed,0x4A30C
+0x30E66,0x30E69,Message slot 8 · ID 00E5 · road speed,0x4AF56
 0x30EDA,0x30EDD,Fixed · Road speed plausibility branch,0x4A2CD
 0x30EDE,0x30EDF,Branch on zero after reading 4A2CD,0x4A2CD
 0x30F00,0x30F03,Fixed · Road speed plausibility branch,0x4A2CD
@@ -2611,14 +2921,27 @@ First,Last inclusive,Annotation,Related file byte
 0x31CC0,0x31CC3,Indexed base · data at 4B210,0x4B210
 0x31D7C,0x31D7F,Indexed base · data at 4B210,0x4B210
 0x31E5C,0x31E5F,Indexed base · data at 4B210,0x4B210
+0x31E74,0x31E77,Indexed address group · F976,0x00DB4
 0x320FC,0x320FF,Indexed base · data at 4B210,0x4B210
+0x32108,0x3210B,Indexed address group · F976,0x00DB4
 0x32152,0x32155,Indexed base · data at 4B210,0x4B210
 0x321B8,0x321BB,Indexed base · data at 4B208,0x4B208
+0x322A6,0x322A9,Indexed address group · F982,0x00D8C
+0x322BA,0x322BD,Indexed address group · F978,0x00DAC
 0x32720,0x32723,Indexed base · data at 4B210,0x4B210
+0x327DE,0x327E1,Indexed address group · F97C,0x00D9C
+0x327EA,0x327ED,Indexed address group · F97E,0x00D94
+0x327FA,0x327FD,Indexed address group · F97A,0x00DA4
 0x328D4,0x328D7,Indexed base · data at 4B210,0x4B210
+0x32966,0x32969,Indexed address group · F97E,0x00D94
+0x32986,0x32989,Indexed address group · F982,0x00D8C
+0x32994,0x32997,Indexed address group · F97E,0x00D94
+0x329C2,0x329C5,Indexed address group · F982,0x00D8C
+0x32B16,0x32B19,Indexed address group · F978,0x00DAC
 0x32D06,0x32D09,Indexed base · data at 4B210,0x4B210
 0x32E58,0x32E5B,Indexed base · data at 4B210,0x4B210
 0x32F54,0x32F57,Indexed base · data at 4B210,0x4B210
+0x32F60,0x32F63,Indexed address group · F976,0x00DB4
 0x33018,0x3301B,Fixed · data at 4B2AC,0x4B2AC
 0x33036,0x33039,Indexed base · data at 4B2A8,0x4B2A8
 0x3303C,0x3303F,Indexed base · data at 4B2AC,0x4B2AC
@@ -2740,6 +3063,7 @@ First,Last inclusive,Annotation,Related file byte
 0x339EA,0x339EB,Branch on zero after reading 4A799,0x4A799
 0x339EC,0x339EF,Fixed · Fuel level input configuration,0x4A79C
 0x339F0,0x339F1,Branch on zero after reading 4A79C,0x4A79C
+0x339F2,0x339F5,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x339F8,0x339FB,Fixed · Fuel level status selection,0x4A3AC
 0x339FC,0x339FD,Branch on zero after reading 4A3AC,0x4A3AC
 0x33A1A,0x33A1D,Fixed · Fuel level status selection,0x4A3AC
@@ -2750,6 +3074,7 @@ First,Last inclusive,Annotation,Related file byte
 0x33A52,0x33A53,Branch on nonzero after reading 4A3AC,0x4A3AC
 0x33A62,0x33A65,Fixed · Fuel status startup interval,0x4A3B8
 0x33AA6,0x33AA9,Fixed · Fuel level input configuration,0x4A79C
+0x33AA6,0x33AA9,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x33AAA,0x33AAD,Branch on zero after reading 4A79C,0x4A79C
 0x33AAE,0x33AB1,Fixed · CAN and input source configuration,0x4A799
 0x33AB2,0x33AB5,Branch on nonzero after reading 4A799,0x4A799
@@ -2757,9 +3082,13 @@ First,Last inclusive,Annotation,Related file byte
 0x33AF2,0x33AF5,Fixed · Fuel switch initial test interval,0x4A3B6
 0x33B04,0x33B07,Fixed · Fuel switch change count,0x4A3BA
 0x33B76,0x33B79,Fixed · Fuel switch stability time,0x4A3B4
+0x33BA4,0x33BA7,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x33BAA,0x33BAD,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x33BBA,0x33BBD,Fixed · Fuel level midpoint,0x4A3B2
+0x33BBA,0x33BBD,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x33BBE,0x33BC1,Fixed · Fuel level hysteresis half-width,0x4A3AE
 0x33BD0,0x33BD3,Fixed · Fuel level midpoint,0x4A3B2
+0x33BD0,0x33BD3,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
 0x33BD4,0x33BD7,Fixed · Fuel level hysteresis half-width,0x4A3AE
 0x33BFC,0x33BFF,Fixed · Temporary temperature status gate,0x4A3BC
 0x33C00,0x33C01,Branch on nonzero after reading 4A3BC,0x4A3BC
@@ -2776,6 +3105,7 @@ First,Last inclusive,Annotation,Related file byte
 0x33CBA,0x33CBD,Fixed · High coolant status threshold,0x4A3BE
 0x33CDE,0x33CE1,Fixed · Cam input configuration,0x4A79A
 0x33CE2,0x33CE3,Branch on nonzero after reading 4A79A,0x4A79A
+0x33D3C,0x33D3F,Final bytes of RAM copy · E7BE,0x00D3C
 0x33D4C,0x33D4F,Knock correction · RAM initializer copy,
 0x33D66,0x33D69,Fixed · Knock accumulator floor reference,0x4A4EC
 0x33D6E,0x33D71,Fixed · Knock internal scaling divisor,0x4A46A
@@ -2850,8 +3180,26 @@ First,Last inclusive,Annotation,Related file byte
 0x3458A,0x3458D,Fixed · Negative adaptation step gain,0x4A526
 0x34644,0x34647,Fixed · Knock adaptation upper clamp,0x4A528
 0x34668,0x3466B,Fixed · Knock adaptation lower clamp,0x4A52A
+0x34676,0x34677,Hardware setup arguments,0x4B224
+0x34686,0x34689,Address word · FC04,0x00DD8
+0x346A0,0x346A3,Address word · FC02,0x00DD6
+0x346BA,0x346BD,Hardware setup arguments,0x4B224
+0x346D4,0x346D7,Address word · FC14,0x00DD4
+0x346E2,0x346E5,Address word · FC08,0x00DD2
+0x346F0,0x346F3,Address word · FC09,0x00DD0
+0x346F6,0x346F9,Hardware setup arguments,0x4B224
+0x34714,0x34717,Address word · FC08,0x00DD2
+0x3471C,0x3471F,Address word · FC09,0x00DD0
+0x3472C,0x3472F,Address word · FC04,0x00DD8
+0x3497C,0x3497F,Address word · FC08,0x00DD2
+0x34986,0x34989,Address word · FC09,0x00DD0
+0x349F8,0x349FB,Address word · FC10,0x00DCE
+0x34A24,0x34A27,Address word · FC0A,0x00DCA
+0x34A7E,0x34A81,Address word · FC12,0x00DC4
 0x34B02,0x34B05,Fixed · Knock reference subtraction,0x4A5B0
 0x34B1A,0x34B1D,Fixed · Knock reference subtraction,0x4A5B0
+0x34B76,0x34B77,Jump table at 00A4A,0x00A4A
+0x34B8C,0x34B8D,Jump table at 00A4A,0x00A4A
 0x34C2A,0x34C2D,Fixed · Knock test count boundary,0x4A5BC
 0x34C4E,0x34C51,Fixed · Knock test difference limit,0x4A5BA
 0x34C6C,0x34C6F,Fixed · Knock reference sample cap,0x4A5AE
@@ -2920,8 +3268,62 @@ First,Last inclusive,Annotation,Related file byte
 0x365CC,0x365CF,Engine speed · DC6A passed to the shared speed coordinate routine.,0x4A652
 0x365CC,0x365CF,Locator · Engine RPM - 16 points,0x4A652
 0x365DC,0x365DF,Locator · Calculated load - 12 points,0x4A5FA
+0x365F0,0x365F3,Shared data address block,0x4AAA8
 0x36676,0x36679,Fixed · Status reporting for event 39,0x46594
 0x3667A,0x3667B,Branch on zero after reading 46594,0x46594
+0x36764,0x36767,Message slot 10 · ID 00F2,0x4AFC6
+0x36764,0x36767,Message slot 11 · ID 00F3,0x4AFFE
+0x36764,0x36767,Message slot 12 · ID 0700,0x4B036
+0x36764,0x36767,Message slot 13 · ID FFFF,0x4B06E
+0x36764,0x36767,Message slot 14 · ID FFFF,0x4B0A6
+0x36764,0x36767,Message slot 15 · ID FFFF,0x4B0DE
+0x36764,0x36767,Message slot 6 · ID 00C6,0x4AEE6
+0x36764,0x36767,Message slot 7 · ID 00CF,0x4AF1E
+0x36764,0x36767,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x36764,0x36767,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x36772,0x36773,Message slot 10 · ID 00F2,0x4AFC6
+0x36772,0x36773,Message slot 11 · ID 00F3,0x4AFFE
+0x36772,0x36773,Message slot 12 · ID 0700,0x4B036
+0x36772,0x36773,Message slot 13 · ID FFFF,0x4B06E
+0x36772,0x36773,Message slot 14 · ID FFFF,0x4B0A6
+0x36772,0x36773,Message slot 15 · ID FFFF,0x4B0DE
+0x36772,0x36773,Message slot 6 · ID 00C6,0x4AEE6
+0x36772,0x36773,Message slot 7 · ID 00CF,0x4AF1E
+0x36772,0x36773,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x36772,0x36773,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x36786,0x36789,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x367B6,0x367B7,Message slot 9 · ID 00F0 · fuel level,0x4AF8E
+0x36D18,0x36D19,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x36D3E,0x36D41,Message slot 8 · ID 00E5 · road speed,0x4AF56
+0x370AE,0x370B1,Address word · FC43,0x00DE8
+0x370E4,0x370E7,Address word · FC4E,0x00DE0
+0x37112,0x37115,Address word · FC43,0x00DE8
+0x3715C,0x3715F,Address word · FC42,0x00DEA
+0x371F2,0x371F5,Address word · FC47,0x00DE4
+0x371FE,0x37201,Address word · FC48,0x00DE2
+0x37208,0x3720B,Address word · FC4E,0x00DE0
+0x3721A,0x3721D,Address word · FC50,0x00DDE
+0x37326,0x37329,Address word · FC62,0x00DF6
+0x3733A,0x3733D,Address word · FC62,0x00DF6
+0x37350,0x37353,Address word · FC62,0x00DF6
+0x37368,0x3736B,Address word · FC6C,0x00DEE
+0x37376,0x37379,Address word · FC68,0x00DF0
+0x373AC,0x373AF,Address word · FC6C,0x00DEE
+0x373BA,0x373BD,Address word · FC68,0x00DF0
+0x37416,0x37419,Address word · FC6C,0x00DEE
+0x3744A,0x3744D,Address word · FC68,0x00DF0
+0x374B2,0x374B5,Address word · FC64,0x00DF4
+0x374C4,0x374C7,Address word · FC66,0x00DF2
+0x374F0,0x374F3,Address word · FC66,0x00DF2
+0x37568,0x3756B,Address word · FC66,0x00DF2
+0x375FE,0x37601,Address word · FC82,0x00DFC
+0x3760E,0x37611,Address word · FC82,0x00DFC
+0x3761E,0x37621,Address word · FC82,0x00DFC
+0x378E8,0x378EB,Address word · FC84,0x00DFA
+0x379FC,0x379FF,Address word · FC84,0x00DFA
+0x37A76,0x37A79,Address word · FCA2,0x00E00
+0x37A86,0x37A89,Address word · FCA2,0x00E00
+0x37A96,0x37A99,Address word · FCA2,0x00E00
 0x387FC,0x387FF,Locator · RPM above reference - 12 points,0x46596
 0x387FC,0x387FF,X coordinate · Locator result in R4 for 46A80,0x46596
 0x38808,0x3880B,Curve · Learned idle term gain,0x46A80
@@ -2932,6 +3334,7 @@ First,Last inclusive,Annotation,Related file byte
 0x38928,0x3892B,Curve · Initial idle RPM addition,0x465BE
 0x38970,0x38973,Trace · Normal idle command ceiling,0x46B98
 0x38970,0x38973,Trace · Normal idle speed ceiling,0x46B9A
+0x389A0,0x389A3,RAM copy source · E7C4,0x00D3E
 0x389B2,0x389B5,Fixed · Learned idle term A starting value,0x46996
 0x38A38,0x38A3B,Fixed · Idle reference qualification count,0x46B4E
 0x38A62,0x38A65,X coordinate · RAM DFDC for 465FE,0x4A732
@@ -3143,6 +3546,8 @@ First,Last inclusive,Annotation,Related file byte
 0x3A2DC,0x3A2DF,Fixed · Idle ramp controller tolerance,0x46B3C
 0x3A2F8,0x3A2FB,Fixed · Idle ramp term change tolerance,0x46B3E
 0x3A304,0x3A307,Fixed · Idle ramp coolant threshold,0x46B40
+0x3A310,0x3A311,Jump table at 00A58,0x00A58
+0x3A328,0x3A329,Jump table at 00A58,0x00A58
 0x3A358,0x3A35B,Fixed · Idle feedback initial ramp wait,0x46B46
 0x3A39C,0x3A39F,Fixed · Idle feedback ramp maximum,0x46B48
 0x3A3A0,0x3A3A3,Fixed · Idle feedback ramp duration,0x46B44
@@ -3365,8 +3770,11 @@ First,Last inclusive,Annotation,Related file byte
 0x3BB00,0x3BB03,Locator · Filtered RPM - 16 points,0x4A7AC
 0x3BB14,0x3BB17,Coolant · Coolant sample saved in DBA6.,0x4A764
 0x3BB14,0x3BB17,Locator · Saved coolant (C + 40) - 9 points,0x4A764
+0x3BBD8,0x3BBDB,"Five ID, mask and address records",0x4B1BC
 0x3BBD8,0x3BBDB,Indexed base · data at 4B1BC,0x4B1BC
+0x3BBEC,0x3BBEF,"Five ID, mask and address records",0x4B1BC
 0x3BBEC,0x3BBEF,Indexed base · data at 4B1BE,0x4B1BE
+0x3BBF2,0x3BBF5,"Five ID, mask and address records",0x4B1BC
 0x3BBF2,0x3BBF5,Indexed base · data at 4B1BD,0x4B1BD
 0x3BC24,0x3BC27,Indexed base · data at 4B1BC,0x4B1BC
 0x3BC38,0x3BC3B,Indexed base · data at 4B1BE,0x4B1BE
@@ -3480,8 +3888,10 @@ First,Last inclusive,Annotation,Related file byte
 0x3D146,0x3D149,Fixed · Transition timer count,0x4AA64
 0x3D4D4,0x3D4D7,Fixed · CAN and input source configuration,0x4A799
 0x3D4D8,0x3D4D9,Branch on nonzero after reading 4A799,0x4A799
+0x3D4DA,0x3D4DD,Hardware setup arguments,0x4B224
 0x3D506,0x3D509,Fixed · CAN and input source configuration,0x4A799
 0x3D50A,0x3D50B,Branch on nonzero after reading 4A799,0x4A799
+0x3D560,0x3D563,Shared data address block,0x4AAA8
 0x3D8D2,0x3D8D5,Fixed · CAN and input source configuration,0x4A799
 0x3D8D6,0x3D8D7,Branch on zero after reading 4A799,0x4A799
 0x3D8EE,0x3D8F1,Copy speed coordinate for fuel,
@@ -3682,8 +4092,51 @@ First,Last inclusive,Annotation,Related file byte
 0x3F37C,0x3F37F,Locator · Mean knock term + 32767 - 8 points,0x476D2
 0x3F37C,0x3F37F,X coordinate · Locator result in R4 for 476E2,0x476D2
 0x3F388,0x3F38B,Curve · Fuel factor by mean channel correction,0x476E2
+0x3F46C,0x3F46F,Address word · FDD2,0x00E20
+0x3F518,0x3F51B,Address word · FDCC,0x00E1E
+0x3F53E,0x3F541,Address word · FDC8,0x00E1C
+0x3F54E,0x3F551,Address word · FDC8,0x00E1C
+0x3F55E,0x3F561,Address word · FDC8,0x00E1C
+0x3F60E,0x3F611,Address word · FDC4,0x00E18
+0x3F61C,0x3F61F,Address word · FDC6,0x00E1A
+0x3F628,0x3F62B,Address word · FDBC,0x00E10
+0x3F632,0x3F635,Address word · FDBD,0x00E12
+0x3F63E,0x3F641,Address word · FDC2,0x00E14
+0x3F648,0x3F64B,Address word · FDC3,0x00E16
+0x3F656,0x3F659,Address word · FDBA,0x00E0C
+0x3F664,0x3F667,Address word · FDBB,0x00E0E
+0x3F672,0x3F675,Address word · FDB9,0x00E0A
+0x3F680,0x3F683,Address word · FDB8,0x00E08
+0x3F68C,0x3F68F,Address word · FDB7,0x00E06
+0x3F698,0x3F69B,Address word · FDB6,0x00E04
 0x3FC42,0x3FC45,Indexed base · data at 4B208,0x4B208
 0x3FC54,0x3FC57,Indexed base · data at 4B210,0x4B210
+0x3FD4A,0x3FD4D,Address word · FDCC,0x00E1E
+0x3FDAE,0x3FDB1,Address word · FDCC,0x00E1E
 0x3FDFA,0x3FDFD,Indexed base · data at 4B208,0x4B208
 0x3FE0C,0x3FE0F,Indexed base · data at 4B210,0x4B210
+0x40064,0x40067,Address word · FDC4,0x00E18
+0x400B2,0x400B5,Address word · FDC6,0x00E1A
+0x400C8,0x400CB,Address word · FDC6,0x00E1A
+0x40124,0x40127,Address word · FDB7,0x00E06
+0x40166,0x40169,Address word · FDB7,0x00E06
+0x40174,0x40177,Address word · FDB9,0x00E0A
+0x401B6,0x401B9,Address word · FDB9,0x00E0A
+0x401C4,0x401C7,Address word · FDB6,0x00E04
+0x40206,0x40209,Address word · FDB6,0x00E04
+0x40214,0x40217,Address word · FDB8,0x00E08
+0x40256,0x40259,Address word · FDB8,0x00E08
+0x40264,0x40267,Address word · FDBB,0x00E0E
+0x402A6,0x402A9,Address word · FDBB,0x00E0E
+0x402B4,0x402B7,Address word · FDBA,0x00E0C
+0x402F6,0x402F9,Address word · FDBA,0x00E0C
+0x40318,0x4031B,Address word · FDC4,0x00E18
+0x40390,0x40393,Address word · FDC2,0x00E14
+0x403A8,0x403AB,Address word · FDBD,0x00E12
+0x403B4,0x403B7,Address word · FDC3,0x00E16
+0x40512,0x40515,Address word · FDBC,0x00E10
+0x4051C,0x4051F,Address word · FDBD,0x00E12
+0x40528,0x4052B,Address word · FDC2,0x00E14
+0x40532,0x40535,Address word · FDC3,0x00E16
 0x409E8,0x409E9,Word copy routine used for RAM initialization,
+0x40A6A,0x40A6B,Repeated eight-word initialization,0x4AD62

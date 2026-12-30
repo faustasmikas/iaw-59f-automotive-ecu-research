@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+from review import revisit
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 STUDY = ROOT / 'calibration/HW303_1812'
@@ -34,6 +36,14 @@ KEY = {
     'meta': ('ID, checksum and text fields', 'Other evidence', '#994d29'),
     'read': ('Fixed reads · purpose unclear', 'Other evidence', '#ab6d1d'),
     'pattern': ('Record patterns · inferred', 'Other evidence', '#9d7a47'),
+    'dispatch': ('Bounded jump tables', 'Other evidence', '#48589c'),
+    'diagnostic': ('Diagnostic lists and groups', 'Other evidence', '#3e7494'),
+    'mask': ('Bit masks', 'Other evidence', '#934b73'),
+    'address': ('Address tables and fields', 'Other evidence', '#506b8b'),
+    'initial': ('Additional RAM copy sources', 'Other evidence', '#45825d'),
+    'message': ('Message records and index', 'Other evidence', '#326f78'),
+    'indexed': ('Other referenced fields', 'Other evidence', '#6c668b'),
+    'shaped': ('Inferred layout in original gaps', 'Other evidence', '#a16b37'),
     'root': ('Code · vector traversal', 'Program estimate', '#375788'),
     'call': ('Code · additional call targets', 'Program estimate', '#5475a5'),
     'linear': ('Code · linear decode only', 'Program estimate', '#859fbe'),
@@ -147,6 +157,11 @@ def read_xdf(d):
         catalog[start] = p
     assert len(catalog) == len(pars) == 1441
     return catalog
+
+
+def observations():
+    with (ROOT / 'bench/1808-0MZ-pf1c.csv').open(encoding='ascii', newline='') as f:
+        return {int(r['local_id_hex'],16):int(r['data_bytes']) for r in csv.DictReader(f)}
 
 
 def inventory():
@@ -269,13 +284,15 @@ def inventory():
     for r in read('Evidence/Diagnostic_units'):
         marker(int(r['handler'],16),'PID '+r['PID']+' · '+r['signal'])
         marker(int(r['load'],16),r['signal']+' from RAM '+r['ram']+' · '+r['encoding'])
-    # 0x1E3CC compares against 0x21 before the jump-table indexing sequence.
+    # Preserve the initial inventory through PID 20 to reproduce the original
+    # gap list. revisit() checks the inclusive bound and adds PID 21.
     assert d[0x1e3cc:0x1e3d0] == bytes.fromhex('47 fc 21 00')
     for pid in range(33):
         a = 0x7DC + 2*pid
         dest = int.from_bytes(d[a:a+2],'little')+0x1C000
         assert dest in ops
-        add(a,a+2,'data',f'OBD PID {pid:02X} dispatch','Near handler entry for Mode 01. Some entries share a default target.',links=[dest])
+        add(a,a+2,'data',f'OBD PID {pid:02X} dispatch','Near handler entry for Mode 01. Some entries share a default target.',
+            links=[dest],targets=[dest],firstIndex=pid)
     for a, uses in reads.items():
         b = a + max(w for _,w in uses)
         if not any(used[a:b]):
@@ -322,6 +339,8 @@ def inventory():
     ranges.sort(key=lambda r:r['a'])
     assert all(used) and sum(r['b']-r['a'] for r in ranges)==N
     assert sum(r['b']-r['a'] for r in ranges if 'obj' in r)==24594
+    ranges = revisit(d,variants,ops,ranges,marker,observations())
+    assert ranges[0]['a'] == 0 and ranges[-1]['b'] == N and all(r['k'] in KEY for r in ranges)
     return d, variants, ranges, [list(m) for m in sorted(set(map(tuple,marks)))]
 
 
@@ -337,7 +356,8 @@ def outputs():
     d, variants, ranges, marks = inventory()
     counts = Counter()
     subcounts = Counter()
-    rows, switches = [], []
+    rows, switches, reviewed = [], [], []
+    offsets = lambda items: ' '.join('0x'+hx(i) for i in items)
     for r in ranges:
         a, b, k = r['a'], r['b'], r['k']
         counts[k] += b-a
@@ -345,6 +365,12 @@ def outputs():
         obj = r.get('obj', {})
         rows.append(['0x'+hx(a), '0x'+hx(b-1), b-a, KEY[k][1], KEY[k][0], r['title'],
                      r['note'],obj.get('format',''),obj.get('role_basis',''),obj.get('access','')])
+        if 'prior' in r:
+            low,high = r['prior']
+            reviewed.append(['0x'+hx(low), '0x'+hx(high-1), '0x'+hx(a), '0x'+hx(b-1), b-a,
+                             r['evidence'],KEY[k][0],r['title'],r['note'],
+                             offsets(r.get('sites',[])), offsets(r.get('links',[])),
+                             offsets(r.get('targets',[])), offsets(r['different'])])
         if r.get('tests'):
             switches.append(['0x'+hx(a),KEY[k][0],r['title'],*[buf[a] for buf in variants.values()],
                              ' | '.join('0x'+hx(pc)+' branch on '+t for pc,t in r['tests']),r['note']])
@@ -353,7 +379,7 @@ def outputs():
     assert len(switches)==129 and sum(counts.values())==N and sum(subcounts.values())==C1-C0
     assert sum(counts[k] for k in KEY if KEY[k][1]=='Program estimate') == 182920
     assert sum(subcounts[k] for k in KEY if KEY[k][1]=='XDF')==24580
-    payload = dict(key=KEY, ranges=ranges, marks=marks, sha=SHA, size=N, split=SPLIT,
+    payload = dict(key=KEY, ranges=ranges, marks=marks, sha=SHA, size=N, split=SPLIT,observed=observations(),
                    window=[C0,C1], data=base64.b64encode(d).decode(),
                    tails={k:base64.b64encode(b[SPLIT:]).decode() for k,b in variants.items() if k!='M3'})
     template = (HERE / 'viewer.in').read_text(encoding='utf-8')
@@ -362,6 +388,9 @@ def outputs():
     return {'Viewer.html':template.replace('@@PAYLOAD@@', content),
             'coverage.csv':csv_text(['Class','Group','Bytes','Percent of file','Main window bytes','Percent of main window'],summary),
             'ranges.csv':csv_text(['First','Last inclusive','Bytes','Group','Class','Name','Description','Format','Role evidence','Access'], rows),
+            'review.csv':csv_text(['Original first','Original last inclusive','First','Last inclusive','Bytes',
+                                   'Evidence','Class','Name','Description','Instruction sites','Related offsets',
+                                   'Jump targets in entry order','Positions varying across 1812 files'],reviewed),
             'switches.csv':csv_text(['File offset','Evidence','Label',*variants.keys(),'Load offsets and following test','Description'],switches),
             'sites.csv':csv_text(['First','Last inclusive','Annotation','Related file byte'],
                                  (['0x'+hx(i),'0x'+hx(i+n-1),text,'0x'+hx(dest) if dest is not None else ''] for i,n,text,dest in marks))}
