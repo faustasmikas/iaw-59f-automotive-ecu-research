@@ -10,7 +10,7 @@ The static printouts and original project sketch predate these measurements. Use
 
 [Paired Hantek measurements](../bench/can/README.md) show **B20 CANH** (0.02 V recessive, 4.13 V dominant) and **B29 CANL** (4.92 V recessive, 0.78 V dominant) on the measured unit, matching a 50 kbit/s CAN attempt. This resembles ISO 11898-3. Keep the TJA1050 and any 120 Ω bridge disconnected from these pins. [59F Lab receive circuit](../lab/0.10/CAN.md) · [Capture guide](../analysis/can/README.md)
 
-**Without an LM393** the [isolated B29 option](../bench/can/B29.md) uses a 22 kΩ / 33 kΩ divider and a dedicated S3 sketch that disables the internal pull-up. Check the actual tap levels before connecting GPIO4. Keep bidirectional logic converters off the pair. For later transmission evaluate an ISO 11898-3 transceiver with 3.3 V logic once the physical layer is confirmed.
+**Without an LM393** the [isolated B29 option](../bench/can/B29.md) uses a 22 kΩ / 33 kΩ divider and a dedicated S3 sketch that disables the internal pull-up. Check the actual tap levels before connecting GPIO4. The operator [logged two CAN IDs alongside KKL](../bench/can/lab010/README.md) using the B29 divider on this isolated ECU. Keep bidirectional logic converters off the pair. For later transmission evaluate an ISO 11898-3 transceiver with 3.3 V logic once the physical layer is confirmed.
 
 ### SN65HVD230 or TJA1055T/3
 

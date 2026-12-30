@@ -4,6 +4,8 @@ These are offline checks against the distributed reference files. Run from a fre
 
 ## HW303 CAN interpretation
 
+[Lab 0.10 field recordings](../bench/can/lab010/README.md) verify simultaneous B29 pickup and KKL polling. Run `python3 -B tools/check_lab010_logs.py` to reproduce sequence, timing, KWP and reference table checks on the two sanitized CSVs. The optional `--originals` comparison also checks the adapter echoes against the original files. The packaged guides describe the test status at release time.
+
 The [CAN study](../analysis/can/Evidence.md) checks two firmware hashes, calculated timing, object directions, field offsets and simulated voltage traces. The four saved K-Line bursts serve as negative controls. Run the final line with the optional cantools package to check all 65,536 road-speed words and 512 engine and level examples against an independent DBC parser. Use `python3 -B tools/pack_can.py` without `--check` to rebuild the ZIP and its checksum.
 
 ```sh
@@ -100,7 +102,7 @@ python3 -B tools/pack_lab010.py
 arduino-cli compile --fqbn esp32:esp32:esp32s3 lab/0.10/Can59S3
 ```
 
-The hardware, Windows runtime and analog receiver remain untested. The [wiring and usage guide](../lab/0.10/CAN.md) distinguishes attempts from controller frames.
+The later [physical USB recordings](../bench/can/lab010/README.md) used the B29 divider. The LM393 input remains untested. The [wiring and usage guide](../lab/0.10/CAN.md) distinguishes attempts from controller frames.
 
 ### Lab 0.9 session log
 

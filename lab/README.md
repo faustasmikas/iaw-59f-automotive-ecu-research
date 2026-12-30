@@ -6,7 +6,7 @@ Each archive includes Windows x64 and Linux amd64 programs, source, release docu
 
 | Version | Download | Source and notes | Purpose |
 |---|---|---|---|
-| 0.10 | [ZIP](../downloads/59F_Lab_0.10.zip) | [CAN + OBD](0.10/CAN.md) · [Sketch](0.10/Can59S3) · [Source and tests](0.10/source) | One CSV from an S3 and optional KKL. [Paired scope results](../bench/can/README.md). USB hardware untested. |
+| 0.10 | [ZIP](../downloads/59F_Lab_0.10.zip) | [CAN + OBD](0.10/CAN.md) · [Sketch](0.10/Can59S3) · [Source and tests](0.10/source) | One CSV from an S3 and optional KKL. [Paired scope results](../bench/can/README.md). [Two physical USB + KKL runs](../bench/can/lab010/README.md) with the B29 divider. |
 | 0.9 | [ZIP](../downloads/59F_Lab_0.9.zip) | [Session log](0.9/README.md#session-log-on-the-spare) · [Source and tests](0.9/source) | [Physical results](../bench/1808-0MZ-lab09.md). Session accepted, header refused twice. Diagnostics and local trace viewer |
 | 0.8.1 | [ZIP](../downloads/59F_Lab_0.8.1.zip) | [Instructions](0.8.1/README.md) · [Physical pin 7 results](../bench/1808-0MZ-lab081.md) · [Source and tests](0.8.1/source) | One fixed rate per isolated KKL echo test or the original sweep. Rate-specific JSON exports. No new ECU operations. |
 | 0.8 | [ZIP](../downloads/59F_Lab_0.8.zip) | [Readme](0.8/README.md) · [Interface study](0.8/Interface.md) · [Source and tests](0.8/source) | Powered KKL cable echo and optional scope measurements with ECU disconnected. No new flash request or EEPROM transfer. |

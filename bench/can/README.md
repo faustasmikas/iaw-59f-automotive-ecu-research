@@ -6,7 +6,7 @@ The operator reported measuring directly at pins 20 and 29 with no added resisto
 
 ![Test 3 paired voltages, start and ACK slot](pins.png)
 
-**[Optional single-wire bench pickup](B29.md)** · B29 alone reproduced this attempt. [B29 RX 1.0](../../downloads/59F_B29_RX_1.0.zip) is a receive-only ESP32-S3 sketch for use with two resistors and 59F Lab 0.10. Verify the tap on the scope first. The electrical circuit has not been physically tested.
+**[Optional single-wire bench pickup](B29.md)** · B29 alone reproduced this attempt. [B29 RX 1.0](../../downloads/59F_B29_RX_1.0.zip) is a receive-only ESP32-S3 sketch for use with two resistors and 59F Lab 0.10. Verify the tap on the scope first. [Two later bench captures](lab010/README.md) confirm the B29 pickup worked with simultaneous KKL polling and also recorded 0x701. The release guide describes the earlier, offline-only stage.
 
 ## Pin assignment and electrical limits
 
