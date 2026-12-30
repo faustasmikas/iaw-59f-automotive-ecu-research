@@ -14,6 +14,8 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 The project ECU repeats 0x0DD with no ACK at approximately 50 kbit/s. Pin B20 rises and B29 falls during dominant bits. **Leave the high-speed TJA1050 disconnected.** The USB recorder and proposed comparator input still need a hardware test.
 
+[B29 RX 1.0 sketch](downloads/59F_B29_RX_1.0.zip) · [Optional two-resistor bench hookup](bench/can/B29.md). For the measured 59F only, scope the tap before connecting the S3. The divider has passed offline replay only.
+
 **[59F Lab 0.9 physical result](bench/1808-0MZ-lab09.md)** — both spare ECU runs accepted normal session 81 and then refused the same header request as Lab 0.5. Five attempts, zero flash bytes. Lab has no ECU EEPROM read operation. Skip further repeats on this setup.
 
 [Download Lab 0.9 for diagnostics](downloads/59F_Lab_0.9.zip) · [Instructions](lab/0.9/README.md) · [Verification](docs/verification.md#lab-09-session-log). The original ZIP retains the initial experiment instructions for reproducibility. Keep raw communication logs private.

@@ -2,6 +2,8 @@
 
 Each archive includes Windows x64 and Linux amd64 programs, source, release documentation, licence notices and a file manifest. The folders below provide a browsable source copy. Use the original ZIP when checking its bundled binary hashes.
 
+**Lab 0.10 add-on** · [B29 RX 1.0 sketch](../downloads/59F_B29_RX_1.0.zip) and [bench wiring](../bench/can/B29.md). Optional single-wire capture on this measured ECU, using a divider and the same desktop app. No CAN output.
+
 | Version | Download | Source and notes | Purpose |
 |---|---|---|---|
 | 0.10 | [ZIP](../downloads/59F_Lab_0.10.zip) | [CAN + OBD](0.10/CAN.md) · [Sketch](0.10/Can59S3) · [Source and tests](0.10/source) | One CSV from an S3 and optional KKL. [Paired scope results](../bench/can/README.md). USB hardware untested. |

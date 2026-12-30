@@ -10,6 +10,8 @@ The static printouts and original project sketch predate these measurements. Use
 
 [Paired Hantek measurements](../bench/can/README.md) show **B20 CANH** (0.02 V recessive, 4.13 V dominant) and **B29 CANL** (4.92 V recessive, 0.78 V dominant) on the measured unit, matching a 50 kbit/s CAN attempt. This resembles ISO 11898-3. Keep the TJA1050 and any 120 Ω bridge disconnected from these pins. [59F Lab receive circuit](../lab/0.10/CAN.md) · [Capture guide](../analysis/can/README.md)
 
+**Without an LM393** the [isolated B29 option](../bench/can/B29.md) uses a 22 kΩ / 33 kΩ divider and a dedicated S3 sketch that disables the internal pull-up. Check the actual tap levels before connecting GPIO4. Keep bidirectional logic converters off the pair. For later transmission evaluate an ISO 11898-3 transceiver with 3.3 V logic once the physical layer is confirmed.
+
 ### rusEFI Proteus and the Punto Mk2
 
 **Custom telemetry looks feasible. The built-in FIAT dashboard setting sends a different message.** This comparison uses published Proteus v0.7 hardware, rusEFI source and the 59F.M3 HW303 **1812-0MZ** installer image. The isolated ECU has now been scoped. The complete donor network and Proteus board remain untested. The split idle levels argue against directly connecting a high-speed Proteus CAN port.

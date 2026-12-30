@@ -94,6 +94,7 @@ The [scope report](../bench/can/README.md) uses paired physical voltages. The Ar
 
 ```sh
 python3 -B tools/check_lab010_can.py --cpp
+python3 -B tools/pack_b29.py --check
 python3 -B tools/test_lab010_ui.py
 python3 -B tools/pack_lab010.py
 arduino-cli compile --fqbn esp32:esp32:esp32s3 lab/0.10/Can59S3
