@@ -12,6 +12,18 @@ The static printouts and original project sketch predate these measurements. Use
 
 **Without an LM393** the [isolated B29 option](../bench/can/B29.md) uses a 22 kΩ / 33 kΩ divider and a dedicated S3 sketch that disables the internal pull-up. Check the actual tap levels before connecting GPIO4. Keep bidirectional logic converters off the pair. For later transmission evaluate an ISO 11898-3 transceiver with 3.3 V logic once the physical layer is confirmed.
 
+### SN65HVD230 or TJA1055T/3
+
+**For future ACK and transmit on this bench, skip the SN65HVD230.** The ESP32-S3 can use 3.3 V logic with either choice, and 50 kbit/s alone cannot distinguish the two physical layers. The [59F.M3 HW303 1808-0MZ scope data](../bench/can/README.md) give the more useful comparison.
+
+| Interface | Recessive CANH / CANL | Implication |
+|---|---|---|
+| Measured isolated ECU, test 3 | B20 0.02 V / B29 4.92 V | About −4.90 V differential, changing to +3.35 V during dominant bits |
+| [TI SN65HVD230](https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf), ISO 11898-2 | Both biased near the same voltage, about 2–3 V on a conventional high-speed network | 3.3 V supply. Its slope setting changes edge speed only. Keep a high-speed module and its possible 120 Ω bridge off this pair. |
+| [NXP TJA1055T/3](https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf), fault-tolerant CAN | Near 0 V / 5 V with appropriate RTH and RTL bias | A better candidate if the donor uses ISO 11898-3. Requires 5 V VCC, BAT, correct mode and bias wiring and a 3.3 V pull-up for open-drain RXD. Check the /3 suffix. |
+
+TI sections 8.3 and 11.3.1.2 explain why a receiver might still detect the measured voltage swings. The SN65HVD230 also has a listen-only standby mode. Receiving a frame would not validate its driver, bus loading or ability to acknowledge on this network. NXP table 8 gives the separate line levels and receiver thresholds. Neither chip has been tested here. A measurement on the isolated ECU does not identify its installed transceiver or establish the full vehicle network topology. Lab 0.10 and B29 RX remain receive-only.
+
 ### rusEFI Proteus and the Punto Mk2
 
 **Custom telemetry looks feasible. The built-in FIAT dashboard setting sends a different message.** This comparison uses published Proteus v0.7 hardware, rusEFI source and the 59F.M3 HW303 **1812-0MZ** installer image. The isolated ECU has now been scoped. The complete donor network and Proteus board remain untested. The split idle levels argue against directly connecting a high-speed Proteus CAN port.

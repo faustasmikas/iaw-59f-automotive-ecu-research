@@ -12,7 +12,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 **[Download 59F Lab 0.10](downloads/59F_Lab_0.10.zip) · [CAN + OBD wiring and launch](lab/0.10/CAN.md) · [Paired scope plots](bench/can/README.md)**
 
-The project ECU repeats 0x0DD with no ACK at approximately 50 kbit/s. Pin B20 rises and B29 falls during dominant bits. **Leave the high-speed TJA1050 disconnected.** The USB recorder and proposed comparator input still need a hardware test.
+The project ECU repeats 0x0DD with no ACK at approximately 50 kbit/s. Pin B20 rises and B29 falls during dominant bits. **Leave the high-speed TJA1050 and SN65HVD230 disconnected.** [Transceiver comparison](wiring/README.md#sn65hvd230-or-tja1055t3). The USB recorder and proposed comparator input still need a hardware test.
 
 [B29 RX 1.0 sketch](downloads/59F_B29_RX_1.0.zip) · [Optional two-resistor bench hookup](bench/can/B29.md). For the measured 59F only, scope the tap before connecting the S3. The divider has passed offline replay only.
 
