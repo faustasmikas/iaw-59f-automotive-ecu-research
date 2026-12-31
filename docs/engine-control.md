@@ -42,6 +42,12 @@ Open the [1812 load calculator](../analysis/59F_HW303_Load.html) locally. Set in
 
 At 75 kPa the speed is exactly on a breakpoint. Only two load cells contribute. Between two speed breakpoints, the table can use four neighbouring cells. The model's estimated PID 04 for this example is 37.65%. Substituting 37.65% of the axis maximum would pick entirely different cells. The example predicts which cells are involved in this model, without measuring actual timing or exhaust mixture.
 
+## Changing injector size
+
+The [1812 pulse trace](../analysis/injectors/README.md) separates the mixture request from the gain and offsets used to drive the injector. A fixed rail gauge pressure gives a larger differential across the injector as MAP drops. The firmware indexes two curves with a reference-minus-manifold pressure signal. The voltage gain at `0x485D2` multiplies the request before the signed pressure addition, minimum pulse checks and voltage addition. No injector flow constant in cc/min has been established.
+
+The [offline calculator](../analysis/injectors/Explorer.html) compares 3.0 and 3.5 bar gauge examples using FIC 365 data. Its local BIN check identifies candidate offsets by following known instruction patterns. The actual M3 1808-0MZ has no confirmed match yet.
+
 ## Main fuel map at low load and high RPM
 
 In the HW303 **1812-0MZ** [explorer](../calibration/HW303_1812/Explorer.html#46BA0), click **Fuel divisor** or search for `46BA0` in **11 Fuel calculation**. The full title is **Main fuel divisor by calculated load and RPM**. The offset and behavior have not been verified on the project's **1808-0MZ**.

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Injector sizing and pulse width · 59F.M3 HW303</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--muted:#465e61;--line:#cbd7d1;--ivory:#f4f6f1;--green:#066b60;--red:#b6401d;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--ivory);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1150px,94%);margin:auto;padding:21px 0 42px}
+h1,h2,p{margin:0}
+header,.pair,.labels,.metrics,.two{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:16px;border-bottom:1px solid var(--line);font-size:19px;font-weight:780;letter-spacing:-.03em}
+header b{font-style:italic;letter-spacing:-.07em;font-size:23px;margin-right:8px;color:var(--red)}
+.tag,.num,small,label,td,th,code,input,output{font-family:var(--mono)}
+.tag,.num{font-size:12px;font-weight:600;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.num{margin-right:8px;color:var(--green)}
+h1{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.05em;line-height:1.04;margin:24px 0 12px}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.28;margin-bottom:12px}
+p,li{color:var(--muted)}
+strong{color:var(--ink)}
+.notice{border-left:3px solid var(--red);font-size:15px;max-width:96ch;padding-left:13px;margin:12px 0 24px}
+.grid{display:grid;grid-template-columns: minmax(295px,32%) 1fr;gap:18px;align-items:start}
+section,details{min-width:0;background:white;border-radius:12px;border:1px solid var(--line);padding:21px}
+section+section,details{margin-top:16px}
+section.chart{margin-top:0}
+input{display:block;width:100%;margin:5px 0 0;color:var(--ink);font-size:17px}
+input[type=number]{border:1px solid #9aaca9;border-radius:6px;padding:8px 9px;background:#fbfcfa}
+input[type=range]{accent-color:var(--green);height:22px;cursor:pointer}
+input[aria-invalid=true]{border:2px solid var(--red)}
+label{color:var(--muted);font-size:13px;flex:1}
+.pair{align-items:flex-end;gap:10px}
+.pair label{min-width:0}
+select{max-width:100%;font:inherit;border:1px solid #9aaca9;border-radius:6px;padding:5px;color:var(--ink);background:#fbfcfa}
+.fic .two{gap:28px}
+.fic h2{margin-bottom:5px}
+.fic .two>div{flex:1}
+.fic .pair{margin:14px 0 8px;align-items:center}
+.fic .pair label{font:650 15px/1.35 system-ui,sans-serif}
+.fic .pair select{font-size:15px}
+.fic p+table{margin-top:11px}
+.fic .sample td,.fic .sample th{font-weight:bold;background:#e8f4ec}
+.fic .picked{color:var(--green);font-weight:bold}
+.fic .tablewrap{overflow-x:auto}
+.fic #ficrows td:last-child{font-family:inherit;font-size:12px}
+.fic th,.fic td{padding:4px 5px}
+.floor-analysis{margin-top:19px;border-top:1px solid var(--line);padding-top:2px}
+.floor-analysis td,.floor-analysis th{font-size:14px}
+.fic .focus{color:var(--ink);margin:10px 0;border-left:3px solid var(--green);padding:4px 10px;background:var(--ivory)}
+@media(max-width:805px){.fic .two{display:block}.fic .two>div+div{margin-top:20px}}
+.formtitle{font-size:15px;font-weight:670;margin:16px 0 5px}
+button{color:var(--green);border:1px solid #a9bfba;border-radius:7px;background:#fff;padding:7px 10px;font:650 13px/1.4 system-ui,sans-serif;cursor:pointer}
+button:hover,button:active{color:white;background:var(--green)}
+:focus-visible{outline:3px solid #1589b2;outline-offset:3px}
+.buttons,.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.buttons{margin-top:11px}
+.labels{align-items:baseline;margin-top:18px}
+.labels label{font-family:inherit;font-weight:640;font-size:15px;color:var(--ink)}
+output{font-weight:bold;font-size:16px}
+.hint,li{font-size:14px;line-height:1.45}
+.hint{margin-top:12px}
+.hint code{word-break:normal;font-size:13px}
+#bin{font-size:14px;max-width:100%;margin:12px 0}
+#matches{overflow-x:auto}
+#found td:last-child{white-space:normal;min-width:9em;text-align:left}
+#found td{padding:9px}
+#found td:first-child{width:26%}
+.metrics{background:#183c3e;color:white;align-items:stretch;border-radius:11px;margin:0 0 19px;padding:15px 20px;gap:16px}
+.metrics div{min-width:0;flex:1}
+.metrics div+div{border-left:1px solid #557576;padding-left:20px}
+.metrics span{font-size:13px;color:#d9ebe7;display:block}
+.metrics output{font:670 clamp(21px,3vw,30px)/1.32 system-ui,sans-serif;letter-spacing:-.03em;display:block;overflow-wrap:anywhere}
+#gain{color:#ffb18e}
+.legend{gap:18px;font-size:14px}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend span::before{content:"";display:inline-block;width:25px;border-top:3px solid var(--green)}
+.legend .trial::before{border-color:var(--red);border-top-style:dashed}
+.trial,.warn{color:var(--red)}
+.ref{color:var(--green)}
+svg{display:block;width:100%;height:auto;margin:8px 0 4px;overflow:visible}
+#plot text{fill:var(--muted);font:12px var(--mono)}
+#status,#error{background:#e8f4ec;border-radius:6px;font-size:14px;line-height:1.45;padding:10px 13px;font-weight:520;color:#164b44}
+#status.warn,#error{background:#fff1df;color:#81300f}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+td,th{padding:7px 3px;text-align:right;font-weight:normal;border-bottom:1px solid #dfe5e0}
+th{font-family:inherit;font-weight:680}
+th:first-child,td:first-child{text-align:left;font-family:inherit}
+#steps{margin-top:12px}
+#steps tbody tr:last-child>*{font-weight:bold;background:#f4f6f1}
+details summary{cursor:pointer;font-size:16px;font-weight:680}
+.two{gap:25px;align-items:flex-start}
+.two>div{flex:1;min-width:0}
+ul{margin:12px 0 0;padding-left:20px}
+li+li{margin-top:7px}
+footer{padding-top:16px;max-width:99ch;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:920px){.grid{grid-template-columns:295px 1fr;gap:11px}section,details{padding:14px}.metrics{gap:10px;padding:12px}.metrics div+div{padding-left:12px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settings section+section{margin:0}}
+@media(max-width:575px){.settings,.two{display:block}.settings section+section{margin-top:10px}main{padding-top:14px}.metrics{gap:8px}.metrics div+div{padding-left:8px}.metrics span,small{font-size:12px}.metrics output{font-size:19px}.tag{font-size:11px}header{font-size:16px}table{font-size:13px}#steps td:first-child{width:50%}#steps td{overflow-wrap:anywhere}.legend{gap:12px;font-size:13px}.notice{font-size:14px}h1{margin-top:17px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>///</b> IAW 59F.M3</span><span class="tag">HW303 · 1812-0MZ</span></header>
+<h1>Injector flow and pulse width</h1>
+<p class="notice"><strong>Offline reference only.</strong> The 1808-0MZ project ECU has a different software ID. Verify its own image before using any offset. This model leaves the reference delays and minimum pulses in place. It cannot predict actual fuel delivery or produce a flash file.</p>
+<noscript>Enable JavaScript locally to run this calculator.</noscript>
+<div class="grid">
+<div class="settings">
+<section>
+<h2><span class="num">01</span>Injector ratings</h2>
+<p class="hint">FIC 365 example. The original 109.4 g/min in n-heptane is about 159.94 cc/min at an assumed 0.684 g/cc. FIC uses 16B fluid. This comparison is approximate.</p>
+<div class="pair"><span class="formtitle">Flow per injector</span><select id="units" aria-label="Common flow units"><option>cc/min</option><option>g/min</option></select></div>
+<div class="pair">
+<label>Original<input id="qo" type="number" step="any" min="0" value="159.94" required aria-label="Original flow"></label>
+<label>Replacement<input id="qn" type="number" step="any" min="0" value="370" required aria-label="Replacement flow"></label>
+</div>
+<p class="hint">Use the same units for both entries. Changing the unit label does not convert values. Prefer flow rates measured on the same fluid.</p>
+<div class="formtitle">Rating differential · bar</div>
+<div class="pair">
+<label>Original<input id="po" type="number" step="any" min="0" value="3" required aria-label="Original test pressure differential in bar"></label>
+<label>Replacement<input id="pn" type="number" step="any" min="0" value="3" required aria-label="Replacement test pressure differential in bar"></label>
+</div>
+<p class="hint">ΔP = rail pressure − manifold pressure. The calculation assumes the same installed ΔP before and after the swap.</p>
+<div class="buttons"><button id="reset">FIC sheet · 370</button><button id="nominal">Nominal · 365</button><button id="example">Example · +20%</button><button id="same">Same injector</button></div>
+</section>
+<section>
+<h2><span class="num">02</span>One pulse request</h2>
+<label>Internal request · counts<input id="x" type="number" step="1" min="1" max="8000" value="2000" required></label>
+<div class="buttons"><button id="short">190</button><button id="medium">500</button><button id="long">2,000</button></div>
+<div class="labels"><label for="v">Battery voltage</label><output id="volts" for="v"></output></div>
+<input type="range" id="v" min="60" max="160" value="140">
+<div class="labels"><label for="baro">Atmospheric pressure</label><output id="air" for="baro"></output></div>
+<input type="range" id="baro" min="800" max="1050" value="1000">
+<div class="labels"><label for="p">Absolute MAP</label><output id="map" for="p"></output></div>
+<input type="range" id="p" min="200" max="1100" value="1000">
+<div class="buttons"><button id="atmos">MAP = atmosphere</button><button id="idle">30 kPa MAP</button></div>
+<p class="hint" id="proxy"></p>
+<p class="hint">Steady example with the ECU reference equal to atmosphere and both MAP paths equal. The actual ECU can blend or substitute these signals.</p>
+<p class="hint">Use a request of 1–8,000 internal counts. This input represents the value at the pulse function, before scaling and limits. It has no direct conversion from RPM.</p>
+</section>
+</div>
+<section class="chart">
+<p id="error" role="alert" hidden></p>
+<div id="results" hidden>
+<h2><span class="num">03</span>1812 pulse width with a different gain</h2>
+<div class="metrics" aria-live="polite">
+<div><span>Flow change</span><output id="flow"></output></div>
+<div><span>Time factor</span><output id="factor"></output></div>
+<div><span>Trial raw gain</span><output id="gain"></output></div>
+</div>
+<p class="hint" id="explain"></p>
+<p class="hint"><strong>Only one multiplier changes.</strong> XDF group 14, <em>Pulse gain by battery voltage</em> at <code>0x485D2</code> uses 16 raw words of 1,000. The trial applies the same ratio to each. Real voltage corrections need injector data.</p>
+<div class="legend" style="margin-top:18px"><span class="ref">Reference</span><span class="trial">Gain trial</span></div>
+<svg id="plot" role="img" aria-label="Pulse output in counts versus input request"></svg>
+<p id="status" role="status"></p>
+<table id="steps" aria-label="Pulse calculation steps in raw counts">
+<thead><tr><th>Pulse calculation</th><th class="ref">Reference</th><th class="trial">Trial</th></tr></thead>
+<tbody></tbody></table>
+<p class="hint" id="floor"></p>
+<p class="hint" id="details"></p>
+<p class="hint">The normal pulse floor applies before the voltage addition. A cut state can instead return zero. Other runtime gains are held at unity. The result is a software count before scheduling, with no measured injector delay or fuel mass.</p>
+<div class="floor-analysis">
+<p class="formtitle">How short can a normal pulse get?</p>
+<p id="floorTime" class="hint"></p>
+<table aria-label="Estimated effective time at the 1812 floor with FIC 365 injectors">
+<thead><tr><th>Fixed rail</th><th>FIC offset</th><th>Time left</th></tr></thead>
+<tbody id="remaining"></tbody>
+</table>
+<p class="hint">These FIC 365 examples subtract the interpolated whole offset from the original electrical minimum. They assume the timer scale and an unchanged floor. Short-pulse nonlinearity can change the delivered fuel. A dash means no data.</p>
+</div>
+</div>
+</section>
+</div>
+<section class="fic" style="margin-top:16px">
+<h2><span class="num">04</span>FIC 365 with a fixed rail regulator</h2>
+<p class="hint">For an atmospheric-reference regulator, injector differential equals rail gauge pressure plus atmospheric pressure minus absolute MAP. Both rail settings below are examples. They use the FIC 370 cc/min sheet value at 3 bar independently of the flow inputs above.</p>
+<div class="two">
+<div>
+<p class="formtitle" id="scenario"></p>
+<table aria-label="Fixed rail pressure scenarios"><thead><tr><th>Rail<br>bar gauge</th><th>Injector<br>ΔP bar</th><th>Ideal flow<br>cc/min</th><th>Offset<br>ms</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="hint">Approximate flow uses the square root of the pressure ratio. If the regulator stays the same, this factor applies to both injectors and cancels in their ideal flow ratio. The offset still changes.</p>
+<p class="formtitle">FIC flow data at the same differentials</p>
+<table aria-label="FIC flow curves at each regulator setting"><thead><tr><th>Rail gauge</th><th>Haltech<br>cc/min</th><th>MaxxECU<br>cc/min</th></tr></thead><tbody id="sheetflows"></tbody></table>
+<p class="hint">FIC’s representative sheets differ at 350 kPa differential. Figures between data points use linear interpolation. Use the actual set’s report if available.</p>
+<div class="pair"><label for="psi">Injector differential</label><select id="psi"></select></div>
+<p id="ficnote" class="hint"></p>
+<p id="ficfocus" class="focus" aria-live="polite"></p>
+<p id="ficstock" class="hint"></p>
+<p class="hint">The 59F timer estimate of 2 µs per count is unverified. Only compare offsets above the pulse floor. A total FIC time cannot be pasted directly into <code>0x48406</code> while the signed addition at <code>0x48426</code> is active.</p>
+<p class="hint">The FIC Haltech and MaxxECU sheets list 370 cc/min at 300 kPa and a 0.625 ms minimum <em>effective</em> pulse. The 59F floor acts on a different quantity. Neither 0.625 ms nor its equivalent count sets the 59F minimum directly.</p>
+<p class="hint">At 8 V, moving from 43.5 to 55 psi adds 0.145 ms. At 14 V, the same change adds 0.045 ms. One voltage curve plus one pressure curve cannot match both exactly.</p>
+</div>
+<div>
+<p class="formtitle">FIC offsets in ms at the 16 voltage breakpoints</p>
+<p class="hint">Both rail columns follow MAP. The source refers to the selected column in green. Choose a fixed differential to add a third comparison.</p>
+<div class="tablewrap"><table aria-label="FIC 365 offsets at both rail pressures in milliseconds">
+<thead><tr><th>Volts</th><th id="rail3head">3.0 bar</th><th id="rail35head">3.5 bar</th><th id="fixedhead" class="picked" hidden>Fixed</th><th>Source</th></tr></thead>
+<tbody id="ficrows"></tbody></table></div>
+<p class="hint">The supplied FIC table covers 8–16 V and 43.5–100 psi. At 300–500 kPa differential the FIC Haltech sheet adds 6 V and the MaxxECU sheet adds odd voltages from 9 to 15 V. The calculator interpolates between available points. A dash means no data.</p>
+<div class="buttons"><button id="exportFic">Download full offset grid · CSV</button></div>
+<p class="hint">Both fixed regulators, all 12 pressure differences and 16 voltages. Uses FIC whole offsets in ms. These are comparison data only and cannot be loaded as 59F corrections.</p>
+</div>
+</div>
+</section>
+<details id="locate">
+<summary>Check a local 59F or 5AF BIN for this pulse calculation</summary>
+<p class="hint">Select a 304 KiB file or a 320 KiB file with the same code and calibration placed 0x4000 bytes later. This checks a specific ST10 instruction pattern and its linked tables. Other layouts may have no match. The calculator above always uses the 1812 reference.</p>
+<label for="bin"><input id="bin" type="file" accept=".bin,application/octet-stream" aria-label="Local BIN for offline layout check"></label>
+<p class="hint" id="verdict" role="status"></p>
+<div id="matches" hidden><table aria-label="Candidate file offsets"><thead><tr><th>Candidate</th><th>Offset</th><th style="text-align:left;padding-left:9px">Raw values</th></tr></thead><tbody id="found"></tbody></table></div>
+<p class="hint">The file stays in this browser. The scan does not verify firmware integrity, ECU compatibility or the safety of a change. It cannot modify the file.</p>
+</details>
+<details id="reference">
+<summary>Reference data and calculation</summary>
+<div class="two">
+<div><p class="formtitle">Battery voltage · axis 0x4A6A2</p><table aria-label="Voltage curves"><thead><tr><th>V</th><th>Gain<br>485D2</th><th>Added<br>48406</th></tr></thead><tbody id="vb"></tbody></table></div>
+<div><p class="formtitle">Pressure difference · axis 0x483D6</p><table aria-label="Pressure curves"><thead><tr><th>Raw</th><th>Gain<br>483EE</th><th>Signed add<br>48426</th></tr></thead><tbody id="pb"></tbody></table></div>
+</div>
+<ul>
+<li>To compare both ratings at the original test pressure, multiply replacement flow by √(original test ΔP / replacement test ΔP). Divide original flow by that result to get the ideal effective time factor. Match test fluid and units first.</li>
+<li>The gain trial uses the nearest integer to 1,000 × time factor. The displayed change in electrical counts can differ from the change in effective flow time.</li>
+<li>The ordinary branch first multiplies the request by four times the pressure gain and divides by 1,000. It then applies the voltage gain divided by 1,000. Each positive division rounds down. Signed pressure correction, a minimum of 600 and the voltage addition follow in that order. Lookup weights use steps of 1/256.</li>
+<li>Changing the pressure gain by the same ratio a second time would double-count the adjustment. Changing the mixture map would also affect the requested mixture.</li>
+</ul>
+</details>
+<footer>IAW 59F.M3 · 1812-0MZ · 71736339 · 304 KiB reference of unknown history. AI-assisted research. Check the original injector data, driver compatibility, fuel pressure, pulse linearity, fuel trims and measured wideband lambda. Incorrect settings can damage an engine.</footer>
+</main>
+<script type="application/json" id="cal">{"axes":{"pressure":[0,50,100,150,200,300,400,500,550,600,650,700],"voltage":[60,70,80,90,100,105,110,115,120,125,130,135,140,145,150,160]},"curves":{"pg":[501,491,481,471,464,467,477,492,495,506,511,511],"po":[110,200,290,350,387,316,183,-6,-15,-77,-82,-87],"vg":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000],"va":[1960,1445,930,674,446,395,383,334,310,267,227,173,143,115,114,114]},"limits":[600,300,600,400,1100]}</script>
+<script type="application/json" id="ficdata">{"volts":[8,10,12,14,16],"psi":[43.5,45,50,55,60,65,70,75,80,85,90,95,100],"us":[[1715,1733,1796,1860,1927,1995,2066,2138,2213,2289,2367,2447,2529],[1108,1120,1160,1202,1245,1289,1335,1381,1429,1479,1529,1581,1634],[770,779,807,836,866,896,928,960,994,1028,1063,1099,1136],[538,543,563,583,604,625,648,670,694,717,742,767,793],[408,412,427,443,459,475,492,509,527,545,563,582,602]],"nominal_cc_min":365,"sheet_cc_min":370,"min_effective_us":625,"kPa":[300,350,400,450,500],"sheet_flow_cc_min":{"Haltech":[370,395,425,450,475],"MaxxECU":[370,400,425,450,475]},"extra_us":{"6":[2630,2769,2914,3066,3224],"9":[1373,1446,1521,1600,1683],"11":[926,974,1026,1079,1134],"13":[641,675,710,747,786],"15":[460,484,510,536,564]}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {axes,curves,limits}=JSON.parse($("cal").textContent);
+const fic=JSON.parse($("ficdata").textContent);
+const num=n=>n.toLocaleString("en-US",{maximumFractionDigits:0});
+const pct=n=>(n>0?"+":"")+n.toFixed(2)+"%";
+function interp(a,c,x){
+  if(x<=a[0])return c[0];
+  for(let i=0;i<a.length-1;i++){
+    if(x<a[i+1]){
+      const weight=Math.floor(256*(x-a[i])/(a[i+1]-a[i]));
+      return c[i]+Math.floor((c[i+1]-c[i])*weight/256);
+    }
+  }
+  return c[c.length-1];
+}
+function pulse(x,p,v,gain){
+  const pg=interp(axes.pressure,curves.pg,p);
+  const po=interp(axes.pressure,curves.po,p);
+  const va=interp(axes.voltage,curves.va,v);
+  const vg=gain??interp(axes.voltage,curves.vg,v);
+  const base=Math.floor(x*4*pg/1000);
+  const scaled=Math.floor(base*vg/1000);
+  const corrected=Math.max(0,scaled+po);
+  const bounded=Math.max(limits[0],corrected);
+  return {pg,po,va,vg,base,scaled,corrected,bounded,total:bounded===0?0:bounded+va};
+}
+function sizing(qo,qn,po,pn){
+  const equivalent=qn*Math.sqrt(po/pn), ratio=qo/equivalent;
+  return {equivalent,ratio,trial:Math.round(1000*ratio)};
+}
+function table(id,rows){
+  $(id).innerHTML=rows.map(row=>"<tr>"+row.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("");
+}
+function plot(x,p,v,trial){
+  const width=Math.max(255,Math.round($("plot").getBoundingClientRect().width)), height=232;
+  const left=49,right=width-11,top=27,bottom=height-45;
+  const maxX=Math.max(700,Math.ceil(x*1.25/100)*100);
+  const end=Math.min(8000,maxX);
+  const topCount=Math.max(pulse(end,p,v).total,pulse(end,p,v,trial).total);
+  const step=Math.ceil(topCount/4/100)*100,maxY=step*4;
+  const sx=t=>left+(right-left)*(t-1)/(end-1);
+  const sy=y=>bottom-(bottom-top)*y/maxY;
+  const path=(g)=>Array.from({length:201},(_,i)=>{
+    const t=Math.round(1+i*(end-1)/200);
+    return (i===0?"M":"L")+sx(t).toFixed(2)+" "+sy(pulse(t,p,v,g).total).toFixed(2);
+  }).join(" ");
+  let html='<text x="0" y="13">Output counts</text>';
+  for(let i=0;i<=4;i++){
+    const y=sy(step*i);
+    html+='<path stroke="#d7e0da" d="M'+left+' '+y+'H'+right+'"/><text x="'+(left-6)+'" y="'+(y+4)+'" text-anchor="end">'+num(step*i)+'</text>';
+  }
+  const ticks=width<420?2:4;
+  for(let i=0;i<=ticks;i++){
+    const t=Math.max(1,Math.round(i*end/ticks));
+    html+='<text x="'+sx(t)+'" y="'+(bottom+19)+'" text-anchor="'+(i===ticks?"end":i===0?"start":"middle")+'">'+num(t)+'</text>';
+  }
+  html+='<text x="'+((left+right)/2)+'" y="'+(height-4)+'" text-anchor="middle">Request counts</text>';
+  html+='<path stroke="#506467" stroke-dasharray="2 3" d="M'+sx(x)+' '+top+'V'+bottom+'"/>';
+  for(const [g,c,dash,r] of [[undefined,"#066b60","none",5],[trial,"#b6401d","7 4",3]]){
+    html+='<path d="'+path(g)+'" stroke="'+c+'" stroke-width="2.6" stroke-dasharray="'+dash+'" fill="none"/>';
+    html+='<circle cx="'+sx(x)+'" cy="'+sy(pulse(x,p,v,g).total)+'" r="'+r+'" fill="'+c+'" stroke="white"/>';
+  }
+  $("plot").setAttribute("viewBox","0 0 "+width+" "+height);
+  $("plot").innerHTML=html;
+}
+function linear(xs,ys,x){
+  if(x<xs[0]||x>xs[xs.length-1])return null;
+  let i=xs.findIndex(t=>x<=t);
+  if(xs[i]===x)return ys[i];
+  return ys[i-1]+(ys[i]-ys[i-1])*(x-xs[i-1])/(xs[i]-xs[i-1]);
+}
+const psiAxis=fic.kPa.map(k=>k===300?43.5:k/100*14.503773773);
+function offset(v,psi){
+  if(psi<fic.psi[0]||psi>fic.psi[fic.psi.length-1])return null;
+  const times=fic.us.map(row=>linear(fic.psi,row,psi));
+  if(psi>=75)return linear(fic.volts,times,v);
+  const known={};
+  fic.volts.forEach((value,i)=>known[value]=times[i]);
+  // Use the two additional FIC sheets inside their stated pressure range.
+  // At the next user-supplied column, 75 psi, resume the five-voltage grid.
+  for(const [key,row] of Object.entries(fic.extra_us)){
+    const volts=Number(key);
+    if(psi<=psiAxis[psiAxis.length-1])known[volts]=linear(psiAxis,row,psi);
+    else if(volts>=8){
+      const end=linear(fic.volts,fic.us.map(r=>r[fic.psi.indexOf(75)]),volts);
+      known[volts]=linear([psiAxis[psiAxis.length-1],75],[row[row.length-1],end],psi);
+    }
+  }
+  const volts=Object.keys(known).map(Number).sort((a,b)=>a-b);
+  return linear(volts,volts.map(t=>known[t]),v);
+}
+function scenario(gauge,baro,map,v){
+  const dp=gauge+(baro-map)/1000;
+  const psi=dp===3?43.5:dp*14.503773773;
+  const kpa=gauge*100+(baro-map)/10;
+  const sheet=name=>linear(fic.kPa,fic.sheet_flow_cc_min[name],kpa);
+  return {dp,psi,flow:fic.sheet_cc_min*Math.sqrt(dp/3),us:offset(v/10,psi),
+          haltech:sheet("Haltech"),maxxecu:sheet("MaxxECU")};
+}
+const ms=t=>t===null?"—":(Math.round(t)/1000).toFixed(3);
+function offsetCsv(){
+  const rows=[["rail_gauge_bar","atmosphere_minus_map_kPa","injector_differential_kPa",
+    "ideal_cc_min_370_at_300kPa","FIC_Haltech_cc_min","FIC_MaxxECU_cc_min",
+    ...axes.voltage.map(v=>"FIC_offset_ms_"+(v/10).toFixed(1)+"V")]];
+  for(const gauge of [3,3.5]){
+    for(const delta of axes.pressure){
+      const {psi,flow,haltech,maxxecu}=scenario(gauge,1000,1000-delta,140);
+      rows.push([gauge.toFixed(1),delta/10,gauge*100+delta/10,flow.toFixed(1),
+        haltech.toFixed(1),maxxecu.toFixed(1),...axes.voltage.map(v=>ms(offset(v/10,psi)))]);
+    }
+  }
+  return rows.map(row=>row.join(",")).join("\n")+"\n";
+}
+$("exportFic").onclick=()=>{
+  const link=document.createElement("a");
+  link.download="FIC365-offsets-ms-59F-1812-axes.csv";
+  link.href=URL.createObjectURL(new Blob([offsetCsv()],{type:"text/csv;charset=utf-8"}));
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+function showFic(baro,map,v,p){
+  const cases=[3,3.5].map(gauge=>scenario(gauge,baro,map,v));
+  $("scenario").textContent="At "+(v/10).toFixed(1)+" V and "+(map/10).toFixed(1)+" kPa MAP";
+  table("cases",cases.map(({dp,flow,us},i)=>[(3+i/2).toFixed(1),dp.toFixed(3),flow.toFixed(1),ms(us)]));
+  const rate=n=>n===null?"—":n.toFixed(1);
+  table("sheetflows",cases.map(({haltech,maxxecu},i)=>[(3+i/2).toFixed(1)+" bar",rate(haltech),rate(maxxecu)]));
+  const choice=$("psi").value;
+  const psi=choice==="rail3"?cases[0].psi:choice==="rail35"?cases[1].psi:Number(choice);
+  const time=offset(v/10,psi);
+  const {va,po}=pulse(1,p,v);
+  const minTime=(limits[0]+va)*2;
+  $("floorTime").textContent="If each count is 2 µs, the normal minimum at "+(v/10).toFixed(1)+" V is "+
+    num(limits[0]+va)+" counts, or "+ms(minTime)+" ms, before later scheduling.";
+  table("remaining",cases.map(({us},i)=>[(3+i/2).toFixed(1)+" bar",us===null?"—":ms(us)+" ms",
+      us===null?"—":ms(minTime-us)+" ms"]));
+  $("ficnote").textContent="Showing "+psi.toFixed(2)+" psi differential. "+
+     (choice.startsWith("rail")?"This follows the two pressure inputs above.":"This column stays fixed as you change MAP.");
+  $("ficfocus").textContent=time===null?
+     "No offset data here. Check voltage and injector differential. No extrapolation.":
+     "FIC at "+(v/10).toFixed(1)+" V uses "+ms(time)+" ms, equivalent to about "+Math.round(time/2)+" counts if each count lasts 2 µs.";
+  $("ficstock").textContent="The reference adds "+po+" pressure counts and "+va+" voltage counts. Above the floor their sum is "+(po+va)+" counts, or "+ms((po+va)*2)+" ms at the assumed scale.";
+  const fixed=!choice.startsWith("rail");
+  const picked=fixed?3:choice==="rail3"?1:2;
+  $("fixedhead").hidden=!fixed;
+  $("fixedhead").textContent=psi+" psi";
+  $("rail3head").classList.toggle("picked",picked===1);
+  $("rail35head").classList.toggle("picked",picked===2);
+  const rows=axes.voltage.map(t=>{
+    const value=offset(t/10,psi);
+    let source="Interpolated";
+    if(value===null)source="—";
+    else if(fic.volts.includes(t/10)&&fic.psi.includes(psi))source="FIC table";
+    else if(psiAxis.includes(psi)&&fic.extra_us[t/10])source=t===60?"Haltech":"MaxxECU";
+    return [(t/10).toFixed(1),...cases.map(c=>ms(offset(t/10,c.psi))),...(fixed?[ms(value)]:[]),source];
+  });
+  table("ficrows",rows);
+  for(const row of $("ficrows").rows)row.cells[picked].classList.add("picked");
+  const pos=axes.voltage.indexOf(v);
+  if(pos>=0)$("ficrows").rows[pos].classList.add("sample");
+}
+function firstAboveFloor(p,v,gain){
+  let low=1,high=8001;
+  while(low<high){
+    const mid=Math.floor((high+low)/2);
+    if(pulse(mid,p,v,gain).corrected>limits[0])high=mid;
+    else low=mid+1;
+  }
+  return low===8001?"over 8,000":num(low);
+}
+function render(){
+  const controls=["qo","qn","po","pn","x","p","v"].map($);
+  const [qo,qn,po,pn,x,map,v]=controls.map(e=>e.valueAsNumber);
+  const baro=$("baro").valueAsNumber,p=Math.max(0,baro-map);
+  $("volts").textContent=(v/10).toFixed(1)+" V";
+  $("map").textContent=(map/10).toFixed(1)+" kPa";
+  $("air").textContent=(baro/10).toFixed(1)+" kPa";
+  $("proxy").textContent="Pressure difference "+((baro-map)/10).toFixed(1)+" kPa. The model uses D394 = "+p+"."+
+    (p>700?" Lookup stays at the last breakpoint of 700.":map>baro?" Negative differences use zero.":"");
+  showFic(baro,map,v,p);
+  const invalid=controls.map(e=>{
+    const bad=!e.validity.valid || (e.type==="number"&&!(e.valueAsNumber>0));
+    e.setAttribute("aria-invalid",String(bad));
+    return bad;
+  }).some(Boolean);
+  const {equivalent,ratio,trial}=sizing(qo,qn,po,pn);
+  let error="";
+  if(invalid)error="Enter positive flow and pressure values and a whole request between 1 and 8,000.";
+  else if(!Number.isFinite(trial)||trial<1||trial>2000)error="This comparison only covers a positive raw gain from 1 to 2,000. Check the units and pressures.";
+  $("error").hidden=!error;
+  $("results").hidden=!!error;
+  $("error").textContent=error;
+  if(error)return;
+  $("flow").textContent=pct(100*(equivalent/qo-1));
+  $("factor").textContent=ratio.toFixed(4)+"×";
+  $("gain").textContent=num(trial);
+  $("explain").textContent="At "+po+" bar, the equivalent replacement flow is "+equivalent.toLocaleString("en-US",{maximumSignificantDigits:6})+" "+$("units").value+". Ideal effective time changes by "+pct(100*(ratio-1))+".";
+  const a=pulse(x,p,v),b=pulse(x,p,v,trial);
+  const hit=a.corrected<=limits[0]||b.corrected<=limits[0];
+  $("status").classList.toggle("warn",hit);
+  const both=a.corrected<=limits[0]&&b.corrected<=limits[0];
+  const msg=both?"Both requests reach the minimum. The output counts are identical.":
+    hit?"The "+(b.corrected<=limits[0]?"trial":"reference")+" reaches the minimum.":"Both requests are above the minimum.";
+  $("status").textContent=msg+" Output changes from "+num(a.total)+" to "+num(b.total)+" counts ("+pct(100*(b.total/a.total-1))+").";
+  const steps=[["After pressure gain","base"],["After voltage gain","scaled"],["After signed addition","corrected"],["After minimum","bounded"],["With voltage addition","total"]];
+  $("steps").tBodies[0].innerHTML=steps.map(([name,key])=>"<tr><td>"+name+"</td><td>"+num(a[key])+"</td><td>"+num(b[key])+"</td></tr>").join("");
+  $("details").textContent="Pressure gain "+a.pg+" × 4 / 1,000. Pressure addition "+(a.po>=0?"+":"")+a.po+" counts. Voltage addition +"+a.va+" counts.";
+  $("floor").textContent="First input above the minimum at this pressure is "+firstAboveFloor(p,v)+" counts for the reference and "+firstAboveFloor(p,v,trial)+" for the trial.";
+  plot(x,p,v,trial);
+}
+table("vb",axes.voltage.map((t,i)=>[(t/10).toFixed(1),curves.vg[i],curves.va[i]]));
+table("pb",axes.pressure.map((t,i)=>[t,curves.pg[i],curves.po[i]]));
+$("psi").add(new Option("3.0 bar rail","rail3"));
+$("psi").add(new Option("3.5 bar rail","rail35"));
+fic.psi.forEach(t=>$("psi").add(new Option(t+" psi fixed",String(t))));
+document.querySelectorAll("input[type=number],input[type=range],select").forEach(e=>e.addEventListener("input",render));
+function preset(original,replacement,unit){
+  document.querySelectorAll("input[type=number],input[type=range]").forEach(e=>e.value=e.defaultValue);
+  $("units").value=unit;$("qo").value=original;$("qn").value=replacement;
+  $("psi").value="rail3";render();
+}
+$("reset").onclick=()=>preset(159.94,fic.sheet_cc_min,"cc/min");
+$("nominal").onclick=()=>preset(159.94,fic.nominal_cc_min,"cc/min");
+$("example").onclick=()=>preset(109.4,131.28,"g/min");
+$("same").onclick=()=>{$("qn").value=$("qo").value;$("pn").value=$("po").value;render()};
+$("idle").onclick=()=>{$("p").value=300;render()};
+$("atmos").onclick=()=>{$("p").value=$("baro").value;render()};
+$("short").onclick=()=>{$("x").value=190;render()};
+$("medium").onclick=()=>{$("x").value=500;render()};
+$("long").onclick=()=>{$("x").value=2000;render()};
+// Read-only layout check. Offsets below are relative to the voltage curve reader.
+// Use the ST10 instructions and their linked operands. Never search for 16 unity values.
+function locate(input){
+  if(![0x4c000,0x50000].includes(input.length))throw Error("Expected a 304 or 320 KiB binary.");
+  // Work in compact coordinates. A 320 KiB file is only tested in the +0x4000 layout.
+  const shift=input.length-0x4c000, b=input.subarray(shift);
+  const ascii=(pos,n)=>String.fromCharCode(...b.slice(pos,pos+n)).trim();
+  const hardware=ascii(0x43fb8,11),model=ascii(0x43fc8,5),software=ascii(0x43f96,7);
+  if(!/^IAW(59F|5AF)HW[0-9]{3}$/.test(hardware)||!/^([0-9A-Z]){5}$/.test(model)||
+      hardware.slice(3,6)!==model.slice(0,3)||!/^[0-9A-Z]{7}$/.test(software)){
+    throw Error("No matching 59F or 5AF identity in the tested file layout. No offsets inferred.");
+  }
+  const w=i=>b[i]+256*b[i+1];
+  function is(i,pattern){
+    return pattern.split(" ").every((pair,n)=>pair==="...."||
+      b[i+2*n]*256+b[i+2*n+1]===parseInt(pair,16));
+  }
+  function candidates(){
+    const out=[];
+    for(let q=0x14000;q<0x2c000;q+=2){
+      if(b[q]!==0xe6||b[q+1]!==0xfc)continue;
+      if(!is(q,"e6fc .... f2fd .... da03 .... f6f4 .... e6fc .... f2fd .... da03 .... f6f4 .... db00"))continue;
+      const compact=is(q+34,"8890 8880 8860 f06e e6fe e803 e00f 88f0 88e0");
+      if(!compact&&!is(q+34,"8890 8880 8870 8860 f06e f08c f09d e6fc e803 e00d 88d0 88c0"))continue;
+      const r=q-(compact?48:50);
+      if(!is(r,"e6fc .... f2fd .... e0be da03 .... f084 e6fc .... f0d8 da03 .... f6f4 .... e6fc .... f0d8 da03 .... f6f4 .... 9880"))continue;
+      if(w(r+2)!==w(r+18)||w(q+6)!==w(q+22)||w(q+10)!==w(q+26)||w(q+10)!==w(r+24))continue;
+      const locator=0x2c000+w(r+12), interpolator=0x2c000+w(q+10), signed=0x2c000+w(r+38);
+      if(!is(locator,"f04e f01c 2812 48d9 9d04 a004 adfb")||
+         signed===interpolator||!is(interpolator,"8860 f0fd 7c8f f01c 5c1f 001f a821 f062")||
+         !(is(interpolator+16,"e003 0812 a811")||is(interpolator+16,"9af2 04f0 e6f3 ffff"))||
+         !is(signed,"8860 f0fd 7c8f f01c 5c1f 001f a821 f062 9af2 04f0"))continue;
+      // Link both gains, the signed addition and the final voltage addition to their RAM stores.
+      const k=compact?[52,124,186,372,336,330,260,300,64,132,174,96]:
+                      [62,144,206,414,378,372,296,342,76,152,194,112];
+      const [pg,vg,po,va,lo,alt,th,other,m1,m2,m3,mode]=k.map(t=>t+q);
+      if(!is(pg,compact?"f2f1 .... 5c31 7c11 f0e1 da03":"f2f8 .... 5c38 7c18 e00f f0e8 da03")||
+         !is(vg,"f2fe .... e00f da03 .... 0804")||
+         !is(po,compact?"f2fe .... f0fe bcff 00ce 10df":"f2f8 .... f0e8 bcfe 0098 107e")||
+         !is(va-6,compact?"f08d 708c 2d05 f2f8 .... e009 00c8 10d9 f04c f05d":
+                           "f087 7089 2d05 f2f8 .... e006 0098 1076 f049 f057"))continue;
+      if(!is(alt,compact?"f2fe .... 0d02 f2fe":"f2f8 .... 0d02 f2f8")||
+         !is(th,"f2f8")||!is(other,compact?"f2f8":"f2f6")||!is(mode-2,"f2fe .... e00f da03"))continue;
+      const dest=[w(r+28),w(q+14),w(r+42),w(q+30)];
+      if(new Set(dest).size!==4||dest.some((t,i)=>t<0xc000||t%2||t!==w([pg,vg,po,va][i]+2)))continue;
+      if(w(m1)!==w(m2)||w(m1)!==w(m3)||w(m1)!==w(mode+6)||
+         !is(0x2c000+w(m1),"a810 d420 0200 8860 8870 8880 8890 88a0"))continue;
+      const axis=[];
+      for(let j=0x2c000;j<0x40000;j+=2){
+        if(b[j]!==0xe6||b[j+1]!==0xfc)continue;
+        if(!is(j,compact?"e6fc .... e0fe da03 .... f6f4":"e6fc .... 98d0 e0fe da03 .... f6f4"))continue;
+        if(w(j+(compact?8:10))===w(r+12)&&w(j+(compact?12:14))===w(q+6))axis.push(0x40000+w(j+2)-32);
+      }
+      if(axis.length!==1)continue;
+      const pos={vg:0x40000+w(q+2),va:0x40000+w(q+18),pg:0x40000+w(r+2),
+        po:0x40000+w(r+32),v:axis[0],p:0x40000+w(r+2)-24,
+        floor:0x40000+w(lo+2),transition:0x40000+w(th+2),alt:0x40000+w(alt+2),
+        other:0x40000+w(other+2),mode:0x40000+w(mode)};
+      const spans=[], values={};
+      let valid=true;
+      for(const [key,a] of Object.entries(pos)){
+        const n=["v","vg","va"].includes(key)?16:["p","pg","po"].includes(key)?12:1;
+        const end=a+2*n;
+        if(a%2||a<0x44000||end>b.length||spans.some(([x,y])=>a<y&&end>x)){valid=false;break}
+        spans.push([a,end]);
+        values[key]=Array.from({length:n},(_,i)=>{
+          const val=w(a+i*2);
+          return key==="po"&&val>32767?val-65536:val;
+        });
+      }
+      if(!valid||!["v","p"].every(key=>values[key].every((v,i,a)=>i===0||v>a[i-1])))continue;
+      if(values.v[0]<30||values.v[15]>250||values.pg.some(x=>x===0||x>=8192)||
+         values.vg.some(x=>x===0||x===65535)||values.va.some(x=>x===65535)||
+         values.p[11]===65535||values.po.every(x=>x===-1)||
+         ["floor","alt","mode","transition","other"].some(key=>values[key][0]===65535))continue;
+      for(const key of Object.keys(pos))pos[key]+=shift;
+      out.push({q:q+shift,pos,values});
+    }
+    return out;
+  }
+  const hits=candidates();
+  if(hits.length!==1)throw Error(hits.length?"Multiple matches. No offsets selected.":
+    "No fully linked match in this layout. Do not copy offsets from the reference.");
+  return {...hits[0],hardware,model,software,shift};
+}
+const hex=n=>"0x"+n.toString(16).toUpperCase();
+let fileGeneration=0;
+$("bin").onchange=async e=>{
+  const file=e.target.files[0],gen=++fileGeneration;
+  $("matches").hidden=true;
+  $("found").replaceChildren();
+  $("verdict").textContent="";
+  if(!file)return;
+  try{
+    if(![0x4c000,0x50000].includes(file.size))throw Error("Expected a 304 or 320 KiB binary.");
+    const buf=await file.arrayBuffer();
+    if(gen!==fileGeneration)return;
+    const result=locate(new Uint8Array(buf));
+    const {q,pos,values,hardware,model,software,shift}=result;
+    $("verdict").textContent=hardware+" · "+model+" · "+software+
+      " · One structural match at "+hex(q)+"."+(shift?" Assumed +0x4000 file placement.":"")+
+      " Candidate offsets in this file only. Verify each input and operating mode independently.";
+    const names={vg:"Voltage gain",va:"Voltage addition",v:"Voltage axis",pg:"Pressure gain",
+      po:"Signed pressure addition",p:"Pressure axis",floor:"Ordinary floor",alt:"Alternate floor",
+      transition:"Transition threshold",other:"Other threshold",mode:"Mode gain"};
+    table("found",Object.entries(names).map(([k,label])=>[label,hex(pos[k]),values[k].join(", ")]));
+    $("matches").hidden=false;
+  }catch(err){
+    $("verdict").textContent=err.message;
+  }
+};
+window.addEventListener("resize",render);
+function openSection(){
+  const section=$(location.hash.slice(1));
+  if(section instanceof HTMLDetailsElement)section.open=true;
+}
+window.addEventListener("hashchange",openSection);
+openSection();
+render();
+</script>
+</body>
+</html>

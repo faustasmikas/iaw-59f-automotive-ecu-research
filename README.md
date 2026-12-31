@@ -32,7 +32,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 ## Start here
 
-**[Interactive tools](interactive/)** · [Download all thirteen HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the CAN, binary and pinout explorers, HW303 load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
+**[Interactive tools](interactive/)** · [Download all fourteen HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the CAN, binary and pinout explorers, HW303 injector, load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
 
 | Goal | Open first | What you get |
 |---|---|---|
@@ -42,6 +42,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Explore the newer ECU | [HW303 research package](downloads/IAW59F_M3_HW303_1812-0MZ_research.zip) · [findings](calibration/HW303_1812/Findings.md) | 1,441 objects in 52 groups, interactive explorer, matching 1812 reference, three XDF choices and verification scripts |
 | Understand spark and fuel | [How the ECU uses its maps](docs/engine-control.md) · [main fuel map](docs/engine-control.md#main-fuel-map-at-low-load-and-high-rpm) · [load calculator](analysis/59F_HW303_Load.html) | Worked examples, input signals, interpolation, limits and internal state numbers |
 | Trace fuel map `0x46BA0` | [How the 59F selects a divisor](analysis/46BA0.md) · [chart](analysis/59F_1812_fuel_divisor.png) · [raw CSV](analysis/59F_1812_fuel_divisor.csv) | Throttle enrichment, feedback substitutions and speed intervention in the M3 1812 reference |
+| Compare injector sizes | [Pulse calculation and FIC 365 example](analysis/injectors/README.md) · [offline calculator and BIN check](analysis/injectors/Explorer.html) | See how MAP, rail pressure, voltage and short pulses affect the estimate. The 1808-0MZ layout remains unverified. |
 | Estimate VE for Speeduino | [VE package](downloads/Speeduino_59F_VE.zip) · [guide](analysis/VE.md) · [interactive tables](analysis/59F_HW303_VE.html) · [24 × 12 CSV](analysis/59F_1812_VE.csv) | Inferred air filling for the 1812 M3 with a separate 16 × 16 Speeduino projection. No engine validation |
 | Explore lambda and spark for Speeduino | [Table package](downloads/Speeduino_59F_targets.zip) · [guide](analysis/speeduino/README.md) · [interactive viewer](analysis/speeduino/59F_Speeduino_targets.html) | Estimated lambda, alternative AFR and signed base ignition on the VE1 axes. Offline 1812 study only. |
 | Use TunerPro | [BIN and XDF guide](docs/tunerpro.md) | File pairings, byte order, signed values, axes and checks before editing a copy |
