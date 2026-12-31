@@ -21,6 +21,19 @@ The [request-side check](../bench/1808-0MZ-kline.md#galletto-requests-in-the-lon
 
 The [K-Line listener 1.1](../lab/KLine_1.1/README.md) recognizes both full ID replies, including the Galletto exchange that version 1.0 treated as generic. The [existing 10,400 baud recording](../bench/1808-0MZ-kline.md) reproduces the third 320 KiB export from 256 KiB of received payload and a 64 KiB FF gap. No further capture or rate sweep is needed. A one-wire recording cannot establish power switching or prove that a KKL could initiate a transfer. Keep the raw files private. No ECU EEPROM coverage was identified.
 
+### Can 59F Lab initiate an authorized flash read?
+
+**No supported method was found for an FT232RL KKL on 59F.M3 HW303, software `18080MZ`, Fiat 55181132.** The owner successfully read the spare with Galletto 4. The capture shows that Galletto negotiated access before the transfer. It does not establish how a separate application can authenticate in a new session. Another recording of the same operation would not supply that interface.
+
+| Source reviewed | What it establishes | What remains unconfirmed |
+|---|---|---|
+| FG Technology [EOBD2 general manual](https://www.fgtechnology.eu/FGTech_EOBD2_User_Manual.pdf#page=2) and [2025 software guide](https://www.fgtechnology.eu/Nuovo_software_FGTech_EOBD2_IT.pdf#page=1) | The first covers installation, updates and licences. The second shows how the operator selects an ECU and protocol and uses the available read buttons. | Neither guide documents an API or command line for a third-party application to start an authenticated HW303 read. The guides do not establish which interfaces the owner's older Galletto 4 version supports. |
+| Fiat [diagnosis specifications](https://www.technicalinformation.fiat.com/tech-info-web/web/pageLarge.do?id=351) | Eligible operators can request specifications for individual ECUs under a supply agreement. Fiat supplies most in ODX format. | The public description does not confirm HW303 coverage, flash readback, an authentication provider or KKL compatibility. |
+
+For **standalone KKL operation**, Lab needs a documented read procedure supported over a serial KKL and an authorized way to complete any required authentication. A licensed API that handles authentication and returns the ECU's current flash through its own programmer could instead support **programmer-assisted operation**. That would still require the programmer.
+
+For either option, confirm that reading requires no erase or prior write. Verify actual returned ranges against the [spare export](../bench/1808-0MZ-kline.md) with its padding accounted for separately. ECU EEPROM needs separate evidence. This review used documentation and existing results only. No new ECU session was run.
+
 ### Explicit normal session in Lab 0.9
 
 [Both 0.9 header runs on the spare](../bench/1808-0MZ-lab09.md) returned the same refusal as 0.5 after explicitly requesting normal session 81. The ECU acknowledged the session in all five 0.9 logs. The other three logs contain only diagnostics. The 65 measurement IDs and widths match the [previously successful records](../bench/1808-0MZ-pf1c.csv). No evidence maps those records to ECU EEPROM. Do not repeat these tests for memory access.
@@ -122,7 +135,7 @@ The [I/O Terminal Marelli support list](https://ioterminal.com/?page_id=223) exp
 
 ### What to check next with the existing KKL
 
-**Keep the existing KKL and skip further isolated echo tests.** The [pin 7 measurements](../bench/1808-0MZ-lab081.md) confirm that this adapter can transmit short unloaded bursts at both faster rates. The next development question is whether the documented HW303 read operation runs through a standard serial KKL, or depends on a programmer's controller and power switching. The [Decoder receiver study](../lab/0.7/Decoder.md#pc-interface-and-next-test) accounts for file assembly. It leaves the start of the transfer, interface roles and response addressing unresolved. An interface description or a documented read example for this hardware would let Lab test the first response offline without a second programmer. A tool that can only re-export a matching database file cannot supply that evidence.
+**Keep the existing KKL and skip further isolated echo tests.** The [pin 7 measurements](../bench/1808-0MZ-lab081.md) confirm that this adapter can transmit short unloaded bursts at both faster rates. The [Decoder receiver study](../lab/0.7/Decoder.md#pc-interface-and-next-test) accounts for file assembly. It leaves the start of the transfer, interface roles and response addressing unresolved. The [vendor documentation review](#can-59f-lab-initiate-an-authorized-flash-read) explains what is still needed for an independent read.
 
 | Candidate | Evidence for HW303 | Remaining decision |
 |---|---|---|

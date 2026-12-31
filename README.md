@@ -12,7 +12,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 **[Spare ECU flash · 1808-0MZ](bench/1808-0MZ-fgtech.md)** — two FGTech Galletto 4 exports match byte for byte. The 320 KiB file identifies as HW303, Fiat 55181132. Its range sum and both stored words are `0x7214`. [Download the BIN, matching XDF and offline explorer](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [1808 map guide](calibration/HW303_1808/README.md).
 
-**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** remains read-only flash and EEPROM acquisition. The FGTech result gives us a flash reference for the spare. The spare EEPROM and the donor's own backups remain outstanding. [KKL evidence](docs/memory.md#what-to-check-next-with-the-existing-kkl) · [Read coverage](docs/memory.md#what-a-successful-lab-read-would-cover).
+**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** remains read-only flash and EEPROM acquisition. The FGTech result gives us a flash reference for the spare. The spare EEPROM and the donor's own backups remain outstanding. [Standalone KKL read status](docs/memory.md#can-59f-lab-initiate-an-authorized-flash-read) · [KKL evidence](docs/memory.md#what-to-check-next-with-the-existing-kkl) · [Read coverage](docs/memory.md#what-a-successful-lab-read-would-cover).
 
 **[Download 59F Lab 0.10](downloads/59F_Lab_0.10.zip) · [CAN + OBD wiring and launch](lab/0.10/CAN.md) · [Paired scope plots](bench/can/README.md)**
 
