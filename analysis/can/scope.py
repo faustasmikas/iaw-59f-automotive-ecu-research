@@ -1,4 +1,4 @@
-"""Check saved Hantek 1008C voltage traces for three 59F CAN records.
+"""Check saved Hantek 1008C voltage traces for five 59F CAN records.
 
 Offline only. There is no hardware driver or transmit path. Input is one
 voltage TXT, or two synchronized channel exports of the same acquisition.
@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 from statistics import median
 
-LENGTH = {0xDD: 7, 0xE5: 4, 0xF0: 8}
+LENGTH = {0xC7: 7, 0xDD: 7, 0xE5: 4, 0xF0: 8, 0x701: 2}
 
 
 @dataclass
@@ -143,10 +143,16 @@ def describe(ident, data):
         return 'outside study'
     if len(data) != LENGTH[ident]:
         return 'DLC differs from 1812. Fields withheld.'
+    if ident == 0xC7:
+        return 'event record, payload unassigned'
+    if ident == 0x701:
+        return (f'node status {data.hex(" ").upper()}, CAN state {data[1] >> 6}, '
+                f'list flag {(data[1] >> 4) & 1}, low state {data[1] & 3}')
     if ident == 0xDD:
         state = (data[1] >> 2) & 1
         temp = f'{data[2]-40} degC' if data[2] else 'raw zero, possible substitution'
-        return f'coolant {temp}, status {state}, RPM bin {data[6]*32} (may be stale)'
+        return (f'coolant {temp}, status {state}, RPM bin {data[6]*32} (may be stale), '
+                f'pulse index {int.from_bytes(data[4:6], "big")} raw')
     if ident == 0xE5:
         raw = int.from_bytes(data[:2], 'big')
         return f'speed {raw/10:.1f} km/h, status {data[2] >> 7}, counter {data[3]}'

@@ -1,6 +1,6 @@
 # Interactive 59F tools
 
-**[Download the twelve offline tools in one ZIP](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip)** · [Repository home](../README.md)
+**[Download the thirteen offline tools in one ZIP](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip)** · [Repository home](../README.md)
 
 Extract the ZIP and open **`index.html`**. Keep the `pages` folder next to it. If you already have the full repository, open [`interactive/index.html`](index.html) directly from your local copy. Both versions work offline without installing anything.
 
@@ -8,6 +8,7 @@ GitHub shows HTML source in its file viewer. To use just one tool, follow its li
 
 | Tool | What to explore |
 |---|---|
+| **[CAN transmit messages](../analysis/can/Explorer.html)** | Compare the three 1812 transmit records with two isolated 1808 recordings. Switch between measured attempts and the scheduler models, inspect seven receive records or open a local Lab 0.10 CSV. [Evidence](../analysis/can/Transmit.md) |
 | **[HW303 binary explorer](../analysis/binary/Viewer.html)** | Browse the 1812 M3 file by byte or function. Inspect [original gaps](../analysis/binary/Viewer.html#prior), [unclassified bytes](../analysis/binary/Viewer.html#unknown) or [unresolved differences](../analysis/binary/Viewer.html#openDiff). [What the percentages mean](../analysis/binary/README.md) · [Evidence](../analysis/binary/Review.md). |
 | **[Fiat pinout explorer](../wiring/Fiat2000/Explorer.html)** | Select a pin, flip between terminal and wire views and see test conditions and original waveform examples. [Read the variant limits](../wiring/Fiat2000/README.md). |
 | **[HW303 load calculator](../analysis/59F_HW303_Load.html)** | Change RPM, MAP and temperatures to see the calculated load, contributing cells and weights. |

@@ -23,6 +23,8 @@ Counts above use the continuous portions. A further 17 buffered `0x701` attempts
 
 ### Reference check
 
+**[What the application schedules](../../../analysis/can/Transmit.md)** · [Compare the timelines](../../../analysis/can/Explorer.html). The third TX record, `0x0C7`, requires an event. The 1812 busy-object model predicts reinitialization after 130 ticks or 260.0416 ms. Both recorded median group intervals fall within 15 µs of this prediction. The unacknowledged repetitions cannot establish the normal vehicle schedule. No additional emission from the 1808 ECU is inferred from the reference alone.
+
 The [HW303 CAN object index](../../../analysis/can/Evidence.md#standard-identifiers-and-direction) has matching standard transmit entries in all four archived 1812 HW303 images (M2, M3, M5 and M7). On these 304 KiB files, slot 2 at `0x4B120` holds `0x0DD` / DLC 7, and slot 3 at `0x4B12A` holds `0x701` / DLC 2. The corresponding records at `0x4ADFE` and `0x4AE38` agree. The older M3 HW023 3804-ML4 reference also contains `0x701` / 2 at `0x3C232`. This supports the ID, size and likely direction. These files are distinct from the project ECU's unread flash. A frame ID alone cannot establish a protocol role.
 
 ## Capture quality

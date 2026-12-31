@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CAN messages · 59F.M3 HW303</title>
+<style>
+:root{--ink:#172e35;--soft:#51656d;--rule:#d6e0e0;--paper:#f4f6f4;--sea:#006a60;--rust:#aa4716;--violet:#5d4b8c;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:auto;padding:21px 0 30px}
+header,.flex,.bar,.datum,.controls,.point{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #becdce;padding-bottom:15px}
+.brand{font-weight:770;font-size:17px;display:flex;align-items:center;gap:11px}
+.brand svg{height:27px}
+.kicker,.sub,small{font-size:13px;font-weight:510;color:var(--soft)}
+.kicker{letter-spacing:.085em;text-transform:uppercase;font-size:11px;font-weight:740}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.8vw,42px);line-height:1.13;letter-spacing:-.045em;margin:19px 0 7px}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.3}
+h3{font-size:14px}
+.lead{max-width:920px;color:#425962;font-size:15px}
+.controls{margin:19px 0 14px;justify-content:flex-start}
+button,select{cursor:pointer;border:1px solid #c1cece;background:white;color:var(--ink);font:inherit;border-radius:7px;padding:8px 13px;font-weight:640;font-size:14px}
+button:hover,select:hover{border-color:var(--sea)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #258cda;outline-offset:3px}
+#choose{color:#fff;background:#17444a;border-color:#17444a}#choose:hover{background:#07584e}
+.note{font-size:13px;color:var(--soft)}
+#err{color:#943415;margin:5px 0}
+.grid{display:grid;grid-template-columns: minmax(0, .98fr) minmax(0,1.12fr);gap:16px}
+.surface{background:#fff;border:1px solid var(--rule);border-radius:13px;padding:20px}
+.options{display:grid;gap:9px;margin:12px 0}
+.msg{background:white;border:1px solid var(--rule);border-left:4px solid var(--color);border-radius:8px;padding:13px 15px;text-align:left;width:100%;font-size:15px}
+.msg[aria-pressed=true]{background:var(--tint);box-shadow:0 0 0 1px var(--color);border-color:var(--color)}
+.msg b{font:700 19px var(--mono);letter-spacing:-.02em;color:var(--color)}
+.msg .bar{flex-wrap:nowrap;gap:7px}.msg .bar:first-child{margin-bottom:5px}.msg .bar small{font-size:12px}
+.msg .qty{font-size:12px;color:var(--color);white-space:nowrap;font-weight:660}
+.mono,code{font-family:var(--mono)}
+.boxes{display:flex;gap:6px;margin:11px 0 14px;flex-wrap:wrap}
+.byte{border-radius:6px;background:#edf2f2;min-width:37px;width:min(12%,57px);padding:4px 1px 5px;text-align:center}
+.byte small{display:block;font:11px var(--mono);color:#51686f}.byte b{font:650 21px var(--mono)}
+.byte.marked{background:var(--tint);color:var(--color)}
+#info{border-top:4px solid var(--color);padding-top:17px}
+#name{color:var(--color)}
+#observation{margin-top:7px}
+#fields{border-top:1px solid var(--rule)}
+.datum{font-size:13px;padding:6px 0;border-bottom:1px solid #e8eded;align-items:baseline;gap:6px}
+.datum div{font-weight:650}.datum span{color:var(--soft);max-width:65%;text-align:right}
+#insight{font-size:14px;line-height:1.5;margin:12px 0;color:#34535a}
+#offsets{font:12px/1.5 var(--mono);color:var(--soft)}
+.timing,details{margin-top:16px}
+.timing .bar{margin-bottom:14px}.timing h2{margin-bottom:3px}
+.chart{margin:18px 17px 27px 66px;position:relative}
+.track{height:40px;position:relative;display:flex;align-items:center}
+.track strong{position:absolute;left:-66px;color:var(--color);font-family:var(--mono);font-size:14px}
+.track svg{display:block;width:100%;height:28px;overflow:visible}
+.tick{position:absolute;height:100%;top:0;border-left:1px solid #d5dfdf}
+.tick span{position:absolute;bottom:-20px;transform:translateX(-50%);white-space:nowrap;font:12px var(--mono);color:var(--soft)}
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:var(--soft);font-size:13px;margin:10px 0}
+.legend b{color:var(--ink)}
+#explanation{color:#344f58;font-size:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.rx{overflow:auto}
+details summary{cursor:pointer;font-weight:690;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule)}
+th{color:var(--soft);font-size:13px}
+footer{padding-top:16px;color:var(--soft);font-size:13px}
+footer strong{color:#842d0e}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.surface{padding:16px}.controls{gap:9px}.note{font-size:12px}.timing .bar{gap:6px}#info{padding-top:13px}.tick span{font-size:11px}header{gap:6px}}
+@media(max-width:480px){body{font-size:14px}main{padding-top:12px}.surface{padding:13px}.msg{padding:11px}.msg .bar{flex-wrap:wrap}.boxes{gap:4px}.byte{min-width:30px}.msg b{font-size:17px}.msg .qty{font-size:11px}.byte b{font-size:18px}.datum{flex-wrap:nowrap}select{max-width:100%;font-size:13px}.chart{margin-left:53px;margin-right:8px}.track strong{left:-53px;font-size:13px}.datum span{max-width:59%}td,th{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 51 35"><path fill="#ad421f" d="M0 33 12 2h10L10 33zm15 0L27 2h10L25 33z"/><path fill="#193c3f" d="M30 33 42 2h9L39 33z"/></svg>IAW 59F.M3 · HW303</div><span class="kicker">Classical CAN &nbsp; / &nbsp; 11-bit &nbsp; / &nbsp; 50 kbit/s reference</span></header>
+<h1>ECU transmit messages</h1>
+<p class="lead">Three IDs in the 1812-0MZ flash. Two observed on the isolated 1808-0MZ bench. The third waits for a software event. The 1808 flash has yet to be read.</p>
+<div class="controls">
+<label for="source" class="kicker">Capture</label>
+<select id="source"><option value="all">B · All OBD channels</option><option value="focus">A · Focused OBD</option></select>
+<button id="choose" type="button">Open Lab CSV</button><input id="file" type="file" accept=".csv,text/csv" hidden>
+<span class="note">Local analysis only. No uploads or CAN transmission.</span>
+</div>
+<p id="err" role="alert"></p>
+<div class="grid">
+<section class="surface">
+<div class="flex"><h2>1812 schedule</h2><span class="kicker">Select an ID</span></div>
+<div class="options" id="options"></div>
+<p class="note" id="quality"></p>
+</section>
+<section class="surface" id="info" aria-live="polite">
+<div class="bar"><h2 id="name"></h2><span class="kicker" id="tag"></span></div>
+<p class="note" id="observation"></p>
+<div id="bytes" class="boxes"></div>
+<div id="fields"></div><p id="insight"></p><p id="offsets"></p>
+</section>
+</div>
+<section class="surface timing">
+<div class="bar"><div><h2>Timing comparison</h2><p class="note" id="start"></p></div>
+<select id="mode" aria-label="Timing view">
+<option value="recorded">Recorded attempts</option><option value="normal">Model · Free buffers</option><option value="busy">Model · Busy buffers</option></select></div>
+<div class="chart" id="chart" role="img"></div>
+<div class="legend" id="legend"></div>
+<p id="explanation"></p>
+</section>
+<details class="surface" id="receive"><summary>Seven inputs expected from other nodes</summary>
+<p class="note">These receive records identify what the engine ECU listens for. An ID match alone cannot establish the sender. Values in parentheses are payload lengths in bytes.</p>
+<div class="rx"><table><thead><tr><th>RX ID</th><th>Interpretation in 1812</th><th>Matches</th></tr></thead><tbody id="incoming"></tbody></table></div></details>
+<footer><strong>Research use only.</strong> AI-assisted interpretation. Verify every signal on your own hardware. A decoded request, a queued message and an acknowledged transfer are different measurements. Copying these values into a transmitter could interfere with a vehicle.</footer>
+</main>
+<script type="application/json" id="evidence">{"messages":{"0x0C7":{"slot":"1","direction":"TX","id_hex":"0x0C7","dlc":"7","object_offset":"0x4B116","record_offset":"0x4ADC4","callback_offset":"0x2B596","schedule_word":"0xFFFFFFFF","policy":"event","nominal_ticks":"","bench_1808":"unseen","description":"Seven-byte event buffer with no periodic deadline"},"0x0DD":{"slot":"2","direction":"TX","id_hex":"0x0DD","dlc":"7","object_offset":"0x4B120","record_offset":"0x4ADFE","callback_offset":"0x2B59C","schedule_word":"0x00000031","policy":"periodic","nominal_ticks":"25","bench_1808":"observed","description":"Engine status including coolant and RPM candidates"},"0x701":{"slot":"3","direction":"TX","id_hex":"0x701","dlc":"2","object_offset":"0x4B12A","record_offset":"0x4AE38","callback_offset":"0x2B662","schedule_word":"0x800007A1","policy":"event+periodic","nominal_ticks":"977","bench_1808":"observed","description":"Status includes a flag set on CAN reinitialization"},"0x0C6":{"slot":"6","direction":"RX","id_hex":"0x0C6","dlc":"7","object_offset":"0x4B148","record_offset":"0x4AEE6","callback_offset":"0x2B6DC","schedule_word":"","policy":"","nominal_ticks":"","bench_1808":"unseen","description":"Seven-byte input buffer"},"0x0CF":{"slot":"7","direction":"RX","id_hex":"0x0CF","dlc":"6","object_offset":"0x4B152","record_offset":"0x4AF1E","callback_offset":"0x2B6E2","schedule_word":"","policy":"","nominal_ticks":"","bench_1808":"unseen","description":"Selected bits from bytes 0 through 2"},"0x0E5":{"slot":"8","direction":"RX","id_hex":"0x0E5","dlc":"4","object_offset":"0x4B15C","record_offset":"0x4AF56","callback_offset":"0x2B734","schedule_word":"","policy":"","nominal_ticks":"","bench_1808":"unseen","description":"Road speed and movement counter"},"0x0F0":{"slot":"9","direction":"RX","id_hex":"0x0F0","dlc":"8","object_offset":"0x4B166","record_offset":"0x4AF8E","callback_offset":"0x2B74A","schedule_word":"","policy":"","nominal_ticks":"","bench_1808":"unseen","description":"Fuel level input and status bits"},"0x0F2":{"slot":"10","direction":"RX","id_hex":"0x0F2","dlc":"1","object_offset":"0x4B170","record_offset":"0x4AFC6","callback_offset":"0x2B76A","schedule_word":"","policy":"","nominal_ticks":"","bench_1808":"unseen","description":"Status bits from byte 0"},"0x0F3":{"slot":"11","direction":"RX","id_hex":"0x0F3","dlc":"0","object_offset":"0x4B17A","record_offset":"0x4AFFE","callback_offset":"0x2B794","schedule_word":"","policy":"","nominal_ticks":"","bench_1808":"unseen","description":"Zero-length record with a return-only callback"},"0x700":{"slot":"12","direction":"RX","id_hex":"0x700","dlc":"4","object_offset":"0x4B184","record_offset":"0x4B036","callback_offset":"0x2B796","schedule_word":"","policy":"","nominal_ticks":"","bench_1808":"unseen","description":"One callback branch requests another 0x701 update"}},"runs":{"all":{"n":25751,"excluded":0,"noack":25751,"ack":0,"twai":0,"other":0,"matches":{"0x0DD":{"count":18851,"noack":18851,"first":"00140000000000"},"0x701":{"count":6900,"noack":6900,"first":"0056"}},"plot":[[49.518,52.058,54.598,57.138,59.678,62.218,64.758,67.298,69.838,72.377,74.918,77.457,79.997,82.537,85.077,87.617,90.157,92.697,95.236,97.776,100.316,102.856,105.396,107.936,110.476,113.016,115.556,118.095,120.635,123.175,125.715,128.255,130.795,133.335,135.875,138.418,140.954,143.494,146.034,148.574,151.114,153.654,156.194,158.734,161.274,163.813,166.353,168.893,171.433,173.973,176.513,179.053,181.593,184.133,186.672,189.212,191.752,194.292,196.832,199.372,201.912,204.452,206.991,209.531,212.071,214.611,217.151,219.691,222.231,224.771,227.311,229.85,232.39,234.93,237.47,240.01,242.55,245.09,247.63,250.17,252.709,255.249,309.57,312.11,314.65,317.19,319.73,322.27,324.81,327.35,329.889,332.429,334.969,337.509,340.049,342.589,345.129,347.669,350.208,352.748,355.288,357.828,360.368,362.908,365.448,367.988,370.528,373.067,375.607,378.147,380.687,383.227,385.767,388.307,390.847,393.387,395.926,398.466,401.006,403.546,406.086,408.626,411.166,413.706,416.246,418.785,421.325,423.865,426.409,428.945,431.485,434.025,436.565,439.105,441.644,444.184,446.724,449.264,451.804,454.344,456.884,459.425,461.964,464.503,467.043,469.583,472.123,474.663,477.203,479.743,482.283,484.823,487.362,489.902,492.442,494.982,497.522,500.062,502.602,505.142,507.681,510.221,512.761,515.301],[0.0,1.621,3.241,4.86,6.48,8.1,9.72,11.34,12.96,14.58,16.2,17.82,19.44,21.06,22.68,24.3,25.921,27.539,29.159,30.779,32.398,34.019,35.639,37.258,38.878,40.498,42.118,43.738,45.358,46.978,260.051,261.671,263.291,264.912,266.531,268.151,269.771,271.391,273.011,274.631,276.251,277.871,279.491,281.111,282.73,284.35,285.97,287.59,289.21,290.83,292.45,294.07,295.69,297.31,298.93,300.55,302.17,303.79,305.413,307.029],[]],"aligned":true,"cycle":260056},"focus":{"n":25844,"excluded":17,"noack":25844,"ack":0,"twai":0,"other":0,"matches":{"0x0DD":{"count":18914,"noack":18914,"first":"00140000000000"},"0x701":{"count":6930,"noack":6930,"first":"0056"}},"plot":[[49.519,52.059,54.599,57.138,59.681,62.218,64.758,67.298,69.838,72.378,74.918,77.458,79.997,82.537,85.077,87.617,90.157,92.697,95.237,97.777,100.317,102.856,105.396,107.936,110.476,113.016,115.556,118.096,120.636,123.177,125.715,128.255,130.795,133.335,135.875,138.415,140.955,143.495,146.034,148.574,151.114,153.654,156.194,158.734,161.274,163.814,166.354,168.893,171.433,173.973,176.513,179.053,181.593,184.133,186.677,189.213,191.752,194.292,196.832,199.372,201.912,204.452,206.992,209.532,212.072,214.611,217.151,219.693,222.231,224.771,227.311,229.851,232.391,234.93,237.47,240.01,242.55,245.09,247.63,250.17,252.71,255.25,309.567,317.187,319.727,322.267,324.806,327.346,329.886,332.426,334.966,337.506,340.046,342.586,345.126,347.665,350.205,352.745,355.285,357.825,360.365,362.905,365.445,367.984,370.524,373.064,375.604,378.144,380.687,383.224,385.764,388.304,390.843,393.383,395.923,398.463,401.003,403.543,406.083,408.623,411.163,413.702,416.242,418.782,421.322,423.862,426.402,428.942,431.482,434.022,436.561,439.101,441.641,444.184,446.721,449.261,451.801,454.341,456.88,459.42,461.96,464.5,467.04,469.58,472.12,474.66,477.2,479.739,482.279,484.819,487.359,489.899,492.439,494.979,497.519,500.059,502.598,505.138,507.681,510.218,512.758,515.298],[0.0,1.62,3.24,4.86,6.48,8.1,9.72,11.34,12.959,14.579,16.199,17.819,19.439,21.059,22.683,24.299,25.919,27.539,29.159,30.779,32.399,34.019,35.638,37.258,38.878,40.498,42.118,43.738,45.358,46.978,260.048,261.668,263.288,264.908,266.528,268.148,269.768,271.388,273.008,274.628,276.248,277.868,279.487,281.107,282.727,284.347,285.967,287.587,289.207,290.827,292.447,294.067,295.687,297.307,298.927,300.547,302.166,303.786,305.406,307.026],[]],"aligned":true,"cycle":260055.0}}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("evidence").textContent);
+const tx=["0x0DD","0x701","0x0C7"];
+const themes=[["#006a60","#e1f3ee"],["#a74414","#fff0e4"],["#614598","#f3effc"]];
+const names=["Engine status","Node status","Event buffer"];
+const times=["About every 50 ms","Startup, event or 1.95 s","Event only"];
+const count=n=>n.toLocaleString("en-US");
+const hex=b=>b.toString(16).toUpperCase().padStart(2,"0");
+const getRun=()=>db.runs[$("source").value];
+let selected=0;
+function elem(tag,text="",cls=""){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;
+}
+function color(e,n){
+ e.style.setProperty("--color",themes[n][0]);e.style.setProperty("--tint",themes[n][1]);
+}
+function details(){
+ const id=tx[selected], r=getRun(), a=r.matches[id]||{count:0};
+ const rec=db.messages[id];
+ const b=a.count && selected!==2 ? a.first.match(/../g).map(s=>parseInt(s,16)) : [];
+ color($("info"),selected);
+ $("name").textContent=id+" · "+names[selected];
+ $("tag").textContent="DLC "+rec.dlc;
+ $("offsets").textContent="1812 record "+rec.record_offset+" · object "+rec.object_offset;
+ $("observation").textContent=a.count ? (selected===2?"Opaque":"First match")+" · "+count(a.noack)+" without ACK / "+count(a.count)+" total" : "No match in this selection. No payload assumed.";
+ $("bytes").replaceChildren();$("fields").replaceChildren();
+ const marked=[[1,2,4,5,6],[1],[]][selected];
+ for(let i=0;i<Number(rec.dlc);i++){
+   const box=elem("div","","byte"+(b.length && marked.includes(i)?" marked":""));
+   box.append(elem("small","B"+i),elem("b",b.length && selected!==2 ? hex(b[i]) : "—"));
+   $("bytes").append(box);
+ }
+ function field(label,value){
+   const line=elem("div","","datum");line.append(elem("div",label),elem("span",value));$("fields").append(line);
+ }
+ if(selected===0){
+   field("B1 · Coolant flag",b.length?String(b[1]>>2&1):"Bit 2");
+   field("B2 · Coolant",b.length?(b[2] ? (b[2]-40)+" °C candidate" : "Raw 0, possible fallback"):"Raw byte − 40 °C when valid");
+   field("B4–5 · Pulse index",b.length?(b[4]*256+b[5])+" raw":"Big-endian word");
+   field("B6 · RPM bin",b.length?(b[6]*32)+"–"+(b[6]*32+31)+" rpm":"32 rpm per step");
+   $("insight").textContent="The temperature byte can be forced to zero. The RPM byte can retain a previous reading. The pulse index has no verified physical unit.";
+ }else if(selected===1){
+   field("B1 · Bits 7–6",b.length?"CAN state "+(b[1]>>6):"CAN state");
+   field("B1 · Bit 4",b.length?"List check "+(b[1]>>4&1):"List check");
+   field("B1 · Bits 3 and 2",b.length?(b[1]>>3&1)+" and "+(b[1]>>2&1):"Two flags");
+   field("B1 · Bits 1–0",b.length?"Low state "+(b[1]&3):"Low state");
+   $("insight").textContent="CAN initialization requests this message. The observed bench value 00 56 fits the recovery path. That value alone cannot identify a fault.";
+ }else{
+   field("Schedule word",rec.schedule_word);
+   field("Periodic timer","Disabled");
+   field("Pending flag","Required");
+   $("insight").textContent="This is a populated event record. Neither original bench run saw it. The payload is unassigned and hidden here even when a local file matches.";
+ }
+ [...$("options").children].forEach((el,i)=>el.setAttribute("aria-pressed",String(i===selected)));
+}
+function render(){
+ const r=getRun();
+ $("options").replaceChildren();$("incoming").replaceChildren();
+ tx.forEach((id,i)=>{
+  const rec=db.messages[id], btn=elem("button","","msg"), a=elem("div","","bar"),b=elem("div","","bar");
+  color(btn,i);btn.type="button";btn.onclick=()=>{selected=i;details()};
+  a.append(elem("b",id),elem("span",names[i]),elem("small",rec.dlc+" bytes"));
+  const n=r.matches[id]?.count||0;
+  b.append(elem("small",times[i]),elem("span",n?count(n)+" matches":"Unseen","qty"));
+  btn.append(a,b);$("options").append(btn);
+ });
+ for(const [id,m] of Object.entries(db.messages)){
+   if(m.direction!=="RX")continue;
+   const tr=elem("tr");tr.append(elem("td",id+" ("+m.dlc+")","mono"),elem("td",m.description),elem("td",count(r.matches[id]?.count||0)));
+   $("incoming").append(tr);
+ }
+ $("quality").textContent=count(r.n)+" records in the longest continuous sequence. "+count(r.excluded)+" outside it. "+count(r.other)+" without a matching standard ID and length.";
+ details();chart();
+}
+function chart(){
+ const mode=$("mode").value, r=getRun(), recorded=mode==="recorded", normal=mode==="normal";
+ const span=normal?2100:520;
+ const tracks=recorded ? r.plot : normal ? [Array.from({length:41},(_,i)=>(i+1)*50.008),[2.00032,1956.31296],[]] : [[50.008,310.0496],[2.00032,262.04192],[]];
+ const chart=$("chart");chart.replaceChildren();$("legend").replaceChildren();
+ for(const x of (normal?[0,500,1000,1500,2000]:[0,100,200,300,400,500])){
+   const tick=elem("div","","tick");tick.style.left=(x*100/span)+"%";tick.append(elem("span",String(x)));chart.append(tick);
+ }
+ tx.forEach((k,i)=>{
+   const lane=elem("div","","track");color(lane,i);lane.append(elem("strong",k));
+   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+   svg.setAttribute("viewBox","0 0 1000 28");svg.setAttribute("preserveAspectRatio","none");
+   const path=document.createElementNS(svg.namespaceURI,"path");
+   path.setAttribute("d",tracks[i].map(x=>"M"+(x*1000/span).toFixed(3)+" 2v24").join(""));
+   path.setAttribute("stroke",themes[i][0]);path.setAttribute("stroke-width",recorded?"1.15":"2.2");path.setAttribute("vector-effect","non-scaling-stroke");
+   svg.append(path);lane.append(svg);chart.append(lane);
+ });
+ const zero=recorded ? (r.aligned?"first 0x701 group after another ID":"first retained record") : "CAN initialization";
+ $("start").textContent="Milliseconds from "+zero+" · "+(recorded?"one mark per matching S3 record":"one mark per software queue");
+ chart.setAttribute("aria-label",tx.map((id,i)=>id+" has "+tracks[i].length+" marks").join(", ")+" in "+span+" ms");
+ function metric(a,b){ const box=elem("span",a+" ");box.append(elem("b",b));$("legend").append(box); }
+ if(recorded){
+   metric("No ACK",count(r.noack));metric("ACK",count(r.ack));metric("TWAI",count(r.twai));
+   if(r.cycle!=null)metric("Median 0x701 group interval",(r.cycle/1000).toFixed(3)+" ms");
+   $("explanation").textContent=$("source").value==="local"
+     ? "Only standard data frames with matching lengths appear in the lanes. TWAI records do not report the ACK slot. Timing uses the S3 clock. First samples and counts cover the full retained sequence."
+     : "Two levels of repetition appear here. Individual no-ACK attempts recur every 1.620 ms or 2.540 ms. The groups recur near 260 ms, consistent with the controller being reinitialized. These are isolated bench measurements.";
+ }else if(normal){
+   metric("Engine interval","50.008 ms"); metric("Status interval","1,954.313 ms");metric("Events","None");
+   $("explanation").textContent="The 1812 model assumes each object is free at the next check. Node status is pending after startup. No on-car period has been measured.";
+ }else{
+   metric("Five busy checks","100–108 ms");metric("Wait starts","110 ms");metric("CAN restart","260.042 ms");
+   $("explanation").textContent="This model shows software queues only. The controller can retry a pending frame many times between them. The 1812 code waits 150 counts after detecting the busy object and reinitializes CAN.";
+ }
+}
+// The Lab logger quotes commas, newlines and quotes in its text fields.
+function* csvRows(text){
+ let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){
+   if(c==='"' && text[i+1]==='"'){cell+='"';i++}
+   else if(c==='"')quoted=false;
+   else cell+=c;
+  }else if(c==='"'&&!cell){quoted=true}
+  else if(c===","){row.push(cell);cell=""}
+  else if(c==="\n"||c==="\r"){
+   if(c==="\r"&&text[i+1]==="\n")i++;
+   if(row.length||cell)yield row.concat(cell);
+   row=[];cell="";
+  }else cell+=c;
+ }
+ if(quoted)throw Error("Unclosed quotation in the CSV.");
+ if(row.length||cell)yield row.concat(cell);
+}
+function parseLog(text){
+ const rows=csvRows(text.replace(/^\uFEFF/,"")), head=rows.next().value||[];
+ const lab=head.includes("can_id_hex"), idCol=lab?"can_id_hex":"id_hex", tCol=lab?"esp_us":"s3_rel_us";
+ const required=["source","kind","seq","dlc","data_hex",idCol,tCol];
+ if(lab)required.push("format");
+ if(required.some(k=>!head.includes(k)) || new Set(head).size!==head.length)
+   throw Error("Choose a 59F Lab 0.10 CSV or a published bench extract.");
+ const index=Object.fromEntries(head.map((k,i)=>[k,i]));
+ let best=[],cur=[],total=0;
+ for(const row of rows){
+  if(row.length!==head.length)throw Error("Unequal CSV row lengths. Check for an incomplete file.");
+  if(row[index.source]!=="CAN")continue;
+  const kind=row[index.kind], fmt=lab?row[index.format]:"S", raw=row[index[idCol]], bytes=row[index.data_hex].toUpperCase();
+  const ts=row[index[tCol]], seq=row[index.seq], len=row[index.dlc];
+  if(!["no_ack","ack","twai"].includes(kind)||!["S","SR","X","XR"].includes(fmt)||
+     !/^-?\d+$/.test(ts)||!Number.isSafeInteger(+ts)||!/^\d+$/.test(seq)||!Number.isSafeInteger(+seq)||
+     !/^0x[0-9a-f]{1,8}$/i.test(raw)||Number(raw)>(fmt.startsWith("S")?2047:536870911)||
+     !/^[0-8]$/.test(len)||!/^[0-9A-F]*$/.test(bytes)||bytes.length!==(fmt.endsWith("R")?0:2*Number(len))){
+    throw Error("Invalid CAN row at record "+(total+1)+".");
+  }
+  const prev=cur[cur.length-1];
+  if(prev&&(+seq!==prev.seq+1||+ts<prev.t)){
+   if(cur.length>=best.length)best=cur;
+   cur=[];
+  }
+  total++;
+  const id="0x"+Number(raw).toString(16).toUpperCase().padStart(3,"0");
+  const known=fmt==="S"&&db.messages[id]&&Number(db.messages[id].dlc)===Number(len);
+  cur.push({seq:+seq,t:+ts,kind,id:known?id:null,data:known&&id!=="0x0C7"?bytes:""});
+ }
+ const set=cur.length>=best.length?cur:best;
+ if(!set.length)throw Error("No CAN records in this CSV.");
+ const r={n:set.length,excluded:total-set.length,noack:0,ack:0,twai:0,other:0,
+          matches:{},plot:[[],[],[]],aligned:false,cycle:null};
+ const starts=[];
+ let last=null;
+ for(const x of set){
+   r[x.kind==="no_ack"?"noack":x.kind]++;
+   if(x.id!==null){
+    const m=r.matches[x.id]??={count:0,noack:0,first:x.data};m.count++;m.noack+=Number(x.kind==="no_ack");
+   }else r.other++;
+   if(x.id==="0x701"&&last&&last!=="0x701")starts.push(x.t);
+   last=x.id;
+ }
+ const alternating=r.noack===r.n && (r.matches["0x701"]?.count||0)+(r.matches["0x0DD"]?.count||0)===r.n;
+ r.aligned=alternating&&starts.length>0;
+ if(r.aligned&&starts.length>1){
+   const intervals=starts.slice(1).map((t,i)=>t-starts[i]).sort((a,b)=>a-b), mid=Math.floor(intervals.length/2);
+   r.cycle=intervals.length%2?intervals[mid]:(intervals[mid-1]+intervals[mid])/2;
+ }
+ const zero=r.aligned?starts[0]:set[0].t;
+ for(const x of set){
+   const i=tx.indexOf(x.id), dt=(x.t-zero)/1000;
+   if(i>=0&&dt>=0&&dt<=520)r.plot[i].push(dt);
+ }
+ return r;
+}
+$("choose").onclick=()=>$("file").click();
+$("source").onchange=()=>{$("err").textContent="";render()};
+$("mode").onchange=chart;
+$("file").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ $("err").textContent="";$("choose").disabled=true;
+ try{
+   if(file.size>32*1024*1024)throw Error("Choose a CSV of 32 MiB or less.");
+   const result=parseLog(await file.text());
+   if(!db.runs.local)$("source").add(new Option("Local CSV","local"));
+   db.runs.local=result;$("source").value="local";$("mode").value="recorded";render();
+ }catch(err){
+   $("err").textContent="File skipped. "+err.message+" Previous view retained.";
+ }finally{e.target.value="";$("choose").disabled=false}
+};
+render();
+</script>
+</body>
+</html>

@@ -18,6 +18,11 @@ LEVEL = '00001111000001001000001000001000001000001000001000001000001000001001000
 SHORT = '00001110010100000111000001001111100111100000100101010100011110'
 OTHER = '00110000010010000010101000111100110110010000'
 ZERO = '00001101110100001110000010000010001000001000001000001000001000001000001000001000001001011111010010110'
+# Synthetic reconstructions of the logged payloads and one opaque all-zero
+# fixture. Independent Crc15Can values are 3664, 3CAE, 70C2, respectively.
+BENCH_DD = '0000110111010000111000001000001010100000100000100000100000100000100000100000100000100011011001100100'
+BENCH_701 = '011100000100100000110000010000011010110011110010101110'
+EVENT = '00001100011100001110000010000010000010000010000010000010000010000010000010000010000010111000011000010'
 ACK = '10' + '1'*8
 MISSING = '11' + '0'*6 + '1'*8
 CONTROLS = Path(__file__).resolve().parent.parent.parent / 'bench/lab081'
@@ -57,6 +62,20 @@ def report(traces, *args):
 
 
 class ScopeTest(unittest.TestCase):
+    def test_reference_transmit_records(self):
+        for bits, ident, data, length, label in [
+                (BENCH_DD, 0xDD, '00 14 00 00 00 00 00', 100, 'pulse index 0 raw'),
+                (BENCH_701, 0x701, '00 56', 54, 'CAN state 1, list flag 1, low state 2'),
+                (EVENT, 0xC7, '00 00 00 00 00 00 00', 101, 'payload unassigned')]:
+            self.assertEqual(len(bits), length)
+            self.assertEqual(frame(map(int, bits + '11')), (ident, bytes.fromhex(data), False))
+            for trailer in (ACK, MISSING):
+                n, text = report(channels(bits + trailer))
+                self.assertEqual(n, 1, text)
+                self.assertIn(label, text)
+            self.assertIn('withheld', describe(ident, b''))
+        self.assertIn('pulse index 258 raw', describe(0xDD, bytes.fromhex('00 00 00 00 01 02 00')))
+
     def test_voltage_families_polarities_and_rate(self):
         for pair in [((3.5,2.5),(1.5,2.5)), ((3.7,0.1),(1.3,4.9))]:
             for spb, rate in [(16.1,50000),(15.9,50000),(8.05,100000),(7.95,100000)]:

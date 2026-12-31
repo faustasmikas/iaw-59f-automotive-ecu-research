@@ -1,5 +1,7 @@
 # What the flash reveals about CAN
 
+[The full transmit study](Transmit.md) checks all 15 hardware slots, the three active TX records, seven RX records and the scheduler against both 1808 CSVs. The [offline viewer](Explorer.html) compares recorded attempts with free and busy transmit objects.
+
 **Bench update.** [The Hantek measurements](../../bench/can/README.md) support 50 kbit/s and a seven-byte 0x0DD attempt on the project bench. B20 rises and B29 falls on a dominant bit. The ACK slot stays recessive. Signal scaling, a specific transceiver part, normal scheduling and traffic from other modules still require independent confirmation. The results below describe the 1812 file. The project still needs independent [flash and EEPROM backups](../../docs/memory.md).
 
 The [M3 HW303 1812-0MZ reference](../../firmware/59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin) is the 311,296-byte installer image, SHA-256 `7b8161b0187d2e5478d73c1e828f3677dce9b3cd03c3bd4e0851fe7d98b1f983`. Its modification history is unknown. All program and table positions here are hexadecimal file offsets in that representation. RAM and peripheral registers use CPU addresses. Payload byte indexes start at zero.
@@ -15,13 +17,20 @@ The reference for CAN control is the [C167CR manual, chapter 18](https://www.kei
 
 ## Standard identifiers and direction
 
-The two index loops at `2B0DC` and `2B12A` call the same hardware object setup at `36B48`. Each [ten-byte entry](../binary/Viewer.html#4B116) contains two slot numbers, a little-endian 32-bit identifier, direction, extended flag, length and a trailing byte. On the standard path, `36BAA` shifts the ID left by five and rearranges the bytes for the upper arbitration register. The low configuration byte at `EFn6` is assembled as `(DLC << 4) | (DIR << 3) | (XTD << 2)`. The three rows all have XTD clear.
+The two index loops at `2B0DC` and `2B12A` call the same hardware object setup at `36B48`. Each [ten-byte entry](../binary/Viewer.html#4B116) contains two slot numbers, a little-endian 32-bit identifier, direction, extended flag, length and a trailing byte. On the standard path, `36BAA` shifts the ID left by five and rearranges the bytes for the upper arbitration register. The low configuration byte at `EFn6` is assembled as `(DLC << 4) | (DIR << 3) | (XTD << 2)`. All ten populated entries have XTD clear.
 
 | Slot | Record | Index | ID | DIR | DLC | Configuration byte |
 |---:|---|---|---|---:|---:|---|
+| 1 | [4ADC4](../binary/Viewer.html#4ADC4) | 4B116 | 0x0C7 | 1 | 7 | 0x78 |
 | 2 | [4ADFE](../binary/Viewer.html#4ADFE) | 4B120 | 0x0DD | 1 | 7 | 0x78 |
+| 3 | [4AE38](../binary/Viewer.html#4AE38) | 4B12A | 0x701 | 1 | 2 | 0x28 |
+| 6 | [4AEE6](../binary/Viewer.html#4AEE6) | 4B148 | 0x0C6 | 0 | 7 | 0x70 |
+| 7 | [4AF1E](../binary/Viewer.html#4AF1E) | 4B152 | 0x0CF | 0 | 6 | 0x60 |
 | 8 | [4AF56](../binary/Viewer.html#4AF56) | 4B15C | 0x0E5 | 0 | 4 | 0x40 |
 | 9 | [4AF8E](../binary/Viewer.html#4AF8E) | 4B166 | 0x0F0 | 0 | 8 | 0x80 |
+| 10 | [4AFC6](../binary/Viewer.html#4AFC6) | 4B170 | 0x0F2 | 0 | 1 | 0x10 |
+| 11 | [4AFFE](../binary/Viewer.html#4AFFE) | 4B17A | 0x0F3 | 0 | 0 | 0x00 |
+| 12 | [4B036](../binary/Viewer.html#4B036) | 4B184 | 0x700 | 0 | 4 | 0x40 |
 
 This study covers selected telemetry. Several other objects are outside the DBC. Presence in the index alone does not establish that a node sends a frame regularly. The application also tests configuration and operating state. For instance `4A799` is 1 in M2 and M3 and 0 in M5 and M7, despite matching records.
 
@@ -31,11 +40,11 @@ The transmit path at `2B206–2B2B0` calls a record-specific function, walks RAM
 
 | Byte | RAM | Code and meaning |
 |---|---|---|
-| 0 | DB8E | Packed status. Omitted from the DBC. |
+| 0 | DB8E | At `2B59C–2B5BC` the code tests DD78 for zero and clears five other contributions. The result of that test goes to bit 7. |
 | 1 | DB8F | `2B5C0–2B5CC` sets DB62 when DBED is nonzero. `2B612–2B626` shifts it into bit 2. That bit cannot identify the exact state. |
 | 2 | DB65 | At `2B62A–2B63C`, DBED state 4 forces zero. Otherwise the low byte of DBA4 is copied. PID 05 uses DBA4 at `1E5FC`. A decoded −40 °C is ambiguous. |
 | 3 | DB66 | Cleared at `2B640`. No physical meaning assigned. |
-| 4–5 | DB68 | Word returned by `1BB66`, copied high byte first. Units unverified. |
+| 4–5 | DB68 | [Pulse-derived index](Transmit.md#what-the-payloads-mean) returned by `1BB66`, copied high byte first. Units unverified. |
 | 6 | DB6A | `2B64C–2B65C` skips this update when D3A2 equals 6. Otherwise it shifts DC6A right by five and copies the low byte. PID 0C takes DC6A at `1E678`. 3,000 RPM becomes 93, showing the bin 2,976–3,007 RPM. The byte wraps above 8,191 RPM. |
 
 The [diagnostic conversions](../../calibration/HW303_1812/Evidence/Diagnostic_units.csv) independently supply the temperature offset and engine-speed units. The DBC holds unconditional linear conversions. It cannot determine whether a sensor reading is substituted or the last RPM field has been retained.
@@ -57,9 +66,11 @@ From the [repository](https://github.com/faustasmikas/iaw-59f-automotive-ecu-res
 
 ```sh
 python3 -B analysis/can/check.py
+python3 -B analysis/can/check_tx.py
+python3 -B analysis/can/explorer.py --check
 python3 -B analysis/can/test_scope.py -v
 python3 -B tools/pack_can.py --check
 python3 -B analysis/can/check.py --cantools
 ```
 
-The [reference check](check.py) binds offsets to SHA-256-identified files and translates the timing loop. The independent DBC test covers 65,536 road-speed words, 256 engine payloads and 256 fuel payloads. The [scope tests](test_scope.py) use fixed bit streams, altered bits, different voltage models and the [four K-Line negative controls](../../bench/1808-0MZ-lab081.md). See [TI on CAN acknowledgements](https://www.ti.com/lit/an/sloa101b/sloa101b.pdf#page=3) and [the Hantek timebase study](../../bench/1808-0MZ-lab081.md#timebase-and-checks). None of these tests is a physical CAN observation.
+The [reference check](check.py) binds offsets to SHA-256-identified files and translates the timing loop. The independent DBC test covers 65,536 road-speed words, 256 examples each for engine status, node status and level plus the logged `00 56` payload. The [scheduler check](check_tx.py) compares a separate busy-buffer model with saved recordings. The [scope tests](test_scope.py) use fixed bit streams, altered bits, different voltage models and the [four K-Line negative controls](../../bench/1808-0MZ-lab081.md). See [TI on CAN acknowledgements](https://www.ti.com/lit/an/sloa101b/sloa101b.pdf#page=3) and [the Hantek timebase study](../../bench/1808-0MZ-lab081.md#timebase-and-checks). These checks run offline.

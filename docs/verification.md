@@ -6,10 +6,14 @@ These are offline checks against the distributed reference files. Run from a fre
 
 [Lab 0.10 field recordings](../bench/can/lab010/README.md) verify simultaneous B29 pickup and KKL polling. Run `python3 -B tools/check_lab010_logs.py` to reproduce sequence, timing, KWP and reference table checks on the two sanitized CSVs. The optional `--originals` comparison also checks the adapter echoes against the original files. The packaged guides describe the test status at release time.
 
-The [CAN study](../analysis/can/Evidence.md) checks two firmware hashes, calculated timing, object directions, field offsets and simulated voltage traces. The four saved K-Line bursts serve as negative controls. Run the final line with the optional cantools package to check all 65,536 road-speed words and 512 engine and level examples against an independent DBC parser. Use `python3 -B tools/pack_can.py` without `--check` to rebuild the ZIP and its checksum.
+The [CAN study](../analysis/can/Evidence.md) checks four 1812 references, one HW023 file, calculated timing, object directions, field offsets and simulated voltage traces. The [transmit check](../analysis/can/check_tx.py) tests three scheduling policies, a busy-object model and 459 measured intervals. The four saved K-Line bursts serve as negative controls. Run the final line with the optional cantools package to check 65,536 road-speed words, 768 engine, node and level examples and the logged `00 56` with an independent DBC parser.
+
+The [explorer data check](../analysis/can/explorer.py) compares the HTML with `messages.csv` and both sanitized captures. Add `--ui` to test local CSV import, filtering, display widths and timing views using Python Playwright and Chromium. Optionally add `--originals FOCUS.csv ALL.csv` to that UI test to compare the raw logs with the embedded summaries. Without `--check` the script refreshes the embedded public data. After a page change, rebuild both `python3 -B tools/pack_can.py` and `python3 -B tools/pack_interactive.py`.
 
 ```sh
 python3 -B analysis/can/check.py
+python3 -B analysis/can/check_tx.py
+python3 -B analysis/can/explorer.py --check
 python3 -B analysis/can/test_scope.py -v
 python3 -B tools/pack_can.py --check
 python3 -B analysis/can/check.py --cantools

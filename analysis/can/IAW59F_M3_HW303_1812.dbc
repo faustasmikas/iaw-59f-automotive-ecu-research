@@ -1,4 +1,4 @@
-VERSION "59F.M3 HW303 1812-0MZ | passive study 1 | unverified on 1808"
+VERSION "59F.M3 HW303 1812-0MZ | passive study 1.2 | scaling unverified on 1808"
 
 NS_ :
     CM_
@@ -7,9 +7,16 @@ BS_:
 
 BU_: Engine1812 UnknownSource Monitor
 
+BO_ 199 EventBuffer1812: 7 Engine1812
+
 BO_ 221 EngineStatus1812: 7 Engine1812
+ SG_ InputDD78Zero : 7|1@1+ (1,0) [0|1] "" Monitor
+ SG_ EngineFlag0 : 8|1@1+ (1,0) [0|1] "" Monitor
+ SG_ EngineFlag1 : 9|1@1+ (1,0) [0|1] "" Monitor
  SG_ CoolantStateNonzero : 10|1@1+ (1,0) [0|1] "" Monitor
+ SG_ EngineStateRaw : 11|2@1+ (1,0) [0|3] "" Monitor
  SG_ CoolantCandidate : 16|8@1+ (1,-40) [-40|215] "degC" Monitor
+ SG_ PulseIndexRaw : 39|16@0+ (1,0) [0|65535] "count" Monitor
  SG_ EngineSpeedFloor : 48|8@1+ (32,0) [0|8160] "rpm" Monitor
 
 BO_ 229 RoadSpeed1812: 4 UnknownSource
@@ -21,10 +28,24 @@ BO_ 240 FuelInput1812: 8 UnknownSource
  SG_ LevelStatusBit : 32|1@1+ (1,0) [0|1] "" Engine1812
  SG_ LevelRaw : 40|8@1+ (1,0) [0|255] "count" Engine1812
 
-CM_ "Passive interpretation of the 1812-0MZ reference. No physical capture. Bounds show field capacity only. Unspecified bits, senders and periods are unresolved. Do not generate traffic from this file.";
+BO_ 1793 NodeStatus1812: 2 Engine1812
+ SG_ NodeByte0Raw : 0|8@1+ (1,0) [0|255] "" Monitor
+ SG_ NodeStateLow : 8|2@1+ (1,0) [0|3] "" Monitor
+ SG_ NodeFlag2 : 10|1@1+ (1,0) [0|1] "" Monitor
+ SG_ NodeFlag3 : 11|1@1+ (1,0) [0|1] "" Monitor
+ SG_ AnyListState2 : 12|1@1+ (1,0) [0|1] "" Monitor
+ SG_ CANStateRaw : 14|2@1+ (1,0) [0|3] "" Monitor
+
+CM_ "Passive 1812-0MZ interpretation. Two unacknowledged IDs observed on the isolated 1808 bench. Bounds show field capacity. Missing bits, physical meanings and sender identity need independent checks. Do not generate traffic from this file.";
+CM_ BO_ 199 "0x0C7. Event-only TX record. Payload deliberately opaque. Absent in both 1808 logs.";
 CM_ BO_ 221 "0x0DD. The engine ECU prepares these fields. The selected code path, network and schedule must be verified.";
+CM_ SG_ 221 InputDD78Zero "Set when internal input DD78 is zero. No physical label assigned.";
+CM_ SG_ 221 EngineFlag0 "Raw DB64 contribution. Cleared in most engine states.";
+CM_ SG_ 221 EngineFlag1 "Raw DB63 contribution.";
 CM_ SG_ 221 CoolantStateNonzero "Second byte bit 2. DBED is nonzero. This bit alone cannot distinguish state 4.";
+CM_ SG_ 221 EngineStateRaw "Low two bits of DB61 shifted into the status byte. No named state assigned.";
 CM_ SG_ 221 CoolantCandidate "DBED state 4 forces raw zero. A displayed -40 may therefore be a substituted value.";
+CM_ SG_ 221 PulseIndexRaw "Big-endian DB68. Based on a pulse accumulator and elapsed time. Physical units unknown.";
 CM_ SG_ 221 EngineSpeedFloor "Last byte is low8(RPM >> 5) when updated. State D3A2 == 6 skips the update. Resolution 32 rpm.";
 CM_ BO_ 229 "0x0E5. Expected input. UnknownSource is a placeholder for an unconfirmed transmitter.";
 CM_ SG_ 229 RoadSpeed "Big-endian speed. The ECU divides the word by ten with integer truncation before PID 0D.";
@@ -33,3 +54,10 @@ CM_ SG_ 229 MovementCounterRaw "Fourth byte. The ECU differences this byte modul
 CM_ BO_ 240 "0x0F0. Expected input. UnknownSource is a placeholder for an unconfirmed transmitter.";
 CM_ SG_ 240 LevelStatusBit "Fifth byte bit 0 feeds DB81. Full validity rules unverified.";
 CM_ SG_ 240 LevelRaw "Sixth byte feeds DB82. Internal counts only. No percent or litre conversion established.";
+CM_ BO_ 1793 "0x701. Pending after CAN initialization. The 260 ms bench burst cycle is not a nominal message period.";
+CM_ SG_ 1793 NodeByte0Raw "DB6B is cleared at CAN initialization.";
+CM_ SG_ 1793 NodeStateLow "DB70 contributes the low bits. The callback then sets DB70 to 2.";
+CM_ SG_ 1793 NodeFlag2 "DB6F is initialized to 1.";
+CM_ SG_ 1793 NodeFlag3 "DB6E is initialized to 0.";
+CM_ SG_ 1793 AnyListState2 "The packer tests up to 16 list entries for a status result of 2. No individual fault assigned.";
+CM_ SG_ 1793 CANStateRaw "DB6C. One recovery path sets 1, another sets 2. This field alone cannot identify the cause.";

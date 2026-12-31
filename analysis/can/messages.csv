@@ -1,0 +1,11 @@
+slot,direction,id_hex,dlc,object_offset,record_offset,callback_offset,schedule_word,policy,nominal_ticks,bench_1808,description
+1,TX,0x0C7,7,0x4B116,0x4ADC4,0x2B596,0xFFFFFFFF,event,,unseen,Seven-byte event buffer with no periodic deadline
+2,TX,0x0DD,7,0x4B120,0x4ADFE,0x2B59C,0x00000031,periodic,25,observed,Engine status including coolant and RPM candidates
+3,TX,0x701,2,0x4B12A,0x4AE38,0x2B662,0x800007A1,event+periodic,977,observed,Status includes a flag set on CAN reinitialization
+6,RX,0x0C6,7,0x4B148,0x4AEE6,0x2B6DC,,,,unseen,Seven-byte input buffer
+7,RX,0x0CF,6,0x4B152,0x4AF1E,0x2B6E2,,,,unseen,Selected bits from bytes 0 through 2
+8,RX,0x0E5,4,0x4B15C,0x4AF56,0x2B734,,,,unseen,Road speed and movement counter
+9,RX,0x0F0,8,0x4B166,0x4AF8E,0x2B74A,,,,unseen,Fuel level input and status bits
+10,RX,0x0F2,1,0x4B170,0x4AFC6,0x2B76A,,,,unseen,Status bits from byte 0
+11,RX,0x0F3,0,0x4B17A,0x4AFFE,0x2B794,,,,unseen,Zero-length record with a return-only callback
+12,RX,0x700,4,0x4B184,0x4B036,0x2B796,,,,unseen,One callback branch requests another 0x701 update

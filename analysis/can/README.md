@@ -1,4 +1,8 @@
-# 59F CAN study 1.1
+# 59F CAN study 1.2
+
+**[Open the offline explorer](Explorer.html)** · [Three outputs and seven inputs](messages.csv) · [When each message is sent](Transmit.md) · [Passive DBC](IAW59F_M3_HW303_1812.dbc)
+
+The 1812 M3 program has three populated transmit records. The [two Lab recordings](../../bench/can/lab010/README.md) show `0x0DD` and `0x701`. The absence of event-only `0x0C7` is consistent with the software. Reinitialization after a busy transmit object explains the 260 ms groups to within 15 µs of the median in each run. A normal acknowledged network remains untested.
 
 **[The paired Hantek recordings](../../bench/can/README.md)** show B20 rising and B29 falling during dominant bits. They support 50 kbit/s and a CRC-valid `0x0DD` DLC 7 attempt with no ACK on the isolated 59F. The measured 2.54 ms retry spacing cannot establish a normal update period. See [59F Lab 0.10](../../lab/0.10/CAN.md) for logging CAN and K-Line together. The ZIP includes the measured voltage-only CSVs and graph under bench/.
 
@@ -9,17 +13,25 @@ The file studied is the **IAW 59F.M3 HW303 1812-0MZ**, Fiat 71736339, from an in
 
 ## What to look for
 
-Start with **50 kbit/s, Classical CAN, 11-bit identifiers**. Only the rate and 0x0DD frame layout have bench support so far. Byte indexes in this guide start at zero. DLC is the payload length.
+Start with **50 kbit/s, Classical CAN, 11-bit identifiers**. Both recorded payloads remained constant, so their scaling still needs validation. Byte indexes in this guide start at zero. DLC is the payload length.
 
 | ID | Direction at the 1812 ECU | DLC | Provisional interpretation |
 |---|---|---:|---|
+| `0x0C7` | Out | 7 | Event only. The DBC includes the record with no assigned signals. |
 | `0x0DD` | Out | 7 | Byte 2 minus 40 gives coolant °C when available. Byte 6 times 32 gives the lower edge of the RPM bin when updated. Expect about 50 ms between normal transmissions. |
+| `0x701` | Out | 2 | Status at startup, on an event or about 1.95 seconds after the last successful queue. Byte 1 includes a CAN state field. |
 | `0x0E5` | In | 4 | Bytes 0–1 form a big-endian word in tenths of a km/h. Byte 2 bit 7 feeds a status check. Byte 3 is a rolling count. |
 | `0x0F0` | In | 8 | Byte 5 is a raw fuel-level input. Byte 4 bit 0 feeds a status check. No validated conversion to litres or percent. |
 
-Load [the DBC](IAW59F_M3_HW303_1812.dbc) in a CAN log viewer. It labels eight fields across these three IDs. Keep the original timestamps and raw data. An ID alone does not identify a sender. An 1808 match requires the right length, changing values and agreement with independent readings.
+Load [the DBC](IAW59F_M3_HW303_1812.dbc) in a CAN log viewer. It lists these five IDs and 19 fields. The [full inventory](messages.csv) also lists five additional inputs. Keep the original timestamps and raw data. An ID alone does not identify a sender. An 1808 scaling check requires the right length, changing values and agreement with independent readings.
 
 **A bare ECU cannot supply the incoming road speed and fuel-level messages by itself.** Scope the original working network if available. In a one-ECU setup a silent monitor supplies no acknowledgement. You may see retries, an error flag, or no usable frame. An earlier unacknowledged message may prevent the expected one appearing. A repeated attempt is not evidence of the normal period.
+
+## Explore a saved Lab recording
+
+Extract the ZIP and open `Explorer.html`. The page includes the counts, first samples and two short timing windows from the sanitized [Lab 0.10 runs](../../bench/can/lab010/README.md). Select a transmit ID for the first matching payload. Use **Timing comparison** to switch between the measured S3 records and the application queue models. Read the timeline labels because each view has its own time window and origin.
+
+**Open Lab CSV** accepts an original 59F Lab 0.10 log or the public extracts, up to 32 MiB. All processing is local. The page retains the longest contiguous sequence by CAN record count, splitting at a sequence jump or a backwards S3 timestamp. It counts only standard data frames with the listed DLC as matches. Unknown, extended, wrong-length and remote frames remain outside those counts. The page calculates a group interval only for two-ID, no-ACK runs with at least two transitions into `0x701`. This statistic is unsuitable for normal on-car periods. It displays no `0x0C7` payload.
 
 ## First capture with the Hantek 1008C
 

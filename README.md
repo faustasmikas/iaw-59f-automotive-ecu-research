@@ -12,6 +12,8 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 **[Download 59F Lab 0.10](downloads/59F_Lab_0.10.zip) · [CAN + OBD wiring and launch](lab/0.10/CAN.md) · [Paired scope plots](bench/can/README.md)**
 
+**[Which messages should the ECU transmit?](analysis/can/Transmit.md)** The 1812 M3 firmware schedules engine status `0x0DD`, requests node status `0x701` at initialization and supports an event-only `0x0C7`. [Compare the two 1808 recordings with the firmware model](analysis/can/Explorer.html) or open a local 59F Lab CSV.
+
 **[Two physical CAN + KKL recordings](bench/can/lab010/README.md)** show the ECU alternating between 0x701 and 0x0DD at approximately 50 kbit/s without an ACK. Lab captured 417 OBD readings during the all-channel run. Pin B20 rises and B29 falls during dominant bits. **Leave the high-speed TJA1050 and SN65HVD230 disconnected.** [Transceiver comparison](wiring/README.md#sn65hvd230-or-tja1055t3). The LM393 circuit remains untested.
 
 [B29 RX 1.0 sketch](downloads/59F_B29_RX_1.0.zip) · [Optional two-resistor bench hookup](bench/can/B29.md). For the measured 59F only, scope the tap before connecting the S3. The operator confirmed the B29 divider worked on this isolated bench. The release guide predates the physical results.
@@ -30,12 +32,12 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 ## Start here
 
-**[Interactive tools](interactive/)** · [Download all twelve HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the binary and pinout explorers, HW303 load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
+**[Interactive tools](interactive/)** · [Download all thirteen HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the CAN, binary and pinout explorers, HW303 load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
 
 | Goal | Open first | What you get |
 |---|---|---|
 | Try a new ECU and KKL cable | [First connection checklist](docs/first-connection.md) · [ESP32 adapter options](docs/first-connection.md#esp32-as-a-kkl-replacement) | USB checks, C3 and S3 compatibility, and when to stop on the bench |
-| Check CAN on an HW303 | [CAN guide](analysis/can/README.md) · [DBC](analysis/can/IAW59F_M3_HW303_1812.dbc) · [Offline Hantek checker and examples](downloads/59F_CAN_1.1.zip) · [rusEFI Proteus compatibility](wiring/README.md#rusefi-proteus-and-the-punto-mk2) | Three provisional 1812 layouts and [physical evidence for 0x0DD](bench/can/README.md) on the project bench |
+| Check CAN on an HW303 | [CAN guide](analysis/can/README.md) · [DBC](analysis/can/IAW59F_M3_HW303_1812.dbc) · [CAN study 1.2](downloads/59F_CAN_1.2.zip) · [rusEFI Proteus compatibility](wiring/README.md#rusefi-proteus-and-the-punto-mk2) | [Three outputs and seven inputs](analysis/can/messages.csv), timing model, Hantek checker and [the two bench logs](bench/can/lab010/README.md) |
 | Inspect every flash byte | [HW303 binary viewer](analysis/binary/Viewer.html) · [Coverage report](analysis/binary/README.md) · [Gap review](analysis/binary/Review.md) · [Switch candidates](analysis/binary/switches.csv) | M3 1812 reference with 24,594 XDF bytes, 90.36% XDF coverage of the main study window and 319 unclassified bytes across the file |
 | Explore the newer ECU | [HW303 research package](downloads/IAW59F_M3_HW303_1812-0MZ_research.zip) · [findings](calibration/HW303_1812/Findings.md) | 1,441 objects in 52 groups, interactive explorer, matching 1812 reference, three XDF choices and verification scripts |
 | Understand spark and fuel | [How the ECU uses its maps](docs/engine-control.md) · [main fuel map](docs/engine-control.md#main-fuel-map-at-low-load-and-high-rpm) · [load calculator](analysis/59F_HW303_Load.html) | Worked examples, input signals, interpolation, limits and internal state numbers |

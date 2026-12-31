@@ -2,7 +2,7 @@
 
 [Download B29 RX 1.0 for ESP32-S3](59F_B29_RX_1.0.zip) · [Wiring and limitations](../bench/can/B29.md). Optional divider input for [Lab 0.10](59F_Lab_0.10.zip) on the measured bench. Scope first. Receive only. [Later physical recordings and validation](../bench/can/lab010/README.md).
 
-[Download 59F CAN study 1.1](59F_CAN_1.1.zip) for the provisional [1812 CAN database](../analysis/can/IAW59F_M3_HW303_1812.dbc), offline Hantek TXT checker, two synthetic example channels, tests and guides. [First capture](../analysis/can/README.md) · [Firmware evidence](../analysis/can/Evidence.md). Includes [the bench captures](../bench/can/README.md) and graph. [Original 1.0](59F_CAN_1.0.zip) predates the physical capture.
+[Download 59F CAN study 1.2](59F_CAN_1.2.zip) and open `Explorer.html`. Compare the [three 1812 transmit messages](../analysis/can/Transmit.md) with two 1808 bench runs or import a 59F Lab 0.10 CSV locally. Includes the [DBC](../analysis/can/IAW59F_M3_HW303_1812.dbc), [ten populated records](../analysis/can/messages.csv), offline Hantek TXT checker, examples, [voltage captures](../bench/can/README.md), tests and guides. [Earlier 1.1](59F_CAN_1.1.zip) covers the initial Hantek study. [Original 1.0](59F_CAN_1.0.zip) predates the physical capture.
 
 [Download the HW303 binary explorer](../analysis/binary/Viewer.html) and open it locally. [Coverage](../analysis/binary/coverage.csv) · [Ranges](../analysis/binary/ranges.csv) · [Original gaps by offset](../analysis/binary/review.csv) · [Gap review](../analysis/binary/Review.md) · [Switch candidates](../analysis/binary/switches.csv) · [Instruction annotations](../analysis/binary/sites.csv) · [Read the evidence](../analysis/binary/README.md). The viewer shows the included 1812-0MZ reference.
 

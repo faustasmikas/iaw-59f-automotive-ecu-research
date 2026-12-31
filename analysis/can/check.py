@@ -119,26 +119,36 @@ def records(d, old):
     exact(old, 0x11F7A, '0c2d 0006 497c 670a 3e2d 521a ea4f 1b47 510a')
     assert unpack_from('>IH', old, 0x3C208) == (0x40022 + 0x5106, 1)
     assert unpack_from('>IH', old, 0x3C21A) == (0x40022 + 0x510A, 1)
-    print('Three standard IDs and lengths agree across the 1812 and 3804 references.')
+    print('Coolant, speed and level records checked in the 1812 and 3804 references.')
 
 
 def check_dbc(full):
     text = DBC.read_text(encoding='ascii')
     assert re.findall(r'^BO_ (\d+) \w+: (\d+) (\w+)$', text, re.M) == [
-        ('221','7','Engine1812'), ('229','4','UnknownSource'), ('240','8','UnknownSource')]
-    assert len(re.findall(r'^ SG_ ', text, re.M)) == 8
+        ('199','7','Engine1812'), ('221','7','Engine1812'), ('229','4','UnknownSource'),
+        ('240','8','UnknownSource'), ('1793','2','Engine1812')]
+    assert len(re.findall(r'^ SG_ ', text, re.M)) == 19
     if not full:
         print('DBC inventory passed. Add --cantools for the independent decoding tests.')
         return
     import cantools
     db = cantools.database.load_file(DBC, strict=True)
     assert all(not m.is_extended_frame and not m.is_fd for m in db.messages)
+    assert all(m.cycle_time is None for m in db.messages)
+    assert not db.get_message_by_frame_id(0xC7).signals
+    assert db.decode_message(0x701, bytes.fromhex('00 56')) == dict(
+        NodeByte0Raw=0, NodeStateLow=2, NodeFlag2=1, NodeFlag3=0, AnyListState2=1, CANStateRaw=1)
     for raw in range(256):
         # Exercise every byte value, with nonzero neighbours and alternating status bits.
-        data = bytes([255,raw,raw,9,38,172,255-raw])
+        data = bytes([raw,raw,raw,9,raw,255-raw,255-raw])
         assert db.decode_message(0xDD, data) == dict(
-            CoolantStateNonzero=(raw >> 2) & 1, CoolantCandidate=raw-40,
+            InputDD78Zero=raw >> 7, EngineFlag0=raw & 1, EngineFlag1=(raw >> 1) & 1,
+            CoolantStateNonzero=(raw >> 2) & 1, EngineStateRaw=(raw >> 3) & 3,
+            CoolantCandidate=raw-40, PulseIndexRaw=raw*256+255-raw,
             EngineSpeedFloor=(255-raw)*32)
+        assert db.decode_message(0x701, bytes([255-raw, raw])) == dict(
+            NodeByte0Raw=255-raw, NodeStateLow=raw & 3, NodeFlag2=(raw >> 2) & 1,
+            NodeFlag3=(raw >> 3) & 1, AnyListState2=(raw >> 4) & 1, CANStateRaw=raw >> 6)
         data = bytes([90,35,192,1,raw,255-raw,25,173])
         assert db.decode_message(0xF0, data) == dict(LevelStatusBit=raw & 1, LevelRaw=255-raw)
     for raw in range(65536):
@@ -147,7 +157,7 @@ def check_dbc(full):
         assert isclose(speed['RoadSpeed'], raw / 10)
         assert speed['SpeedStatusBit'] == (raw >> 7) & 1
         assert speed['MovementCounterRaw'] == raw >> 8
-    print(f'cantools {cantools.__version__}: 66,048 synthetic payloads decoded. No live traffic.')
+    print(f'cantools {cantools.__version__}: 66,304 synthetic payloads and recorded 00 56 decoded offline.')
 
 
 def main():
