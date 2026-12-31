@@ -17,6 +17,8 @@ For each memory, keep two independently acquired files and [record their coverag
 
 ### Observing the FGTech session
 
+The [request-side check](../bench/1808-0MZ-kline.md#galletto-requests-in-the-long-recording) found 5,488 Galletto transfer requests with replies, including 5,472 pairs carrying flash data. The successful read used a different operation from the earlier refused diagnostic memory request. The trace also shows access negotiation. Standalone KKL initiation remains unverified.
+
 The [K-Line listener 1.1](../lab/KLine_1.1/README.md) recognizes both full ID replies, including the Galletto exchange that version 1.0 treated as generic. The [existing 10,400 baud recording](../bench/1808-0MZ-kline.md) reproduces the third 320 KiB export from 256 KiB of received payload and a 64 KiB FF gap. No further capture or rate sweep is needed. A one-wire recording cannot establish power switching or prove that a KKL could initiate a transfer. Keep the raw files private. No ECU EEPROM coverage was identified.
 
 ### Explicit normal session in Lab 0.9

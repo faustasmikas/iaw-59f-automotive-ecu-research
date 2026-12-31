@@ -26,6 +26,24 @@ The first 148 bytes of the long session equal each of the four ID exchanges in t
 
 Listener 1.0 treated `1A` as generic, even though [earlier diagnostic evidence](1808-0MZ-guzzi.md) had shown this second form. Later queries replaced the displayed request. The final summary therefore showed a generic `1A 96`. Its 12 request count covered three identification queries per check. The grey third tick was a software limitation. Version 1.1 checks both full reply forms and keeps the first confirmed match visible.
 
+## Galletto requests in the long recording
+
+**The listener captured both sides of the transfer.** The earlier 5,472 count covered only replies containing image data. The [offline image checker](../lab/KLine_1.1/source/review.go) selects those replies. The listener's model-request counter is limited to identification. Neither measures all tester requests.
+
+An independent pass over the 377,692-byte stream checked frame lengths and additive checksums, then paired adjacent frames with reversed addresses. It accounted for 11,010 frames in 5,505 pairs. The inferred tester side accounts for 55,000 bytes and the reply side for 322,685. The seven unframed bytes were zeros at exactly the seven recorded break offsets. Physical direction is inferred from frame addresses and pairing because the KKL records one wire.
+
+| Observed exchange | Pairs | Flash bytes |
+|---|---:|---:|
+| Identification and other traffic before the transfer | 17 | 0 |
+| Transfer with short reply | 16 | 0 |
+| Transfer with 48 data bytes | 5,456 | 261,888 |
+| Transfer with 16 data bytes | 16 | 256 |
+| Total | 5,505 | 262,144 |
+
+All **5,488** transfer pairs used `TransferData` (`0x36` request, `0x76` positive response). Each of the 16 groups began with a short reply followed by 342 data-bearing pairs. No tester frame used `ReadMemoryByAddress` (`0x23`) or `RequestUpload` (`0x35`). The [earlier diagnostic refusal](1808-0MZ-lab09.md) concerned a different operation. The trace shows no single standard request for a complete dump.
+
+The earlier traffic includes `SecurityAccess` (`0x27`) and positive responses (`0x67`). Their presence is evidence of session setup. It does not show that a recorded exchange can establish a fresh authorized session or that the KKL can independently reproduce every action of Galletto. No new capture is needed to confirm that the requests were recorded. The private traffic is excluded from the repository.
+
 ## Coverage of the long recording
 
 The receive setting stayed at 10,400 baud, 8N1. The first and last flash payload bytes arrived about 79.509 and 1,678.093 seconds after recording began. The observed data span was about 26 min 39 s. No speed change was needed to recover these bytes. A UART recording alone cannot establish precise electrical bit times, the direction of every byte or what happened to other pins.
