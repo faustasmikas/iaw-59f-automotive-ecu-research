@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Line listener · 59F Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17232f;--sub:#526374;--line:#d7dfe4;--dim:#f4f7f9;--green:#00694e;--gold:#8b4b06;--red:#b13126;--mono:Consolas,'Liberation Mono',monospace}
+body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+header{background:#152433;color:white}
+main,header>div{max-width:1120px;padding:0 28px;margin:auto}
+header>div,.row,.brand,.pill,.item,label.check{display:flex;align-items:center;gap:12px}
+header>div,.row{justify-content:space-between}
+header>div{height:60px}.brand{font-weight:680;letter-spacing:.3px}.brand span{color:#c3d0db;font-weight:450;border-left:1px solid #536474;padding-left:14px}
+.pill{font:600 12px var(--mono);letter-spacing:.5px;color:#83ebc6;gap:8px}
+.pill:before{content:'';border:1px solid;border-radius:20px;width:7px;height:7px}
+h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.8px;line-height:1.2}h2{font-size:18px;letter-spacing:-.35px}
+small,.small{display:block;color:var(--sub);font-size:13px;line-height:1.45}
+.title{margin:24px 0 18px}.title p{margin-top:5px;color:var(--sub)}
+.badge{font-size:13px;font-weight:650;background:#e2e8eb;color:var(--sub);padding:6px 12px;border-radius:25px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}
+section{padding:21px 24px;background:white;border-radius:12px;border:1px solid var(--line);box-shadow:0 2px 3px #16263304;min-width:0}
+label{font-weight:600;display:block;margin:14px 0 5px;font-size:14px}
+select,button{font:inherit;border:1px solid #bcc9d0;border-radius:7px;padding:9px 11px;background:white;color:var(--ink);cursor:pointer}
+select{min-width:0;width:100%;text-overflow:ellipsis}
+button{font-weight:620;font-size:14px;min-height:40px}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid #4186d2;outline-offset:2px}
+.primary{color:white;background:#09664f;border-color:#09664f}
+.stop{color:var(--red);background:#fff6f5;border-color:#e4aaa3}
+#start,#stop{width:100%;margin-top:15px}
+#refresh{font-size:13px;padding:2px 0;min-height:20px;color:var(--green);border:none}
+#adapter{margin-top:4px;overflow-wrap:anywhere}
+label.check{align-items:flex-start;font-weight:450;gap:8px;font-size:13px;cursor:pointer;margin-top:16px}
+input{accent-color:var(--green);width:17px;height:17px;margin:2px 0;flex-shrink:0}
+.note{font-size:14px;color:var(--sub);margin-top:5px}
+.item{padding:13px 0;border-bottom:1px solid #e4e9ec}
+.item:last-child{border:0}
+.item b{font-size:14px;font-weight:650;display:block}
+.num{flex:0 0 30px;height:30px;display:grid;place-items:center;background:var(--dim);border:1px solid var(--line);border-radius:50%;font:600 14px var(--mono);color:var(--sub)}
+.ok .num,.good{background:#dcf6ec;color:var(--green);border-color:#b3e4cf}
+.tag{font:13px var(--mono);color:var(--sub);margin-left:auto;text-align:right}
+.item.ok .tag{color:var(--green);font-weight:bold}
+#message,.warn,.bad{border-radius:7px;padding:10px 12px;font-size:14px}
+#message{margin:12px 0}
+.neutral{background:#edf3f7;color:#364f65}
+.warn{background:#fff2db;color:var(--gold)}.bad{background:#ffede9;color:#9e211c;overflow-wrap:anywhere}
+#alarm,#fault,#driver{margin:12px 0}
+#mark{white-space:nowrap}
+.live{margin:18px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:14px}
+.stats div{border-left:2px solid #dfe7ea;padding-left:13px}
+.stats b{font:600 22px/1.4 var(--mono);letter-spacing:-.7px;overflow-wrap:anywhere}
+#chart{display:block;background:repeating-linear-gradient(#f4f8fa,#f4f8fa 15px,#e6eef1 15px,#e6eef1 16px);width:100%;height:64px;border-radius:5px;margin:14px 0 5px}
+.path{border-top:1px solid var(--line);padding-top:12px;margin:14px 0 2px;overflow-wrap:anywhere}
+code{font:13px/1.5 var(--mono)}
+details{font-size:14px;line-height:1.6;color:#415362;margin:16px 3px 28px}summary{cursor:pointer;font-weight:620}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}section{padding:16px}main,header>div{padding:0 15px}.title,.actions{flex-wrap:wrap}.stats{grid-template-columns:1fr 1fr}.tag{max-width:95px;font-size:12px}.brand span{display:none}h1{font-size:26px}}
+</style></head>
+<body>
+<header><div><div class="brand"><svg aria-hidden="true" width="36" height="24" viewBox="0 0 36 24"><path d="M1 6h7v13h9V6h8v13h5V6h5" fill="none" stroke="#83ebc6" stroke-width="2.6"/></svg>59F LAB <span>Bench instruments</span></div><div class="pill">RX ONLY &nbsp; / &nbsp; 1.0</div></div></header>
+<main>
+<div class="row title"><div><h1>K-Line listener</h1><p>FGTech Galletto 4 &nbsp;·&nbsp; IAW 59F.M3 HW303</p></div><span class="badge" id="badge">Idle</span></div>
+<div role="alert" id="alarm" class="bad" hidden></div>
+<div role="alert" id="fault" class="bad" hidden></div>
+<div class="grid">
+<section>
+<div class="row"><h2>KKL input</h2><button id="refresh">Refresh ports</button></div>
+<label for="port">Listener port</label><select id="port"><option value="">Select KKL port</option></select>
+<small id="adapter">Use the KKL port only.</small>
+<label for="baud">Baud rate · 8N1</label>
+<select id="baud"><option>9600</option><option selected value="10400">10400 · 59F diagnostics</option><option>19200</option><option>38400</option><option>57600</option><option>62000</option><option>115200</option></select>
+<label class="check"><input type="checkbox" id="safe"><span>I verified that the KKL cannot drive the ECU wire. A stock cable connected directly may load it.</span></label>
+<button class="primary" id="start" disabled>Start listening</button>
+<button class="stop" id="stop" hidden>Stop &amp; save</button>
+</section>
+<section>
+<div class="row"><h2>ECU model check</h2><small id="frames">0 valid frames</small></div>
+<div class="note">Start listening, then click the ECU model button in Galletto.</div>
+<div>
+<div class="item" id="traffic"><span class="num">1</span><div><b>K-Line activity</b><small id="trafficText">Waiting for received bytes</small></div><span class="tag"></span></div>
+<div class="item" id="ask"><span class="num">2</span><div><b>Model request</b><small id="askText">Checking address, length and checksum</small></div><span class="tag"></span></div>
+<div class="item" id="answer"><span class="num">3</span><div><b>Spare ECU reply</b><small id="answerText">Checking five identity fields</small></div><span class="tag"></span></div>
+</div>
+<div id="message" aria-live="polite" class="neutral">The listener sends no diagnostic messages.</div>
+<div class="row actions"><small id="markNote">The marker keeps the port open and preserves the model check.</small><button id="mark" disabled>Mark read start</button></div>
+</section>
+</div>
+<section class="live">
+<div class="row"><h2>Capture</h2><small id="rate">Last 60 s · bytes / s</small></div>
+<div class="stats">
+<div><small>Elapsed time</small><b id="elapsed">00:00:00</b></div>
+<div><small>Bytes saved</small><b id="total">0</b></div>
+<div><small>Last input</small><b id="last">—</b></div>
+<div><small>After marker</small><b id="since">—</b></div>
+</div>
+<canvas id="chart" aria-label="Recent received bytes per second"></canvas>
+<small id="chartText">Fixed baud throughout. A model match only confirms the ID exchange.</small>
+<div id="driver" class="warn" hidden></div>
+<div class="path"><small>Local recording folder</small><code id="folder">59F-Lab-logs next to the executable</code></div>
+<small id="files">Keep the console open. Recording continues if this tab closes.</small>
+</section>
+<details><summary>Wiring, signal quality and privacy</summary>
+<p>Use a verified one-way tap between ECU B16 and KKL OBD 7. Use a common ground on OBD 4/5 and the correct fused supply for the KKL on OBD 16. Never tie separate positive supplies or switched outputs together. Check the guide before connecting. Software cannot isolate a transmitter or remove a pull-up.</p>
+<p>The expected model check takes 10–20 seconds. A different Galletto command or rate may give activity alone. Galletto must be the only tester. A one-wire log cannot establish who drove the line. A later speed change can corrupt received bytes. This records USB reads, not the electrical waveform. Keep recordings private.</p></details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), key=location.hash.slice(1);
+let state={}, ports=[], busy=false, offline=true, historyBins=[], lastSample=null, waiting=false;
+const fmt=n=>n.toLocaleString('en-US');
+const clock=us=>[3600,60,1].map((n,i)=>String(Math.floor(us/1e6/n)%(i?60:1e6)).padStart(2,'0')).join(':');
+function errorBox(id,text){$(id).hidden=!text;$(id).textContent=text||''}
+async function call(path,payload){
+ const res=await fetch('/'+path,{method:'POST',headers:{'X-Lab-Key':key},body:payload?JSON.stringify(payload):null,signal:AbortSignal.timeout(6000)});
+ if(!res.ok) throw new Error(await res.text());
+ return res.json()
+}
+function controls(){
+ let run=!!state.Running;
+ for(const id of ['refresh','port','baud','safe']) $(id).disabled=run||busy||offline;
+ $('start').hidden=run;$('stop').hidden=!run;
+ $('start').disabled=busy||offline||!$('safe').checked||!$('port').value;
+ $('mark').disabled=busy||offline||!run||state.Marked||!state.Bytes;
+ $('stop').disabled=busy||offline;
+ $('adapter').textContent=ports.find(p=>p.Port===$('port').value)?.Name||'Choose the KKL, never the Galletto port.';
+}
+function draw(s){
+ if(!lastSample||s.Folder!==lastSample.Folder)historyBins=[];
+ else if(s.ElapsedUS>lastSample.ElapsedUS){
+  let delta=s.ElapsedUS-lastSample.ElapsedUS, sec=Math.floor(s.ElapsedUS/1e6);
+  if(delta>2000000)historyBins=[];
+  else{
+   let bin=historyBins.at(-1);
+   if(!bin||bin.sec!==sec){bin={sec,count:0};historyBins.push(bin)}
+   bin.count+=s.Bytes-lastSample.Bytes;
+   historyBins=historyBins.filter(b=>sec-b.sec<60);
+  }
+ }
+ lastSample=s;
+ const canvas=$('chart'),ctx=canvas.getContext('2d'),dpr=window.devicePixelRatio||1;
+ canvas.width=canvas.clientWidth*dpr;canvas.height=canvas.clientHeight*dpr;
+ const w=canvas.width/60,h=canvas.height,peak=Math.max(1,...historyBins.map(b=>b.count));
+ ctx.fillStyle='#16836d';
+ for(const b of historyBins){let x=59+b.sec-Math.floor(s.ElapsedUS/1e6);ctx.fillRect(w*x,h,w*.85,-h*.92*b.count/peak)}
+}
+function step(id,index,ok,label,tag){
+ const item=$(id);item.classList.toggle('ok',ok);
+ item.querySelector('.num').textContent=ok?'✓':index;$(id+'Text').textContent=label;
+ item.querySelector('.tag').textContent=tag
+}
+function show(s){
+ state=s;offline=false;
+ const run=s.Running, got=s.Bytes>0, req=!!s.Request, known=s.Confirmed;
+ if(s.Port){
+  if(![...$('port').options].some(o=>o.value===s.Port))$('port').add(new Option(s.Port,s.Port))
+  if(run){$('port').value=s.Port;$('baud').value=s.Baud;$('safe').checked=true}
+ }
+ $('badge').textContent=s.Error?'Incomplete':run?s.Marked?'Recording read':'Listening':s.Folder?'Saved':'Idle';
+ $('badge').className='badge'+(s.Error?' bad':run?' good':'');
+ $('frames').textContent=fmt(s.Frames)+' valid ID-phase frame'+(s.Frames===1?'':'s');
+ step('traffic',1,got,got?fmt(s.Chunks)+' USB reads saved':'Waiting for received bytes',got?'Seen':'');
+ step('ask',2,req,req?(s.Request==='21 80'?'Known 59F request':'Generic identification request')+' at '+(s.RequestUS/1e6).toFixed(2)+' s':'Checking address, length and checksum',s.Request);
+ step('answer',3,known,s.Reply||'Checking five identity fields',known?'Confirmed':'');
+ let text='The listener sends no diagnostic messages.',tone='neutral';
+ if(s.Error){text='Recording interrupted. Keep the partial files.';tone='bad'}
+ else if(s.Marked){text=(run?'Recording after marker':'Read marked')+' · '+(known?'Spare ID matched.':'Spare ID unconfirmed.')+' Check for a baud change if traffic looks wrong.';tone=known?'good':'warn'}
+ else if(known){text='Spare ID confirmed. Mark the read here just before clicking Read in Galletto.';tone='good'}
+ else if(req){text='Request seen. The spare ECU identity is unconfirmed.';tone='warn'}
+ else if(got){text='Bytes received. No recognized ID request yet. Check the short recording first.';tone='warn'}
+ else if(run&&s.ElapsedUS<25000000)text='Listening for the model check. Allow 10–20 seconds in Galletto.';
+ else if(s.Folder){text='No data received. Check the port, power, tap and baud rate before a long read.';tone='warn'}
+ if(!run&&s.Folder&&!s.Error)text='Saved. '+(known?'Spare ID confirmed.':req?'Model request seen. Spare ID unconfirmed.':got?'Traffic only. No recognized request.':'No data received.');
+ $('message').textContent=text;$('message').className=tone;
+ $('markNote').textContent=s.Marked?'Marker at '+clock(s.MarkUS)+' · byte '+fmt(s.MarkOffset):'The marker keeps the port open and preserves the model check.';
+ $('elapsed').textContent=clock(s.ElapsedUS);$('total').textContent=fmt(s.Bytes);
+ $('last').textContent=got?((s.ElapsedUS-s.LastUS)/1e6).toFixed(1)+' s ago':'—';
+ $('since').textContent=s.Marked?fmt(s.Bytes-s.MarkOffset):'—';
+ $('folder').textContent=s.Folder||'59F-Lab-logs next to the executable';
+ $('files').textContent=s.Folder?'stream.raw  ·  timeline.jsonl'+(run?'  ·  Keep the console open.':'  ·  Check summary.json'+(s.FileVerified?'  ·  Raw file SHA-256 verified':'')):'Keep the console open. Recording continues if this tab closes.';
+ errorBox('driver',s.Flags?'Driver warnings 0x'+s.Flags.toString(16).toUpperCase()+' · '+s.Warnings+' reports. Check framing, speed and possible data loss.':run&&s.Marked&&s.ElapsedUS-Math.max(s.LastUS,s.MarkUS)>10000000?'No new bytes for 10 seconds. Check Galletto status. Capture remains open.':'');
+ errorBox('fault',s.Error);
+ controls();draw(s)
+}
+async function refresh(){
+ ports=(await call('ports')||[]).filter(p=>p.Port);
+ const prev=$('port').value;
+ $('port').replaceChildren(new Option(ports.length?'Select KKL port':'No serial ports found',''));
+ for(const p of ports)$('port').add(new Option(p.Port+(p.USB?' · '+p.USB:''),p.Port));
+ if(ports.some(p=>p.Port===prev))$('port').value=prev;
+}
+async function action(op){
+ if(busy)return;
+ busy=true;controls();errorBox('alarm','');
+ try{
+  if(op==='refresh')await refresh();
+  else{
+   const cfg=op==='start'?{Port:$('port').value,Baud:Number($('baud').value),Isolated:$('safe').checked}:null;
+   show(await call(op,cfg));
+   if(op==='stop')$('safe').checked=false;
+  }
+ }catch(e){errorBox('alarm',e.message)}
+ finally{busy=false;controls()}
+}
+async function poll(){
+ if(waiting||busy)return;
+ waiting=true;
+ try{
+  const s=await call('status');
+  if(!busy){if(offline)errorBox('alarm','');show(s)}
+ }catch(e){
+  offline=true;controls();errorBox('alarm','Listener unavailable. Check the console. Status may be stale. '+e.message)
+ }finally{waiting=false}
+}
+for(const op of ['start','mark','stop','refresh'])$(op).onclick=()=>action(op);
+$('safe').onchange=controls;$('port').onchange=()=>{$('safe').checked=false;controls()};
+(async()=>{controls();await action('refresh');await poll();setInterval(poll,500)})();
+</script></body></html>

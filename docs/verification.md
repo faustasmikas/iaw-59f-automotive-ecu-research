@@ -1,5 +1,16 @@
 # Reproduce the checks
 
+## K-Line listener 1.0
+
+See the [listener build guide](../lab/KLine_1.0/README.md#build-and-verification). From the repository root on Linux amd64 run
+
+```sh
+(cd lab/KLine_1.0/source && go test -count=1 -v ./... && go vet ./... && GOOS=windows go vet ./...)
+python3 -B lab/KLine_1.0/test_ui.py
+```
+
+The Go tests include a receive-only virtual serial check, stream and marker integrity, disconnects, invalid requests and identification checks. The browser test requires Chromium and Playwright. Four earlier Lab ID files, including one duplicate, also passed the optional private trace replay. To repeat privately, set `KLINE_TEST_ID_FILES` to a path list of Lab ID JSON files. No raw bench logs ship with the listener. No physical Windows KKL or Galletto test has been established.
+
 ## HW303 spare flash
 
 Run these checks in the repository root with Python 3.10+ and assertions enabled. The last line requires Python Playwright and Chromium. The verifier accepts both original paths as optional arguments.

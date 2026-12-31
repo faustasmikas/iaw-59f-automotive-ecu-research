@@ -1,5 +1,7 @@
 # 59F Lab releases
 
+**[K-Line listener 1.0](../downloads/59F_Lab_KLine_1.0.zip)** · [Operation and source](KLine_1.0/README.md) · [One-way bench tap](KLine_1.0/TAP.md). The separate listener opens the KKL read-only and records the model check and subsequent traffic without transmitting. Keep the active diagnostic releases below closed on this cable.
+
 Each archive includes Windows x64 and Linux amd64 programs, source, release documentation, licence notices and a file manifest. The folders below provide a browsable source copy. Use the original ZIP when checking its bundled binary hashes.
 
 **Lab 0.10 add-on** · [B29 RX 1.0 sketch](../downloads/59F_B29_RX_1.0.zip) and [bench wiring](../bench/can/B29.md). Optional single-wire capture on this measured ECU, using a divider and the same desktop app. No CAN output.

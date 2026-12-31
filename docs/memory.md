@@ -15,6 +15,10 @@ Read both memories from the same **59F.M3 HW303 1808-0MZ** without first alterin
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
 
+### Observing the FGTech session
+
+The [K-Line listener](../lab/KLine_1.0/README.md) records the existing Galletto connection through a [verified one-way tap](../lab/KLine_1.0/TAP.md). Start with Galletto's short ECU model check. The recognizer relies on the [59F Lab ID exchange](../bench/1808-0MZ-kwp-start.md), which has yet to be verified for Galletto. Save just the short run if the request or spare reply is missing. A fixed-rate trace can miss data if the speed changes. Keep raw traffic private. The trace is separate from the [two 320 KiB exports](../bench/1808-0MZ-fgtech.md) and establishes no EEPROM coverage.
+
 ### Explicit normal session in Lab 0.9
 
 [Both 0.9 header runs on the spare](../bench/1808-0MZ-lab09.md) returned the same refusal as 0.5 after explicitly requesting normal session 81. The ECU acknowledged the session in all five 0.9 logs. The other three logs contain only diagnostics. The 65 measurement IDs and widths match the [previously successful records](../bench/1808-0MZ-pf1c.csv). No evidence maps those records to ECU EEPROM. Do not repeat these tests for memory access.

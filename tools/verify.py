@@ -56,8 +56,10 @@ def check_zip(path, data, depth=0):
                 check(p.name == "Inputs.zip", p)
                 check_zip(str(p), raw, depth + 1)
             if raw[:2] == b"MZ" or raw[:4] == b"\x7fELF" or p.suffix.lower() == ".exe":
-                check(path.startswith("59F_Lab_") and
-                      p.name in {"59FLab-Windows-x64.exe", "59FLab-linux-amd64"}, p)
+                binaries = ({"59F-KLine-Windows-x64.exe", "59F-KLine-linux-amd64"}
+                            if path == "59F_Lab_KLine_1.0.zip" else
+                            {"59FLab-Windows-x64.exe", "59FLab-linux-amd64"})
+                check(path.startswith("59F_Lab_") and p.name in binaries, p)
                 COUNTS["Lab binaries"] += 1
             check(p.suffix.lower() not in {
                 ".dll", ".ddl", ".msi", ".sys", ".inf", ".ept", ".cab",
@@ -81,7 +83,8 @@ def check_lab(path, entries, version):
     source = {p.relative_to(root).as_posix(): digest(p.read_bytes())
               for p in root.rglob("*") if p.is_file() and p.suffix in
               {".md", ".go", ".mod", ".html", ".js", ".txt", ".py", ".ino", ".h"}}
-    programs = {"59FLab-Windows-x64.exe": b"MZ", "59FLab-linux-amd64": b"\x7fELF"}
+    stem = "59F-KLine" if version == "KLine_1.0" else "59FLab"
+    programs = {stem + "-Windows-x64.exe": b"MZ", stem + "-linux-amd64": b"\x7fELF"}
     prefix = f"59F_Lab_{version}/"
     expected = set(source) | set(programs)
     check(set(entries) == {prefix + f for f in expected | {"SHA256SUMS.txt"}}, path)
@@ -159,7 +162,7 @@ for p in (ROOT / "downloads").glob("*.zip"):
         check(entries == expected, "1808 package files and manifest")
         COUNTS["1808 spare packages"] += 1
     COUNTS["archives"] += 1
-    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip", "59F_Lab_0.10.zip"}:
+    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip", "59F_Lab_0.10.zip", "59F_Lab_KLine_1.0.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
     if p.name == "59F_B29_RX_1.0.zip":
         from pack_b29 import package as b29_package
@@ -194,8 +197,9 @@ for p in (ROOT / "downloads").glob("*.zip"):
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 28 and COUNTS["1808 spare packages"] == 1
-      and COUNTS["B29 bench packages"] == 1 and COUNTS["Lab binaries"] == 22 and COUNTS["KWP ID packages"] == 1
+check(COUNTS["archives"] == 29 and COUNTS["1808 spare packages"] == 1
+      and COUNTS["B29 bench packages"] == 1 and COUNTS["Lab binaries"] == 24 and COUNTS["KWP ID packages"] == 1
+      and COUNTS["Lab KLine_1.0 source and documentation matches"] > 0
       and COUNTS["CAN study packages"] == 1
       and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9", "0.10")),
       "download inventory")
