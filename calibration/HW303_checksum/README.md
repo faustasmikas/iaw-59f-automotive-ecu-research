@@ -1,6 +1,8 @@
 # IAW 59F HW303 calibration checksum comparison
 
-**Experimental, read-only.** The current evidence supports a relative calculation for an edit of one known-good file. It does not establish a universal absolute checksum or prove that a particular file can be flashed. The 1812 examples came from installers. No stock 1808-0MZ read or independently corrected 59F edit was available.
+**Later 320 KiB result.** The [FGTech spare read](../../bench/1808-0MZ-fgtech.md#checksum-result) matches the proposed range sum `7214` with both mirrored fields and both complements. The prefix contributes `7752`. Use the [1808 read-only verifier](../HW303_1808/verify.py) or [1808 explorer](../HW303_1808/Explorer.html) on the intact image. The original tools below remain 304 KiB only.
+
+**Experimental, read-only.** The current evidence supports a relative calculation for an edit of one known-good file. It does not establish a universal absolute checksum or prove that a particular file can be flashed. The 1812 examples came from installers. The initial study predated the 1808 spare read. No independently corrected 59F edit is available.
 
 ## Use
 

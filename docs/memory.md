@@ -2,15 +2,15 @@
 
 If you just received a spare ECU or a KKL cable, start with the [first connection checklist](first-connection.md).
 
-**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) and [two Lab 0.9 trials](../bench/1808-0MZ-lab09.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. No verified physical flash or EEPROM backup is available. The 1812 installer image cannot recover the contents of an individual ECU.
+**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) and [two Lab 0.9 trials](../bench/1808-0MZ-lab09.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. The owner subsequently supplied [two matching FGTech Galletto 4 exports from the spare](../bench/1808-0MZ-fgtech.md). Their size is 320 KiB and the range sum matches both stored copies. No ECU EEPROM or separate donor backup has been supplied. The 1812 installer image cannot recover the contents of an individual ECU.
 
 ## First priority for 59F Lab
 
-Read both memories from the same **59F.M3 HW303 1808-0MZ** without first altering its contents. The project has a working KKL diagnostic connection and no reference programmer. Development must be possible without a capture of another tool operating the ECU.
+Read both memories from the same **59F.M3 HW303 1808-0MZ** without first altering its contents. The project now has a reference flash file from the spare as well as a working KKL diagnostic connection. Lab still needs an independently supported read method. No FGTech transfer capture has been supplied.
 
 | Memory | Evidence so far | Next step with the existing setup |
 |---|---|---|
-| Flash | All five physical header trials returned zero data bytes. The [four 1812 HW303 reference images](../lab/0.3/Decoder_Evidence.md#firmware-evidence) also lack a direct service `23` entry in the application table. | Look for a documented HW303 read operation usable over K-Line, including its interface requirements and how the response identifies the range read. Reuse the saved refusals to test error handling offline. Skip identical header requests. |
+| Flash | [Two matching 320 KiB FGTech exports](../bench/1808-0MZ-fgtech.md) from the spare. Lab itself received zero data bytes in five trials. | Preserve both originals and the FF interval. Compare future reads by range. Keep donor data separate. Skip identical KKL trials. |
 | ECU EEPROM | The vendor lists 95160. The [Decoder file review](../lab/0.3/Decoder_Evidence.md#decoder-v55-file-handling) found a local save routine. No capture establishes that it received ECU EEPROM data. | Check candidate readers for a separate, non-erasing ECU EEPROM operation. The [5AF example](../lab/0.3/ST10_compatibility.md) changes ECU flash before reading and is unsuitable for a first backup. |
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
@@ -27,7 +27,7 @@ The [v5.5 receive and file study](../lab/0.7/Decoder.md) explains the 304 KiB re
 
 The [USB-only check](../lab/0.7/README.md#usb-only-driver-check) asks the virtual COM driver to report 10,400 and 62,000 baud with the OBD plug disconnected. One branch of the PC program requests 62,000 via FTDI D2XX. The result cannot establish ECU speed, relay requirements or KKL compatibility. Keep the existing harness and case unchanged.
 
-The [Lab 0.7 bench reports](../bench/1808-0MZ-lab07.md) confirm that the COM driver reported both requested rates and that the connected diagnostic test produced three matching IDs. The only timeout occurred with the ECU unplugged. The USB-only test did not measure physical K-Line timing. Both ECU memories remain unread.
+The [Lab 0.7 bench reports](../bench/1808-0MZ-lab07.md) confirm that the COM driver reported both requested rates and that the connected diagnostic test produced three matching IDs. The only timeout occurred with the ECU unplugged. The USB-only test did not measure physical K-Line timing. Neither memory was read in Lab 0.7.
 
 ### Powered cable test in Lab 0.8
 
@@ -38,6 +38,8 @@ The [0.8 bench reports](../bench/1808-0MZ-lab08.md) show one absent echo without
 The [Lab 0.8.1 pin 7 captures](../bench/1808-0MZ-lab081.md) resolve the two higher rates. The operator recorded two runs at 38,400 and two at 62,000 baud with Hantek 1008C CH1 on OBD pin 7 relative to bench ground. The complete 24-byte pattern decoded at the requested rate in every recording. Lab also received four exact local echoes. The ECU was disconnected. Incoming traffic from an ECU at these rates and programmer-specific switching remain unverified.
 
 ### Next flash read on the spare
+
+The owner has already provided two matching FGTech files. The following steps concern an independent **59F Lab** implementation. A further FGTech read is unnecessary for file comparison.
 
 1. **Resolve the interface first.** The missing piece is a documented, non-erasing flash read for HW303 that 59F Lab can use. Check whether it works through a generic KKL COM port or a supported vendor API. A K-Line listing identifies the wire. The [I/O Terminal listing](#io-terminal-on-hw303) requires its own interface. No reviewed source confirms the equivalent operation for a stock KKL on `18080MZ`.
 2. **Test a new method offline.** Use a documented successful response to check the returned length, range and integrity. Replay the saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 and 0.7 handle the recorded refusal. Repeating that request on the spare adds no evidence.
@@ -50,7 +52,7 @@ The [Lab 0.8.1 pin 7 captures](../bench/1808-0MZ-lab081.md) resolve the two high
 |---|---|---|
 | K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
-| Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 and 0.9 received zero bytes in five trials. A supported read method is still needed. |
+| Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 and 0.9 received zero bytes in five trials. [FGTech separately produced two matching exports](../bench/1808-0MZ-fgtech.md). Lab still needs a supported read method. |
 | Read ECU EEPROM | Persistent data specific to the target | [I/O Terminal lists 95160](#io-terminal-on-hw303) for HW303. No physical EEPROM read on this donor. |
 | Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.9. Versions 0.3–0.9 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |
@@ -162,7 +164,7 @@ For the tool and exact software version, obtain the supported ECU entry and the 
 
 * 256 KiB equals 262,144 bytes, the size of the HW023 study image.
 * 304 KiB equals 311,296 bytes, the size of the four 1812 HW303 references. The interval `04000–13FFF` in these files is zero-filled. A missing physical region is a possibility. Preserve the file intact.
-* 320 KiB equals 327,680 bytes. The [304 and 320 KiB comparison](../analysis/motorcycle/README.md) found a 16 KiB shift in a closely related **5AM** pair, with only two differing bytes outside a 64 KiB fill region in the aligned span. The [Galletto V54 profile labels](../analysis/motorcycle/README.md#galletto-v54-file-sizes) give 320 and 328 for different ST10 entries. Actual 59F export sizes and contents remain unverified. Keep the original file and check [size and markers](../analysis/motorcycle/inspect_layout.py) before selecting any XDF.
+* 320 KiB equals 327,680 bytes. The [304 and 320 KiB comparison](../analysis/motorcycle/README.md) found a 16 KiB shift in a closely related **5AM** pair, with only two differing bytes outside a 64 KiB fill region in the aligned span. The [Galletto V54 profile labels](../analysis/motorcycle/README.md#galletto-v54-file-sizes) give 320 and 328 for different ST10 entries. The [spare 59F.M3 1808 export](../bench/1808-0MZ-fgtech.md) has exactly 320 KiB with FF fill at 08000–17FFF. Use its [dedicated XDF](../calibration/HW303_1808/README.md). Keep the original file and check [size and markers](../analysis/motorcycle/inspect_layout.py) before selecting any XDF.
 * Intel HEX contains addresses. An absent address is distinct from an explicitly stored zero. Preserve the original HEX file and a coverage report before any conversion.
 
 ## 3. Capture two independent backups

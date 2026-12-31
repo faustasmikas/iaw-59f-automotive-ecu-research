@@ -8,7 +8,9 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
-**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** is to read and verify the original flash and ECU EEPROM from the physical HW303 1808-0MZ. Both backups are still outstanding. See [what to check with the existing KKL](docs/memory.md#what-to-check-next-with-the-existing-kkl), the [next flash read on the spare](docs/memory.md#next-flash-read-on-the-spare) and [what Lab currently covers](docs/memory.md#what-a-successful-lab-read-would-cover).
+**[Spare ECU flash · 1808-0MZ](bench/1808-0MZ-fgtech.md)** — two FGTech Galletto 4 exports match byte for byte. The 320 KiB file identifies as HW303, Fiat 55181132. Its range sum and both stored words are `0x7214`. [Download the BIN, matching XDF and offline explorer](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [1808 map guide](calibration/HW303_1808/README.md).
+
+**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** remains read-only flash and EEPROM acquisition. The FGTech result gives us a flash reference for the spare. The spare EEPROM and the donor's own backups remain outstanding. [KKL evidence](docs/memory.md#what-to-check-next-with-the-existing-kkl) · [Read coverage](docs/memory.md#what-a-successful-lab-read-would-cover).
 
 **[Download 59F Lab 0.10](downloads/59F_Lab_0.10.zip) · [CAN + OBD wiring and launch](lab/0.10/CAN.md) · [Paired scope plots](bench/can/README.md)**
 
@@ -22,7 +24,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 [Download Lab 0.9 for diagnostics](downloads/59F_Lab_0.9.zip) · [Instructions](lab/0.9/README.md) · [Verification](docs/verification.md#lab-09-session-log). The original ZIP retains the initial experiment instructions for reproducibility. Keep raw communication logs private.
 
-**[Lab 0.8.1 pin 7 results](bench/1808-0MZ-lab081.md)** confirm transmission at 38,400 and 62,000 baud with the ECU disconnected. All 96 test bytes decoded from four Hantek 1008C traces and echoed correctly. The [earlier 0.8 captures](bench/1808-0MZ-lab08.md) were consistent with 10,400 baud. No further isolated cable checks are needed on this setup. The HW303 flash and EEPROM read methods remain unresolved.
+**[Lab 0.8.1 pin 7 results](bench/1808-0MZ-lab081.md)** confirm transmission at 38,400 and 62,000 baud with the ECU disconnected. All 96 test bytes decoded from four Hantek 1008C traces and echoed correctly. The [earlier 0.8 captures](bench/1808-0MZ-lab08.md) were consistent with 10,400 baud. No further isolated cable checks are needed on this setup. Lab cannot yet read either memory.
 
 **[Lab 0.7 bench results](bench/1808-0MZ-lab07.md)** show three matching IDs on the connected 1808-0MZ and an expected timeout with the ECU unplugged. The driver reported 10,400 and 62,000 baud. All 240 KiB of receiver test data were generated locally. Neither memory was accessed.
 
@@ -32,17 +34,18 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 ## Start here
 
-**[Interactive tools](interactive/)** · [Download all fourteen HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the CAN, binary and pinout explorers, HW303 injector, load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
+**[Interactive tools](interactive/)** · [Download all fifteen HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the CAN, binary and pinout explorers, HW303 injector, load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
 
 | Goal | Open first | What you get |
 |---|---|---|
 | Try a new ECU and KKL cable | [First connection checklist](docs/first-connection.md) · [ESP32 adapter options](docs/first-connection.md#esp32-as-a-kkl-replacement) | USB checks, C3 and S3 compatibility, and when to stop on the bench |
 | Check CAN on an HW303 | [CAN guide](analysis/can/README.md) · [DBC](analysis/can/IAW59F_M3_HW303_1812.dbc) · [CAN study 1.2](downloads/59F_CAN_1.2.zip) · [rusEFI Proteus compatibility](wiring/README.md#rusefi-proteus-and-the-punto-mk2) | [Three outputs and seven inputs](analysis/can/messages.csv), timing model, Hantek checker and [the two bench logs](bench/can/lab010/README.md) |
 | Inspect every flash byte | [HW303 binary viewer](analysis/binary/Viewer.html) · [Coverage report](analysis/binary/README.md) · [Gap review](analysis/binary/Review.md) · [Switch candidates](analysis/binary/switches.csv) | M3 1812 reference with 24,594 XDF bytes, 90.36% XDF coverage of the main study window and 319 unclassified bytes across the file |
-| Explore the newer ECU | [HW303 research package](downloads/IAW59F_M3_HW303_1812-0MZ_research.zip) · [findings](calibration/HW303_1812/Findings.md) | 1,441 objects in 52 groups, interactive explorer, matching 1812 reference, three XDF choices and verification scripts |
+| Inspect the actual 1808 spare | [320 KiB package](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [Explorer](calibration/HW303_1808/Explorer.html) · [1812 comparison](calibration/HW303_1808/Crosswalk.csv) | 1,403 entries, 265 axis links and offline verification of an FGTech export |
+| Explore the 1812 reference | [HW303 research package](downloads/IAW59F_M3_HW303_1812-0MZ_research.zip) · [findings](calibration/HW303_1812/Findings.md) | 1,441 objects in 52 groups, interactive explorer, matching 1812 reference, three XDF choices and verification scripts |
 | Understand spark and fuel | [How the ECU uses its maps](docs/engine-control.md) · [main fuel map](docs/engine-control.md#main-fuel-map-at-low-load-and-high-rpm) · [load calculator](analysis/59F_HW303_Load.html) | Worked examples, input signals, interpolation, limits and internal state numbers |
 | Trace fuel map `0x46BA0` | [How the 59F selects a divisor](analysis/46BA0.md) · [chart](analysis/59F_1812_fuel_divisor.png) · [raw CSV](analysis/59F_1812_fuel_divisor.csv) | Throttle enrichment, feedback substitutions and speed intervention in the M3 1812 reference |
-| Compare injector sizes | [Pulse calculation and FIC 365 example](analysis/injectors/README.md) · [offline calculator and BIN check](analysis/injectors/Explorer.html) | See how MAP, rail pressure, voltage and short pulses affect the estimate. The 1808-0MZ layout remains unverified. |
+| Compare injector sizes | [Pulse calculation and FIC 365 example](analysis/injectors/README.md) · [offline calculator and BIN check](analysis/injectors/Explorer.html) | See how MAP, rail pressure, voltage and short pulses affect the estimate. See the [1808 pulse offsets](calibration/HW303_1808/README.md#injector-sizing). |
 | Estimate VE for Speeduino | [VE package](downloads/Speeduino_59F_VE.zip) · [guide](analysis/VE.md) · [interactive tables](analysis/59F_HW303_VE.html) · [24 × 12 CSV](analysis/59F_1812_VE.csv) | Inferred air filling for the 1812 M3 with a separate 16 × 16 Speeduino projection. No engine validation |
 | Explore lambda and spark for Speeduino | [Table package](downloads/Speeduino_59F_targets.zip) · [guide](analysis/speeduino/README.md) · [interactive viewer](analysis/speeduino/59F_Speeduino_targets.html) | Estimated lambda, alternative AFR and signed base ignition on the VE1 axes. Offline 1812 study only. |
 | Use TunerPro | [BIN and XDF guide](docs/tunerpro.md) | File pairings, byte order, signed values, axes and checks before editing a copy |
@@ -53,14 +56,14 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Identify a unit and log diagnostic data | [59F Lab 0.10](downloads/59F_Lab_0.10.zip) · [connection test](lab/0.10/README.md#optional-connection-test) | Extended ID, AlfaOBD log review, experimental fault scan and live data with CSV export |
 | Diagnose an apparent power-on-only reply | [Python ID check](downloads/59F_KWP_ID_1.0.zip) · [guide](lab/kwp-id/README.md) · [transcript analysis](bench/1808-0MZ-kwp-start.md) | The probe continued on a single zero. Compare valid 59F Lab frames, local echoes and line noise. ID only. |
 | Review the 0.5 KKL flash trial | [59F Lab 0.5](downloads/59F_Lab_0.5.zip) · [bench result](bench/1808-0MZ-lab05.md) · [reader design](lab/0.5/Flash_read.md) | The three physical runs ended before the header. Only the virtual serial test reached the two-pass calibration read. |
-| Decide whether to open the ECU | [HW303 sealed options](docs/memory.md#should-the-hw303-case-be-drilled) · [Battery and ignition switching](wiring/README.md#which-feed-does-the-programmer-switch) | I/O Terminal lists HW303 flash and EEPROM read/write over K-Line. The Decoder layout routes the two feeds to separate relays. A physical 1808-0MZ backup remains unverified. |
+| Decide whether to open the ECU | [HW303 sealed options](docs/memory.md#should-the-hw303-case-be-drilled) · [Battery and ignition switching](wiring/README.md#which-feed-does-the-programmer-switch) | I/O Terminal lists HW303 flash and EEPROM read/write over K-Line. The Decoder layout routes the two feeds to separate relays. The [FGTech exports](bench/1808-0MZ-fgtech.md) cover flash only. |
 | Compare existing reads | [Backup and programming guide](docs/memory.md) · [MPPS F006 vs FO06 and 59F support](docs/mpps-fo06.md) | Offline flash, EEPROM and Intel HEX file comparison in Lab |
 | Check reader output sizes | [304 vs 320 KiB and Galletto V54](analysis/motorcycle/README.md) · [Offline file checker](analysis/motorcycle/inspect_layout.py) | 59M and 5AM code matches, actual file offsets and limits of the Fiat comparison |
-| Find an image | [Firmware index](firmware/README.md) · [manifest](firmware/manifest.csv) · [12 motorcycle references](firmware/Motorcycle/README.md) | 34 distinct binary references with origin, sizes, identity fields and hashes |
+| Find an image | [Firmware index](firmware/README.md) · [manifest](firmware/manifest.csv) · [12 motorcycle references](firmware/Motorcycle/README.md) | 35 distinct binary images with origin, sizes, identity fields and hashes |
 | Run a bench experiment | [Bench59](bench/Bench59/README.md) | Signal generation and logging prototype with synthetic examples |
 | Check this repository | [Testing guide](docs/verification.md) · [download index](downloads/README.md) | Rebuild commands, test scope and package hashes |
 
-Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/archive/refs/heads/main.zip) or choose a smaller package above. For an interactive page, save the HTML locally and open it in a browser. GitHub's file viewer shows the source. For the 1812 study, extract the package and open `Explorer.html` in the extracted folder.
+Download the [whole repository](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/archive/refs/heads/main.zip) or choose a smaller package above. For an interactive page, save the HTML locally and open it in a browser. GitHub's file viewer shows the source. For the 1808 or 1812 study, extract the package and open `Explorer.html` in the extracted folder.
 
 ## What has been demonstrated
 

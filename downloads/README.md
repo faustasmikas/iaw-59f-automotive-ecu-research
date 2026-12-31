@@ -1,5 +1,7 @@
 # Download index
 
+**[Download the 1808-0MZ spare flash package](IAW59F_M3_HW303_1808-0MZ_research.zip)**. Includes the 320 KiB FGTech export for Fiat 55181132, matching research XDF, offline calibration explorer, comparison CSV and read-only file checker. [Evidence](../bench/1808-0MZ-fgtech.md) · [Instructions](../calibration/HW303_1808/README.md). No EEPROM or write procedure.
+
 [Download B29 RX 1.0 for ESP32-S3](59F_B29_RX_1.0.zip) · [Wiring and limitations](../bench/can/B29.md). Optional divider input for [Lab 0.10](59F_Lab_0.10.zip) on the measured bench. Scope first. Receive only. [Later physical recordings and validation](../bench/can/lab010/README.md).
 
 [Download 59F CAN study 1.2](59F_CAN_1.2.zip) and open `Explorer.html`. Compare the [three 1812 transmit messages](../analysis/can/Transmit.md) with two 1808 bench runs or import a 59F Lab 0.10 CSV locally. Includes the [DBC](../analysis/can/IAW59F_M3_HW303_1812.dbc), [ten populated records](../analysis/can/messages.csv), offline Hantek TXT checker, examples, [voltage captures](../bench/can/README.md), tests and guides. [Earlier 1.1](59F_CAN_1.1.zip) covers the initial Hantek study. [Original 1.0](59F_CAN_1.0.zip) predates the physical capture.

@@ -8,17 +8,17 @@ A **BIN** is a sequence of bytes. An **XDF** describes offsets, widths, signedne
 |---|---|---|
 | 59F.M3 HW303 1812-0MZ, 311,296 bytes | [71736339](../firmware/59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin) | [Research 0.9, raw with linked axes](../calibration/HW303_1812/IAW59F_M3_HW303_1812-0MZ.xdf) |
 | 59F.M3 HW023 3804-ML4, 262,144 bytes | [46820323](../firmware/Earlier_uploads/IAW59F_M3_HW023_3804-ML4_46820323.bin) | [v2.1, scaled labels](../calibration/HW023_VSS/HW023_3804ML4_units_v2_1.xdf) |
-| 59F.M3 HW303 1808-0MZ | [55181132 identified](../bench/1808-0MZ.md), no verified flash image | No verified definition here |
+| 59F.M3 HW303 1808-0MZ, 327,680 bytes | [55181132 spare](../firmware/59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin) | [320 KiB FGTech raw with linked axes](../calibration/HW303_1808/IAW59F_M3_HW303_1808-0MZ.xdf) · [guide](../calibration/HW303_1808/README.md) |
 
 Check the full SHA-256 against the [firmware inventory](../firmware/manifest.csv). One 256 KiB installer file has a similar name to the HW023 study target and a conflicting embedded hardware field. The link above selects the exact earlier upload.
 
-**Check the export layout before opening a map.** The HW303 1812 definition uses the 311,296-byte file. A 327,680-byte file could have a 16 KiB prefix and different filler. The [measured comparison](../analysis/motorcycle/README.md#galletto-v54-file-sizes) concerns a 5AM pair. Check [file markers](../analysis/motorcycle/inspect_layout.py), version and several independent landmarks on an actual 59F export. Keep the 1812 XDF separate from the unverified 1808 file layout.
+**Check the export layout before opening a map.** The HW303 1812 definition uses the 311,296-byte file. The [FGTech spare read](../bench/1808-0MZ-fgtech.md) uses 327,680 bytes with a 16 KiB prefix and different filler. Several calibration sections move by different amounts. Keep both files intact and use their own definitions.
 
 ## First inspection
 
 1. Extract the package. Keep an untouched copy of the exact reference image. Work on a second copy with an unambiguous name.
 2. In TunerPro choose **XDF → Select XDF**, then **File → Open Bin**. Choose the category view. Titles include hexadecimal file offsets.
-3. For HW303, open group 07 and search for `4440C`. The raw main spark table has 24 rows and 12 columns. Speed runs from 650 to 6,600 RPM and load from 1,000 to 9,000. The first cell is 120, the minimum is −70 and the final cell is 340. At `4A2A0` expect 6,500.
+3. For HW303, open group 07 and search for `4840E` on 1808 or `4440C` on 1812. The raw main spark table has 24 rows and 12 columns. Speed runs from 650 to 6,600 RPM and load from 1,000 to 9,000. The first cell is 120, the minimum is −70 and the final cell is 340. Expect 6,500 at `4E27E` on 1808 or `4A2A0` on 1812.
 4. For HW023, search for `38888` and `3E3EC`. Compare the displayed table to the [v2 explorer](../calibration/HW023_v2/Explorer.html) using the same display units. The [v2.1 notes](../calibration/HW023_VSS/VSS.md) correct 12 labels or descriptions. v2.1 keeps the existing offsets and scaling.
 5. If any identity, dimension, sign, axis or data check fails, close the file without saving and resolve the mismatch. To inspect without TunerPro, open the matching HTML explorer locally. Its data comes from the reference used to build it.
 

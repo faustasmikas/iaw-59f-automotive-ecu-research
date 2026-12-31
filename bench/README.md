@@ -1,5 +1,7 @@
 # Bench studies
 
+**[FGTech Galletto 4 spare ECU flash](1808-0MZ-fgtech.md)**. The two 320 KiB exports match. [1808 definition and viewer](../calibration/HW303_1808/README.md). ECU EEPROM is still outstanding.
+
 [Lab 0.10 simultaneous B29 and KKL recordings](can/lab010/README.md) show 0x701 and 0x0DD alternating on the isolated 59F. Includes the two sanitized CSVs, an interval plot and the startup gap analysis.
 
 [Paired CAN captures](can/README.md) support 50 kbit/s and B20 CANH, B29 CANL. The ECU repeats 0x0DD with no ACK. See [Lab 0.10](../lab/0.10/CAN.md) for the separate USB logger.

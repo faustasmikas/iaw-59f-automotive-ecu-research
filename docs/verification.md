@@ -1,5 +1,18 @@
 # Reproduce the checks
 
+## HW303 spare flash
+
+Run these checks in the repository root with Python 3.10+ and assertions enabled. The last line requires Python Playwright and Chromium. The verifier accepts both original paths as optional arguments.
+
+```sh
+python3 -B calibration/HW303_1808/verify.py
+python3 -B calibration/HW303_1808/build.py --check --package
+python3 -B calibration/HW303_1808/test.py
+python3 -B calibration/HW303_1808/test.py --ui
+```
+
+The [320 KiB export](../bench/1808-0MZ-fgtech.md) is archived once. The [generator](../calibration/HW303_1808/build.py) compares byte spans and ST10 references with the 1812 study. Omit `--check` to regenerate outputs. The independent tests decode every XDF object from both BINs, verify linked axes and check the browser's comparison, CSV and ID handling. File checks cannot certify physical memory coverage, ECU operation or TunerPro compatibility.
+
 These are offline checks against the distributed reference files. Run from a fresh checkout with Python 3.10 or later. No ECU, network or serial connection is needed for the repository scan.
 
 ## HW303 CAN interpretation

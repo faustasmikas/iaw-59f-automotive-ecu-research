@@ -6,7 +6,7 @@
 
 **For a first offline comparison**, the most convenient adjustment is the 16-word **Pulse gain by battery voltage** curve. In TunerPro, open [the 1812 XDF](../../calibration/HW303_1812/IAW59F_M3_HW303_1812-0MZ.xdf) and choose group **14 Injector pulse and phase**. All 16 raw words at `0x485D2` are 1,000. The firmware divides by 1,000 after multiplying. Scaling every point together changes the slope without rescaling the two additions. This is a proposed use of a verified multiplier. The factory's injector characterization procedure is unknown.
 
-> This page uses the 304 KiB [M3 HW303 1812-0MZ reference](../../firmware/59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin), Fiat 71736339, of unknown modification history. The bench ECU identifies as **M3 HW303 1808-0MZ, Fiat 55181132**. We have no readback confirming its offsets. Do not write the example values or load the 1812 file into the 1808 ECU. No physical injector or running-engine test was performed.
+> This page uses the 304 KiB [M3 HW303 1812-0MZ reference](../../firmware/59F/304KiB/IAW59F_M3_HW303_1812-0MZ_71736339.bin), Fiat 71736339, of unknown modification history. The bench ECU identifies as **M3 HW303 1808-0MZ, Fiat 55181132**. Two matching [320 KiB spare exports](../../bench/1808-0MZ-fgtech.md) now confirm the [1808 pulse offsets](../../calibration/HW303_1808/README.md#injector-sizing). The gain on that file is at `0x4C5B2`. Do not write the example values or load the 1812 file into the 1808 ECU. No physical injector or running-engine test was performed.
 
 ## How much shorter should the pulse be?
 

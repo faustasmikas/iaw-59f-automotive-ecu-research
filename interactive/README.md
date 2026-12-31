@@ -1,6 +1,6 @@
 # Interactive 59F tools
 
-**[Download the fourteen offline tools in one ZIP](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip)** · [Repository home](../README.md)
+**[Download the fifteen offline tools in one ZIP](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip)** · [Repository home](../README.md)
 
 Extract the ZIP and open **`index.html`**. Keep the `pages` folder next to it. If you already have the full repository, open [`interactive/index.html`](index.html) directly from your local copy. Both versions work offline without installing anything.
 
@@ -15,7 +15,8 @@ GitHub shows HTML source in its file viewer. To use just one tool, follow its li
 | **[Injector flow and pulse width](../analysis/injectors/Explorer.html)** | Compare gain, pressure compensation and pulse limits on 1812. Inspect [FIC 365 offsets](../analysis/injectors/README.md) at 3.0 and 3.5 bar or check a local 59F or 5AF BIN for the lookup code. |
 | **[Volumetric efficiency](../analysis/59F_HW303_VE.html)** | Explore the 24 × 12 estimate and download a separate provisional Speeduino 16 × 16 VE1 table. Read [assumptions](../analysis/VE.md) first. |
 | **[Lambda and base ignition](../analysis/speeduino/59F_Speeduino_targets.html)** | Compare fuel divisor, estimated lambda, AFR and spark. Export Speeduino tables after checking the [assumptions](../analysis/speeduino/README.md). |
-| [HW303 calibration explorer](../calibration/HW303_1812/Explorer.html) | Search the 1,441 entries in the M3 1812 study and export tables. |
+| **[HW303 1808 spare explorer](../calibration/HW303_1808/Explorer.html)** | Check the 320 KiB FGTech export, compare 1,403 entries with 1812 or open [injector gain](../calibration/HW303_1808/Explorer.html#4C5B2) and [coil dwell](../calibration/HW303_1808/Explorer.html#4D2FA). |
+| [HW303 1812 calibration explorer](../calibration/HW303_1812/Explorer.html) | Search the 1,441 entries in the compact M3 1812 study and export tables. |
 | [HW303 variant comparison](../analysis/HW303_comparison.html) | Compare M2, M3, M5 and M7 at the same map positions. |
 | [HW303 checksum comparison](../calibration/HW303_checksum/HW303_checksum.html) | Inspect two local files using the experimental read-only calculation. |
 | [HW023 calibration explorer v2](../calibration/HW023_v2/Explorer.html) | Inspect 3804-ML4 maps, switch units and follow the load calculation. |
@@ -28,7 +29,7 @@ The offline menu also jumps straight to spark, fuel, load and RPM thresholds in 
 For the HW303 **main fuel map**, choose **Fuel** on the menu or **Fuel divisor** inside the explorer. Search for `46BA0` to find the same grid. The [low-load example](../docs/engine-control.md#main-fuel-map-at-low-load-and-high-rpm) explains the direction of change and when the ECU skips this lookup.
 
 > [!WARNING]
-> This AI-assisted research may contain errors. The HW303 explorer uses **1812-0MZ**. The project donor is **1808-0MZ** and has no verified read here. Check the [project warning](../README.md) before relying on any result.
+> This AI-assisted research may contain errors. The **1808-0MZ spare** and **1812-0MZ installer** have different calibration offsets. Check the [project warning](../README.md) before relying on any result.
 
 ## 59F Lab
 

@@ -201,6 +201,7 @@ def check_locator(page):
     page.click('#locate summary')
     expected = {
         # Voltage reader, voltage gain, pressure gain, battery axis, normal floor.
+        '18080MZ':(0x1EFFE,0x4C5B2,0x4C3CE,0x4E680,0x4C3A8),
         '180806B':(0x1AFFE,0x485B2,0x483CE,0x4A680,0x483A8),
         '19CCW29':(0x1B026,0x485D8,0x483F4,0x4A826,0x483CE),
         '19BAW34':(0x1AFCC,0x485D4,0x483F0,0x4A814,0x483CA),
@@ -235,13 +236,13 @@ def check_locator(page):
     num = 0
     with (ROOT/'firmware/manifest.csv').open(encoding='utf-8-sig',newline='') as f:
         for row in csv.DictReader(f):
-            if row['bin_path'].startswith(('59F/304KiB/','5AF/')):
+            if row['bin_path'].startswith(('59F/304KiB/','59F/320KiB/','5AF/')):
                 data = (ROOT/'firmware'/row['bin_path']).read_bytes()
                 assert sha256(data).hexdigest() == row['sha256']
                 verify(data,row['software_text'])
                 num += 1
-    assert num == 8
-    verify(bytes(0x4000)+rom.buf,'18120MZ',0x4000)  # Synthetic placement, no real 320 KiB Fiat read.
+    assert num == 9
+    verify(bytes(0x4000)+rom.buf,'18120MZ',0x4000)  # Additional synthetic 1812 layout.
     # A non-unity table must be reported from its pointer, not from pattern-matching 1000s.
     trial = bytearray(rom.buf)
     struct.pack_into('<H',trial,0x485D2,833)
@@ -260,7 +261,7 @@ def check_locator(page):
     invalid[0x1C000:0x1C200] = rom.buf[0x1AFA2:0x1B1A2]
     assert 'Multiple matches' in select(bytes(invalid),False)
     verify(rom.buf,'18120MZ')
-    print('Local BIN input checked on eight references, synthetic layout and rejection cases.')
+    print('Local BIN input checked on nine references including the 1808 spare, synthetic layout and rejection cases.')
 
 
 def check_offset_grid():

@@ -74,15 +74,16 @@ The [local BIN check](Explorer.html#locate) examines only a selected 304 KiB lay
 | Reference checked | Voltage gain | Voltage add | Pressure gain | Signed add | Voltage axis | Ordinary floor |
 |---|---|---|---|---|---|---|
 | 59F M2, M3, M5, M7 HW303 1812 | 485D2 | 48406 | 483EE | 48426 | 4A6A2 | 483C8 |
+| 59F M3 HW303 1808-0MZ, 320 KiB FGTech spare | 4C5B2 | 4C3E6 | 4C3CE | 4C406 | 4E680 | 4C3A8 |
 | 59F M1 HW304 1808-06B | 485B2 | 483E6 | 483CE | 48406 | 4A680 | 483A8 |
 | 5AF N8 HW306 19CC-W29 | 485D8 | 4840C | 483F4 | 4842C | 4A826 | 483CE |
 | 5AF P3 HW303 19BA-W34 | 485D4 | 48408 | 483F0 | 48428 | 4A814 | 483CA |
 | 5AF SP HW607 20B8-W6F | 485D6 | 4840A | 483F2 | 4842A | 4A8AC | 483CA |
 
-All eight references have 16 unity voltage gains. Their pressure curves need not match. On M1 the helper used for the voltage curves includes sign extension and `48406` contains a signed pressure addition. Its `485D2` begins 100, 2,000. **M1 1808-06B cannot supply M3 1808-0MZ offsets.** A main-program match also cannot identify the original calibration in a file assembled from multiple sources.
+All nine references have 16 unity voltage gains. Their pressure curves need not match. On M1 the helper used for the voltage curves includes sign extension and `48406` contains a signed pressure addition. Its `485D2` begins 100, 2,000. **M1 1808-06B cannot supply M3 1808-0MZ offsets.** A main-program match also cannot identify the original calibration in a file assembled from multiple sources.
 
 The earlier Motorola M3 HW023 3804-ML4 contains the same six arrays as M3 1812, read as big-endian words. Its pressure axis, gain and addition are at `3A1CE`, `3A1E6` and `3A21E`. Voltage axis, gain and addition are at `3DFC6`, `3A3CA` and `3A1FE`. These data comparisons are separate from ST10 code matching.
 
 The checks in [check.py](check.py) compare the reference file hashes with the [repository inventory](../../firmware/manifest.csv) for reproducibility. The signed and unsigned 1D interpolators and axis locator use a limited instruction interpreter. The pressure replay substitutes the arithmetic of `35430`, `35500` and `35804`. The pulse replay substitutes positive integer multiplication and division for `35A64`, restricting the product to the direct non-overflowing division range. Replay starts with supplied state. The early fuel path and later scheduler are contextual traces, outside that replay.
 
-The 320 KiB test uses a **synthetic placement** of the reference. Actual Fiat read layouts, identification and completeness need independent checks. Failing to match means the specific pattern is absent or ambiguous. A successful match does not establish a correct checksum, a usable backup, a verified tune or authorization to flash a controller.
+The scanner now checks the [actual spare 320 KiB file](../../calibration/HW303_1808/README.md#injector-sizing) alongside a synthetic 320 KiB placement of the 1812 reference. The spare has the same pulse arrays and different code addresses. Other file layouts still need independent checks. Failing to match means the specific pattern is absent or ambiguous. A successful match does not establish a correct checksum, a usable backup, a verified tune or authorization to flash a controller.

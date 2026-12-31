@@ -1,5 +1,7 @@
 # How the 59F uses the calibration
 
+**For the actual [320 KiB spare read](../bench/1808-0MZ-fgtech.md)** use the [1808 map and pulse offsets](../calibration/HW303_1808/README.md). Examples labelled 1812 below retain their original file addresses.
+
 The two Fiat studies follow the same broad signal path. Their files use different processors, byte order and offsets. All addresses below are hexadecimal **file offsets** for the listed input. RAM names in the state section describe runtime variables. Each table shape is **rows × columns**.
 
 ## From the sensors to a cell
@@ -46,11 +48,11 @@ At 75 kPa the speed is exactly on a breakpoint. Only two load cells contribute. 
 
 The [1812 pulse trace](../analysis/injectors/README.md) separates the mixture request from the gain and offsets used to drive the injector. A fixed rail gauge pressure gives a larger differential across the injector as MAP drops. The firmware indexes two curves with a reference-minus-manifold pressure signal. The voltage gain at `0x485D2` multiplies the request before the signed pressure addition, minimum pulse checks and voltage addition. No injector flow constant in cc/min has been established.
 
-The [offline calculator](../analysis/injectors/Explorer.html) compares 3.0 and 3.5 bar gauge examples using FIC 365 data. Its local BIN check identifies candidate offsets by following known instruction patterns. The actual M3 1808-0MZ has no confirmed match yet.
+The [offline calculator](../analysis/injectors/Explorer.html) compares 3.0 and 3.5 bar gauge examples using FIC 365 data. Its local BIN check identifies candidate offsets by following known instruction patterns. The [M3 1808 spare](../calibration/HW303_1808/Explorer.html#4C5B2) has its unity voltage gain at `0x4C5B2`.
 
 ## Main fuel map at low load and high RPM
 
-In the HW303 **1812-0MZ** [explorer](../calibration/HW303_1812/Explorer.html#46BA0), click **Fuel divisor** or search for `46BA0` in **11 Fuel calculation**. The full title is **Main fuel divisor by calculated load and RPM**. The offset and behavior have not been verified on the project's **1808-0MZ**.
+In the HW303 **1812-0MZ** [explorer](../calibration/HW303_1812/Explorer.html#46BA0), click **Fuel divisor** or search for `46BA0` in **11 Fuel calculation**. The full title is **Main fuel divisor by calculated load and RPM**. The 1808 spare has the [same raw grid at `0x4ABA2`](../calibration/HW303_1808/Explorer.html#4ABA2). The complete running strategy still needs validation.
 
 The first three columns are calculated load **1,000, 1,500 and 2,000**. All 72 cells in those columns contain **1,000** across the 24 RPM rows, including 5,000, 5,100, 5,300, 5,600, 5,900, 6,200 and 6,600 RPM. Their flat appearance can make this grid easy to overlook. The pressure multiplier at `497E2` affects the calculated load used for both spark and fuel. Changing it can move both lookups.
 

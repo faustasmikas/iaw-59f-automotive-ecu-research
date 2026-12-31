@@ -121,7 +121,15 @@ def check_bench_identity():
                   and block[11:22] != fields[11:22], name + " secondary hardware conflict")
         else:
             check(block[:44] == fields + iso[:2], name + " partial secondary ID match")
-    COUNTS["bench identity comparisons"] = 4
+    spare = (root / "59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin").read_bytes()
+    check(len(spare) == 0x50000 and spare[0x47F8D:0x47F92] == iso
+          and spare[0x47F96:0x47F9D] == b"18080MZ" and spare[0x47FA4:0x47FAC] == b"55181132"
+          and spare[0x47FB8:0x47FC3] == b"IAW59FHW303" and spare[0x47FC8:0x47FCD] == b"59FM3"
+          and spare[0x8000:0x18000] == b"\xff"*0x10000, "FGTech spare identity and layout")
+    check((sum(spare[:0x8000])+sum(spare[0x18000:])) & 65535 == 0x7214
+          and spare[0x47F86:0x47F8A] == bytes.fromhex("72 14 8D EB")
+          and spare[0x47FB0:0x47FB4] == bytes.fromhex("14 72 EB 8D"), "FGTech range sum")
+    COUNTS["bench identity comparisons"] = 5
 
 
 for directory in ("downloads", "firmware", "calibration/HW303_1812", "calibration/HW023_v2"):
@@ -132,13 +140,24 @@ for row in inventory:
     raw = (ROOT / "firmware" / row["bin_path"]).read_bytes()
     check(int(row["bytes"]) == len(raw) and row["sha256"] == digest(raw), row["bin_path"])
     firmware.add(digest(raw))
-check(len(inventory) == len(firmware) == 34, "firmware inventory")
+check(len(inventory) == len(firmware) == 35, "firmware inventory")
 check_bench_identity()
 COUNTS["firmware images"] = len(firmware)
 check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").rglob("*.bin")}
       == {r["bin_path"] for r in inventory}, "all BINs indexed")
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
+    if p.name == "IAW59F_M3_HW303_1808-0MZ_research.zip":
+        stem = "IAW59F_M3_HW303_1808-0MZ"
+        folder = ROOT / "calibration/HW303_1808"
+        files = [folder / n for n in ("README.md", "verify.py", "Explorer.html",
+                                       "Crosswalk.csv", stem+".xdf")]
+        files.append(ROOT / "firmware/59F/320KiB" / (stem+"_55181132.bin"))
+        expected = {stem+"/"+f.name:digest(f.read_bytes()) for f in files}
+        manifest = "".join(f"{digest(f.read_bytes())}  {f.name}\n" for f in sorted(files,key=lambda x:x.name))
+        expected[stem+"/SHA256SUMS.txt"] = digest(manifest.encode())
+        check(entries == expected, "1808 package files and manifest")
+        COUNTS["1808 spare packages"] += 1
     COUNTS["archives"] += 1
     if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip", "59F_Lab_0.10.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
@@ -175,14 +194,15 @@ for p in (ROOT / "downloads").glob("*.zip"):
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 27 and COUNTS["B29 bench packages"] == 1 and COUNTS["Lab binaries"] == 22 and COUNTS["KWP ID packages"] == 1
+check(COUNTS["archives"] == 28 and COUNTS["1808 spare packages"] == 1
+      and COUNTS["B29 bench packages"] == 1 and COUNTS["Lab binaries"] == 22 and COUNTS["KWP ID packages"] == 1
       and COUNTS["CAN study packages"] == 1
       and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9", "0.10")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
     check(ET.parse(p).getroot().tag == "XDFFORMAT", p)
     COUNTS["XDFs"] += 1
-check(COUNTS["XDFs"] == 10, "XDF inventory")
+check(COUNTS["XDFs"] == 11, "XDF inventory")
 for p in ROOT.rglob("*.md"):
     if ".git" in p.parts:
         continue

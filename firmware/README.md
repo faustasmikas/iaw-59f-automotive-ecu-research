@@ -2,11 +2,11 @@
 
 [Original 22 BINs](../downloads/IAW_Flash_BIN.zip) · [12 additional motorcycle BINs](Motorcycle/README.md) · [59F subset](../downloads/IAW_59F_BIN.zip) · [Full manifest](manifest.csv) · [SHA-256 checks](SHA256SUMS.txt)
 
-Each file is a comparison input. No file is a verified read of the 1808-0MZ M3 donor. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
+**[Spare 1808-0MZ flash](59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin)** · [FGTech read evidence](../bench/1808-0MZ-fgtech.md) · [Matched XDF and explorer](../calibration/HW303_1808/README.md). Two identical spare ECU flash files are archived once at the original 320 KiB size. No separate donor read or ECU EEPROM is included. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
 
 The [bench identification](../bench/1808-0MZ.md) shows why a single match can mislead. The 1812 M3 shares the tested ECU's ISO code. Two mixed-ID files contain the correct 1808 software, part, hardware and family in a secondary block, but their ISO and primary identity fields conflict.
 
-The current library has **34 distinct images**. The [motorcycle supplement](Motorcycle/README.md) adds four 59M and eight 5AM references. The [file comparison](../analysis/motorcycle/README.md) identifies a 320 KiB counterpart to an earlier 304 KiB 5AM file. Exact hardware remains unknown on files with blank hardware fields.
+The current library has **35 distinct images**. The [motorcycle supplement](Motorcycle/README.md) adds four 59M and eight 5AM references. The [file comparison](../analysis/motorcycle/README.md) identifies a 320 KiB counterpart to an earlier 304 KiB 5AM file. Exact hardware remains unknown on files with blank hardware fields.
 
 The original collection below contains 17 distinct installer references, three mixed-ID working files and two earlier comparison images. Duplicate installer entries were consolidated by content. The original source member names remain in the manifest. The installer applications are excluded. Folders marked uncertain or mixed retain the identification ambiguity.
 
