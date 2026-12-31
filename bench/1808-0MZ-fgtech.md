@@ -1,5 +1,7 @@
 # FGTech Galletto 4 · spare 59F.M3 HW303
 
+**[Later transfer evidence](1808-0MZ-kline.md)** confirms that a third matching export can be reproduced from 256 KiB of KKL-captured response data and 64 KiB of FF padding. The initial comparison below covers the first two files.
+
 **The two supplied flash exports match at every byte.** The owner identified both as reads of the personal spare with FGTech Galletto 4. Each is **327,680 bytes** (320 KiB). The file offset range is `0x00000–0x4FFFF`. The archive retains one exact copy with a descriptive `.bin` name.
 
 [Original bytes](../firmware/59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin) · [Research package](../downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [Definition and evidence](../calibration/HW303_1808/README.md) · [Open the spare calibration](../calibration/HW303_1808/Explorer.html)

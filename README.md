@@ -8,7 +8,7 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
-**[59F Lab K-Line listener 1.0](downloads/59F_Lab_KLine_1.0.zip)** · [Quick start](lab/KLine_1.0/README.md) · [One-way tap and scope checks](lab/KLine_1.0/TAP.md). Separate receive-only program for observing the short Galletto model check and recording a long bench session. Requires a verified one-way connection. Tested on saved Lab traces and a virtual serial port. No Galletto trace yet.
+**[59F Lab K-Line listener 1.1](downloads/59F_Lab_KLine_1.1.zip)** · [Open an existing recording](lab/KLine_1.1/README.md) · [Physical Galletto capture](bench/1808-0MZ-kline.md). At 10,400 baud the KKL recorded 256 KiB of payload. With 64 KiB of FF padding it reproduces the 320 KiB spare export exactly. The listener now recognizes Galletto's ID exchange. Galletto still controls the read.
 
 **[Spare ECU flash · 1808-0MZ](bench/1808-0MZ-fgtech.md)** — two FGTech Galletto 4 exports match byte for byte. The 320 KiB file identifies as HW303, Fiat 55181132. Its range sum and both stored words are `0x7214`. [Download the BIN, matching XDF and offline explorer](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [1808 map guide](calibration/HW303_1808/README.md).
 

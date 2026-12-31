@@ -1,5 +1,16 @@
 # Reproduce the checks
 
+## K-Line listener 1.1
+
+See the [physical capture study](../bench/1808-0MZ-kline.md) and [build notes](../lab/KLine_1.1/README.md#build-and-verification). Set `KLINE_SESSION_ZIP` to the absolute path of the original private nine-session archive for the optional hardware-log cases. The archive is excluded from GitHub. From the repository root run
+
+```sh
+(cd lab/KLine_1.1/source && go test -count=1 -v ./... && go vet ./... && GOOS=windows go vet ./...)
+python3 -B lab/KLine_1.1/test_ui.py
+```
+
+The private cases compare timed replay with file-only review, verify all five ID matches, reconstruct the spare from the long trace and compare it with the same-session file. Truncation, a bad frame checksum and changed payload with a corrected frame checksum must all block export. The browser test downloads the reconstructed file locally and compares every byte. No real device is required.
+
 ## K-Line listener 1.0
 
 See the [listener build guide](../lab/KLine_1.0/README.md#build-and-verification). From the repository root on Linux amd64 run

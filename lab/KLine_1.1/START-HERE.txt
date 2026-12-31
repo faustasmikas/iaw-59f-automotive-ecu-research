@@ -1,0 +1,41 @@
+59F Lab   |   K-Line listener 1.1   |   Windows x64 and Linux amd64
+
+This is experimental AI-generated software. Check your wiring independently.
+Use at your own risk. You are responsible for damage or data loss.
+
+Already have a log? Extract the ZIP and open the listener without any cable.
+Select Open stream.raw. The 592-byte file shows four confirmed spare IDs.
+The 377,692-byte file can recreate the verified 320 KiB Galletto export.
+Only the exact spare digest enables Save. No new recording is required.
+
+This companion can only listen. There is no ECU query or flash command.
+Use Galletto as the sole tester on the isolated 59F.M3 HW303 bench.
+Read README.md before connecting hardware. It opens in Notepad.
+
+  1. Use a verified one-way tap between ECU B16 and KKL OBD 7.
+     Do not put an unmodified KKL directly in parallel if silence is required.
+     A driver or the stock output circuit can affect the line without software TX.
+     See TAP.md for a bench circuit and Hantek checks.
+
+  2. Extract everything to a local writable folder. Keep the PC awake.
+     Close normal 59F Lab and all other programs using the KKL.
+     On Windows run 59F-KLine-Windows-x64.exe and leave its console open.
+     If no browser appears, copy the complete local URL from the console.
+
+  3. Select the KKL port, previously COM3 (FTDI 0403:6001). Verify it again.
+     Choose 10400 baud initially. Confirm hardware isolation if verified.
+     Click Start listening, then click Galletto's ECU model button.
+
+  4. Wait for the model check to finish. Look for "Model request" and
+     "Spare ECU reply   Confirmed". Bytes alone do not prove an ID request.
+     If either check fails, Stop & save the short session for inspection.
+     A different command or rate is possible. No timeout or automatic retry.
+
+  5. On a match, click Mark read start and wait for "Recording read".
+     Start Read in Galletto. Watch Bytes saved and After marker increase.
+     The rate stays fixed and may stop matching if Galletto changes speed.
+     Once Galletto finishes, wait for the byte count to settle. Stop & save.
+
+Keep stream.raw, timeline.jsonl and summary.json together in 59F-Lab-logs
+beside the executable. Treat all files as private. This is a shared-wire
+serial trace, not an ECU backup. A saved log can contain sensitive data.

@@ -1,5 +1,7 @@
 # Download index
 
+**[59F Lab K-Line listener 1.1](59F_Lab_KLine_1.1.zip)** · [Open a saved stream](../lab/KLine_1.1/README.md) · [Bench evidence](../bench/1808-0MZ-kline.md). Fixed the Galletto model indicator and added local review of existing captures. Exports only an exact spare file match. Windows x64, Linux amd64, source and tests.
+
 **[59F Lab K-Line listener 1.0](59F_Lab_KLine_1.0.zip)** · [Run the listener](../lab/KLine_1.0/README.md) · [Hardware precautions](../lab/KLine_1.0/TAP.md). Windows x64, Linux amd64, source and tests. Log the Galletto model check before marking the long read. Use a one-way tap and keep recordings private.
 
 **[Download the 1808-0MZ spare flash package](IAW59F_M3_HW303_1808-0MZ_research.zip)**. Includes the 320 KiB FGTech export for Fiat 55181132, matching research XDF, offline calibration explorer, comparison CSV and read-only file checker. [Evidence](../bench/1808-0MZ-fgtech.md) · [Instructions](../calibration/HW303_1808/README.md). No EEPROM or write procedure.

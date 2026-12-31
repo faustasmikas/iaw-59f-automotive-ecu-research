@@ -2,22 +2,22 @@
 
 If you just received a spare ECU or a KKL cable, start with the [first connection checklist](first-connection.md).
 
-**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) and [two Lab 0.9 trials](../bench/1808-0MZ-lab09.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. The owner subsequently supplied [two matching FGTech Galletto 4 exports from the spare](../bench/1808-0MZ-fgtech.md). Their size is 320 KiB and the range sum matches both stored copies. No ECU EEPROM or separate donor backup has been supplied. The 1812 installer image cannot recover the contents of an individual ECU.
+**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) and [two Lab 0.9 trials](../bench/1808-0MZ-lab09.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. The owner subsequently supplied [two matching FGTech Galletto 4 exports](../bench/1808-0MZ-fgtech.md) and [a third with the same-session KKL trace](../bench/1808-0MZ-kline.md). Their size is 320 KiB and the range sum matches both stored copies. No ECU EEPROM or separate donor backup has been supplied. The 1812 installer image cannot recover the contents of an individual ECU.
 
 ## First priority for 59F Lab
 
-Read both memories from the same **59F.M3 HW303 1808-0MZ** without first altering its contents. The project now has a reference flash file from the spare as well as a working KKL diagnostic connection. Lab still needs an independently supported read method. No FGTech transfer capture has been supplied.
+Read both memories from the same **59F.M3 HW303 1808-0MZ** without first altering its contents. The project now has a reference flash file from the spare as well as a working KKL diagnostic connection. Lab still needs an independently supported read method. A [same-session FGTech export and KKL recording](../bench/1808-0MZ-kline.md) establish complete passive reception for the observed file layout.
 
 | Memory | Evidence so far | Next step with the existing setup |
 |---|---|---|
-| Flash | [Two matching 320 KiB FGTech exports](../bench/1808-0MZ-fgtech.md) from the spare. Lab itself received zero data bytes in five trials. | Preserve both originals and the FF interval. Compare future reads by range. Keep donor data separate. Skip identical KKL trials. |
+| Flash | [Three matching 320 KiB FGTech exports](../bench/1808-0MZ-kline.md). Lab received zero data bytes in five active diagnostic trials. | Preserve the originals and the FF interval. Compare future reads by range. Keep donor data separate. Skip identical KKL trials. |
 | ECU EEPROM | The vendor lists 95160. The [Decoder file review](../lab/0.3/Decoder_Evidence.md#decoder-v55-file-handling) found a local save routine. No capture establishes that it received ECU EEPROM data. | Check candidate readers for a separate, non-erasing ECU EEPROM operation. The [5AF example](../lab/0.3/ST10_compatibility.md) changes ECU flash before reading and is unsuitable for a first backup. |
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.
 
 ### Observing the FGTech session
 
-The [K-Line listener](../lab/KLine_1.0/README.md) records the existing Galletto connection through a [verified one-way tap](../lab/KLine_1.0/TAP.md). Start with Galletto's short ECU model check. The recognizer relies on the [59F Lab ID exchange](../bench/1808-0MZ-kwp-start.md), which has yet to be verified for Galletto. Save just the short run if the request or spare reply is missing. A fixed-rate trace can miss data if the speed changes. Keep raw traffic private. The trace is separate from the [two 320 KiB exports](../bench/1808-0MZ-fgtech.md) and establishes no EEPROM coverage.
+The [K-Line listener 1.1](../lab/KLine_1.1/README.md) recognizes both full ID replies, including the Galletto exchange that version 1.0 treated as generic. The [existing 10,400 baud recording](../bench/1808-0MZ-kline.md) reproduces the third 320 KiB export from 256 KiB of received payload and a 64 KiB FF gap. No further capture or rate sweep is needed. A one-wire recording cannot establish power switching or prove that a KKL could initiate a transfer. Keep the raw files private. No ECU EEPROM coverage was identified.
 
 ### Explicit normal session in Lab 0.9
 
@@ -43,10 +43,10 @@ The [Lab 0.8.1 pin 7 captures](../bench/1808-0MZ-lab081.md) resolve the two high
 
 ### Next flash read on the spare
 
-The owner has already provided two matching FGTech files. The following steps concern an independent **59F Lab** implementation. A further FGTech read is unnecessary for file comparison.
+The owner has already provided three matching FGTech files. The following steps concern an independent **59F Lab** implementation. A further FGTech read is unnecessary for file comparison.
 
 1. **Resolve the interface first.** The missing piece is a documented, non-erasing flash read for HW303 that 59F Lab can use. Check whether it works through a generic KKL COM port or a supported vendor API. A K-Line listing identifies the wire. The [I/O Terminal listing](#io-terminal-on-hw303) requires its own interface. No reviewed source confirms the equivalent operation for a stock KKL on `18080MZ`.
-2. **Test a new method offline.** Use a documented successful response to check the returned length, range and integrity. Replay the saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 and 0.7 handle the recorded refusal. Repeating that request on the spare adds no evidence.
+2. **Test a new method offline.** The listener now verifies the observed FGTech data records from a saved stream. Check the returned length, range and integrity independently for any new method. Replay the saved refusals and a truncated response. Lab must stop without exporting a BIN in both failure cases. Lab 0.6 and 0.7 handle the recorded refusal. Repeating that request on the spare adds no evidence.
 3. **Prove one physical read.** On the matching spare, identify the ECU again. If the supported method permits partial reads, read a small documented block containing identifiable firmware data twice and compare it with the live ID. If it only offers a full read, preserve the complete original export. Stop if the tool requires an erase or a replacement application before it can read.
 4. **Verify coverage separately.** Compare two independent full reads of the same ECU. Require an explanation of the returned flash regions, omissions and padding. Keep a calibration-only result labelled partial. Test EEPROM separately.
 
@@ -56,7 +56,7 @@ The owner has already provided two matching FGTech files. The following steps co
 |---|---|---|
 | K-Line identification | A response with identification fields and a session log | [Confirmed on one physical 1808-0MZ](../bench/1808-0MZ.md). Lab 0.3 also decoded the saved trace offline |
 | Read fault codes or live data | Diagnostic responses and timed samples | [Lab 0.4 on one stationary 1808](../bench/1808-0MZ-lab04.md) read eight faults and ten live channels. These responses provide no flash or EEPROM coverage. |
-| Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 and 0.9 received zero bytes in five trials. [FGTech separately produced two matching exports](../bench/1808-0MZ-fgtech.md). Lab still needs a supported read method. |
+| Read flash | Program and/or calibration bytes with defined coverage | Lab 0.5 and 0.9 received zero bytes in five trials. [FGTech separately produced three matching exports](../bench/1808-0MZ-kline.md). Lab still needs a supported read method. |
 | Read ECU EEPROM | Persistent data specific to the target | [I/O Terminal lists 95160](#io-terminal-on-hw303) for HW303. No physical EEPROM read on this donor. |
 | Check an existing file | Length, hash, byte differences and format warnings | Lab 0.2–0.9. Versions 0.3–0.9 include addressed Intel HEX |
 | Write or restore | A verified transfer to a specified memory region | No version of 59F Lab performs this |

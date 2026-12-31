@@ -33,7 +33,7 @@ For the HW303 **main fuel map**, choose **Fuel** on the menu or **Fuel divisor**
 
 ## 59F Lab
 
-For **[K-Line listener](../lab/KLine_1.0/README.md)**, extract the [listener ZIP](../downloads/59F_Lab_KLine_1.0.zip) and launch the K-Line executable. Use a verified [one-way tap](../lab/KLine_1.0/TAP.md). Keep active diagnostic apps off this KKL port.
+For **[K-Line listener](../lab/KLine_1.1/README.md)**, extract the [listener ZIP](../downloads/59F_Lab_KLine_1.1.zip) and launch the K-Line executable. Offline file review needs no connection. For listening use a verified [one-way tap](../lab/KLine_1.1/TAP.md). Keep active diagnostic apps off this KKL port.
 
 The Lab screens use a local application server. For **[CAN + OBD](../lab/0.10/CAN.md)** extract [59F Lab 0.10](../downloads/59F_Lab_0.10.zip) and follow its [launch instructions](../lab/0.10/README.md#start-here). The TJA1050 is unsuitable for the measured split idle voltages.
 
