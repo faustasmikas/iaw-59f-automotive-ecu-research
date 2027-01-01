@@ -34,6 +34,22 @@ For **standalone KKL operation**, Lab needs a documented read procedure supporte
 
 For either option, confirm that reading requires no erase or prior write. Verify actual returned ranges against the [spare export](../bench/1808-0MZ-kline.md) with its padding accounted for separately. ECU EEPROM needs separate evidence. This review used documentation and existing results only. No new ECU session was run.
 
+### Python flash interface review
+
+**The supplied Python interface cannot initiate a physical read.** The owner supplied a single file for 59F.M3 HW303, software `18080MZ`, Fiat 55181132. Static analysis of that file (SHA-256 `a10a5fecd77bd744f96de8d8accc901ed9decd652d3ba51f6e1a08cdddca0967`) found three Python `typing.Protocol` classes. All 22 method bodies consist solely of an ellipsis. The file imports only standard Python type and data helpers. It includes timing defaults, service numbers and data structures, with no executable connection to a reader.
+
+| Interface | Methods declared | Implemented | Missing capability |
+|---|---:|---:|---|
+| `KklPhyDriver` | 9 | 0 | Serial I/O and line control |
+| `KLineCodec` | 4 | 0 | Encoding, reply validation and echo handling |
+| `Iaw59fFlashWireApi` | 9 | 0 | Starting an authorized read and returning flash data |
+
+The two read declarations at lines 105–106 have no code that returns bytes. The earlier declarations expect the caller to supply access and session functionality. Installing a serial library cannot supply the ECU-specific implementation.
+
+The [five physical Lab attempts](../bench/1808-0MZ-lab09.md) returned `7F 23 11` in the tested diagnostic sessions. That result applies to those requests. Both [second-spare recordings](../bench/spare2/README.md) independently reproduce the image from 256 KiB of replies and 64 KiB of padding. Galletto initiated the reads. The recordings demonstrate passive reception and file construction. They cannot establish that this Python interface can start a new transfer.
+
+A useful integration input would be a working HW303 read implementation or a documented, authorized programmer API or CLI that starts a live read, handles access and reports the returned ranges. Check whether it requires dedicated hardware. No additional passive capture or repeat of the refused request is needed to evaluate this file. No ECU was contacted during this review.
+
 ### Explicit normal session in Lab 0.9
 
 [Both 0.9 header runs on the spare](../bench/1808-0MZ-lab09.md) returned the same refusal as 0.5 after explicitly requesting normal session 81. The ECU acknowledged the session in all five 0.9 logs. The other three logs contain only diagnostics. The 65 measurement IDs and widths match the [previously successful records](../bench/1808-0MZ-pf1c.csv). No evidence maps those records to ECU EEPROM. Do not repeat these tests for memory access.
