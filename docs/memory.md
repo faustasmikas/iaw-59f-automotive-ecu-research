@@ -28,6 +28,7 @@ The [K-Line listener 1.1](../lab/KLine_1.1/README.md) recognizes both full ID re
 | Source reviewed | What it establishes | What remains unconfirmed |
 |---|---|---|
 | FG Technology [EOBD2 general manual](https://www.fgtechnology.eu/FGTech_EOBD2_User_Manual.pdf#page=2) and [2025 software guide](https://www.fgtechnology.eu/Nuovo_software_FGTech_EOBD2_IT.pdf#page=1) | The first covers installation, updates and licences. The second shows how the operator selects an ECU and protocol and uses the available read buttons. | Neither guide documents an API or command line for a third-party application to start an authenticated HW303 read. The guides do not establish which interfaces the owner's older Galletto 4 version supports. |
+| [Owner’s FGTech installation and three user-folder archives](fgtech-installation.md) | Profile 103 matches the observed file size. The supplied FTDI EEPROM functions read the USB adapter’s configuration. | No documented interface for 59F Lab to initiate a flash or ECU EEPROM read was found. The exact menu choice during the five reads remains unknown. |
 | Fiat [diagnosis specifications](https://www.technicalinformation.fiat.com/tech-info-web/web/pageLarge.do?id=351) | Eligible operators can request specifications for individual ECUs under a supply agreement. Fiat supplies most in ODX format. | The public description does not confirm HW303 coverage, flash readback, an authentication provider or KKL compatibility. |
 
 For **standalone KKL operation**, Lab needs a documented read procedure supported over a serial KKL and an authorized way to complete any required authentication. A licensed API that handles authentication and returns the ECU's current flash through its own programmer could instead support **programmer-assisted operation**. That would still require the programmer.
@@ -36,13 +37,13 @@ For either option, confirm that reading requires no erase or prior write. Verify
 
 ### FGTech Marelli59FST10.chk
 
-**No usable reader interface was identified.** The owner identified FGTech as the source of `Marelli59FST10.chk` (222 bytes, SHA-256 `64deaaa869ec979a16cf8db1b2501f7874679cfd274aceeb3b58edc3304881b8`). The originating version and folder are unknown. This was an offline format check for the 59F.M3 HW303 1808-0MZ project. The file was treated as data and remains outside the repository.
+**No usable reader interface was identified.** The owner identified FGTech as the source of `Marelli59FST10.chk` (222 bytes, SHA-256 `64deaaa869ec979a16cf8db1b2501f7874679cfd274aceeb3b58edc3304881b8`). The [installation review](fgtech-installation.md) found an identical copy in `FGTech/chk/`. The precise software version used on the bench is unknown. This was an offline format check for the 59F.M3 HW303 1808-0MZ project. The file was treated as data and remains outside the repository.
 
 * Neither a conventional Windows executable header nor a readable interface definition was apparent. The file does not identify software `18080MZ` or part `55181132` in plain text.
 * The complete 222-byte sequence occurs verbatim in none of the three original full-read K-Line streams and none of the 35 archived firmware images. This comparison cannot determine whether FGTech uses the file internally.
 * The [K-Line 1.1 recognizer](../lab/KLine_1.1/source/model.go) and [offline flash reviewer](../lab/KLine_1.1/source/review.go) recognized zero diagnostic frames and zero flash records. As controls, each [sanitized spare 2 capture](../bench/spare2/README.md) yielded 5,472 flash records, 262,144 payload bytes and an exact reference match after layout padding.
 
-FG Technology's *Car Driver List* (January 2019, page 12, Fiat Punto 1.2l 8V, IAW 59F ST10) lists `R/W` under Read/Write and `--` under CHK Write. Those are separate capabilities. The table does not describe this file format or establish support for automatic correction on the owner's installed version. A checksum-related role is plausible from the filename alone. Neither a correction rule nor a procedure for initiating a live KKL read was established. No software or ECU changes followed from the file.
+FG Technology's *Car Driver List* (January 2019, page 12, Fiat Punto 1.2l 8V, IAW 59F ST10) lists `R/W` under Read/Write and `--` under CHK Write. Those are separate capabilities. The table does not describe this file format or establish support for automatic correction on the owner's installed version. The folder contents and checksum function names in `Gcheck.dll` support a checksum-related role. How the program uses this specific file remains unconfirmed. Neither a correction rule nor a procedure for initiating a live KKL read was established. No software or ECU changes followed from the file.
 
 ### Python flash interface review
 

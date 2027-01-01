@@ -4,7 +4,7 @@
 
 [12 firmware references](../../firmware/Motorcycle/README.md) · [17 original entries](intake.csv) · [Bench photo](../../wiring/IAW_59F_5AF_bench_pins.png) · [Reproduce the comparison](compare.py)
 
-The Fiat files are **M3 HW303 1812-0MZ**, part 71736339, and **M3 HW023 3804-ML4**, part 46820323. The owner’s **HW303 1808-0MZ**, part 55181132, has returned a [diagnostic identification](../../bench/1808-0MZ.md). Its flash and EEPROM have yet to be captured. All addresses below are hex file offsets in the supplied files as received unless specified.
+The Fiat files are **M3 HW303 1812-0MZ**, part 71736339, and **M3 HW023 3804-ML4**, part 46820323. The owner’s **HW303 1808-0MZ**, part 55181132, has returned a [diagnostic identification](../../bench/1808-0MZ.md). The owner later supplied [five matching flash exports from two spares](../../bench/spare2/README.md). Their ECU EEPROM contents remain unknown. All addresses below are hex file offsets in the supplied files as received unless specified.
 
 ## 1. A measured link between 304 and 320 KiB files
 
@@ -26,7 +26,7 @@ For a **future read** preserve the received bytes, start address, length and any
 
 ### Galletto V54 file sizes
 
-The supplied profile screenshot lists **103** under 4AF / 59F / 5AF ST10 with K-Line read/write `320Kb`, **106** under the same general ST10 group with K-Line read/write `328Kb` and an explicit boot-mode description, and **120** under the older Motorola group with `256Kb`. These are transcribed tool labels. No Galletto output from this ECU is available. The screenshot does not establish a sealed-case read on 55181132, a particular CPU revision or a separate EEPROM read.
+The supplied profile screenshot lists **103** under 4AF / 59F / 5AF ST10 with K-Line read/write `320Kb`, **106** under the same general ST10 group with K-Line read/write `328Kb` and an explicit boot-mode description, and **120** under the older Motorola group with `256Kb`. The [supplied FGTech catalog](../../docs/fgtech-installation.md) confirms all three labels. The [59F.M3 HW303 1808-0MZ capture](../../bench/1808-0MZ-kline.md#coverage-of-the-long-recording) accounts for 262,144 received bytes plus 65,536 bytes of FF padding in the 327,680-byte export. This is consistent with profile 103. The selected ID and any separate EEPROM support remain unverified.
 
 | Exact file length | Interpretation to check |
 |---|---|
