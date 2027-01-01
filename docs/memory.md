@@ -34,6 +34,16 @@ For **standalone KKL operation**, Lab needs a documented read procedure supporte
 
 For either option, confirm that reading requires no erase or prior write. Verify actual returned ranges against the [spare export](../bench/1808-0MZ-kline.md) with its padding accounted for separately. ECU EEPROM needs separate evidence. This review used documentation and existing results only. No new ECU session was run.
 
+### FGTech Marelli59FST10.chk
+
+**No usable reader interface was identified.** The owner identified FGTech as the source of `Marelli59FST10.chk` (222 bytes, SHA-256 `64deaaa869ec979a16cf8db1b2501f7874679cfd274aceeb3b58edc3304881b8`). The originating version and folder are unknown. This was an offline format check for the 59F.M3 HW303 1808-0MZ project. The file was treated as data and remains outside the repository.
+
+* Neither a conventional Windows executable header nor a readable interface definition was apparent. The file does not identify software `18080MZ` or part `55181132` in plain text.
+* The complete 222-byte sequence occurs verbatim in none of the three original full-read K-Line streams and none of the 35 archived firmware images. This comparison cannot determine whether FGTech uses the file internally.
+* The [K-Line 1.1 recognizer](../lab/KLine_1.1/source/model.go) and [offline flash reviewer](../lab/KLine_1.1/source/review.go) recognized zero diagnostic frames and zero flash records. As controls, each [sanitized spare 2 capture](../bench/spare2/README.md) yielded 5,472 flash records, 262,144 payload bytes and an exact reference match after layout padding.
+
+FG Technology's *Car Driver List* (January 2019, page 12, Fiat Punto 1.2l 8V, IAW 59F ST10) lists `R/W` under Read/Write and `--` under CHK Write. Those are separate capabilities. The table does not describe this file format or establish support for automatic correction on the owner's installed version. A checksum-related role is plausible from the filename alone. Neither a correction rule nor a procedure for initiating a live KKL read was established. No software or ECU changes followed from the file.
+
 ### Python flash interface review
 
 **The supplied Python interface cannot initiate a physical read.** The owner supplied a single file for 59F.M3 HW303, software `18080MZ`, Fiat 55181132. Static analysis of that file (SHA-256 `a10a5fecd77bd744f96de8d8accc901ed9decd652d3ba51f6e1a08cdddca0967`) found three Python `typing.Protocol` classes. All 22 method bodies consist solely of an ellipsis. The file imports only standard Python type and data helpers. It includes timing defaults, service numbers and data structures, with no executable connection to a reader.
