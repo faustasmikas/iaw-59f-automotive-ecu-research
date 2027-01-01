@@ -80,6 +80,10 @@ These are [offline interpolation tests](../analysis/load-model/fuel_check.py) us
 
 For a real test, establish whether injection is active first. Log RPM, throttle, manifold pressure, injector pulse width, fuel-system status and trims if available. Compare with a wideband lambda measurement under stable conditions. A lean exhaust reading during fuel cut does not establish a lean mixture during combustion. Live state selection and the 1808 calibration remain unverified.
 
+## Rev limiter on HW303 1808-0MZ
+
+The [spare ECU limiter trace](../analysis/limiter/README.md) follows the 6,500 and 6,530 RPM thresholds, 50 RPM release margin and a separate filtered-speed and timer test that can suppress injector events. The timing branch changes an angle. No fuel-cut versus spark-cut selector has been verified. This is separate from deceleration fuel cut.
+
 ## Why names include State 32 or State 128
 
 The software uses numeric codes for operating modes. Several routines store powers of two in one variable. The numbers are decimal in these names. An equality test against 32 (`0x20`) is different from testing whether bit 5 is set in an arbitrary mask. The same number can occur in unrelated routines.
