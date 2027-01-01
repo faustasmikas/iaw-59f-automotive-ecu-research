@@ -8,13 +8,17 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
+**[Second spare · BIN and both sanitized KKL recordings](downloads/59F_HW303_1808_Spare2.zip)** · [Comparison](bench/spare2/README.md). Both new reads match the first spare at all 327,680 bytes. Each KKL recording contains 256 KiB of data and reconstructs the same 320 KiB file with FF padding.
+
+**[Download 1808 checksum corrector 1.0](downloads/59F_Checksum_1808_1.0.zip)** · [Instructions](calibration/Checksum1808/README.md). Open `Corrector.html` to check a calibration edit and save a separate file with both checksum pairs updated. For the verified 320 KiB HW303 1808-0MZ layout only. ECU acceptance of an edited BIN remains untested.
+
 **[Download 59F Lab 0.11](downloads/59F_Lab_0.11.zip) · [Diagnostics and first capture](lab/0.11/Diagnostics.md) · [Source and tests](lab/0.11/source)**
 
 The 1808 spare answered 64 individual Fiat measurement requests. Try the A6 group to log eight fields per exchange and measure the refresh rate. **Bench only.** Clearing faults and resetting adaptations can erase data. The 17 output tests can energize circuits. Their assignments have not been verified at the pins. Disconnect all vehicle loads and read the guide before enabling service actions.
 
 **[59F Lab K-Line listener 1.1](downloads/59F_Lab_KLine_1.1.zip)** · [Open an existing recording](lab/KLine_1.1/README.md) · [Physical Galletto capture](bench/1808-0MZ-kline.md). At 10,400 baud the KKL recorded 256 KiB of payload. With 64 KiB of FF padding it reproduces the 320 KiB spare export exactly. The listener now recognizes Galletto's ID exchange. Galletto still controls the read.
 
-**[Spare ECU flash · 1808-0MZ](bench/1808-0MZ-fgtech.md)** — two FGTech Galletto 4 exports match byte for byte. The 320 KiB file identifies as HW303, Fiat 55181132. Its range sum and both stored words are `0x7214`. [Download the BIN, matching XDF and offline explorer](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [1808 map guide](calibration/HW303_1808/README.md).
+**[Initial spare ECU flash · 1808-0MZ](bench/1808-0MZ-fgtech.md)** — two FGTech Galletto 4 exports match byte for byte. The 320 KiB file identifies as HW303, Fiat 55181132. Its range sum and both stored words are `0x7214`. [Download the BIN, matching XDF and offline explorer](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [1808 map guide](calibration/HW303_1808/README.md).
 
 **[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** remains read-only flash and EEPROM acquisition. The FGTech result gives us a flash reference for the spare. The spare EEPROM and the donor's own backups remain outstanding. [Standalone KKL read status](docs/memory.md#can-59f-lab-initiate-an-authorized-flash-read) · [KKL evidence](docs/memory.md#what-to-check-next-with-the-existing-kkl) · [Read coverage](docs/memory.md#what-a-successful-lab-read-would-cover).
 
@@ -40,7 +44,7 @@ The 1808 spare answered 64 individual Fiat measurement requests. Try the A6 grou
 
 ## Start here
 
-**[Interactive tools](interactive/)** · [Download all fifteen HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the CAN, binary and pinout explorers, HW303 injector, load and VE calculators, both calibration explorers, map comparisons and the checksum tool.
+**[Interactive tools](interactive/)** · [Download all sixteen HTML pages](https://github.com/faustasmikas/iaw-59f-automotive-ecu-research/raw/refs/heads/main/interactive/59F-interactive.zip) and open `index.html` after extraction. The menu includes the CAN, binary and pinout explorers, HW303 injector, load and VE calculators, both calibration explorers, map comparisons, the 1808 corrector and the 304 KiB checksum comparison.
 
 | Goal | Open first | What you get |
 |---|---|---|

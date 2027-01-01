@@ -2,7 +2,7 @@
 
 If you just received a spare ECU or a KKL cable, start with the [first connection checklist](first-connection.md).
 
-**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) and [two Lab 0.9 trials](../bench/1808-0MZ-lab09.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. The owner subsequently supplied [two matching FGTech Galletto 4 exports](../bench/1808-0MZ-fgtech.md) and [a third with the same-session KKL trace](../bench/1808-0MZ-kline.md). Their size is 320 KiB and the range sum matches both stored copies. No ECU EEPROM or separate donor backup has been supplied. The 1812 installer image cannot recover the contents of an individual ECU.
+**Physical result for 59F.M3 HW303 1808-0MZ.** The [three Lab 0.5 trials](../bench/1808-0MZ-lab05.md) and [two Lab 0.9 trials](../bench/1808-0MZ-lab09.md) received the same ECU response to the first memory request. The ordinary session returned service unsupported. The generic 409.1 KKL cable remains useful for diagnostics. The owner subsequently supplied [two matching FGTech Galletto 4 exports](../bench/1808-0MZ-fgtech.md) and [a third with the same-session KKL trace](../bench/1808-0MZ-kline.md). The [second spare](../bench/spare2/README.md) adds two identical exports and two complete passive recordings. All five exports are 320 KiB and the range sum matches both stored copies. The [checksum corrector](../calibration/Checksum1808/README.md) is an offline calculation. Edited ECU acceptance is unverified. No ECU EEPROM or separate donor backup has been supplied. The 1812 installer image cannot recover the contents of an individual ECU.
 
 ## First priority for 59F Lab
 
@@ -10,7 +10,7 @@ Read both memories from the same **59F.M3 HW303 1808-0MZ** without first alterin
 
 | Memory | Evidence so far | Next step with the existing setup |
 |---|---|---|
-| Flash | [Three matching 320 KiB FGTech exports](../bench/1808-0MZ-kline.md). Lab received zero data bytes in five active diagnostic trials. | Preserve the originals and the FF interval. Compare future reads by range. Keep donor data separate. Skip identical KKL trials. |
+| Flash | [Five matching 320 KiB exports across two spares](../bench/spare2/README.md). Lab received zero data bytes in five active diagnostic trials. | Preserve the originals and the FF interval. Compare future reads by range. Keep donor data separate. Skip identical KKL trials. |
 | ECU EEPROM | The vendor lists 95160. The [Decoder file review](../lab/0.3/Decoder_Evidence.md#decoder-v55-file-handling) found a local save routine. No capture establishes that it received ECU EEPROM data. | Check candidate readers for a separate, non-erasing ECU EEPROM operation. The [5AF example](../lab/0.3/ST10_compatibility.md) changes ECU flash before reading and is unsuitable for a first backup. |
 
 For each memory, keep two independently acquired files and [record their coverage and hashes](backup-record.csv). Identify padding, missing regions and any differences before calling a backup complete. Keep the case sealed and the bench wiring unchanged while the read methods remain unverified.

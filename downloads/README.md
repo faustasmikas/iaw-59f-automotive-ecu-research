@@ -1,5 +1,9 @@
 # Download index
 
+**[Checksum corrector 1.0](59F_Checksum_1808_1.0.zip)** · [Guide](../calibration/Checksum1808/README.md). Standalone offline HTML, Python CLI, original BIN and tests. Only for 320 KiB calibration edits of the verified 1808-0MZ. Hardware acceptance remains untested.
+
+**[Second spare flash and KKL recordings](59F_HW303_1808_Spare2.zip)** · [Evidence](../bench/spare2/README.md). Both reads match the archived 55181132 image. Includes one exact BIN, two sanitized response streams, frame timings and a verifier.
+
 **[59F Lab 0.11](59F_Lab_0.11.zip)** · [Diagnostics and safe setup](../lab/0.11/Diagnostics.md). Start with a read-only A6 recording. Use only the isolated spare with all vehicle loads disconnected for the new service controls. Output tests and learning resets remain experimental.
 
 **[59F Lab K-Line listener 1.1](59F_Lab_KLine_1.1.zip)** · [Open a saved stream](../lab/KLine_1.1/README.md) · [Bench evidence](../bench/1808-0MZ-kline.md). Fixed the Galletto model indicator and added local review of existing captures. Exports only an exact spare file match. Windows x64, Linux amd64, source and tests.
@@ -45,7 +49,9 @@ Choose a ZIP below and use GitHub's download button. Extract each package in a s
 | [Original firmware collection](IAW_Flash_BIN.zip) | 22 reference files, including the 59F subset. See the [current manifest](../firmware/manifest.csv) |
 | [Motorcycle supplement](IAW_motorcycle_references.zip) | 12 additional 59M and 5AM flash references with hashes and inventory. [Analysis](../analysis/motorcycle/README.md) · [59F bench photo](../wiring/IAW_59F_5AF_bench_pins.png) |
 | [HW303 1812 study](IAW59F_M3_HW303_1812-0MZ_research.zip) | M3 1812 BIN, main and alternative XDFs, explorer, evidence, reference inputs and rebuild tools |
-| [HW303 checksum](HW303_checksum.zip) | Experimental local comparison only. No checksum correction or ECU writing |
+| [1808 checksum corrector](59F_Checksum_1808_1.0.zip) | 320 KiB 1808-0MZ only. Check both pairs and save a separate corrected file offline |
+| [Spare 2 BIN and data replies](59F_HW303_1808_Spare2.zip) | 59F.M3 HW303. Two identical flash exports represented once, two sanitized captures and timings |
+| [HW303 304 KiB checksum comparison](HW303_checksum.zip) | Experimental local comparison only. No checksum correction or ECU writing |
 | [HW023 v2.1](HW023_VSS_v2_1.zip) | Three revised XDFs, speed signal report and isolated tests. Use alongside v2 |
 | [HW023 v2](HW023_3804ML4_v2.zip) | Main evidence package, browser explorer, grouped, linked and scaled definitions |
 | [HW023 first analysis](HW023_analysis.zip) | Earlier extraction, initial XDF, input audit and research scripts |

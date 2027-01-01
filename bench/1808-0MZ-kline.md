@@ -1,5 +1,7 @@
 # FGTech Galletto 4 observed through a KKL at 10,400 baud
 
+**[Second spare recordings](spare2/README.md)** add two matching streams. Both sanitized data streams work in K-Line listener 1.1 offline review.
+
 **The KKL recorded every byte needed to reproduce this FGTech export.** Galletto initiated and controlled the read. The capture establishes reception and offline reconstruction for this spare. It does not show that a generic KKL can perform the read independently. Current 59F Lab cannot initiate it. Neither another baud sweep nor a repeat of this passive capture is needed.
 
 [Listener 1.1 and offline review](../lab/KLine_1.1/README.md) · [Download for Windows and Linux](../downloads/59F_Lab_KLine_1.1.zip) · [Matching BIN](../firmware/59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin) · [Initial two exports](1808-0MZ-fgtech.md)

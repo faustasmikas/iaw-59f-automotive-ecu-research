@@ -1,5 +1,18 @@
 # Reproduce the checks
 
+## Second spare and 1808 checksum corrector
+
+The [capture study](../bench/spare2/README.md) records two more 1808-0MZ reads and two sanitized KKL streams. Use the [corrector guide](../calibration/Checksum1808/README.md) for calculation boundaries. These checks use Python 3.9 or later. The optional browser test also needs Playwright and Chromium.
+
+```sh
+python3 -B bench/spare2/verify_captures.py
+python3 -B calibration/Checksum1808/test_checksum.py
+python3 -B tools/test_checksum1808_ui.py
+python3 -B tools/pack_spare2.py --check
+```
+
+With the private second-spare folder, append `--private "path/to/second spare ecu"` to the capture command. This rechecks both original dumps and validates each published frame and timestamp against the private streams. Run `python3 -B tools/pack_spare2.py` to rebuild the offline page from the template, original BIN and 1808 crosswalk and refresh both ZIPs. Then run `python3 -B tools/pack_interactive.py` to update the offline menu. The tests use synthetic changes and do not establish safe calibration values, programming compatibility or acceptance by the ECU.
+
 ## K-Line listener 1.1
 
 See the [physical capture study](../bench/1808-0MZ-kline.md) and [build notes](../lab/KLine_1.1/README.md#build-and-verification). Set `KLINE_SESSION_ZIP` to the absolute path of the original private nine-session archive for the optional hardware-log cases. The archive is excluded from GitHub. From the repository root run

@@ -2,7 +2,7 @@
 
 [Original 22 BINs](../downloads/IAW_Flash_BIN.zip) · [12 additional motorcycle BINs](Motorcycle/README.md) · [59F subset](../downloads/IAW_59F_BIN.zip) · [Full manifest](manifest.csv) · [SHA-256 checks](SHA256SUMS.txt)
 
-**[Spare 1808-0MZ flash](59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin)** · [FGTech read evidence](../bench/1808-0MZ-fgtech.md) · [Matched XDF and explorer](../calibration/HW303_1808/README.md). Three identical spare exports are archived once at the original 320 KiB size. [Passive KKL comparison](../bench/1808-0MZ-kline.md) verified the third against the recorded data. No separate donor read or ECU EEPROM is included. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
+**[Spare 1808-0MZ flash](59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin)** · [FGTech read evidence](../bench/1808-0MZ-fgtech.md) · [Matched XDF and explorer](../calibration/HW303_1808/README.md). Five identical exports across two spares share this 320 KiB BIN. The [first spare KKL recording](../bench/1808-0MZ-kline.md) and [both recordings of spare 2](../bench/spare2/README.md) reproduce it. The [second spare package](../downloads/59F_HW303_1808_Spare2.zip) includes the BIN, sanitized recordings, timestamps and verifier. No separate donor read or ECU EEPROM is included. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
 
 The [bench identification](../bench/1808-0MZ.md) shows why a single match can mislead. The 1812 M3 shares the tested ECU's ISO code. Two mixed-ID files contain the correct 1808 software, part, hardware and family in a secondary block, but their ISO and primary identity fields conflict.
 

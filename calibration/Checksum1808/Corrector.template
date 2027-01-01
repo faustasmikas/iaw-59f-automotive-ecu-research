@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>59F Lab · Checksum corrector</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f40;--muted:#516b76;--teal:#007769;--line:#cfdcdf;--paper:#f1f5f6;--code:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.53 system-ui,sans-serif}
+header{background:#0d2838;color:white;border-bottom:3px solid #37d5bb}
+main,header>div{width:min(1050px,93%);margin:auto}
+header>div,.line,.brand,.buttons{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div{padding:16px 0;justify-content:space-between}
+.brand{font-size:21px;font-weight:780;letter-spacing:-.7px;gap:10px}
+.version,.label,th,.eyebrow{font:650 12px/1.45 var(--code);letter-spacing:.07em;text-transform:uppercase}
+.version{color:#86e6d5}
+main{padding:30px 0 42px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,39px);line-height:1.2;letter-spacing:-.045em;margin:4px 0 7px}
+h2{font-size:19px;letter-spacing:-.025em;margin-bottom:8px}
+p,small,td:first-child{color:var(--muted)}
+small{font-size:13px}
+.eyebrow,.label{color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.02fr 1fr;gap:17px;margin-top:22px}
+.panel,details{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0}
+#drop{position:relative;display:grid;place-items:center;gap:8px;text-align:center;padding:24px 12px;border:1.8px dashed #7caca8;border-radius:9px;background:#f4faf9;cursor:pointer;margin-top:12px}
+#drop.active,#drop:focus-within,#drop:hover{outline:2px solid var(--teal);background:#e5f7f4}
+input[type=file]{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#name{font-weight:730;font-size:17px;overflow-wrap:anywhere;max-width:100%}
+button{color:white;background:var(--teal);border:1px solid var(--teal);border-radius:7px;padding:10px 15px;font:inherit;font-weight:680;cursor:pointer}
+.secondary{background:white;color:var(--ink);border-color:#b1c6cc}
+button:disabled{opacity:.52;cursor:not-allowed}
+button:enabled:hover{box-shadow:0 0 0 2px #8cd0c6}
+.line{justify-content:space-between;margin-bottom:8px;gap:5px}
+code,.mono{font-family:var(--code);overflow-wrap:anywhere}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kpis>div{padding:11px 15px;background:#edf5f5;border-radius:7px}
+.kpis b{display:block;font:700 29px/1.25 var(--code);letter-spacing:-.025em}
+#state{font-size:16px;font-weight:700}
+.ok{color:#006e5c}.error{color:#9e2922}.change{color:#975101}
+#message{font-size:14px;margin-top:12px}
+#summary{margin-top:8px}
+table{width:100%;border-collapse:collapse;font:14px/1.5 var(--code);text-align:left}
+th{color:var(--muted)}
+td,th{padding:8px 4px;border-bottom:1px solid #dfebed}
+td:nth-child(n+2){font-weight:650}
+#review,details,.notice{margin-top:16px}
+#review p{margin-bottom:10px}
+#edits{max-height:203px;overflow:auto;margin:4px 0 12px}
+#edits code{margin-right:9px}#edits small{display:block;font:13px/1.5 var(--code);overflow-wrap:anywhere;margin-top:3px}#edits div{padding:6px 0;border-bottom:1px solid #e4eced;overflow-wrap:anywhere}
+.buttons{margin-top:14px;gap:9px}
+details{padding:14px 20px}
+summary{font-weight:660;cursor:pointer}
+details p{font-size:14px;margin-top:10px}
+.notice{border-left:4px solid #d09135;padding:12px 17px;color:#664310;background:#fff5e3;border-radius:4px;font-size:14px}
+#consent{display:flex;gap:8px;align-items:flex-start;font-weight:570;font-size:14px}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;flex:none;margin:2px 0}
+[hidden]{display:none!important}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.panel{padding:16px}main{padding-top:22px}.version{font-size:11px}header>div{gap:6px}.label,th{font-size:11px}table{font-size:12px}td,th{padding:7px 2px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">
+<svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#33dbc4"/><path d="M5 22h7l4-11 6 19 4-13 3 5h6" stroke="#092939" fill="none" stroke-width="3" stroke-linejoin="round"/></svg>59F Lab</div>
+<span class="version">Offline utility &nbsp; / &nbsp; 1.0</span></div></header>
+<main>
+<div class="eyebrow">IAW 59F.M3 &nbsp; / &nbsp; HW303 &nbsp; / &nbsp; 1808-0MZ</div>
+<h1>Checksum corrector</h1>
+<p>Choose your edited 320 KiB FGTech file. Review the changes, then save a separate corrected BIN.</p>
+<div class="grid">
+<section class="panel">
+<div class="line"><h2>Edited flash</h2><span class="label">Fiat 55181132</span></div>
+<label id="drop"><input id="file" type="file" aria-label="Choose edited BIN">
+<svg width="43" height="43" viewBox="0 0 48 48" stroke="#007769" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 41h28V15L27 4H10zm17-37v11h11M24 33V20m-6 6 6-6 6 6"/></svg>
+<span id="name">Drop a file or click to browse</span><small>327,680 bytes · Any filename</small></label>
+<div id="message" role="status">No original file needed. Your file stays in this browser.</div>
+</section>
+<section class="panel">
+<div class="line"><h2>Checksum pairs</h2><span class="label" id="mode">Reference</span></div>
+<div class="kpis"><div><span class="label">Sum</span><b id="sum">7214</b></div><div><span class="label">Inverse</span><b id="inv">8DEB</b></div></div>
+<table><thead><tr><th>Offset</th><th>In file</th><th>Expected</th></tr></thead>
+<tbody><tr><td>47F86 BE</td><td id="old0">—</td><td id="new0">72 14 8D EB</td></tr>
+<tr><td>47FB0 LE</td><td id="old1">—</td><td id="new1">14 72 EB 8D</td></tr></tbody></table>
+<div id="summary"><span id="state" aria-live="polite">Waiting for file</span></div>
+</section>
+</div>
+<section id="review" class="panel" hidden>
+<h2>Review changes</h2><p id="count"></p>
+<div id="edits"></div>
+<label id="consent"><input type="checkbox" id="confirm">I reviewed the edits and kept an original backup. ECU acceptance is untested.</label>
+<div class="buttons"><button id="save" disabled>Save corrected BIN</button><button id="report" class="secondary">Save report</button><button class="secondary" id="clear">Clear</button></div>
+<details><summary>SHA-256 file hashes</summary><p>Selected file<br><code id="inHash"></code></p><p>Verified output<br><code id="outHash"></code></p></details>
+</section>
+<div class="notice"><b>Experimental · AI-assisted.</b> Only the offline calculation has been tested. A matching sum cannot establish safe settings or a successful write. Keep your backups. You are responsible for damage or data loss.</div>
+<details><summary>Supported files and calculation</summary>
+<p>Only edits to the final 32 KiB of the verified 1808-0MZ image and its two checksum pairs are supported. The last 32 KiB also include support data. Review every edit, particularly those outside the project XDF. A 304 KiB file or altered program region will fail validation.</p>
+<p>The sum adds unsigned bytes in 00000–07FFF and 18000–4FFFF modulo 65,536. Each checksum and its inverse contribute 510 together. The calculation normalizes both pairs and independently checks the change relative to the reference. Only the eight listed checksum positions can change.</p>
+<p>Original SHA-256<br><code id="refHash"></code></p></details>
+</main>
+<script>
+'use strict';
+const REF='__REF__',TAIL=Uint8Array.from(atob('__TAIL__'),c=>c.charCodeAt(0)), MAPS=/*CATALOG*/;
+const $=id=>document.getElementById(id),text=(id,s)=>{$(id).textContent=s};
+const hex=(n,k=4)=>n.toString(16).padStart(k,'0').toUpperCase(), addr=n=>'0x'+hex(n,5);
+const fmt=b=>Array.from(b,v=>hex(v,2)).join(' ');
+const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>hex(v,2)).join('').toLowerCase();
+const CAL=0x48000,SIZE=0x50000,POS=[0x47f86,0x47fb0],inField=i=>POS.some(p=>i>=p&&i<p+4);
+let result=null, serial=0;
+function pairs(buf,s){
+ const v=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+ POS.forEach((p,i)=>{v.setUint16(p,s,i===1);v.setUint16(p+2,s^65535,i===1)});
+}
+function sum(buf){
+ let n=0;
+ for(let i=0;i<0x8000;i++)n+=buf[i];
+ for(let i=0x18000;i<SIZE;i++)n+=buf[i];
+ return n&65535;
+}
+function compare(src,ref){
+ const spans=[];
+ let delta=0,changed=0,unknown=0,m=0;
+ for(let i=CAL;i<SIZE;i++){
+  if(src[i]===ref[i])continue;
+  delta+=src[i]-ref[i];changed++;
+  while(m<MAPS.length&&i>=MAPS[m][0]+MAPS[m][1])m++;
+  const known=m<MAPS.length&&i>=MAPS[m][0],name=known?MAPS[m][2]:'Outside the project XDF';
+  if(!known)unknown++;
+  const last=spans[spans.length-1];
+  if(last&&last.end===i&&last.name===name)last.end++;
+  else spans.push({start:i,end:i+1,name});
+ }
+ return {spans,delta,changed,unknown};
+}
+async function inspect(src){
+ if(src.length!==SIZE)throw Error('Use an untrimmed 327,680-byte FGTech file.');
+ if(!globalThis.crypto?.subtle)throw Error('File hashing unavailable. Open the saved page in a current desktop browser.');
+ if(!src.subarray(0x8000,0x18000).every(v=>v===255))throw Error('FF padding changed. Check the export layout.');
+ const ref=src.slice();
+ ref.set(TAIL,CAL);pairs(ref,0x7214);
+ if(await sha(ref)!==REF)throw Error('Program or identity differs from the verified 1808-0MZ file. Check the original and the XDF.');
+ if(src.subarray(CAL).every(v=>v===src[CAL]))throw Error('Uniform calibration region. Check for an incomplete file.');
+ const {spans,delta,changed,unknown}=compare(src,ref);
+ const out=src.slice(),offsets=[];
+ pairs(out,0); // Keep the 510-byte-sum contribution of each pair.
+ const value=sum(out);
+ if(value!==((0x7214+delta)&65535))throw Error('Reference calculation disagrees.');
+ pairs(out,value);
+ const copies=POS.map((p,i)=>{
+  const v=new DataView(out.buffer);
+  if(v.getUint16(p,i===1)!==value||v.getUint16(p+2,i===1)!==(value^65535))throw Error('Mirror verification failed.');
+  return {offset:addr(p),before:fmt(src.subarray(p,p+4)),after:fmt(out.subarray(p,p+4))};
+ });
+ for(let i=0;i<SIZE;i++)if(out[i]!==src[i]){
+  if(!inField(i))throw Error('Unexpected change outside the pairs.');
+  offsets.push(addr(i));
+ }
+ if(sum(out)!==value)throw Error('Final sum failed.');
+ const report={status:offsets.length?'correction needed':changed?'already consistent':'original reference',
+  input_sha256:await sha(src),output_sha256:await sha(out),checksum:hex(value),inverse:hex(value^65535),
+  copies,corrected_offsets:offsets,calibration_bytes_changed:changed,delta,unlisted_bytes:unknown,
+  calibration_ranges_inclusive:spans.map(s=>[addr(s.start),addr(s.end-1),s.name]),
+  calibration_edits:spans.map(s=>({reference:fmt(ref.subarray(s.start,s.end)),edited:fmt(src.subarray(s.start,s.end))})),
+  scope:'Local calculation only. No ECU write or verification.'};
+ return {out,report};
+}
+function reset(){
+ ++serial;result=null;$('confirm').checked=false;$('save').disabled=true;$('review').hidden=true;$('edits').replaceChildren();
+ $('file').value='';text('name','Drop a file or click to browse');text('message','No original file needed. Your file stays in this browser.');
+ text('sum','7214');text('inv','8DEB');text('mode','Reference');text('new0','72 14 8D EB');text('new1','14 72 EB 8D');
+ text('state','Waiting for file');$('state').className='';
+ for(const i of [0,1]){text('old'+i,'—');$('old'+i).className=''}
+}
+async function load(files){
+ const picks=Array.from(files);reset();const ticket=serial;
+ try{
+  if(picks.length!==1)throw Error('Choose a single BIN.');
+  const f=picks[0];text('name',f.name);text('state','Checking file…');text('message','Verifying layout and comparing with the original.');
+  if(f.size!==SIZE)throw Error('Expected 327,680 bytes. This file has '+f.size.toLocaleString('en-US')+'.');
+  const next=await inspect(new Uint8Array(await f.arrayBuffer()));
+  if(ticket!==serial)return;
+  result=next;result.base=f.name.replace(/\.bin$/i,'')||'1808-0MZ';
+  const r=result.report,n=r.corrected_offsets.length;
+  text('sum',r.checksum);text('inv',r.inverse);text('mode','Calculated');
+  r.copies.forEach((pair,i)=>{text('old'+i,pair.before);text('new'+i,pair.after);$('old'+i).className=pair.before===pair.after?'ok':'change'});
+  text('message','Matched the 1808-0MZ program, identity and FF padding. Only checksum bytes can change in the saved copy.');
+  text('state',n?'Correction needed':r.calibration_bytes_changed?'Checksum already consistent':'Matches original checksum');
+  $('state').className=n?'change':'ok';
+  const plural=k=>k+(k===1?' byte':' bytes');
+  text('count',plural(r.calibration_bytes_changed)+(r.calibration_bytes_changed===1?' differs':' differ')+' in the final 32 KiB. '+n+(n===1?' checksum byte needs':' checksum bytes need')+' updating.'+
+    (n?'':' No new BIN is needed.')+(r.unlisted_bytes?' Review '+plural(r.unlisted_bytes)+' outside the XDF.':''));
+  for(const [i,[a,b,name]] of r.calibration_ranges_inclusive.slice(0,100).entries()){
+    const el=document.createElement('div'),c=document.createElement('code');c.textContent=a+(a===b?'':'–'+b);
+    const v=document.createElement('small'),short=x=>x.length>35?x.slice(0,35)+' …':x;
+    const change=r.calibration_edits[i];
+    v.textContent=short(change.reference)+' → '+short(change.edited);
+    el.append(c,name,v);$('edits').append(el);
+  }
+  if(r.calibration_ranges_inclusive.length>100||r.calibration_edits.some(e=>e.reference.length>35))$('edits').append('Preview limited to 100 ranges and 12 bytes each. Save the report for the full list.');
+  text('inHash',r.input_sha256);text('outHash',r.output_sha256);
+  $('review').hidden=false;$('consent').hidden=$('save').hidden=!n;
+ }catch(e){if(ticket===serial){result=null;$('review').hidden=true;text('message',e.message);text('state','File rejected');$('state').className='error'}}
+}
+function download(data,type,name){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));
+ link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+text('refHash',REF);$('clear').onclick=reset;
+$('file').onchange=e=>load(e.target.files);
+$('confirm').onchange=()=>{$('save').disabled=!result||!$('confirm').checked};
+$('save').onclick=()=>{if(result&&$('confirm').checked&&result.report.corrected_offsets.length)download(result.out,'application/octet-stream',result.base+'.corrected.bin')};
+$('report').onclick=()=>{if(result)download(JSON.stringify(result.report,null,2),'application/json',result.base+'.checksum.json')};
+for(const event of ['dragenter','dragover','dragleave','drop'])$('drop').addEventListener(event,e=>{
+ e.preventDefault();$('drop').classList.toggle('active',event==='dragover'||event==='dragenter');if(event==='drop')load(e.dataTransfer.files)
+});
+</script>
+</body>
+</html>

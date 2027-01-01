@@ -1,5 +1,7 @@
 # FGTech Galletto 4 · spare 59F.M3 HW303
 
+**[Second spare comparison](spare2/README.md)** adds two identical exports and two complete passive recordings. The [offline checksum corrector](../calibration/Checksum1808/README.md) implements the range sum below for this exact 320 KiB layout.
+
 **[Later transfer evidence](1808-0MZ-kline.md)** confirms that a third matching export can be reproduced from 256 KiB of KKL-captured response data and 64 KiB of FF padding. The initial comparison below covers the first two files.
 
 **The two supplied flash exports match at every byte.** The owner identified both as reads of the personal spare with FGTech Galletto 4. Each is **327,680 bytes** (320 KiB). The file offset range is `0x00000–0x4FFFF`. The archive retains one exact copy with a descriptive `.bin` name.

@@ -1,7 +1,7 @@
 IAW flash reference collection
 
 35 distinct files
-   1 owner-supplied Fiat 59F.M3 HW303 1808-0MZ spare, three identical 320 KiB FGTech exports including one verified against a passive KKL capture
+   1 Fiat 59F.M3 HW303 1808-0MZ image shared by two owner-supplied spare ECUs. Five identical 320 KiB exports and three matched KKL captures.
   12 additional motorcycle flash references (4 IAW 59M and 8 IAW 5AM)
   17 installer references (10 IAW 59F, 3 IAW 5AF, 4 IAW 5AM)
    3 installer working files in Mixed_ID with conflicting identifiers

@@ -9,6 +9,8 @@ from urllib.parse import unquote
 import xml.etree.ElementTree as ET
 import zipfile
 
+import pack_spare2
+
 ROOT = Path(__file__).resolve().parents[1]
 COUNTS = Counter()
 
@@ -148,8 +150,15 @@ check_bench_identity()
 COUNTS["firmware images"] = len(firmware)
 check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").rglob("*.bin")}
       == {r["bin_path"] for r in inventory}, "all BINs indexed")
+check((pack_spare2.LAB / "Corrector.html").read_bytes() == pack_spare2.page(), "1808 checksum page")
+check(next(row["source_count"] for row in inventory if row["sha256"] == pack_spare2.ORIGINAL) == "5",
+      "spare ECU exports")
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
+    if p.stem in pack_spare2.PACKAGES:
+        expected = {key: digest(value) for key, value in pack_spare2.entries(p.stem).items()}
+        check(entries == expected, p.name)
+        COUNTS["1808 comparison and checksum packages"] += 1
     if p.name == "IAW59F_M3_HW303_1808-0MZ_research.zip":
         stem = "IAW59F_M3_HW303_1808-0MZ"
         folder = ROOT / "calibration/HW303_1808"
@@ -197,7 +206,8 @@ for p in (ROOT / "downloads").glob("*.zip"):
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 31 and COUNTS["1808 spare packages"] == 1
+check(COUNTS["archives"] == 33 and COUNTS["1808 spare packages"] == 1
+      and COUNTS["1808 comparison and checksum packages"] == 2
       and COUNTS["B29 bench packages"] == 1 and COUNTS["Lab binaries"] == 28 and COUNTS["KWP ID packages"] == 1
       and COUNTS["Lab KLine_1.1 source and documentation matches"] > 0
       and COUNTS["Lab KLine_1.0 source and documentation matches"] > 0
