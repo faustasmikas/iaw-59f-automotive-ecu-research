@@ -50,6 +50,20 @@ The [five physical Lab attempts](../bench/1808-0MZ-lab09.md) returned `7F 23 11`
 
 A useful integration input would be a working HW303 read implementation or a documented, authorized programmer API or CLI that starts a live read, handles access and reports the returned ranges. Check whether it requires dedicated hardware. No additional passive capture or repeat of the refused request is needed to evaluate this file. No ECU was contacted during this review.
 
+### ScriptedFlashReader compatibility
+
+**The proposed sequence runner cannot start a live HW303 read.** Its only concrete transport opens a JSONL file. The serial port methods are declarations. The replay write method skips recorded transmit events without checking the proposed bytes. The reader consumes consecutive receive events, ignores the idle parameter and has no overall timeout. The caller must supply the entire sequence and a payload decoder. A callback can record test results, but this code has no implementation for authorizing a fresh session or verifying a complete image.
+
+The [listener](../lab/KLine_1.1/source/record.go) stores bytes in `stream.raw`. Each receive entry in `timeline.jsonl` records a host read with `us`, `offset` and `length`. It can cover part of a message or several messages. Both sides of the wire reach the passive listener as incoming bytes. The proposed loader looks for `ts_ms`, `dir`, and inline `hex` or `data_hex` instead.
+
+| Full read | Timeline rows including start and end | Bytes indexed | Bytes found by the proposed loader |
+|---|---:|---:|---:|
+| Spare 1 | 46,220 | 377,692 | 0 |
+| Spare 2 A | 47,989 | 377,732 | 0 |
+| Spare 2 B | 48,636 | 377,457 | 0 |
+
+An offline check applied the loader's field lookups to all three original timeline files. Every row defaulted to an empty receive event at time zero. With these inputs the first read would consume the entire timeline and return empty bytes. This is a format mismatch. The [existing offline review](../lab/KLine_1.1/README.md) already verifies the recorded flash payload from the binary stream. No ECU was contacted or new recording requested.
+
 ### Explicit normal session in Lab 0.9
 
 [Both 0.9 header runs on the spare](../bench/1808-0MZ-lab09.md) returned the same refusal as 0.5 after explicitly requesting normal session 81. The ECU acknowledged the session in all five 0.9 logs. The other three logs contain only diagnostics. The 65 measurement IDs and widths match the [previously successful records](../bench/1808-0MZ-pf1c.csv). No evidence maps those records to ECU EEPROM. Do not repeat these tests for memory access.
