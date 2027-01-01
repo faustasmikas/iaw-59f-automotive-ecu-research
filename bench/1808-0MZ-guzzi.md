@@ -72,7 +72,7 @@ Local identifiers below are hexadecimal. OBD Mode 01 and Fiat service 21 use sep
 | 32 | 00 50 | Intake air 40 °C under the reference conversion of 80 − 40. 16 replies. |
 | 33 | 00 5A | Coolant 50 °C under the reference conversion of 90 − 40. 88 replies. |
 | 34 | 00 01 | Throttle displayed as 0.10°. 86 replies. One static value cannot calibrate the full range. |
-| 37 | 00 00 | Polled with injection period selected in IAWDiag. The report shows 0.000 ms. Scaling remains untested. |
+| 37 | 00 00 | The motorcycle profile showed 0.000 ms with injection selected. The [1808 Fiat firmware](../lab/0.11/Diagnostics.md) links 37 to spark and 39 to a possible injection time. A zero reading cannot distinguish them. |
 | 38 | 00 00 | One positive IAWDiag reply, displayed as Unknown 38. The [1812 rate hypothesis](1808-0MZ-lab04.md#what-the-1812-reference-adds) now has a confirmed 1808 response. Zero at rest cannot prove kg/h or identify MultiECUScan's actual request. |
 | 3A | 04 F6, 04 C4 | 1270 and 1220 agree with the respective calculated idle targets. They differ from actual engine speed, which was zero. |
 | 3C | 00 85, 00 86 | 133 and 134 track the displayed 13.30 and 13.40 V. |
@@ -88,7 +88,7 @@ IAWDiag and the longer GuzziDiag session initially returned the **same eight cod
 
 The final GuzziDiag fault response announced three records and contained **P0120, P0110 and P0115** followed by the extra bytes `13 00 E0`. These resemble P1300 with status E0, outside the count. The independent report lists only the first three. Code at `0x1CC60–0x1CCA8` of the 1812 reference has a path that appends the same bytes. This gives a physical example of the exceptional format mentioned in the [0.4 manual](../lab/0.4/README.md).
 
-Replaying the four distinct payloads through the unchanged 0.4 parser accepted the eight-, zero- and one-record replies and rejected the last one with a length/count error. That error can occur on a checksum-valid message. Keep the saved scan JSON if it happens. A future decoder should show the three counted records, flag the exact trailer separately and continue rejecting other unexplained lengths. The trailer alone does not establish an active fourth fault.
+Replaying the four distinct payloads through the unchanged 0.4 parser accepted the eight-, zero- and one-record replies and rejected the last one with a length/count error. That error can occur on a checksum-valid message. Keep the saved scan JSON if it happens. [Lab 0.11](../lab/0.11/Diagnostics.md) shows the three counted records, flags this exact trailer separately and rejects other unexplained lengths. The trailer alone does not establish an active fourth fault.
 
 ## Next evidence
 

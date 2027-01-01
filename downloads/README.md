@@ -1,5 +1,7 @@
 # Download index
 
+**[59F Lab 0.11](59F_Lab_0.11.zip)** · [Diagnostics and safe setup](../lab/0.11/Diagnostics.md). Start with a read-only A6 recording. Use only the isolated spare with all vehicle loads disconnected for the new service controls. Output tests and learning resets remain experimental.
+
 **[59F Lab K-Line listener 1.1](59F_Lab_KLine_1.1.zip)** · [Open a saved stream](../lab/KLine_1.1/README.md) · [Bench evidence](../bench/1808-0MZ-kline.md). Fixed the Galletto model indicator and added local review of existing captures. Exports only an exact spare file match. Windows x64, Linux amd64, source and tests.
 
 **[59F Lab K-Line listener 1.0](59F_Lab_KLine_1.0.zip)** · [Run the listener](../lab/KLine_1.0/README.md) · [Hardware precautions](../lab/KLine_1.0/TAP.md). Windows x64, Linux amd64, source and tests. Log the Galletto model check before marking the long read. Use a one-way tap and keep recordings private.
@@ -27,6 +29,7 @@ Choose a ZIP below and use GitHub's download button. Extract each package in a s
 | [59F KWP ID 1.0](59F_KWP_ID_1.0.zip) · [guide](../lab/kwp-id/README.md) · [bench evidence](../bench/1808-0MZ-kwp-start.md) | Python diagnostic ID only, offline log replay and tests. The script has passed virtual serial tests. Physical Windows use remains unverified. |
 | [FIRE 1.2 Speeduino VE](Speeduino_59F_VE.zip) · [method](../analysis/VE.md) | 24 × 12 estimate, detailed data, offline viewer and separate 16 × 16 VE1 table with comparison CSV. No validated tune or ignition map |
 | [FIRE 1.2 Speeduino lambda and spark](Speeduino_59F_targets.zip) · [method](../analysis/speeduino/README.md) | 1812 estimates on the VE1 axes. Choose either lambda or AFR and a separate spark table. Includes the 24 × 12 projections, cell audit and offline viewer. |
+| [59F Lab 0.11](59F_Lab_0.11.zip) · [guide](../lab/0.11/Diagnostics.md) | Windows x64, Linux amd64, source and tests. Grouped Fiat live data, faster logging, fault clearing and bench service controls for 18080MZ. |
 | [59F Lab 0.10](59F_Lab_0.10.zip) · [wiring](../lab/0.10/CAN.md) | Windows x64, Linux amd64, ESP32-S3 sketch, sources and tests. USB CAN + simultaneous KKL live logging. Check the physical layer first. |
 | [59F Lab 0.9](59F_Lab_0.9.zip) · [spare ECU results](../bench/1808-0MZ-lab09.md) | Windows x64, Linux amd64, source and tests. Diagnostics work. Both header tests returned zero bytes. Skip repeats. Offline trace review only for programming and transfer services. |
 | [59F Lab 0.8.1](59F_Lab_0.8.1.zip) · [test guide](../lab/0.8.1/README.md#powered-kkl-echo-test) · [bench results](../bench/1808-0MZ-lab08.md) | Windows x64, Linux amd64, source and tests. Single-rate KKL echo and separate JSON exports. Disconnect the ECU and vehicle completely. |

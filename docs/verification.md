@@ -116,7 +116,7 @@ For [lambda and spark](../analysis/speeduino/README.md), run `python3 -B analysi
 Use Go 1.22 or later with the standard library. The following commands run local tests and vet the Linux and Windows paths on a Linux host.
 
 ```sh
-for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source lab/0.8/source lab/0.8.1/source lab/0.9/source lab/0.10/source
+for dir in lab/0.1/source lab/0.2/source lab/0.3/source lab/0.4/source lab/0.5/source lab/0.6/source lab/0.7/source lab/0.8/source lab/0.8.1/source lab/0.9/source lab/0.10/source lab/0.11/source
 do
   (
     cd "$dir" &&
@@ -132,6 +132,23 @@ The [release readmes](../lab/README.md) include build commands. Run the separate
 ### Python KWP ID
 
 Run `python3 -B tools/pack_kwp_id.py --check` to execute the offline tests and compare the [package](../downloads/59F_KWP_ID_1.0.zip) with its source and manifest. On Linux with pySerial 3.5, run `python3 -B lab/kwp-id/test_virtual_port.py -v` for four additional virtual serial tests. The [bench report](../bench/1808-0MZ-kwp-start.md) covers the original transcript and previously captured 59F Lab files. See [offline replay](../lab/kwp-id/README.md#offline-replay) to repeat the ID check on a private log.
+
+### Lab 0.11 diagnostics
+
+From the repository root, use the following offline checks. The browser test requires Linux, Python Playwright, Chromium and Go. It runs the local app against a virtual serial port. No ECU or USB adapter is needed.
+
+```sh
+python3 -B tools/check_lab011.py
+(cd lab/0.11/source && go test -race ./...)
+python3 -B tools/test_lab011_ui.py
+python3 -B tools/pack_lab011.py
+```
+
+The first check compares the Fiat groups and control dispatch with the spare's 320 KiB image. The final command runs tests and vet, rebuilds both binaries and refreshes the ZIP and download hashes. The [A2 screenshot](Lab011-simulated-A2.png) shows simulated values and virtual serial timing. See the [evidence table](../lab/0.11/Diagnostics.md) for physical evidence and provisional channel meanings.
+
+The original private Lab session can also be compared with the earlier diagnostic recording. Run `python3 -B tools/check_lab011.py --records /path/to/59F-session-records.json --diag /path/to/IAWDiag.zip` with the original files. The repository excludes both logs.
+
+The virtual tests cannot confirm actuator wiring, relearn requirements or actual polling rates. Service commands can alter stored data and energize outputs. Keep all vehicle loads disconnected on the isolated bench.
 
 ### Lab 0.10 USB CAN + KKL
 

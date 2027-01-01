@@ -162,7 +162,7 @@ for p in (ROOT / "downloads").glob("*.zip"):
         check(entries == expected, "1808 package files and manifest")
         COUNTS["1808 spare packages"] += 1
     COUNTS["archives"] += 1
-    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip", "59F_Lab_0.10.zip", "59F_Lab_KLine_1.0.zip", "59F_Lab_KLine_1.1.zip"}:
+    if p.name in {"59F_Lab_0.4.zip", "59F_Lab_0.5.zip", "59F_Lab_0.6.zip", "59F_Lab_0.7.zip", "59F_Lab_0.8.zip", "59F_Lab_0.8.1.zip", "59F_Lab_0.9.zip", "59F_Lab_0.10.zip", "59F_Lab_0.11.zip", "59F_Lab_KLine_1.0.zip", "59F_Lab_KLine_1.1.zip"}:
         check_lab(p, entries, p.stem.removeprefix("59F_Lab_"))
     if p.name == "59F_B29_RX_1.0.zip":
         from pack_b29 import package as b29_package
@@ -197,12 +197,12 @@ for p in (ROOT / "downloads").glob("*.zip"):
     if p.name in {"IAW_59F_BIN.zip", "IAW_Flash_BIN.zip"}:
         images = {sha for name, sha in entries.items() if name.endswith(".bin")}
         check(len(images) == (11 if p.name == "IAW_59F_BIN.zip" else 22), p)
-check(COUNTS["archives"] == 30 and COUNTS["1808 spare packages"] == 1
-      and COUNTS["B29 bench packages"] == 1 and COUNTS["Lab binaries"] == 26 and COUNTS["KWP ID packages"] == 1
+check(COUNTS["archives"] == 31 and COUNTS["1808 spare packages"] == 1
+      and COUNTS["B29 bench packages"] == 1 and COUNTS["Lab binaries"] == 28 and COUNTS["KWP ID packages"] == 1
       and COUNTS["Lab KLine_1.1 source and documentation matches"] > 0
       and COUNTS["Lab KLine_1.0 source and documentation matches"] > 0
       and COUNTS["CAN study packages"] == 1
-      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9", "0.10")),
+      and all(COUNTS[f"Lab {v} source and documentation matches"] > 0 for v in ("0.4", "0.5", "0.6", "0.7", "0.8", "0.8.1", "0.9", "0.10", "0.11")),
       "download inventory")
 for p in (ROOT / "calibration").rglob("*.xdf"):
     check(ET.parse(p).getroot().tag == "XDFFORMAT", p)

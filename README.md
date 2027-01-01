@@ -8,6 +8,10 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
+**[Download 59F Lab 0.11](downloads/59F_Lab_0.11.zip) · [Diagnostics and first capture](lab/0.11/Diagnostics.md) · [Source and tests](lab/0.11/source)**
+
+The 1808 spare answered 64 individual Fiat measurement requests. Try the A6 group to log eight fields per exchange and measure the refresh rate. **Bench only.** Clearing faults and resetting adaptations can erase data. The 17 output tests can energize circuits. Their assignments have not been verified at the pins. Disconnect all vehicle loads and read the guide before enabling service actions.
+
 **[59F Lab K-Line listener 1.1](downloads/59F_Lab_KLine_1.1.zip)** · [Open an existing recording](lab/KLine_1.1/README.md) · [Physical Galletto capture](bench/1808-0MZ-kline.md). At 10,400 baud the KKL recorded 256 KiB of payload. With 64 KiB of FF padding it reproduces the 320 KiB spare export exactly. The listener now recognizes Galletto's ID exchange. Galletto still controls the read.
 
 **[Spare ECU flash · 1808-0MZ](bench/1808-0MZ-fgtech.md)** — two FGTech Galletto 4 exports match byte for byte. The 320 KiB file identifies as HW303, Fiat 55181132. Its range sum and both stored words are `0x7214`. [Download the BIN, matching XDF and offline explorer](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [1808 map guide](calibration/HW303_1808/README.md).
@@ -55,7 +59,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 | Trace the donor harness | [Wiring guide](wiring/README.md) · [76-cavity worksheet](wiring/continuity.csv) | Two source descriptions, wire colours, conflicts and space for actual continuity results |
 | Check voltages and signal directions | [Pinout explorer](wiring/Fiat2000/Explorer.html) · [Print the pinout](wiring/Fiat2000/Pinout.pdf) · [Evidence and CSV files](wiring/Fiat2000/README.md) | Fiat 2000 reference with both connector views, 71 test rows and eight waveform examples. Exact ECU variant unspecified. |
 | Compare the Punto 59F with the motorcycle 59M | [Bench pin photo](wiring/IAW_59F_5AF_bench_pins.png) · [Numbered diagrams and tables](wiring/59F_vs_59M.pdf) · [Pin comparison CSV](wiring/59F_vs_59M.csv) | Check viewing direction, intake sensor wiring, speed input, CAN and ground conflicts against the donor loom |
-| Identify a unit and log diagnostic data | [59F Lab 0.10](downloads/59F_Lab_0.10.zip) · [connection test](lab/0.10/README.md#optional-connection-test) | Extended ID, AlfaOBD log review, experimental fault scan and live data with CSV export |
+| Identify a unit and log diagnostic data | [59F Lab 0.11](downloads/59F_Lab_0.11.zip) · [live data guide](lab/0.11/Diagnostics.md) · [connection test](lab/0.11/README.md#optional-connection-test) | Extended ID, AlfaOBD log review, fault scan, grouped Fiat data, standard OBD and CSV export |
 | Diagnose an apparent power-on-only reply | [Python ID check](downloads/59F_KWP_ID_1.0.zip) · [guide](lab/kwp-id/README.md) · [transcript analysis](bench/1808-0MZ-kwp-start.md) | The probe continued on a single zero. Compare valid 59F Lab frames, local echoes and line noise. ID only. |
 | Review the 0.5 KKL flash trial | [59F Lab 0.5](downloads/59F_Lab_0.5.zip) · [bench result](bench/1808-0MZ-lab05.md) · [reader design](lab/0.5/Flash_read.md) | The three physical runs ended before the header. Only the virtual serial test reached the two-pass calibration read. |
 | Decide whether to open the ECU | [HW303 sealed options](docs/memory.md#should-the-hw303-case-be-drilled) · [Battery and ignition switching](wiring/README.md#which-feed-does-the-programmer-switch) | I/O Terminal lists HW303 flash and EEPROM read/write over K-Line. The Decoder layout routes the two feeds to separate relays. The [FGTech exports](bench/1808-0MZ-fgtech.md) cover flash only. |
