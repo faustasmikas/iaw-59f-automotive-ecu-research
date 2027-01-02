@@ -1,10 +1,13 @@
-# 59F.M3 HW303 boot-mode read · 1808-0MZ
+# 59F.M3 HW303 boot-mode reads · 1808-0MZ
 
-**The 328 KiB file contains the entire known 320 KiB flash export followed by 8 KiB of additional data.** The extra block contains a diagnostic ID and operating history. The first 2 KiB are a strong ECU EEPROM candidate. The last 6 KiB contain only `FF`.
+> [!WARNING]
+> **Keep reads 1–3. Do not write scan 4.** The [post-write comparison](#readback-after-the-reported-rewrite) found that nearly all expected flash payload is FF in scan 4. The cause remains unconfirmed.
 
-The owner supplied one boot-mode file named `ecu dump boot mode`. Hardware `IAW59FHW303`, family `59FM3`, software `18080MZ`, part `55181132`, ISO `0D 07 8F 19 91`. The ID and earlier diagnostic history point to spare 1. This file size agrees with the [328 KiB ST10 boot profile](../../docs/fgtech-installation.md). The file alone cannot establish the exact tool, selected menu number or physical chip markings.
+**The first three 328 KiB files each contain the known 320 KiB flash export followed by 8 KiB of additional data.** The extra block contains a diagnostic ID and operating history. The first 2 KiB are a strong ECU EEPROM candidate. The last 6 KiB contain only `FF`.
 
-## File layout
+The first file was named `ecu dump boot mode`. The two further pre-write scans reproduce it exactly. Hardware `IAW59FHW303`, family `59FM3`, software `18080MZ`, part `55181132`, ISO `0D 07 8F 19 91`. The ID and earlier diagnostic history point to spare 1. This file size agrees with the [328 KiB ST10 boot profile](../../docs/fgtech-installation.md). The file alone cannot establish the exact tool, selected menu number or physical chip markings.
+
+## File layout of reads 1–3
 
 All offsets below are inclusive, relative to the uploaded file. They describe the file layout. Physical addresses and the number of bytes returned by the boot-mode transaction were not observed.
 
@@ -32,22 +35,48 @@ A separate numeric field matches the nonzero odometer value reported by both Alf
 
 The [HW303 vendor listing and ST specification](../../docs/memory.md#io-terminal-on-hw303) support a 2,048-byte 95160 main array. The last non-FF byte here is at `505B5`. The uninterrupted run of 6,730 FF bytes starts **586 bytes before** the proposed 2 KiB boundary. There is no visible transition at `50800`. The chip capacity is a hypothesis for where to split, and the 8 KiB extension could also include tool-generated data. The original boot file is exactly recoverable by joining the flash prefix, the proposed 2 KiB interval and 6,144 FF bytes.
 
-**Backup status.** One boot read establishes the contents of this file. A second independent read from the same ECU would test repeatability. A separately acquired 2,048-byte EEPROM read from the same ECU in the same state would be the strongest comparison for the proposed boundary. Neither an extracted copy of this file nor a read from another ECU provides that check. No restore was attempted.
+**Backup status.** Three matching reads establish repeatability for this exported layout. A separately acquired 2,048-byte EEPROM read in the same ECU state would help confirm the proposed boundary. Data from a different ECU or after a rewrite cannot validate the original EEPROM byte for byte.
+
+## Readback after the reported rewrite
+
+The owner repeated the first read twice, wrote previously read software, then supplied a fourth read. All four files are 335,872 bytes. The sequence follows the owner's labels. No programming log or independent physical memory measurement was used in this comparison.
+
+**Reads 1, 2 and 3 match at every byte.** All three pairwise comparisons give zero differences in flash, the possible EEPROM interval and the rest of the extension. The fourth file differs from each of these at 244,118 positions. The firmware and calibration have no relocated copy elsewhere in the fourth file.
+
+| File interval, inclusive | Bytes | Changed in scan 4 | Observation |
+|---|---:|---:|---|
+| `00000–03FFF` | 16,384 | 0 | Exact match |
+| `04000–07FFF` | 16,384 | 16,378 | Entirely FF |
+| `08000–17FFF` | 65,536 | 0 | Expected FF gap in all four files |
+| `18000–47FFF` | 196,608 | 194,402 | Entirely FF, including flash identity and both checksum pairs |
+| `48000–4FFFF` | 32,768 | 32,035 | Entire calibration region is FF |
+| `50000–5009F` | 160 | 27 | Contains the same basic diagnostic ID fields and changed metadata |
+| `500A0–507FF` | 1,888 | 1,276 | Entirely FF |
+| `50800–51FFF` | 6,144 | 0 | Entirely FF in all four files |
+
+**Flash.** All 242,815 changed flash bytes became FF. Removing the usual 64 KiB gap from the comparison leaves 240 KiB of the 256 KiB expected flash payload entirely FF. The first 16 KiB match. Both checksum pairs are now `FF FF FF FF`. A checksum adjustment cannot replace missing program bytes.
+
+**Extension.** The 2 KiB candidate has 1,303 differing bytes. Only 148 non-FF bytes remain, all within the first 160 bytes. The first 47 bytes of the ID record still match, including hardware, software, part, model and ISO code. The date field changed, and the possible programming count increased by one. This is consistent with a programming attempt. A recognizable ID in the extension cannot establish that the main application was programmed successfully.
+
+**Interpretation.** Scan 4 cannot serve as a restore image. The file is consistent with missing programming after an erase, an incomplete read, or a tool filling unreturned ranges with FF. These observations cannot distinguish those causes or establish physical damage. Preserve the three earlier files and the fourth as separate evidence. Avoid further writing and engine operation until the ECU state is verified. Review the programmer's completion and verification messages. A fresh ordinary diagnostic response can provide evidence of application activity. A separate supported read-only verification against the original would test flash contents more directly. An ID reply alone cannot verify all ranges.
 
 ## Reproduce the comparison
 
-Run the [read-only checker](check.py) with Python 3.9 or later. It accepts a private boot file with the exact reference flash prefix. An optional second input can be another 328 KiB file or an independent 2 KiB read. It reports differences without printing vehicle-specific data. No ECU connection or dependencies are required.
+Run the [read-only checker](check.py) with Python 3.9 or later. Give the trusted pre-write file first. The program returns 0 for an accepted single reference or equal comparison, 1 for invalid input, and 2 for a difference. It checks either boot file for missing flash ranges. It accepts a private boot file with the exact reference flash prefix. An optional second input can be another 328 KiB file or an independent 2 KiB read. It reports differences without printing vehicle-specific data. No ECU connection or dependencies are required.
 
 ```text
 python3 bench/boot/check.py "ecu dump boot mode"
-python3 bench/boot/check.py "ecu dump boot mode" "second read.bin"
+python3 bench/boot/check.py "ecu dump boot mode" "eeprom scan 2"
+python3 bench/boot/check.py "ecu dump boot mode" "eeprom scan 3"
+python3 bench/boot/check.py "ecu dump boot mode" "eeprom scan 4 after rewrte"
 python3 -B bench/boot/test_check.py
 ```
 
 | Input or region | SHA-256 |
 |---|---|
-| Original boot export, 335,872 bytes | `c136fa574b9565c508a5b218c367b355587d6daef9433e5b9ebcadbfbf0a9a67` |
-| Flash prefix, 327,680 bytes | `ad68c91d457697eb28afed0b93ad3a13a827a35f4dae95cc48202dbfd5857aa6` |
-| Two flash ranges joined, 262,144 bytes | `c0972a703d3b736fb884102db6802b3a4849bd78d68522047688be97bcd0169a` |
+| Each of reads 1–3, 335,872 bytes | `c136fa574b9565c508a5b218c367b355587d6daef9433e5b9ebcadbfbf0a9a67` |
+| Incomplete read 4, 335,872 bytes | `1fb5b445b8ab4c904784d91d08312d19a3dbf32dfa30720f657403193961036a` |
+| Reads 1–3 flash prefix, 327,680 bytes | `ad68c91d457697eb28afed0b93ad3a13a827a35f4dae95cc48202dbfd5857aa6` |
+| Reads 1–3 flash ranges joined, 262,144 bytes | `c0972a703d3b736fb884102db6802b3a4849bd78d68522047688be97bcd0169a` |
 
-The public copy consists of the already archived matching flash prefix. The original boot container and the whole 8 KiB extension stay private because they contain unit-specific data. Never use another ECU's appended bytes as a backup of this ECU.
+The public copy consists of the already archived matching flash prefix. All four boot files and their extensions stay private because they contain unit-specific data. Never use another ECU's appended bytes as a backup of this ECU.

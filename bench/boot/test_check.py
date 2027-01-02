@@ -1,7 +1,7 @@
 """Public regression tests use the shared flash and synthetic extension only."""
 import unittest
 from pathlib import Path
-from check import inspect, compare
+from check import inspect, compare, flash_warnings
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -13,6 +13,15 @@ BOOT = FLASH + TAIL
 
 
 class BootChecks(unittest.TestCase):
+    def test_partial_readback(self):
+        # Keep the first flash range and ID but replace the application with FF.
+        partial = FLASH[:0x4000] + b'\xff' * 0x4C000 + TAIL
+        self.assertEqual(flash_warnings(BOOT), [])
+        self.assertEqual(len(flash_warnings(partial)), 5)
+        self.assertEqual(compare(BOOT, partial)["Flash export"], 242815)
+        with self.assertRaisesRegex(ValueError, "Incomplete flash"):
+            inspect(partial)
+
     def test_synthetic(self):
         report = inspect(BOOT)
         self.assertTrue(report["ID fields match flash"])

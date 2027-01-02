@@ -1,6 +1,6 @@
 # Bench studies
 
-**[328 KiB boot-mode read](boot/README.md)** · [Offline comparison](boot/check.py). The same 320 KiB flash prefix is followed by 8 KiB containing unit-specific data. The proposed 2 KiB EEPROM interval remains provisional.
+**[328 KiB boot-mode reads](boot/README.md)** · [Offline checker](boot/check.py). Three pre-write reads match in full. [Scan 4](boot/README.md#readback-after-the-reported-rewrite) contains FF throughout the application and calibration regions. Keep this incomplete readback separate from backups.
 
 **[Galletto observed by KKL at 10,400 baud](1808-0MZ-kline.md)**. The third export matches both earlier reads. [Listener 1.1](../lab/KLine_1.1/README.md) reconstructs the known 320 KiB file from the saved trace offline. Standalone KKL initiation remains unverified.
 

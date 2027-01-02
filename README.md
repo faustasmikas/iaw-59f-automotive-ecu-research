@@ -8,7 +8,7 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
-**[328 KiB boot-mode read](bench/boot/README.md)** · [Offline comparison](bench/boot/check.py). The first 320 KiB match all five earlier exports. The 8 KiB extension contains a 2 KiB ECU EEPROM candidate followed by 6 KiB of FF. The original boot file remains private.
+**[Boot-mode readback warning](bench/boot/README.md#readback-after-the-reported-rewrite)** · [Offline comparison](bench/boot/check.py). Reads 1–3 match across all 328 KiB. **Do not write scan 4.** The post-write file lacks the expected application and calibration data. The physical ECU state remains unverified.
 
 **[Second spare · BIN and both sanitized KKL recordings](downloads/59F_HW303_1808_Spare2.zip)** · [Comparison](bench/spare2/README.md). Both new reads match the first spare at all 327,680 bytes. Each KKL recording contains 256 KiB of data and reconstructs the same 320 KiB file with FF padding.
 

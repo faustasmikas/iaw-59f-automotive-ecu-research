@@ -1,6 +1,7 @@
 """Read-only comparison for the archived 59F.M3 HW303 1808-0MZ boot layout.
 
-The optional second input is another 328 KiB read or a separate 2 KiB array.
+Use a known pre-write read first. The optional second input is another
+328 KiB read or a separate 2 KiB array. Exit 2 means the files differ.
 Never prints the unit's identification record, mileage, or candidate bytes.
 """
 import argparse
@@ -14,6 +15,8 @@ CANDIDATE = 0x800
 TOTAL = 0x52000
 REFERENCE = "ad68c91d457697eb28afed0b93ad3a13a827a35f4dae95cc48202dbfd5857aa6"
 FIRST_BOOT = "c136fa574b9565c508a5b218c367b355587d6daef9433e5b9ebcadbfbf0a9a67"
+RANGES = ((0, 0x4000), (0x4000, 0x8000), (0x18000, 0x48000), (0x48000, FLASH))
+PAIRS = ((0x47F86, '>HH'), (0x47FB0, '<HH'))
 
 
 def load(path, sizes):
@@ -24,14 +27,29 @@ def load(path, sizes):
     return data
 
 
-def inspect(data):
+def flash_warnings(data):
+    """Flag missing ranges in either input, excluding the expected FF gap."""
     if len(data) != TOTAL:
         raise ValueError("Expected 335872 bytes")
+    issues = []
+    for start, end in RANGES:
+        if data.count(b'\xff', start, end) == end - start:
+            issues.append(f"{start:05X}-{end-1:05X} contains only FF")
+    for offset, _ in PAIRS:
+        if data[offset:offset+4] == b'\xff' * 4:
+            issues.append(f"checksum pair at {offset:05X} is all FF")
+    return issues
+
+
+def inspect(data):
+    issues = flash_warnings(data)
+    if issues:
+        raise ValueError("Incomplete flash for this layout. " + ". ".join(issues))
     flash, tail = data[:FLASH], data[FLASH:]
     if sha256(flash).hexdigest() != REFERENCE:
         raise ValueError("First 320 KiB differ from the 1808 spare. Layout unverified.")
     value = (sum(flash[:0x8000]) + sum(flash[0x18000:])) & 65535
-    for offset, fmt in ((0x47F86, '>HH'), (0x47FB0, '<HH')):
+    for offset, fmt in PAIRS:
         if struct.unpack_from(fmt, flash, offset) != (value, value ^ 65535):
             raise ValueError(f"Unexpected checksum pair at {offset:05X}")
     record = tail[0x50:0x50+61]
@@ -66,16 +84,34 @@ def main():
     parser.add_argument("other", nargs="?", type=Path)
     args = parser.parse_args()
     data = load(args.boot, (TOTAL,))
+    print("First input only")
     for label, value in inspect(data).items():
         print(f"{label} = {value}")
+    changed = False
     if args.other:
-        for label, count in compare(data, load(args.other, (TOTAL, CANDIDATE))).items():
+        other = load(args.other, (TOTAL, CANDIDATE))
+        counts = compare(data, other)
+        changed = any(counts.values())
+        print(f"Second input ({len(other)} bytes) compared with the first")
+        for label, count in counts.items():
             print(f"{label} differing bytes = {count}")
+        print(f"Total differing bytes = {sum(counts.values())}")
+        if len(other) == TOTAL:
+            issues = flash_warnings(other)
+            if issues:
+                print("STOP. Second input has incomplete flash for this layout. Do not write it.")
+                for issue in issues:
+                    print(issue)
+            elif counts["Flash export"]:
+                print("Second flash differs. First input checksum results do not apply.")
+            if other[FLASH+0xA0:] == b'\xff' * (TOTAL-FLASH-0xA0):
+                print("Second extension contains only FF after its first 160 bytes.")
     print("File comparison only. Physical EEPROM coverage and writes remain unverified.")
+    return 2 if changed else 0
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main())
     except (ValueError, OSError) as exc:
         sys.exit(f"Stopped. {exc}")
