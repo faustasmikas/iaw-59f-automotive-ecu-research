@@ -1,6 +1,8 @@
 # Bench studies
 
-**[328 KiB boot-mode reads](boot/README.md)** · [Galletto error logs](boot/galletto-logs.md) · [Offline checker](boot/check.py). Three pre-write reads match in full. The owner confirmed that [scan 4](boot/README.md#readback-after-the-reported-rewrite) failed or stopped. The FF regions cannot establish an erase. See [how to identify the refused request](boot/README.md#what-code-10-tells-us) from the existing 59F Lab trace.
+**[ECU2 scans 1–4](boot/ecu2.md)** · [All pairwise differences](boot/ecu2-comparison.csv). Scans 1 and 2 match in full. Scan 3 has an unusually sparse extension. Scan 4 matches the incomplete ECU1 file exactly.
+
+**[ECU1 boot-mode reads](boot/README.md)** · [Galletto error logs](boot/galletto-logs.md) · [Offline checker](boot/check.py). Three pre-write reads match in full. The owner confirmed that [scan 4](boot/README.md#readback-after-the-reported-rewrite) failed or stopped. The FF regions cannot establish an erase. See [how to identify the refused request](boot/README.md#what-code-10-tells-us) from the existing 59F Lab trace.
 
 **[Galletto observed by KKL at 10,400 baud](1808-0MZ-kline.md)**. The third export matches both earlier reads. [Listener 1.1](../lab/KLine_1.1/README.md) reconstructs the known 320 KiB file from the saved trace offline. Standalone KKL initiation remains unverified.
 

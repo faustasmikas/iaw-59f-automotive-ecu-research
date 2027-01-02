@@ -1,0 +1,15 @@
+file_a,file_b,flash_bytes_different,first_2KiB_of_extension_different,final_6KiB_different,total_bytes_different
+ECU2-1,ECU2-2,0,0,0,0
+ECU2-1,ECU2-3,0,1254,0,1254
+ECU2-1,ECU2-4,242815,1267,0,244082
+ECU2-2,ECU2-3,0,1254,0,1254
+ECU2-2,ECU2-4,242815,1267,0,244082
+ECU2-3,ECU2-4,242815,17,0,242832
+ECU2-1,ECU1-original,0,488,0,488
+ECU2-1,ECU1-incomplete-4,242815,1267,0,244082
+ECU2-2,ECU1-original,0,488,0,488
+ECU2-2,ECU1-incomplete-4,242815,1267,0,244082
+ECU2-3,ECU1-original,0,1286,0,1286
+ECU2-3,ECU1-incomplete-4,242815,17,0,242832
+ECU2-4,ECU1-original,242815,1303,0,244118
+ECU2-4,ECU1-incomplete-4,0,0,0,0

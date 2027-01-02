@@ -2,6 +2,7 @@
 
 Use a known pre-write read first. The optional second input is another
 328 KiB read or a separate 2 KiB array. Exit 2 means the files differ.
+Exit 1 includes an unsuitable first file. No memory writes or ECU access.
 Never prints the unit's identification record, mileage, or candidate bytes.
 """
 import argparse
@@ -15,6 +16,13 @@ CANDIDATE = 0x800
 TOTAL = 0x52000
 REFERENCE = "ad68c91d457697eb28afed0b93ad3a13a827a35f4dae95cc48202dbfd5857aa6"
 FIRST_BOOT = "c136fa574b9565c508a5b218c367b355587d6daef9433e5b9ebcadbfbf0a9a67"
+SECOND_BOOT = "f539ca4d12c63d0cd0ba7dc372fc1d55140fc9160bd998c274ee3aa7c4a0b532"
+INCOMPLETE = "1fb5b445b8ab4c904784d91d08312d19a3dbf32dfa30720f657403193961036a"
+FILE_LABELS = {
+    FIRST_BOOT: "ECU1 original scans 1-3",
+    SECOND_BOOT: "ECU2 scans 1-2",
+    INCOMPLETE: "Incomplete scan 4 file supplied under both ECU labels",
+}
 RANGES = ((0, 0x4000), (0x4000, 0x8000), (0x18000, 0x48000), (0x48000, FLASH))
 PAIRS = ((0x47F86, '>HH'), (0x47FB0, '<HH'))
 
@@ -58,13 +66,28 @@ def inspect(data):
               flash[0x47F8D:0x47F92])
     matched = (record[:11], record[11:22], record[23:34], record[36:42], record[42:47]) == fields
     return {
-        "Original boot file matches first recording": sha256(data).hexdigest() == FIRST_BOOT,
+        "Exact 328 KiB file match": FILE_LABELS.get(sha256(data).hexdigest(), "No known baseline"),
         "Flash checksum and inverse": f"{value:04X} / {value ^ 65535:04X}",
         "ID fields match flash": matched,
         "Non-FF bytes in first 2 KiB of extension": sum(x != 255 for x in tail[:CANDIDATE]),
         "Non-FF bytes in final 6 KiB": sum(x != 255 for x in tail[CANDIDATE:]),
         "Trailing FF bytes in extension": len(tail) - len(tail.rstrip(b'\xff')),
     }
+
+
+def sparse_extension(data):
+    """Observed file pattern, not a physical EEPROM size or erase diagnosis."""
+    return len(data) == TOTAL and data[FLASH+160:].count(255) == TOTAL-FLASH-160
+
+
+def check_reference(data):
+    report = inspect(data)
+    if sparse_extension(data):
+        raise ValueError("Flash matches, but the extension contains only FF after its first "
+                         "160 bytes. Use this file only as a comparison input, not a backup reference.")
+    if not report["ID fields match flash"]:
+        raise ValueError("Extension ID differs from flash. Choose a matching reference.")
+    return report
 
 
 def compare(data, other):
@@ -85,7 +108,7 @@ def main():
     args = parser.parse_args()
     data = load(args.boot, (TOTAL,))
     print("First input only")
-    for label, value in inspect(data).items():
+    for label, value in check_reference(data).items():
         print(f"{label} = {value}")
     changed = False
     if args.other:
@@ -97,6 +120,9 @@ def main():
             print(f"{label} differing bytes = {count}")
         print(f"Total differing bytes = {sum(counts.values())}")
         if len(other) == TOTAL:
+            match = FILE_LABELS.get(sha256(other).hexdigest())
+            if match:
+                print(f"Second input exact 328 KiB file match = {match}")
             issues = flash_warnings(other)
             if issues:
                 print("STOP. Second input has incomplete flash for this layout. Do not write it.")
@@ -104,8 +130,9 @@ def main():
                     print(issue)
             elif counts["Flash export"]:
                 print("Second flash differs. First input checksum results do not apply.")
-            if other[FLASH+0xA0:] == b'\xff' * (TOTAL-FLASH-0xA0):
-                print("Second extension contains only FF after its first 160 bytes.")
+            if sparse_extension(other):
+                print("WARNING. Second extension contains only FF after its first 160 bytes. "
+                      "Keep it separate from backup references.")
     print("File comparison only. Physical EEPROM coverage and writes remain unverified.")
     return 2 if changed else 0
 

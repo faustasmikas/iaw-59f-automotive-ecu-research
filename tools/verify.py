@@ -151,8 +151,8 @@ COUNTS["firmware images"] = len(firmware)
 check({p.relative_to(ROOT / "firmware").as_posix() for p in (ROOT / "firmware").rglob("*.bin")}
       == {r["bin_path"] for r in inventory}, "all BINs indexed")
 check((pack_spare2.LAB / "Corrector.html").read_bytes() == pack_spare2.page(), "1808 checksum page")
-check(next(row["source_count"] for row in inventory if row["sha256"] == pack_spare2.ORIGINAL) == "8",
-      "five 320 KiB exports plus three pre-write boot-mode prefixes")
+check(next(row["source_count"] for row in inventory if row["sha256"] == pack_spare2.ORIGINAL) == "11",
+      "five 320 KiB exports plus six identical flash prefixes across two ECU sets")
 for p in (ROOT / "downloads").glob("*.zip"):
     entries = check_zip(p.name, p.read_bytes())
     if p.stem in pack_spare2.PACKAGES:

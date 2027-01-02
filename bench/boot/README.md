@@ -1,4 +1,6 @@
-# 59F.M3 HW303 boot-mode reads · 1808-0MZ
+# ECU1 · 59F.M3 HW303 boot-mode reads · 1808-0MZ
+
+For the other spare, see [ECU2 scans 1–4](ecu2.md). Keep ECU2 scans 1 and 2 as its baseline. The newly reported ECU2 scan 4 matches this unit’s incomplete scan 4 across all 335,872 bytes.
 
 > [!WARNING]
 > **Keep reads 1–3. Do not write scan 4.** The [post-write read](#readback-after-the-reported-rewrite) failed or stopped. A full-size file from that operation cannot verify the write or establish that the ECU is erased.
@@ -102,7 +104,7 @@ The RAR contained a photograph, a 17-byte description and a 2,048-byte data file
 
 ## Reproduce the comparison
 
-Run the [read-only checker](check.py) with Python 3.9 or later. Give the trusted pre-write file first. The program returns 0 for an accepted single reference or equal comparison, 1 for invalid input, and 2 for a difference. It checks either boot file for missing flash ranges. It accepts a private boot file with the exact reference flash prefix. An optional second input can be another 328 KiB file or an independent 2 KiB read. It reports differences without printing vehicle-specific data. No ECU connection or dependencies are required.
+Run the [read-only checker](check.py) with Python 3.9 or later. Give the trusted pre-write file first. The program returns 0 for an accepted single reference or equal comparison, 1 for invalid input, and 2 for a difference. It checks either boot file for missing flash ranges. It identifies both known complete baselines by full-file hash. The first file must have the archived flash, consistent identifying fields and some non-FF data beyond the first 160 bytes of the extension. The last condition flags the pattern seen in ECU2 scan 3. It cannot certify physical memory coverage. An optional second input can be another 328 KiB file or an independent 2 KiB read. It reports differences without printing vehicle-specific data. No ECU connection or dependencies are required.
 
 ```text
 python3 bench/boot/check.py "ecu dump boot mode"
