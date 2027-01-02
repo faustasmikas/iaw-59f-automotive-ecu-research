@@ -47,7 +47,7 @@ The [HW303 vendor listing and ST specification](../../docs/memory.md#io-terminal
 
 ## Readback after the reported rewrite
 
-The owner reported selecting the **complete 328 KiB original in boot mode**. The programmer reported that writing completed. The subsequent read failed or stopped. All four files are 335,872 bytes, including that interrupted export. No programmer verification report or transfer log establishes which ranges were written, verified or returned in scan 4.
+The owner reported selecting the **complete 328 KiB original in boot mode**. The programmer reported that writing completed. The subsequent read failed or stopped. All four files are 335,872 bytes, including that interrupted export. The [Galletto log review](galletto-logs.md) places an error-marked record between two likely boot reads. The logs do not establish which ranges were written, verified or returned in scan 4.
 
 **Reads 1, 2 and 3 match at every byte.** All three pairwise comparisons give zero differences in flash, the possible EEPROM interval and the rest of the extension. The fourth file differs from each of these at 244,118 positions. The firmware and calibration have no relocated copy elsewhere in the fourth file.
 

@@ -10,7 +10,7 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 [IAW 59F housing guide in English](bench/boot/IAW_59F_Drilling_and_Opening_EN.pdf) · Four pages with translated photo labels. The original does not specify a hardware revision.
 
-**[Boot-mode readback warning](bench/boot/README.md#readback-after-the-reported-rewrite)** · [Offline comparison](bench/boot/check.py). Reads 1–3 match across all 328 KiB. **Do not write scan 4.** The programmer reported a completed write, then the readback failed or stopped. The [Lab code 10 message](bench/boot/README.md#what-code-10-tells-us) leaves flash and EEPROM contents unverified.
+**[Boot-mode readback warning](bench/boot/README.md#readback-after-the-reported-rewrite)** · [Galletto error timeline](bench/boot/galletto-logs.md) · [Offline comparison](bench/boot/check.py). Reads 1–3 match across all 328 KiB. **Do not write scan 4.** The programmer reported a completed write, then the readback failed or stopped. The [Lab code 10 message](bench/boot/README.md#what-code-10-tells-us) leaves flash and EEPROM contents unverified.
 
 **[Second spare · BIN and both sanitized KKL recordings](downloads/59F_HW303_1808_Spare2.zip)** · [Comparison](bench/spare2/README.md). Both new reads match the first spare at all 327,680 bytes. Each KKL recording contains 256 KiB of data and reconstructs the same 320 KiB file with FF padding.
 
