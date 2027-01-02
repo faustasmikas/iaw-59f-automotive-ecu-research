@@ -1,7 +1,7 @@
 # 59F.M3 HW303 boot-mode reads · 1808-0MZ
 
 > [!WARNING]
-> **Keep reads 1–3. Do not write scan 4.** The [post-write comparison](#readback-after-the-reported-rewrite) found that nearly all expected flash payload is FF in scan 4. The cause remains unconfirmed.
+> **Keep reads 1–3. Do not write scan 4.** The [post-write read](#readback-after-the-reported-rewrite) failed or stopped. A full-size file from that operation cannot verify the write or establish that the ECU is erased.
 
 **The first three 328 KiB files each contain the known 320 KiB flash export followed by 8 KiB of additional data.** The extra block contains a diagnostic ID and operating history. The first 2 KiB are a strong ECU EEPROM candidate. The last 6 KiB contain only `FF`.
 
@@ -39,7 +39,7 @@ The [HW303 vendor listing and ST specification](../../docs/memory.md#io-terminal
 
 ## Readback after the reported rewrite
 
-The owner repeated the first read twice, wrote previously read software, then supplied a fourth read. All four files are 335,872 bytes. The sequence follows the owner's labels. No programming log or independent physical memory measurement was used in this comparison.
+The owner reported selecting the **complete 328 KiB original in boot mode**. The programmer reported that writing completed. The subsequent read failed or stopped. All four files are 335,872 bytes, including that interrupted export. No programmer verification report or transfer log establishes which ranges were written, verified or returned in scan 4.
 
 **Reads 1, 2 and 3 match at every byte.** All three pairwise comparisons give zero differences in flash, the possible EEPROM interval and the rest of the extension. The fourth file differs from each of these at 244,118 positions. The firmware and calibration have no relocated copy elsewhere in the fourth file.
 
@@ -58,7 +58,24 @@ The owner repeated the first read twice, wrote previously read software, then su
 
 **Extension.** The 2 KiB candidate has 1,303 differing bytes. Only 148 non-FF bytes remain, all within the first 160 bytes. The first 47 bytes of the ID record still match, including hardware, software, part, model and ISO code. The date field changed, and the possible programming count increased by one. This is consistent with a programming attempt. A recognizable ID in the extension cannot establish that the main application was programmed successfully.
 
-**Interpretation.** Scan 4 cannot serve as a restore image. The file is consistent with missing programming after an erase, an incomplete read, or a tool filling unreturned ranges with FF. These observations cannot distinguish those causes or establish physical damage. Preserve the three earlier files and the fourth as separate evidence. Avoid further writing and engine operation until the ECU state is verified. Review the programmer's completion and verification messages. A fresh ordinary diagnostic response can provide evidence of application activity. A separate supported read-only verification against the original would test flash contents more directly. An ID reply alone cannot verify all ranges.
+**Interpretation.** The interrupted operation invalidates scan 4 as a verification read. The tool may have filled unreturned regions with FF. The first 16 KiB match does not establish a physical stopping address, and the extension differences cannot establish how much EEPROM changed. Preserve scan 4 separately. Avoid further writes and engine operation pending verification.
+
+## What code 10 tells us
+
+The owner reported `COM3 · ECU declined the request (code 10)` in 59F Lab after the rewrite. The Lab version, screen and raw post-write exchange were unavailable. In [Lab 0.11](../../lab/0.11/source/diagnostics.go), the code is hexadecimal. KWP2000 `0x10` means **general reject**. The [ID parser](../../lab/0.11/source/protocol.go) and [Fiat session parser](../../lab/0.11/source/session.go) check the response length, checksum and service before reporting this refusal. That is evidence of a reply. The message alone identifies neither the request nor the ECU's reason for rejecting it.
+
+The [0.11 interface](../../lab/0.11/source/diagnostics.js) shows a stage in the detailed ID result. The shorter wording also fits a Live data error. In [Fiat live data](../../lab/0.11/source/fiat.go), a refusal can occur **after a successful ID**. An offline test of the 0.11 code reproduced the same error at each stage with and without KKL echo. These examples are simulated payloads. None has been attributed to this ECU's post-write session.
+
+| Last request payload | Negative reply payload | What this would establish in the Fiat live sequence |
+|---|---|---|
+| `81` | `7F 81 10` | Start communication refused before the ID request |
+| `21 80` | `7F 21 10` | Communication started, ID refused |
+| `10 81` | `7F 10 10` | Lab already accepted the target ID, then the diagnostic session request failed |
+| `21 57` (example) | `7F 21 10` | The ID and session succeeded, then a live record was refused |
+
+**Save the existing result first.** In [Lab 0.11](../../lab/0.11/source/desk.html), use **Save trace JSON** for Live data (`59F-live.json`) or **Save ID JSON** for Detailed ID record (`59F-ID.json`). A new capture replaces the old result. The private communication trace shows the TX and RX lines. Match the refused service to the preceding request. Both ID and live records use service `21`. A successful ID has `61 80` followed by 61 record bytes. Keep full traces private.
+
+**Verification.** If the trace is unavailable or inconclusive, end the programmer session, return the isolated bench ECU to normal startup with the programmer disconnected and use **Read ECU ID once** with the KKL. Save the result even on failure. For memory verification, obtain a completed, supported read-only comparison against the same ECU's original. For this export layout compare `00000–4FFFF` against the known 320 KiB prefix first, then evaluate the 8 KiB extension separately. A positive diagnostic ID alone cannot verify either memory.
 
 ## Reproduce the comparison
 
