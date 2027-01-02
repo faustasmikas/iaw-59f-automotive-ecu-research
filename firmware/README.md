@@ -4,6 +4,8 @@
 
 **[Spare 1808-0MZ flash](59F/320KiB/IAW59F_M3_HW303_1808-0MZ_55181132.bin)** · [FGTech read evidence](../bench/1808-0MZ-fgtech.md) · [Matched XDF and explorer](../calibration/HW303_1808/README.md). Five identical exports across two spares share this 320 KiB BIN. The [first spare KKL recording](../bench/1808-0MZ-kline.md) and [both recordings of spare 2](../bench/spare2/README.md) reproduce it. The [second spare package](../downloads/59F_HW303_1808_Spare2.zip) includes the BIN, sanitized recordings, timestamps and verifier. No separate donor read or ECU EEPROM is included. Backup and programming assumptions are documented in the [memory guide](../docs/memory.md).
 
+**[Boot-mode inventory](../bench/boot/README.md).** One owner-supplied HW303 1808-0MZ boot export (335,872 bytes, SHA-256 `c136fa574b9565c508a5b218c367b355587d6daef9433e5b9ebcadbfbf0a9a67`) contributes a sixth source for the same public flash BIN at `00000–4FFFF`. The unique image count stays at 35. The additional 8,192 bytes at `50000–51FFF` stay private. The first 2,048 bytes of this extension are a possible 95160 EEPROM image. No independent EEPROM read confirms the boundary.
+
 The [bench identification](../bench/1808-0MZ.md) shows why a single match can mislead. The 1812 M3 shares the tested ECU's ISO code. Two mixed-ID files contain the correct 1808 software, part, hardware and family in a secondary block, but their ISO and primary identity fields conflict.
 
 The current library has **35 distinct images**. The [motorcycle supplement](Motorcycle/README.md) adds four 59M and eight 5AM references. The [file comparison](../analysis/motorcycle/README.md) identifies a 320 KiB counterpart to an earlier 304 KiB 5AM file. Exact hardware remains unknown on files with blank hardware fields.

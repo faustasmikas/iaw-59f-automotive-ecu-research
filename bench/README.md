@@ -1,8 +1,10 @@
 # Bench studies
 
+**[328 KiB boot-mode read](boot/README.md)** · [Offline comparison](boot/check.py). The same 320 KiB flash prefix is followed by 8 KiB containing unit-specific data. The proposed 2 KiB EEPROM interval remains provisional.
+
 **[Galletto observed by KKL at 10,400 baud](1808-0MZ-kline.md)**. The third export matches both earlier reads. [Listener 1.1](../lab/KLine_1.1/README.md) reconstructs the known 320 KiB file from the saved trace offline. Standalone KKL initiation remains unverified.
 
-**[FGTech Galletto 4 spare ECU flash](1808-0MZ-fgtech.md)**. The two 320 KiB exports match. [1808 definition and viewer](../calibration/HW303_1808/README.md). ECU EEPROM is still outstanding.
+**[FGTech Galletto 4 spare ECU flash](1808-0MZ-fgtech.md)**. The two 320 KiB exports match. [1808 definition and viewer](../calibration/HW303_1808/README.md). Neither of these two exports includes the later boot extension.
 
 [Lab 0.10 simultaneous B29 and KKL recordings](can/lab010/README.md) show 0x701 and 0x0DD alternating on the isolated 59F. Includes the two sanitized CSVs, an interval plot and the startup gap analysis.
 

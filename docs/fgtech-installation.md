@@ -9,7 +9,7 @@ The supplied `FGTech/auto.txt` lists three 59F entries. Each ID appears once. Th
 | Lines | ID | K-Line profile | Relevance to this ECU |
 |---|---|---|---|
 | 1054–1056 | 103 | ST10F168 / ST10F269, read/write, `320Kb` | Best match for the five 327,680-byte exports. The entry has no boot-mode label. |
-| 1061–1065 | 106 | ST10, read/write, `328Kb`, boot-mode read | The listing gives no byte ranges. It does not establish an extra 8 KiB or any ECU EEPROM coverage. |
+| 1061–1065 | 106 | ST10, read/write, `328Kb`, boot-mode read | The [owner's boot dump](../bench/boot/README.md) has exactly 328 KiB. The extra 8 KiB include a 2 KiB EEPROM candidate. The listing gives no byte ranges. |
 | 1069–1071 | 120 | Motorola with 29F200BB, read/write, `256Kb` | Different processor family. A 256 KiB payload on the HW303 does not imply a Motorola ECU. |
 
 The owner supplied [five identical exports from two spares](../bench/spare2/README.md). The [passive recording](../bench/1808-0MZ-kline.md#coverage-of-the-long-recording) accounts for 262,144 received bytes plus 65,536 bytes of FF padding at file offsets `0x08000–0x17FFF`. The recordings do not establish which menu ID was selected. No additional capture is needed to verify that layout.

@@ -8,6 +8,8 @@
 
 Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p conversion
 
+**[328 KiB boot-mode read](bench/boot/README.md)** · [Offline comparison](bench/boot/check.py). The first 320 KiB match all five earlier exports. The 8 KiB extension contains a 2 KiB ECU EEPROM candidate followed by 6 KiB of FF. The original boot file remains private.
+
 **[Second spare · BIN and both sanitized KKL recordings](downloads/59F_HW303_1808_Spare2.zip)** · [Comparison](bench/spare2/README.md). Both new reads match the first spare at all 327,680 bytes. Each KKL recording contains 256 KiB of data and reconstructs the same 320 KiB file with FF padding.
 
 **[Download 1808 checksum corrector 1.0](downloads/59F_Checksum_1808_1.0.zip)** · [Instructions](calibration/Checksum1808/README.md). Open `Corrector.html` to check a calibration edit and save a separate file with both checksum pairs updated. For the verified 320 KiB HW303 1808-0MZ layout only. ECU acceptance of an edited BIN remains untested.
@@ -20,7 +22,7 @@ The 1808 spare answered 64 individual Fiat measurement requests. Try the A6 grou
 
 **[Initial spare ECU flash · 1808-0MZ](bench/1808-0MZ-fgtech.md)** — two FGTech Galletto 4 exports match byte for byte. The 320 KiB file identifies as HW303, Fiat 55181132. Its range sum and both stored words are `0x7214`. [Download the BIN, matching XDF and offline explorer](downloads/IAW59F_M3_HW303_1808-0MZ_research.zip) · [1808 map guide](calibration/HW303_1808/README.md).
 
-**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** remains read-only flash and EEPROM acquisition. The FGTech result gives us a flash reference for the spare. The spare EEPROM and the donor's own backups remain outstanding. [Standalone KKL read status](docs/memory.md#can-59f-lab-initiate-an-authorized-flash-read) · [Python flash interface review](docs/memory.md#python-flash-interface-review) · [KKL evidence](docs/memory.md#what-to-check-next-with-the-existing-kkl) · [Read coverage](docs/memory.md#what-a-successful-lab-read-would-cover).
+**[First priority for 59F Lab](docs/memory.md#first-priority-for-59f-lab)** remains read-only flash and EEPROM acquisition. The FGTech result gives us a flash reference for the spare. The spare's EEPROM candidate still needs independent verification. [Standalone KKL read status](docs/memory.md#can-59f-lab-initiate-an-authorized-flash-read) · [Python flash interface review](docs/memory.md#python-flash-interface-review) · [KKL evidence](docs/memory.md#what-to-check-next-with-the-existing-kkl) · [Read coverage](docs/memory.md#what-a-successful-lab-read-would-cover).
 
 **[Download 59F Lab 0.10](downloads/59F_Lab_0.10.zip) · [CAN + OBD wiring and launch](lab/0.10/CAN.md) · [Paired scope plots](bench/can/README.md)**
 

@@ -4,7 +4,7 @@
 
 [12 firmware references](../../firmware/Motorcycle/README.md) · [17 original entries](intake.csv) · [Bench photo](../../wiring/IAW_59F_5AF_bench_pins.png) · [Reproduce the comparison](compare.py)
 
-The Fiat files are **M3 HW303 1812-0MZ**, part 71736339, and **M3 HW023 3804-ML4**, part 46820323. The owner’s **HW303 1808-0MZ**, part 55181132, has returned a [diagnostic identification](../../bench/1808-0MZ.md). The owner later supplied [five matching flash exports from two spares](../../bench/spare2/README.md). Their ECU EEPROM contents remain unknown. All addresses below are hex file offsets in the supplied files as received unless specified.
+The Fiat files are **M3 HW303 1812-0MZ**, part 71736339, and **M3 HW023 3804-ML4**, part 46820323. The owner’s **HW303 1808-0MZ**, part 55181132, has returned a [diagnostic identification](../../bench/1808-0MZ.md). The owner later supplied [five matching flash exports from two spares](../../bench/spare2/README.md). A later [boot read](../../bench/boot/README.md) adds a possible ECU EEPROM image. All addresses below are hex file offsets in the supplied files as received unless specified.
 
 ## 1. A measured link between 304 and 320 KiB files
 
@@ -32,10 +32,10 @@ The supplied profile screenshot lists **103** under 4AF / 59F / 5AF ST10 with K-
 |---|---|
 | 262,144 bytes (0x40000) | 256 KiB. Consistent with the older HW023 / 59M examples. |
 | 311,296 bytes (0x4C000) | 304 KiB. The [Decoder v5.5 receiving path](../../lab/0.7/Decoder.md) assembles 240 KiB of payload and 64 KiB of local zeros. |
-| 327,680 bytes (0x50000) | 320 KiB or 327.68 decimal kB. A label rounded to 328 kB could describe this same file. |
-| 335,872 bytes (0x52000) | 328 KiB literally. That would be 8,192 extra bytes relative to 320 KiB. Their identity is unknown. |
+| 327,680 bytes (0x50000) | 320 KiB or 327.68 decimal kB. Confirmed length of the five earlier exports. |
+| 335,872 bytes (0x52000) | 328 KiB. The [boot export](../../bench/boot/README.md) contains the same flash and an additional 8,192 bytes. |
 
-**File size depends on what the tool includes.** One possible explanation of the two Galletto labels is rounding. Other possibilities include different read scopes, a container or a listing error. Only the exact byte counts and contents from the two profiles can settle it. Do not assign hypothetical extra bytes to EEPROM.
+**File size depends on what the tool includes.** The two observed sizes differ by exactly 8 KiB. The first 2 KiB of the boot extension contain unit-specific data consistent with EEPROM. The last 6 KiB are FF. The actual physical EEPROM boundary is unverified.
 
 The [ST10F269 data sheet, Table 2](https://www.st.com/resource/en/datasheet/st10f269.pdf#page=17) lists 256 KiB of flash. With the low bank at zero, 32 KiB at 00000–07FFF and 224 KiB at 18000–4FFFF span 320 KiB including a 64 KiB gap. This illustrates how file length can exceed physical flash size. It does not identify the processor in the tested ECU. The [5am_util file model](../../lab/0.3/ST10_compatibility.md#why-the-file-length-matters) also describes FF fill in a 320 KiB representation.
 
