@@ -1,5 +1,7 @@
 # Download index
 
+[IAW 59F drilling and opening guide](../bench/boot/IAW_59F_Drilling_and_Opening_EN.pdf) · English PDF, four pages. See the [source and hardware limitations](../bench/boot/README.md#english-translation-of-the-housing-guide).
+
 **[Checksum corrector 1.0](59F_Checksum_1808_1.0.zip)** · [Guide](../calibration/Checksum1808/README.md). Standalone offline HTML, Python CLI, original BIN and tests. Only for 320 KiB calibration edits of the verified 1808-0MZ. Hardware acceptance remains untested.
 
 **[Second spare flash and KKL recordings](59F_HW303_1808_Spare2.zip)** · [Evidence](../bench/spare2/README.md). Both reads match the archived 55181132 image. Includes one exact BIN, two sanitized response streams, frame timings and a verifier.

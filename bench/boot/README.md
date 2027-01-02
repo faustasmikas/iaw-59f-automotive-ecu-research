@@ -7,6 +7,14 @@
 
 The first file was named `ecu dump boot mode`. The two further pre-write scans reproduce it exactly. Hardware `IAW59FHW303`, family `59FM3`, software `18080MZ`, part `55181132`, ISO `0D 07 8F 19 91`. The ID and earlier diagnostic history point to spare 1. This file size agrees with the [328 KiB ST10 boot profile](../../docs/fgtech-installation.md). The file alone cannot establish the exact tool, selected menu number or physical chip markings.
 
+## English translation of the housing guide
+
+[Download the English PDF](IAW_59F_Drilling_and_Opening_EN.pdf). This is a translation of the supplied Italian guide *Come eseguire il foro sulla ECU IAW 59F*. It retains all four pages, five photographs, measurements and warnings. Equipment labels and barcodes are masked in this public copy.
+
+The source identifies the IAW 59F family without specifying a hardware revision or software version. The dimensions and contact location have not been independently verified for the project’s 59F.M3 HW303 1808-0MZ. The translation is separate from the owner's boot-read evidence.
+
+Public PDF SHA-256 `02cbeb151ca4cbe8dc87cf112c3eeef5340695e3d82fbd1d4bb10cfbc6a2b49c`.
+
 ## File layout of reads 1–3
 
 All offsets below are inclusive, relative to the uploaded file. They describe the file layout. Physical addresses and the number of bytes returned by the boot-mode transaction were not observed.
