@@ -6,6 +6,8 @@ If you just received a spare ECU or a KKL cable, start with the [first connectio
 
 [ECU2 scans 1–4](../bench/boot/ecu2.md) establish a separate 328 KiB baseline for the second spare. Its first two files match each other. The flash matches ECU1, while 488 bytes differ in the proposed EEPROM interval. ECU2 scan 3 retains the original flash and has a sparse extension. Both scan 4 files are identical and incomplete.
 
+The [1808 EEPROM study](../bench/boot/eeprom.md) traces a 128 × 16-byte serial read loop. Its 25 checked records cover 1,280 bytes. They all pass in the five original exports and are entirely FF in all three later files. The [offline checker](../bench/boot/records.py) can inspect these blocks and export learned grids.
+
 ## First priority for 59F Lab
 
 Read both memories from the same **59F.M3 HW303 1808-0MZ** without first altering its contents. The project now has a reference flash file from the spare as well as a working KKL diagnostic connection. Lab still needs an independently supported read method. A [same-session FGTech export and KKL recording](../bench/1808-0MZ-kline.md) establish complete passive reception for the observed file layout.

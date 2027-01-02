@@ -9,6 +9,8 @@ For the other spare, see [ECU2 scans 1–4](ecu2.md). Keep ECU2 scans 1 and 2 as
 
 The first file was named `ecu dump boot mode`. The two further pre-write scans reproduce it exactly. Hardware `IAW59FHW303`, family `59FM3`, software `18080MZ`, part `55181132`, ISO `0D 07 8F 19 91`. The ID and earlier diagnostic history point to spare 1. This file size agrees with the [328 KiB ST10 boot profile](../../docs/fgtech-installation.md). The file alone cannot establish the exact tool, selected menu number or physical chip markings.
 
+The [EEPROM study](eeprom.md) traces a 2,048-byte read loop, 25 retained records, fuel adaptation grids and diagnostic history in the 1808 firmware. Run the [record checker](records.py) alongside the file comparison below.
+
 ## English translation of the housing guide
 
 [Download the English PDF](IAW_59F_Drilling_and_Opening_EN.pdf). This is a translation of the supplied Italian guide *Come eseguire il foro sulla ECU IAW 59F*. It retains all four pages, five photographs, measurements and warnings. Equipment labels and barcodes are masked in this public copy.

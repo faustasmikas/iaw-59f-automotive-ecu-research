@@ -23,6 +23,8 @@ The first 58 diagnostic ID bytes match both original spares. All three programmi
 
 **Scan 4.** Only the first 16 KiB of expected flash content remain. The next 304 KiB of the export are FF, including the ordinary 64 KiB gap and 240 KiB where program and calibration bytes were expected. Both checksum pairs are blank. The extension differs from scan 3 at 17 positions. Every byte of scan 4 matches the earlier ECU1 scan 4, including those 17 positions.
 
+The [EEPROM record audit](eeprom.md) independently checks 25 consecutive blocks. They all pass in scans 1 and 2. Scans 3 and 4 contain only FF throughout those 1,280 bytes.
+
 ## What the repeat means
 
 The same incomplete result occurred on two reported physical units. A shared cause deserves investigation before assuming two unrelated hardware failures. The same programming operation could have left both devices in a similar state, or the tool could have supplied the same data for missing ranges. File equality alone cannot separate those possibilities or establish that a transfer stopped at the 16 KiB boundary.

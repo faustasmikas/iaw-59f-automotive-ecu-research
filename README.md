@@ -10,6 +10,8 @@ Fiat Punto Mk2 1.2 FIRE 8V, 44 kW · Magneti Marelli IAW 59F.M3 · Fiat 126p con
 
 [IAW 59F housing guide in English](bench/boot/IAW_59F_Drilling_and_Opening_EN.pdf) · Four pages with translated photo labels. The original does not specify a hardware revision.
 
+**[EEPROM records and learned fuel factors](bench/boot/eeprom.md)** · [25 record checks](bench/boot/eeprom-records.csv) · [Offline checker](bench/boot/records.py). All 25 checks pass in both spares’ original backups. The same records are entirely FF in ECU2 scan 3 and both scan 4 files.
+
 **[ECU2 boot reads](bench/boot/ecu2.md)** · [Comparison CSV](bench/boot/ecu2-comparison.csv). Keep ECU2 scans 1 and 2. Scan 3 has matching flash but a different extension. A fresh ECU2 scan 4 reproduced ECU1’s incomplete file byte for byte.
 
 **[ECU1 boot-mode readback warning](bench/boot/README.md#readback-after-the-reported-rewrite)** · [Galletto error timeline](bench/boot/galletto-logs.md) · [Offline comparison](bench/boot/check.py). Reads 1–3 match across all 328 KiB. **Do not write scan 4 or the [modified BIN that failed its flash check](bench/boot/README.md#additional-328-kib-file-integrity-check).** An error log falls between scans 3 and 4. The incomplete fourth read predates later recovery attempts. The [Lab code 10 message](bench/boot/README.md#what-code-10-tells-us) leaves flash and EEPROM contents unverified.
