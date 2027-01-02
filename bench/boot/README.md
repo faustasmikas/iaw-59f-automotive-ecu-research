@@ -85,6 +85,21 @@ The [0.11 interface](../../lab/0.11/source/diagnostics.js) shows a stage in the 
 
 **Verification.** If the trace is unavailable or inconclusive, end the programmer session, return the isolated bench ECU to normal startup with the programmer disconnected and use **Read ECU ID once** with the KKL. Save the result even on failure. For memory verification, obtain a completed, supported read-only comparison against the same ECU's original. For this export layout compare `00000–4FFFF` against the known 320 KiB prefix first, then evaluate the 8 KiB extension separately. A positive diagnostic ID alone cannot verify either memory.
 
+## Additional 328 KiB file integrity check
+
+**Exclude the additional BIN from recovery.** The owner supplied a file labelled as EEPROM alongside a separate reference archive. The BIN is 335,872 bytes and has the combined boot export layout. Its identity fields agree with 59F.M3 HW303, software `18080MZ`, Fiat `55181132`. The owner confirmed this is a modified copy of a previous read. It provides no new observation of the ECU after the [later recovery attempts](galletto-logs.md).
+
+| Comparison with each of reads 1–3 | Result |
+|---|---|
+| 320 KiB flash section | 850 bytes differ. Every changed byte reads `FF` in the additional file. |
+| Final 32 KiB of calibration within that flash section | Identical |
+| 8 KiB extension including the proposed 2 KiB EEPROM interval | Identical at all 8,192 positions |
+| [Project flash checksum test](../../calibration/Checksum1808/README.md#calculation) | Failed. Both stored copies still agree with the original, but the file's range sum differs. |
+
+This differs from [scan 4](#readback-after-the-reported-rewrite), which had 242,815 changed flash bytes and 1,303 changed extension bytes. There is no evidence this specific edit was written to the ECU. The file comparison cannot establish any change in immobilizer behaviour. Changing a checksum cannot restore the differing bytes.
+
+The RAR contained a photograph, a 17-byte description and a 2,048-byte data file. All three member CRCs passed. The 2,048-byte file differs from the proposed EEPROM data in the three backups, scan 4 and the additional BIN. The archive supplies no verified match to this particular unit. The public record excludes the private images, archive contents and unit-specific data.
+
 ## Reproduce the comparison
 
 Run the [read-only checker](check.py) with Python 3.9 or later. Give the trusted pre-write file first. The program returns 0 for an accepted single reference or equal comparison, 1 for invalid input, and 2 for a difference. It checks either boot file for missing flash ranges. It accepts a private boot file with the exact reference flash prefix. An optional second input can be another 328 KiB file or an independent 2 KiB read. It reports differences without printing vehicle-specific data. No ECU connection or dependencies are required.
@@ -101,6 +116,7 @@ python3 -B bench/boot/test_check.py
 |---|---|
 | Each of reads 1–3, 335,872 bytes | `c136fa574b9565c508a5b218c367b355587d6daef9433e5b9ebcadbfbf0a9a67` |
 | Incomplete read 4, 335,872 bytes | `1fb5b445b8ab4c904784d91d08312d19a3dbf32dfa30720f657403193961036a` |
+| Modified copy, 335,872 bytes, failed flash check | `42da333b435225d9715d4a3755237457951e7f056d0cd7b49ae6174ccb875221` |
 | Reads 1–3 flash prefix, 327,680 bytes | `ad68c91d457697eb28afed0b93ad3a13a827a35f4dae95cc48202dbfd5857aa6` |
 | Reads 1–3 flash ranges joined, 262,144 bytes | `c0972a703d3b736fb884102db6802b3a4849bd78d68522047688be97bcd0169a` |
 

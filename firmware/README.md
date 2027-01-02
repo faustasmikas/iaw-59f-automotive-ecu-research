@@ -6,6 +6,8 @@
 
 **[Boot-mode inventory](../bench/boot/README.md).** The owner supplied four 335,872-byte boot files for this 59F.M3 HW303 1808-0MZ unit. The [full-file hashes and coverage](../bench/boot/README.md#reproduce-the-comparison) identify three identical pre-write files and one incomplete post-write readback. The matching prefixes of reads 1–3 at `00000–4FFFF` give eight sources for the shared flash BIN including five earlier 320 KiB exports. Scan 4 is excluded from that count and must not be used for recovery. The 8,192-byte extensions stay private. The proposed 2,048-byte EEPROM interval is repeatable before the rewrite. Its physical coverage remains unverified.
 
+The [modified 328 KiB copy](../bench/boot/README.md#additional-328-kib-file-integrity-check) shares the project identifiers and original extension, but 850 flash bytes differ and its checksum fails. Its hash is recorded separately from the verified library. The separate 2 KiB reference has no verified ECU association. Both files remain private.
+
 The [bench identification](../bench/1808-0MZ.md) shows why a single match can mislead. The 1812 M3 shares the tested ECU's ISO code. Two mixed-ID files contain the correct 1808 software, part, hardware and family in a secondary block, but their ISO and primary identity fields conflict.
 
 The current library has **35 distinct images**. The [motorcycle supplement](Motorcycle/README.md) adds four 59M and eight 5AM references. The [file comparison](../analysis/motorcycle/README.md) identifies a 320 KiB counterpart to an earlier 304 KiB 5AM file. Exact hardware remains unknown on files with blank hardware fields.
